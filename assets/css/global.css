@@ -1,0 +1,111 @@
+
+
+/* 防止iOS输入框放大 */
+input, textarea, select {
+  -webkit-text-size-adjust: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 禁用iOS上的默认样式 */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+/* 禁用iOS上的默认高亮 */
+* {
+  -webkit-tap-highlight-color: transparent;
+} 
+
+/* 🚀 Critical CSS for LCP optimization */
+
+/* 优先加载关键样式 */
+.home-swiper {
+  width: 100%;
+  height: 220px;
+  contain: layout style;
+}
+
+.home-swiper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+/* 预防累积布局偏移 (CLS) */
+.my-swipe {
+  min-height: 220px;
+  aspect-ratio: 16 / 9;
+}
+
+/* 优化字体渲染 */
+body {
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 减少重排和重绘 */
+.menu-list,
+.brand-list,
+.hot-sale {
+  contain: layout;
+}
+
+/* 优化图片容器 */
+.brand-item,
+.hot-sale-item {
+  contain: layout style;
+}
+
+.brand-item img,
+.hot-sale-item img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 🚀 LCP关键样式内联 */
+.van-swipe {
+  overflow: hidden;
+  position: relative;
+  transform: translate3d(0, 0, 0);
+}
+
+.van-swipe-item {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 优化滚动性能 */
+.blog-content {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* 预加载动画占位符 */
+.image-placeholder {
+  background: linear-gradient(90deg, #f0f0f0 25%, transparent 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+} 

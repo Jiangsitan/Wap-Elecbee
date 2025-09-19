@@ -1,0 +1,21 @@
+@font-face {
+    font-family: 'MiSans';
+    src:
+      url('../iconfont/MiSans-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display:swap;
+  }
+
+@font-face {
+    font-family: 'MiSans';
+    src:
+      url('../iconfont/MISANS-BOLD.TTF') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display:swap;
+  }
+   
+  body {
+    font-family: 'MiSans',sans-serif !important;
+  }
