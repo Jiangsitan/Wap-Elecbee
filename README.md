@@ -388,6 +388,7 @@ npm run preview
 
 ## 最佳实践
 
+
 1. **选择合适的模式**:
    - 数据获取用 `useHttpServer()` (支持SSR、缓存)
    - 用户操作用 `useHttpClient()` (传统AJAX请求)
@@ -408,6 +409,8 @@ npm run preview
    - 使用 `lazy: true` 延迟加载非关键数据
    - 使用 `transform` 减少数据传输
 
+
+
 ## 注意事项
 
 1. **明确选择模式**: 必须明确选择 `useHttpServer()` 或 `useHttpClient()`，避免混乱
@@ -427,4 +430,16 @@ npm run preview
 
 ## 许可证
 
+## 代码分支
+
+1.dev分支 本地开发分支
+2.test分支 测试分支
+3.master 正式分支
+
 MIT License
+
+测试站
+https://elebee.co/
+
+临时正式站
+https://h5.elecbee.com/en
