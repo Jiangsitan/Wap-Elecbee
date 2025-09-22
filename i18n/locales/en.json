@@ -199,7 +199,7 @@
     "order_status_history": "Order Status & History",
     "get_an_exclusive": "Get an Exclusive",
     "off_your_first_purchase": "Off Your First Purchase",
-    "10_off":"$10 Off",
+    "10_off":"$5 Off",
     "please_enter_email": "Please enter your email address",
     "please_enter_valid_email": "Please enter a valid email address",
     "subscription_success": "Thanks for your subscribe! Your discount coupon will be sent to your email shortly.",
@@ -452,7 +452,7 @@
     "please_enter_address": "Please enter address"
   },
   "about": {
-    "we_make_it_happen": "WE MAKE IT HAPPEN",
+    "we_make_it_happen": "WE MAKEIT HAPPEN",
     "your_global_electronic_components_factory_online": "YOUR GLOBAL ELECTRONIC COMPONENTS FACTORY ONLINE",
     "elecbee_about_introduction": "ELECBEE was established in 2017 with the aim of helping engineers and businesses overcome the challenges of acquiring high-quality, low-cost electronic connectors and component samples. As part of this vision, Elecbee ensures the authenticity of every component we provide. After years of relentless effort, Elecbee has evolved into a global distributor of electronic connectors and components, offering a wide range of products. We have over 1.8 million registered users worldwide and process more than 3,000 orders daily on average. Elecbee is recognized by customers for its fast delivery, facilitated by our 12000m² in-stock warehouses.",
     "hours": "Hours",
@@ -462,7 +462,7 @@
     "in_stock_warehouses": "In-stock Warehouses",
     "fast_shipping": "Fast Shipping",
     "our_strengths": "OUR STRENGTHS",
-    "in_stock_inventory": "IN-STOCK INVENTORY",
+    "in_stock_inventory": "In-Stock inventory",
     "elecbee_in_stock_inventory": "ELECBEE owns 12,000 square meters of intelligent warehouses that stock more than 100,000 SKUs from 2200+ manufacturers. The component categories continue to expand, providing a wider selection and better prices for our customers. The self-developed warehouse management system has made order processing easier and faster. From parts picking to sorting completion, it takes as little as 24 hours.",
     "quantity_security": "QUANTITY & SECURITY",
     "elecbee_quantity_security": "With the original intention of providing genuine electronic components, ELECBEE consistently adheres to high standards in sourcing parts, implementing rigorous quality control at every stage, and ensuring information security. Our certifications reflect our commitment to stringent quality control and our strong focus on information privacy and security.",
