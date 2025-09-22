@@ -81,7 +81,7 @@ export default defineNuxtConfig({
       autoprefixer: {},
       "postcss-px-to-viewport": {
         unitToConvert: "px",
-        viewportWidth: 375,
+        viewportWidth: 750,
         unitPrecision: 5,
         propList: ["*"],
         viewportUnit: "vw",
