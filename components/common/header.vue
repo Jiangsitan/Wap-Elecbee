@@ -143,7 +143,7 @@ const logOut = async () => {
     userStore.login.token = ''
     userStore.login.userInfo = {}
     const cartCount: any = await useApi('pay_cart_mini', {}, false)
-    userStore.cart.cartCount = cartCount.data.data.quantity_all
+    // userStore.cart.cartCount = cartCount.data.data.quantity_all
     if (route.query.access_token) {
         navigateTo('/')
     }
@@ -182,18 +182,18 @@ export default {
 .header {
     position: relative;
     width: 100%;
-    height: 120px;
+    height: 240px;
     box-sizing: border-box;
 
     .header-box {
-        height: 90px;
+        height: 180px;
         background: #000;
         box-sizing: border-box;
         // margin-bottom: 15px;
-        border-bottom-right-radius: 40px;
-        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 80px;
+        border-bottom-left-radius: 80px;
         overflow: hidden;
-        padding: 10px;
+        padding: 20px;
 
     }
 
@@ -206,8 +206,8 @@ export default {
         transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         transform-origin: top;
         will-change: transform, height, padding, border-radius;
-        border-bottom-right-radius: 40px;
-        border-bottom-left-radius: 40px;
+        border-bottom-right-radius: 80px;
+        border-bottom-left-radius: 80px;
         background: #000;
 
         &.fixed {
@@ -218,47 +218,47 @@ export default {
             z-index: 1000;
             margin-bottom: 0;
             border-radius: 0;
-            height: 40px;
-            padding: 32px 20px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            height: 80px;
+            padding: 64px 40px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
             border-radius: 0;
             .header-rg{
-                transform: translateX(-8px);
+                transform: translateX(-16px);
             }
             .menu-icon{
-                transform: translateX(-10px);
+                transform: translateX(-20px);
             }
         }
 
         img {
-            width: 30px;
-            height: 30px;
+            width: 60px;
+            height: 60px;
             cursor: pointer;
         }
 
         .logo {
-            height: 46px;
+            height: 92px;
             width: auto;
-            margin-left: 54px;
+            margin-left: 108px;
         }
     }
 
     .search-box {
-        width: 353px;
-        height: 40px;
+        width: 706px;
+        height: 80px;
         position: absolute;
-        bottom: 15px;
-        box-shadow: 0px 2px 4px 0px #0000001A;
+        bottom: 30px;
+        box-shadow: 0px 4px 8px 0px #0000001A;
         background: #fff;
-        border-radius: 22px;
-        margin-left: 10px;
+        border-radius: 44px;
+        margin-left: 20px;
         display: flex;
         align-items: center;
 
         svg {
-            margin-left: 2px;
-            width: 20px;
-            height: 20px;
+            margin-left: 4px;
+            width: 40px;
+            height: 40px;
 
         }
 
@@ -267,7 +267,7 @@ export default {
     :deep(.van-field) {
         width: 90%;
         height: 100%;
-        border-radius: 22px 0 0 22px;
+        border-radius: 44px 0 0 44px;
     }
 
     :deep(.van-field__placeholder) {
@@ -280,7 +280,7 @@ export default {
 
     :deep(.van-search__action) {
         position: absolute;
-        right: 20px;
+        right: 40px;
         top: 26%;
     }
 }
@@ -290,43 +290,43 @@ export default {
 }
 
 .tips-search {
-    height: 300px;
-    width: 353px;
+    height: 600px;
+    width: 706px;
     background-color: #fff;
     z-index: 4;
     position: absolute;
-    box-shadow: 0px 2px 4px 0px #0000001A;
-    border-radius: 7px;
-    margin-left: 10px;
-    padding: 10px 15px;
+    box-shadow: 0px 4px 8px 0px #0000001A;
+    border-radius: 14px;
+    margin-left: 20px;
+    padding: 20px 30px;
     overflow-y: scroll;
 
     .recommend-product {
         h2 {
-            font-size: 14px;
+            font-size: 28px;
             font-weight: 600;
         }
 
         .content {
-            padding: 2px 0;
+            padding: 4px 0;
             color: $primary-color;
-            font-size: 14px;
+            font-size: 28px;
         }
 
         .search-list {
-            margin-top: 6px;
-            line-height: 26px;
+            margin-top: 12px;
+            line-height: 52px;
         }
     }
 }
 
 .header-rg {
     display: flex;
-    gap: 20px;
-    margin-left: 48px;
+    gap: 40px;
+    margin-left: 96px;
 }
 
 :deep(.van-icon-shopping-cart-o) {
-    font-size: 24px;
+    font-size: 48px;
 }
 </style>

@@ -207,9 +207,9 @@ const onClear = () => {
   .search-header {
     display: flex;
     align-items: center;
-    padding: 12px 8px 12px;
+    padding: 24px 16px 24px;
     background: #000;
-    gap: 12px;
+    gap: 24px;
     position: fixed;
     top: 0;
     left: 0;
@@ -221,8 +221,8 @@ const onClear = () => {
       align-items: center;
 
       .icon-fenlei {
-        font-size: 22px;
-        transform: translateX(4px) translateY(1px);
+        font-size: 44px;
+        transform: translateX(8px) translateY(2px);
         color:#fff;
       }
     }
@@ -230,46 +230,46 @@ const onClear = () => {
     .header-icons {
       display: flex;
       align-items: center;
-      gap: 16px;
-      transform: translateX(-24px);
+      gap: 32px;
+      transform: translateX(-48px);
 
       .dollar-sign {
-        font-size: 20px;
+        font-size: 40px;
         font-weight: bold;
         color: #333;
       }
     }
 
     .header-cart {
-      width: 18px;
-      height: 18px;
-      transform: translateY(2px) translateX(22px);
+      width: 36px;
+      height: 36px;
+      transform: translateY(4px) translateX(44px);
     }
 
     .header-dollar {
-      width: 13px;
-      height: 23px;
-      transform: translateY(4px) translateX(8px);
+      width: 26px;
+      height: 46px;
+      transform: translateY(8px) translateX(16px);
     }
 
 
   }
 
   :deep(.van-search) {
-    width: 206px;
+    width: 412px;
     padding: 0;
-    transform: translateX(-10px);
-    font-size: 12px;
+    transform: translateX(-20px);
+    font-size: 24px;
     position: absolute;
-    top: 10px;
+    top: 20px;
     left: 50%;
     transform: translateX(-50%);
 
     .van-search__content {
       background: #fff;
-      border-radius: 20px;
+      border-radius: 40px;
       box-shadow: none;
-      height: 30px;
+      height: 60px;
       align-items: center;
     }
 
@@ -283,10 +283,10 @@ const onClear = () => {
   }
 
   .banner {
-    width: 355px;
+    width: 710px;
     margin: 0 auto;
-    border-radius: 10px;
-    height: 169px;
+    border-radius: 20px;
+    height: 338px;
 
     .banner-content {
       position: relative;
@@ -301,37 +301,37 @@ const onClear = () => {
       .banner-text {
         position: absolute;
         top: 50%;
-        left: 24px;
+        left: 48px;
         transform: translateY(-50%);
         color: #fff;
 
         h1 {
-          font-size: 32px;
+          font-size: 64px;
           font-weight: bold;
-          margin: 0 0 16px 0;
-          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+          margin: 0 0 32px 0;
+          text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
         }
 
         .feature-dots {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 16px;
 
           .feature-item {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 16px;
 
             .feature-dot {
-              width: 8px;
-              height: 8px;
+              width: 16px;
+              height: 16px;
               border-radius: 50%;
               background: $primary-color;
               flex-shrink: 0;
             }
 
             span {
-              font-size: 10px;
+              font-size: 20px;
               color: #fff;
               font-weight: 500;
             }
@@ -348,23 +348,23 @@ const onClear = () => {
   .nav-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    padding: 24px 6px;
+    padding: 48px 12px;
     background: #fff;
     margin: 0;
-    width: 355px;
-    border-radius: 10px;
+    width: 710px;
+    border-radius: 20px;
     margin: 0 auto;
-    box-shadow: 0px 2px 10px 0px rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.1);
 
     .nav-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 12px;
 
       .nav-icon {
-        width: 48px;
-        height: 48px;
+        width: 96px;
+        height: 96px;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -375,8 +375,8 @@ const onClear = () => {
         background-repeat: no-repeat, no-repeat;
 
         img {
-          width: 20px;
-          height: 20px;
+          width: 40px;
+          height: 40px;
         }
 
 
@@ -391,17 +391,17 @@ const onClear = () => {
 
     .hot-text {
       font-weight: 600;
-      font-size: 12px;
+      font-size: 24px;
     }
 
     .hot-text-sm {
-      font-size: 7px;
+      font-size: 14px;
     }
   }
 
   .category-section {
-    margin: 30px 0 10px;
-    height: 240px;
+    margin: 60px 0 20px;
+    height: 480px;
 
     :deep(.van-tabs__wrap) {
       background: transparent;
@@ -414,29 +414,29 @@ const onClear = () => {
         left: 50%;
         transform: translateX(-50%);
         width: 90%;
-        height: 1px;
+        height: 2px;
         background: #e8e8e8;
       }
     }
 
     :deep(.van-tabs__nav) {
       background: transparent;
-      padding: 0 16px;
+      padding: 0 32px;
       flex-direction: row;
       flex-wrap: nowrap;
     }
 
     :deep(.van-tab) {
-      font-size: 12px;
+      font-size: 24px;
       font-weight: 500;
       color: #333;
       text-align: center;
-      padding: 8px 4px;
+      padding: 16px 8px;
       white-space: normal;
       word-wrap: break-word;
       line-height: 1.2;
       height: auto;
-      min-height: 40px;
+      min-height: 80px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -453,14 +453,14 @@ const onClear = () => {
 
     :deep(.van-tabs__line) {
       background: $primary-color;
-      height: 2px;
-      width: 80px;
+      height: 4px;
+      width: 160px;
     }
 
     .tab-content {
       display: flex;
-      gap: 8px;
-      padding: 20px 10px;
+      gap: 16px;
+      padding: 40px 20px;
       overflow-x: auto;
 
       /* 隐藏滚动条 */
@@ -477,27 +477,27 @@ const onClear = () => {
     }
 
     .category-item {
-      width: 162px;
+      width: 324px;
       background: #fff;
-      border-radius: 8px;
+      border-radius: 16px;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     }
 
     img {
-      border-radius: 8px 8px 0 0;
+      border-radius: 16px 16px 0 0;
       width: 100%;
-      height: 120px;
+      height: 240px;
       object-fit: cover;
     }
 
     .category-overlay {
-      padding: 12px;
+      padding: 24px;
       background: #fff;
-      border-radius: 0 0 8px 8px;
+      border-radius: 0 0 16px 16px;
 
       h3 {
-        font-size: 10px;
+        font-size: 20px;
         margin: 0;
         font-weight: 600;
         color: #535353;
@@ -515,18 +515,18 @@ const onClear = () => {
 
 // 推荐产品区域样式
 .product-section {
-  margin: 20px 0 10px 0;
+  margin: 40px 0 20px 0;
 }
 
 .section-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 10px;
+  padding: 32px 20px;
   padding-top: 0;
 
   h2 {
-    font-size: 16px;
+    font-size: 32px;
     font-weight: bold;
     margin: 0;
     color: #333;
@@ -535,11 +535,11 @@ const onClear = () => {
 
 // 系列轮播图样式
 .series-banner {
-  margin: 0 10px 10px;
-  border-radius: 12px;
+  margin: 0 20px 20px;
+  border-radius: 24px;
   overflow: hidden;
-  height: 140px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  height: 280px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 
   .series-slide {
     position: relative;
@@ -554,32 +554,32 @@ const onClear = () => {
   }
 
   :deep(.van-swipe__indicator) {
-    width: 8px;
-    height: 8px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    margin: 0 3px;
+    margin: 0 6px;
     opacity: 0.3;
     background-color: #fff;
     transition: all 0.3s ease;
   }
 
   :deep(.van-swipe__indicator--active) {
-    width: 24px;
-    height: 8px;
-    border-radius: 4px;
+    width: 48px;
+    height: 16px;
+    border-radius: 8px;
     opacity: 1;
     background-color: $primary-color;
     transform: none;
   }
 
   :deep(.van-swipe__indicators) {
-    bottom: 12px;
+    bottom: 24px;
   }
 }
 
 // 产品轮播容器 - 垂直滚动
 .product-swipe {
-  height: 560px; // 设置固定高度以支持垂直滚动
+  height: 1120px; // 设置固定高度以支持垂直滚动
   overflow: hidden;
 
   :deep(.van-swipe__track) {
@@ -596,36 +596,36 @@ const onClear = () => {
 
 
 .blog-section {
-  margin: 26px 0;
+  margin: 52px 0;
 
   .blog-card {
-    margin: 0 8px 16px;
-    border-radius: 8px;
+    margin: 0 16px 32px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     position: relative;
 
     img {
       width: 100%;
-      height: 160px;
+      height: 320px;
       object-fit: cover;
     }
 
     .blog-info {
-      padding: 10px 12px;
+      padding: 20px 24px;
       position: absolute;
       bottom: 0;
       background: rgba(0, 0, 0, 0.4);
       width: 100%;
-      height: 72px;
+      height: 144px;
 
       .date {
-        font-size: 13px;
+        font-size: 26px;
         color: #fff;
       }
 
       h3 {
-        font-size: 11px;
+        font-size: 22px;
         color: #fff;
         margin: 0;
         overflow: hidden;
@@ -640,32 +640,32 @@ const onClear = () => {
 }
 
 :deep(.van-rate__item) {
-  margin-right: 2px;
+  margin-right: 4px;
 }
 
 :deep(.home-header) {
   width: 100%;
-  height: 190px;
+  height: 380px;
   border-radius: 0 0 18% 18%;
   position: relative;
   background: #000;
-  margin-bottom: 54px;
+  margin-bottom: 108px;
 }
 
 .free-shipping {
   font-weight: 500;
-  font-size: 12px;
+  font-size: 24px;
   color: #FDB91A;
-  margin: 10px 0;
+  margin: 20px 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .search-container {
-  padding: 0 16px;
-  margin: 16px 0;
+  padding: 0 32px;
+  margin: 32px 0;
 
   :deep(.van-search) {
     padding: 0;
@@ -673,20 +673,20 @@ const onClear = () => {
 
     .van-search__content {
       background: #fff;
-      border-radius: 25px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-      height: 40px;
-      border: 1px solid #e8e8e8;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      height: 80px;
+      border: 2px solid #e8e8e8;
     }
 
     .van-field__control {
       color: #333;
-      font-size: 14px;
+      font-size: 28px;
     }
 
     .van-field__control::placeholder {
       color: #999;
-      font-size: 14px;
+      font-size: 28px;
     }
 
     .van-search__action {
@@ -695,15 +695,15 @@ const onClear = () => {
 
     .van-icon {
       color: #999;
-      font-size: 16px;
+      font-size: 32px;
     }
   }
 }
 
 .about-icon {
-  width: 12px;
-  height: 12px;
-  margin-right: 4px;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
 }
 
 :deep(.van-tab__text--ellipsis) {
@@ -712,10 +712,10 @@ const onClear = () => {
 }
 
 :deep(.shop-more) {
-  width: 60px;
-  height: 24px;
-  border-radius: 20px;
-  font-size: 10px;
+  width: 120px;
+  height: 48px;
+  border-radius: 40px;
+  font-size: 20px;
   background: transparent;
   float: right;
   padding:0;
@@ -729,8 +729,11 @@ const onClear = () => {
 
 
 .space-home {
-  width: 4px;
-  height: 14px;
+  width: 8px;
+  height: 28px;
   background: $primary-color;
+}
+.icon-arrow-double-left{
+  font-size: 24px;
 }
 </style>

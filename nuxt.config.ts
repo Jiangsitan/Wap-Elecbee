@@ -27,7 +27,7 @@ export default defineNuxtConfig({
     "@/assets/css/vant.css",
     '~/assets/css/global.css',
     '@/assets/css/font.scss',
-    '@/assets/iconfont/font_5008887_nn5z1los25h/iconfont.css'
+    '@/assets/iconfont/font_5008887_w3o2n0aun6/iconfont.css'
   ],
 
   devtools: { enabled: false },
@@ -90,7 +90,7 @@ export default defineNuxtConfig({
         minPixelValue: 1,
         mediaQuery: false,
         replace: true,
-        exclude: [],
+        exclude: [/node_modules\/vant/], // 这里排除对vant的转换
         landscape: false,
         landscapeUnit: "vw",
         landscapeWidth: 720, // 横屏时使用的视口宽度
@@ -99,14 +99,6 @@ export default defineNuxtConfig({
   },
   // Vite 配置
   vite: {
-    resolve: {
-      alias: {
-        minimatch: fileURLToPath(new URL('./shims/minimatch-compat.mjs', import.meta.url))
-      }
-    },
-    optimizeDeps: {
-      exclude: ['minimatch']
-    },
     css: {
       preprocessorOptions: {
         scss: {

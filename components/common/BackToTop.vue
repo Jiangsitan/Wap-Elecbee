@@ -87,20 +87,20 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .back-to-top-container {
     position: fixed;
-    bottom: 40px;
+    bottom: 80px;
     right: 0;
     display: inline-block;
     cursor: pointer;
-    padding: 20px;
+    padding: 40px;
 }
 
 .progress-ring {
     position: relative;
-    width: 40px;
-    height: 40px;
+    width: 80px;
+    height: 80px;
 }
 
 .progress-svg {
@@ -116,24 +116,24 @@ onUnmounted(() => {
 
 .back-to-top-button {
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 34px;
-    height: 34px;
+    top: 6px;
+    left: 6px;
+    width: 68px;
+    height: 68px;
     background-color: #ffffff;
     border: 1.5px solid #e0e0e0;
-    border-radius: 3px; /* 方形圆角 */
+    border-radius: 6px; /* 方形圆角 */
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .back-to-top-button:hover {
     background-color: #f5f5f5;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 .arrow-icon {
@@ -141,6 +141,6 @@ onUnmounted(() => {
 }
 
 .back-to-top-container:hover .arrow-icon {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
 }
 </style> 

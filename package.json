@@ -49,6 +49,7 @@
     "@types/node": "^20.12.3",
     "@types/nprogress": "^0.2.3",
     "autoprefixer": "^10.4.17",
+    "minimatch": "5.1.6",
     "postcss": "^8.4.35",
     "postcss-px-to-viewport": "^1.1.1",
     "sass": "^1.71.0",
@@ -60,5 +61,11 @@
       "host": "0.0.0.0",
       "port": "3001"
     }
+  },
+  "resolutions": {
+    "**/minimatch": "5.1.6"
+  },
+  "overrides": {
+    "minimatch": "5.1.6"
   }
 }

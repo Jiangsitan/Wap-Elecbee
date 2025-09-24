@@ -46,8 +46,8 @@ const handleClick = (item: BreadcrumbItem) => {
 .breadcrumb-container {
   display: flex;
   align-items: center;
-  padding: 0 10px 10px 10px;
-  font-size: 14px;
+  padding: 0 20px 20px 20px;
+  font-size: 28px;
   color: #333;
 
 
@@ -61,13 +61,13 @@ const handleClick = (item: BreadcrumbItem) => {
     cursor: pointer;
     color: #333;
     transition: color 0.3s;
-    font-size: 14px;
+    font-size: 28px;
     display: flex;
     align-items: center;
 
     .van-icon {
-      margin-right: 4px;
-      font-size: 16px;
+      margin-right: 8px;
+      font-size: 32px;
     }
 
    &:last-of-type{
@@ -85,9 +85,9 @@ const handleClick = (item: BreadcrumbItem) => {
   }
 
   .breadcrumb-separator {
-    margin: 0 8px;
+    margin: 0 16px;
     color: #999;
-    font-size: 12px;
+    font-size: 24px;
   }
 }
 </style> 

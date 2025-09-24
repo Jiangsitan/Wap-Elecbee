@@ -65,10 +65,14 @@ watch(() => route.path, (newPath) => {
 </script>
 
 <style lang="scss" scoped>
-// .van-tabbar {
-//   :deep(.van-tabbar-item) {
-//     color: #999;
-//     font-size: 12px;
-//   }
-// }
+.van-tabbar {
+  :deep(.van-tabbar-item) {
+    .van-tabbar-item__icon {
+      img {
+        width: 44px !important;
+        height: 44px !important;
+      }
+    }
+  }
+}
 </style> 

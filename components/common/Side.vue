@@ -51,7 +51,7 @@
                 <div class="subcategory-list" :class="{ expanded: expandedCategories[0] }">
                   <div class="subcategory-item" @click="switchLanguage('en')" :class="{ active: currentLocale === 'en' }">
                     <svg t="1756372269093" class="icon" viewBox="0 0 1588 1024" version="1.1"
-                      xmlns="http://www.w3.org/2000/svg" p-id="6175" width="30" height="26">
+                      xmlns="http://www.w3.org/2000/svg" p-id="6175" width="30" height="30">
                       <path d="M334.47962938 206.4796294h947.87483382v611.0407412H334.47962938" fill="#FFFFFF"
                         p-id="6176"></path>
                       <path
@@ -64,7 +64,7 @@
                         fill="#FFFFFF" p-id="6179"></path>
                     </svg><span class="subcategory-name">English</span>
                   </div>
-                  <div class="subcategory-item" @click="switchLanguage('zh_cn')" :class="{ active: currentLocale === 'zh_cn' }" style="transform: translateX(5px);">
+                  <div class="subcategory-item" @click="switchLanguage('zh_cn')" :class="{ active: currentLocale === 'zh_cn' }">
                     <svg t="1756372300194" class="icon" viewBox="0 0 1024 1024" version="1.1"
                       xmlns="http://www.w3.org/2000/svg" p-id="12429" width="20" height="20">
                       <path d="M36.977778 179.2h947.2v631.466667H36.977778z" fill="#CF281B" p-id="12430"></path>
@@ -190,7 +190,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed } from 'vue'
 import store from '@/store'
-
+import { showLoadingToast, closeToast, showToast } from 'vant';
 const homeStore = store()
 const router = useRouter()
 const { locale } = useI18n()
@@ -218,23 +218,15 @@ const toggleCategory = (index: number) => {
 // 语言切换
 const switchLanguage = (lang: 'en' | 'zh_cn') => {
   try {
+    // 根据目标语言显示相应的成功提示
+    const successMessage = lang === 'en' ? 'Language switched successfully' : '语言切换成功'
     const localePath = switchLocalePath(lang)
     router.push(localePath)
-    closeSidebar()
+    showToast(successMessage)
   } catch (error) {
     console.error('Language switch error:', error)
-    closeSidebar()
   }
 }
-
-// 导航到分类页面
-const navigateToCategory = (categoryItem: any) => {
-  if (categoryItem.detail.nuxt_url) {
-    router.push(categoryItem.detail.nuxt_url)
-    closeSidebar()
-  }
-}
-
 // 导航到All Products
 const navigateToAllProducts = () => {
   router.push('/products')
@@ -281,8 +273,8 @@ defineExpose({
 .sidebar {
   position: fixed;
   top: 0;
-  left: -280px;
-  width: 280px;
+  left: -560px;
+  width: 560px;
   height: 100vh;
   background: #fff;
   z-index: 2000;
@@ -297,18 +289,18 @@ defineExpose({
 .sidebar-header {
   position: relative;
   background: #000;
-  padding: 14px 20px;
+  padding: 28px 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 60px;
+  min-height: 120px;
 
   .close-btn {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    width: 30px;
-    height: 30px;
+    top: 40px;
+    right: 40px;
+    width: 60px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -316,7 +308,7 @@ defineExpose({
     color: #fff;
 
     :deep(.van-icon) {
-      font-size: 20px;
+      font-size: 40px;
     }
   }
 
@@ -326,7 +318,7 @@ defineExpose({
     justify-content: center;
 
     .sidebar-logo {
-      height: 40px;
+      height: 80px;
       width: auto;
       cursor: pointer;
     }
@@ -334,29 +326,29 @@ defineExpose({
 }
 
 .sidebar-content {
-  padding: 20px;
+  padding: 40px;
 }
 
 .category-section {
   .section-title {
-    font-size: 14px;
+    font-size: 28px;
     color: #333;
-    margin: 0 0 20px 0;
-    padding-bottom: 10px;
+    margin: 0 0 40px 0;
+    padding-bottom: 20px;
   }
 
   .menu-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-radius: 8px;
+    border-radius: 16px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 28px;
     color: #333;
     transition: background-color 0.2s ease;
-    min-height: 40px;
-    padding: 12px 16px;
-    margin-bottom: 8px;
+    min-height: 80px;
+    padding: 24px 32px;
+    margin-bottom: 16px;
 
     &:active {
       background: #dee2e6;
@@ -366,14 +358,14 @@ defineExpose({
     .menu-arrow {
       color: #666;
       transition: transform 0.2s ease;
-      font-size: 12px;
+      font-size: 24px;
     }
   }
 }
 
 .category-list {
   .category-group {
-    margin-bottom: 15px;
+    margin-bottom: 30px;
 
     .category-title {
       &.menu-item {
@@ -383,7 +375,7 @@ defineExpose({
       .arrow-icon {
         color: #666;
         transition: transform 0.2s ease;
-        font-size: 12px;
+        font-size: 24px;
       }
     }
 
@@ -392,21 +384,22 @@ defineExpose({
       overflow: hidden;
       transition: max-height 0.3s ease;
       background: #fff;
-      border-radius: 0 0 8px 8px;
+      border-radius: 10px;
 
       &.expanded {
-        max-height: 500px;
+        max-height: 1000px;
         border-top: none;
       }
 
       .subcategory-item {
         display: flex;
         align-items: center;
-        gap: 12px;
-        padding: 12px;
+        gap: 24px;
+        padding: 24px;
         cursor: pointer;
         transition: all 0.2s ease;
-        min-height: 54px;
+        min-height: 80px;
+        max-height: 80px;
 
         &:last-child {
           border-bottom: none;
@@ -423,7 +416,7 @@ defineExpose({
 
         &.active {
           background: rgb(255, 195, 32,0.2);
-          border-left: 3px solid #ffc320;;
+          border-left: 6px solid #ffc320;;
           
           .subcategory-name {
             color: #ffc320;;
@@ -432,16 +425,16 @@ defineExpose({
         }
 
         .subcategory-image {
-          width: 36px;
-          height: 36px;
+          width: 72px;
+          height: 72px;
           object-fit: cover;
-          border-radius: 6px;
+          border-radius: 12px;
           background: #f8f9fa;
           flex-shrink: 0;
         }
 
         .subcategory-name {
-          font-size: 14px;
+          font-size: 28px;
           color: #555;
           flex: 1;
           line-height: 1.4;

@@ -1,6 +1,7 @@
 <template>
   <div v-if="containerType === 'grid'" :class="['product-grid', { 'list-layout': layout === 'list' }]">
-    <div class="product-card" :class="{ 'list-layout': layout === 'list' }" @click="onProductClick" v-for="(productItem, index) in products" :key="index">
+    <div class="product-card" :class="{ 'list-layout': layout === 'list' }" @click="onProductClick"
+      v-for="(productItem, index) in products" :key="index">
       <img :src="productItem.image" :alt="productItem.name || 'Product'">
       <div class="product-info">
         <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
@@ -12,7 +13,7 @@
             <template v-if="productItem.variables && productItem.variables[0]?.values">
               <van-tag v-for="(tag, tagIndex) in productItem.variables[0].values.slice(0, 2)" :key="tagIndex" plain
                 type="primary" color="#535353">
-                <span class="fz-10">{{ typeof tag === 'string' ? tag : tag.name || tag }}</span>
+                <span>{{ typeof tag === 'string' ? tag : tag.name || tag }}</span>
               </van-tag>
               <span v-if="productItem.variables[0].values.length > 2" class="tags-more">...</span>
             </template>
@@ -40,9 +41,9 @@
         v-if="product.variables && product.variables.length > 0 && product.variables[0]?.values">
         <div class="product-card-lf flex items-center gap-2">
           <template v-if="product.variables && product.variables[0]?.values">
-            <van-tag v-for="(tag, index) in product.variables[0].values.slice(0, 2)" :key="index" plain
-              type="primary" color="#535353">
-              <span class="fz-10">{{ typeof tag === 'string' ? tag : tag.name || tag }}</span>
+            <van-tag v-for="(tag, index) in product.variables[0].values.slice(0, 2)" :key="index" plain type="primary"
+              color="#535353">
+              <span>{{ typeof tag === 'string' ? tag : tag.name || tag }}</span>
             </van-tag>
             <span v-if="product.variables[0].values.length > 2" class="tags-more">...</span>
           </template>
@@ -57,7 +58,7 @@
           <van-icon name="shopping-cart-o" />
         </button>
       </div>
-    
+
     </div>
   </div>
 </template>
@@ -112,32 +113,32 @@ const onProductClick = (productItem?: Product) => {
 <style lang="scss" scoped>
 .product-card {
   background: #fff;
-  border-radius: 8px;
-  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
-  height: 180px;
+  height: 360px;
   cursor: pointer;
 
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
   }
 
   img {
-    width: 84px;
-    margin: 6px auto 6px;
-    height: 84px;
+    width: 168px;
+    margin: 12px auto 12px;
+    height: 168px;
     object-fit: cover;
     background: #f8f9fa;
     display: block;
   }
 
   .product-info {
-    padding: 0 10px 10px 10px;
+    padding: 0 20px 20px 20px;
 
     h4 {
-      font-size: 10px;
-      margin: 0 0 4px;
+      font-size: 20px;
+      margin: 0 0 8px;
       color: #333;
       font-weight: 500;
       display: -webkit-box;
@@ -152,19 +153,19 @@ const onProductClick = (productItem?: Product) => {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 4px;
+      margin-top: 8px;
     }
 
     .price {
       color: #333;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 28px;
     }
 
     .product-desc {
-      font-size: 10px;
+      font-size: 20px;
       color: #999;
-      margin-top: 4px;
+      margin-top: 8px;
       overflow: hidden;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -174,8 +175,8 @@ const onProductClick = (productItem?: Product) => {
     }
 
     .add-cart {
-      width: 24px;
-      height: 24px;
+      width: 48px;
+      height: 48px;
       padding: 0;
       background: $primary-color;
       border: none;
@@ -183,13 +184,13 @@ const onProductClick = (productItem?: Product) => {
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      box-shadow: 0 1px 4px rgba(255, 107, 53, 0.3);
+      box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
       transition: all 0.2s ease;
       cursor: pointer;
 
       :deep(.van-icon) {
         color: #fff;
-        font-size: 12px;
+        font-size: 24px;
       }
     }
   }
@@ -199,20 +200,19 @@ const onProductClick = (productItem?: Product) => {
 .product-card-lf {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 16px;
   flex-wrap: nowrap;
   overflow: hidden;
 
   .tags-more {
-    font-size: 12px;
-    color: #7232dd;
+    font-size: 24px;
     font-weight: 500;
-    margin-left: 4px;
+    margin-left: 8px;
   }
 }
 
 .fz-10 {
-  font-size: 10px;
+  font-size: 20px;
 }
 
 // List layout styles
@@ -220,55 +220,59 @@ const onProductClick = (productItem?: Product) => {
   height: auto;
   display: flex;
   align-items: center;
-  padding: 16px;
-  
+  padding: 32px;
+
   img {
-    width: 80px;
-    height: 80px;
-    margin: 0 16px 0 0;
+    width: 160px;
+    height: 160px;
+    margin: 0 32px 0 0;
     flex-shrink: 0;
   }
-  
+
   .product-info {
     flex: 1;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    
+    gap: 16px;
+
     h4 {
-      font-size: 14px;
+      font-size: 28px;
       margin: 0;
       -webkit-line-clamp: 2;
       line-clamp: 2;
     }
-    
+
     .product-desc {
-      font-size: 12px;
+      font-size: 24px;
       -webkit-line-clamp: 3;
       line-clamp: 3;
     }
-    
+
     .price-cart-row {
-      margin-top: 8px;
-      
+      margin-top: 16px;
+
       .price {
-        font-size: 16px;
+        font-size: 32px;
       }
-      
+
       .add-cart {
-        width: 32px;
-        height: 32px;
-        
+        width: 64px;
+        height: 64px;
+
         :deep(.van-icon) {
-          font-size: 16px;
+          font-size: 32px;
         }
       }
     }
-    
+
     .product-card-lf {
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 8px;
+
+      :deep(.van-tag) {
+        font-size: 20px;
+      }
     }
   }
 }
@@ -277,12 +281,16 @@ const onProductClick = (productItem?: Product) => {
 .product-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 0 10px 0px;
+  gap: 20px;
+  padding: 0 20px 0px;
   height: 100%; // 填充整个轮播项高度
 }
 
 .product-grid.list-layout {
   grid-template-columns: 1fr;
+}
+
+:deep(.van-tag) {
+  font-size: 20px;
 }
 </style>
