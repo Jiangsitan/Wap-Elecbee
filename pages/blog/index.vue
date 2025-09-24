@@ -2,6 +2,34 @@
     <div class="ct-container">
         <CommonBreadcrumb :items="breadcrumbItems" />
         <div class="blog-container">
+            <van-tabs v-model:active="active" :ellipsis="false" @click-tab="handleTabClick">
+                <van-tab  v-for="category in blogData.category_list.slice(0,3)" :key="category.id" :title="category.name" :name="category.id" @click-tab="handleTabClick"></van-tab>
+                <van-tab name="other" class="dropdown-tab">
+                    <template #title>
+                        <div class="dropdown-trigger" @click="toggleDropdown">
+                            blog.other<van-icon name="arrow-down" class="ml-1" :class="{ 'rotate-up': showCategoryPopup }"/>
+                        </div>
+                    </template>
+                </van-tab>
+            </van-tabs>
+            
+            <!-- 下拉菜单 -->
+            <div v-show="showCategoryPopup" class="dropdown-menu" @click.stop>
+                <div class="dropdown-content">
+                    <div 
+                        v-for="category in blogData.category_list.slice(3)" 
+                        :key="category.id"
+                        class="dropdown-item"
+                        @click="selectCategory(category)"
+                    >
+                        {{ category.name }}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 点击遮罩关闭下拉菜单 -->
+            <div v-show="showCategoryPopup" class="dropdown-overlay" @click="closeDropdown"></div>
+
             <section>
                 <div class="entries">
                     <article v-for="cp in blogData.page_list.data" :key="cp.id">
@@ -72,6 +100,10 @@ import { useRouter, useRoute } from "vue-router"
 import { useApi } from '~/composables/useHttp'
 
 const route = useRoute()
+const active = ref(0)
+// 添加弹窗控制
+const showCategoryPopup = ref(false)
+
 const breadcrumbItems = ref([
     {
         title: 'Home',
@@ -82,8 +114,9 @@ const breadcrumbItems = ref([
         path: '/blog'
     }
 ])
+console.log('route',route);
 
-const category_id: any = route.query.id ? route.query.id : 0
+const category_id: any = route.params.id ? route.params.id : 0
 const page = ref(1)
 const currentPage = ref(1)
 
@@ -92,6 +125,7 @@ const blogData = ref<any>()
 // 获取博客数据的函数
 const fetchBlogData = async (pageNum: number = 1) => {
     try {
+        active.value = category_id
         const data: any = await useApi('page_category', {
             category_id: category_id,
             page: pageNum
@@ -112,7 +146,7 @@ watch(currentPage, async (newPage) => {
     const data: any = await useCSRApi('page_category', {
         category_id: category_id,
         page: newPage
-    },true,false)
+    }, true, false)
     console.log('data', data);
     blogData.value = data.data.data
 })
@@ -122,6 +156,47 @@ const totalItems = computed(() => {
     return blogData.value?.page_list?.total || 0
 })
 
+// tab点击事件处理
+const handleTabClick = (tab: any) => {
+    console.log('123123');
+    
+    // 如果点击的是other tab，阻止默认行为（因为下拉菜单由单独的点击事件处理）
+    if (tab.name === 'other') {
+        // 阻止tab切换
+        return false
+    }
+    
+    // 如果不是第一个tab（索引为0），则进行跳转
+    console.log('打印');
+    if (tab.name !== 0 && tab.name !== '0') {
+        // 获取对应的category数据
+        const category = blogData.value?.category_list?.[tab.name]
+        
+        if (category && category.nuxt_url) {
+           
+            
+            navigateTo(category.nuxt_url)
+        }
+    }
+}
+
+// 选择分类
+const selectCategory = (category: any) => {
+    console.log('选择的分类:', category)
+    showCategoryPopup.value = false
+    // 这里可以添加跳转到对应分类的逻辑
+     return navigateTo(category.nuxt_url)
+}
+
+// 切换下拉菜单显示状态
+const toggleDropdown = () => {
+    showCategoryPopup.value = !showCategoryPopup.value
+}
+
+// 关闭下拉菜单
+const closeDropdown = () => {
+    showCategoryPopup.value = false
+}
 </script>
 <style scoped lang="scss">
 .ct-container {
@@ -475,5 +550,107 @@ const totalItems = computed(() => {
 
 :deep([class*=van-hairline]:after) {
     border: none !important;
+}
+:deep(.van-tabs__nav){
+    background: transparent !important;
+    margin-bottom: 20px;
+}
+:deep(.van-tabs--line .van-tabs__wrap){
+    height: 40px !important;
+}
+:deep(.van-tab){
+    font-size: 22px !important;
+    color: #232323;
+}
+:deep(.van-tab--active){
+    font-weight: 400;
+    color:$primary-color;
+}
+:deep(.van-tabs__line){
+    height: 1px !important;
+}
+:deep(.van-tabs){
+    width: 100% !important;
+    margin-bottom: 20px;
+}
+
+// 下拉菜单样式
+.blog-container {
+    position: relative;
+}
+
+.dropdown-trigger {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    
+    .van-icon {
+        transition: transform 0.3s ease;
+        
+        &.rotate-up {
+            transform: rotate(180deg);
+        }
+    }
+}
+
+.dropdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    background: transparent;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    z-index: 1000;
+    min-width: 300px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    animation: dropdown-fade-in 0.2s ease-out;
+
+    .dropdown-content {
+        max-height: 200px;
+        overflow-y: auto;
+
+        .dropdown-item {
+            padding: 8px 20px;
+            font-size: 22px;
+            color: #8C8C8C;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            
+            &:last-child {
+                border-bottom: none;
+            }
+
+            &:hover {
+                background-color: #f9fafb;
+                color: $primary-color;
+                padding-left: 28px;
+            }
+
+            &:active {
+                background-color: #f3f4f6;
+            }
+        }
+    }
+}
+
+@keyframes dropdown-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 </style>
