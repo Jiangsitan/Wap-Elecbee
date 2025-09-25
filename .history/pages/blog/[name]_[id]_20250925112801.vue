@@ -207,6 +207,7 @@ console.log('blogDetail', blogDetail.value);
 
     }
     .icon-linkedin{
+            font-size: 20px;
         }
 
     .line {
