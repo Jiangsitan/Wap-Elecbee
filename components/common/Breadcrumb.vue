@@ -61,7 +61,7 @@ const handleClick = (item: BreadcrumbItem) => {
     cursor: pointer;
     color: #333;
     transition: color 0.3s;
-    font-size: 28px;
+    font-size: 26px;
     display: flex;
     align-items: center;
 

@@ -228,13 +228,13 @@ watch(
 
 <style scoped lang="scss">
 .products-page {
-  padding: 12px;
+  padding: 24px;
 
   .title {
-    font-size: 16px;
+    font-size: 32px;
     font-weight: 600;
     color: #333;
-    margin-bottom: 12px;
+    margin-bottom: 24px;
   }
 }
 
@@ -242,8 +242,8 @@ watch(
   display: grid;
   grid-template-columns: 1fr auto auto;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 24px;
+  margin-bottom: 24px;
 }
 
 
@@ -251,15 +251,15 @@ watch(
 .search-within {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
 }
 
 :deep(.search-within .van-field) {
-  width: 175px;
-  height: 30px;
-  padding: 0 4px;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
-  border-radius: 6px;
+  width: 350px;
+  height: 60px;
+  padding: 0 8px;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
   background: #fff;
 
   .van-field__value {
@@ -275,26 +275,26 @@ watch(
 }
 
 .search-within .search-btn {
-  width: 36px;
-  height: 30px;
+  width: 72px;
+  height: 60px;
   border: 1px solid $primary-color;
   background: $primary-color;
-  border-radius: 6px;
+  border-radius: 12px;
   color: #000;
 }
 
 .result-count {
   color: #303030;
-  font-size: 14px;
+  font-size: 28px;
 }
 
 .facets-row {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(160px, 1fr);
-  gap: 10px;
+  grid-auto-columns: minmax(320px, 1fr);
+  gap: 20px;
   overflow-x: auto;
-  padding-bottom: 6px;
+  padding-bottom: 12px;
 
   /* Firefox */
   scrollbar-width: thin;
@@ -302,18 +302,18 @@ watch(
 
   /* WebKit */
   &::-webkit-scrollbar {
-    height: 10px;
+    height: 20px;
   }
 
   &::-webkit-scrollbar-track {
     background: #f1f1f1;
-    border-radius: 6px;
+    border-radius: 12px;
   }
 
   &::-webkit-scrollbar-thumb {
     background-color: #333;
-    border-radius: 6px;
-    border: 2px solid #f1f1f1;
+    border-radius: 12px;
+    border: 4px solid #f1f1f1;
   }
 
   &::-webkit-scrollbar-thumb:hover {
@@ -322,28 +322,28 @@ watch(
 
   /* 左右箭头按钮（WebKit）*/
   &::-webkit-scrollbar-button:horizontal:decrement {
-    width: 14px;
+    width: 28px;
     background: #f1f1f1;
-    border-radius: 6px 0 0 6px;
-    /* 用渐变绘制“◀”样式 */
+    border-radius: 12px 0 0 12px;
+    /* 用渐变绘制"◀"样式 */
     background-image:
       linear-gradient(-45deg, transparent 52%, #333 52%),
       linear-gradient(45deg, transparent 52%, #333 52%);
-    background-size: 7px 7px, 7px 7px;
-    background-position: 8px 50%, 8px 50%;
+    background-size: 14px 14px, 14px 14px;
+    background-position: 16px 50%, 16px 50%;
     background-repeat: no-repeat;
   }
 
   &::-webkit-scrollbar-button:horizontal:increment {
-    width: 14px;
+    width: 28px;
     background: #f1f1f1;
-    border-radius: 0 6px 6px 0;
-    /* 用渐变绘制“▶”样式 */
+    border-radius: 0 12px 12px 0;
+    /* 用渐变绘制"▶"样式 */
     background-image:
       linear-gradient(225deg, transparent 52%, #333 52%),
       linear-gradient(135deg, transparent 52%, #333 52%);
-    background-size: 7px 7px, 7px 7px;
-    background-position: 6px 50%, 6px 50%;
+    background-size: 14px 14px, 14px 14px;
+    background-position: 12px 50%, 12px 50%;
     background-repeat: no-repeat;
   }
 }
@@ -351,15 +351,15 @@ watch(
 .facet-card {
   background: #fff;
   border: 1px solid #eee;
-  border-radius: 8px;
-  padding: 10px;
+  border-radius: 16px;
+  padding: 20px;
 
 }
 
 .facet-title {
   font-weight: 600;
-  margin-bottom: 6px;
-  font-size: 14px;
+  margin-bottom: 12px;
+  font-size: 28px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -367,11 +367,11 @@ watch(
 
 .facet-search :deep(.van-field) {
   width: 100%;
-  padding: 3px 8px;
+  padding: 6px 16px;
   border: 1px solid rgb(142, 142, 142);
-  border-radius: 16px;
-  margin-bottom: 8px;
-  font-size: 12px;
+  border-radius: 32px;
+  margin-bottom: 16px;
+  font-size: 24px;
 
   .van-field__value {
     width: 100%;
@@ -384,46 +384,46 @@ watch(
     height: 100%;
   }
   .van-icon-clear{
-    width: 10px;
-    height: 10px;
-    font-size: 10px !important;
-    transform: translateY(-7px) translateX(-10px);
+    width: 20px;
+    height: 20px;
+    font-size: 20px !important;
+    transform: translateY(-14px) translateX(-20px);
   }
 }
 
 :deep(.van-checkbox__label) {
-  font-size: 12px;
+  font-size: 24px;
 }
 
 .facet-options {
-  height: 120px;
+  height: 240px;
   overflow-y: auto;
   align-items: start;
 
   :deep(.van-checkbox) {
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
 }
 
 .facet-options label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
   color: #444;
 }
 
 .scroll-hint {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
   color: #bbb;
 }
 
 .scroll-hint .bar {
-  height: 4px;
-  width: 140px;
+  height: 8px;
+  width: 280px;
   background: #eaeaea;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 .chips-row {
@@ -431,18 +431,18 @@ watch(
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  padding: 10px 0;
+  gap: 12px;
+  padding: 20px 0;
 
   .chips-row-tags {
-    width: 260px;
+    width: 520px;
   }
 
   :deep(.van-tag) {
-    font-size: 12px;
-    border-radius: 16px;
+    font-size: 24px;
+    border-radius: 32px;
     color: #333;
-    margin-right: 6px;
+    margin-right: 12px;
   }
 }
 
@@ -453,39 +453,39 @@ watch(
 
 
 .reset {
-  width: 70px;
-  height: 20px;
+  width: 140px;
+  height: 40px;
   background: transparent;
   border: 1px solid #333;
   color: #333;
-  border-radius: 4px;
-  padding: 6px 10px;
+  border-radius: 8px;
+  padding: 12px 20px;
 }
 
 .results-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 8px 0 12px;
+  margin: 16px 0 24px;
 
   .iconfont {
-    font-size: 22px;
-    margin-left: 8px;
+    font-size: 44px;
+    margin-left: 16px;
   }
 }
 
 .results-title {
-  font-size: 14px;
+  font-size: 28px;
   font-weight: 600;
 }
 
 .view-toggle button {
   border: 1px solid #ddd;
   background: #fff;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  margin-left: 6px;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  margin-left: 12px;
 }
 
 .view-toggle .active {
@@ -496,14 +496,14 @@ watch(
 .products-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 24px;
 }
 
 .product-card {
   background: #fff;
   border: 1px solid #eee;
-  border-radius: 8px;
-  padding: 10px;
+  border-radius: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
 }
@@ -512,7 +512,7 @@ watch(
   width: 100%;
   aspect-ratio: 1 / 1;
   background: #f6f7f9;
-  border-radius: 6px;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -526,11 +526,11 @@ watch(
 }
 
 .info {
-  margin-top: 8px;
+  margin-top: 16px;
 }
 
 .title {
-  font-size: 14px;
+  font-size: 28px;
   color: #333;
   line-height: 1.4;
   white-space: nowrap;
@@ -539,37 +539,37 @@ watch(
 }
 
 .price {
-  margin-top: 6px;
+  margin-top: 12px;
   font-weight: 600;
   color: #ff9800;
 }
 
 .currency {
-  margin-right: 2px;
+  margin-right: 4px;
 }
 
 .products-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 20px;
 }
 
 .list-row {
   display: grid;
-  grid-template-columns: 72px 1fr auto;
-  gap: 12px;
+  grid-template-columns: 144px 1fr auto;
+  gap: 24px;
   align-items: center;
   background: #fff;
   border: 1px solid #eee;
-  border-radius: 8px;
-  padding: 8px 10px;
+  border-radius: 16px;
+  padding: 16px 20px;
 }
 
 .list-row .thumb {
-  width: 72px;
-  height: 72px;
+  width: 144px;
+  height: 144px;
   background: #f6f7f9;
-  border-radius: 6px;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -584,19 +584,19 @@ watch(
 
 .list-row .meta .name {
   font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .list-row .meta .meta-line {
   color: #666;
   display: flex;
-  gap: 8px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .list-row .meta .label {
   color: #999;
-  margin-right: 2px;
+  margin-right: 4px;
 }
 
 .row-price {
@@ -611,18 +611,18 @@ watch(
 
 :deep(.van-pagination__item--page) {
   background: #fff !important;
-  box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.1);
   color: #333;
-  margin-right: 6px;
-  width: 30px;
-  height: 30px;
-  min-width: 30px;
-  border-radius: 6px;
+  margin-right: 12px;
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
+  border-radius: 12px;
 }
 :deep(.van-pagination__item){
-  width: 30px;
-  height: 30px;
-  min-width: 30px;
+  width: 60px;
+  height: 60px;
+  min-width: 60px;
 }
 :deep(.van-pagination__item--active){
   background: $primary-color !important;
