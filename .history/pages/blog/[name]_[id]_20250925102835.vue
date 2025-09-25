@@ -1,0 +1,159 @@
+<template>
+    <div class="ct-container">
+        <CommonBreadcrumb :items="breadcrumbItems" />
+        <div class="blog-container">
+            <div class="blog-content">
+                <h1>{{ blogDetail?.page_detail?.title }}</h1>
+                <div class="blog-detail-content" v-html="blogDetail?.page_detail?.content"></div>
+                <div class="share">
+                    <div class="item">
+                        <i class="iconfont icon-Facebook"></i>
+                        <span class="line"></span>
+                        <NuxtLink to="">{{ $t('blog.share') }}</NuxtLink>
+                        <div class="triangle"></div>
+                    </div>
+                    <div class="item">
+                        <i class="iconfont icon-tuite"></i>
+                        <span class="line"></span>
+                        <NuxtLink :to="`https://facebook.com/sharer/sharer.php?u=https://www.elecbee.com`">
+                            Fackbook</NuxtLink>
+                    </div>
+                    <div class="item">
+                        <i class="iconfont icon-linkedin"></i>
+                        <span class="line"></span>
+                        <NuxtLink :to="`https://twitter.com/intent/tweet/?text=&url=https://www.elecbee.com`">
+                            Twitter</NuxtLink>
+                    </div>
+                    <div class="item">
+                        <van-icon name="envelop-o" />
+                        <span class="line"></span>
+                        <NuxtLink :to="`https://www.linkedin.com/shareArticle?url=https://www.elecbee.com`">
+                            Linkedin</NuxtLink>
+                    </div>
+                    <div class="item">
+                        <van-icon name="envelop-o" />
+                        <span class="line"></span>
+                        <NuxtLink :to="`mailto:?subject=&body=https://www.elecbee.com`">Email
+                        </NuxtLink>
+                    </div>
+                </div>
+            </div>
+            <BlogTagCloud :tags="blogDetail?.tags || []" />
+            <BlogRecentPosts :recent-posts="blogDetail?.recent_posts" />
+        </div>
+
+
+    </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, toRefs, onMounted, toRaw, watch, computed } from 'vue'
+const route = useRoute();
+const breadcrumbItems = ref([
+    {
+        title: 'Home',
+        path: '/'
+    },
+    {
+        title: 'Blog',
+        path: '/blog'
+    }
+])
+
+const blogDetail = ref<any>({});
+
+const { data } = await useApi('page_detail', { id: Number(route.params.id), name: route.params.name }, false, false);
+blogDetail.value = data?.data;
+console.log('blogDetail', blogDetail.value);
+
+</script>
+<style scoped lang="scss">
+.blog-container {
+    padding: 0 20px 20px 20px;
+
+    .blog-content {
+        padding: 20px 16px;
+        background: #fff;
+        border-radius: 20px;
+        margin-bottom: 20px;
+
+
+        h1 {
+            font-size: 24px !important;
+            color: #333333 !important;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .blog-detail-content {
+            font-size: 16px;
+            color: #515151;
+            line-height: 30px;
+            h3{
+                font-size: 16px !important;
+            }
+        }
+    }
+}
+
+.share {
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+
+    .item {
+        width: 132px;
+        height: 40px;
+        border-radius: 30px;
+        padding: 0 20px;
+        background-color: #516eaa;
+        color: #fff;
+        line-height: 20px;
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        position: relative;
+        margin: 0 10px;
+
+        &:first-child {
+            background-color: #feb17b;
+            width: 200px;
+            border-radius: 4px;
+            padding: 0 20px;
+            margin-right: 34px;
+
+            .triangle {
+                width: 0;
+                height: 0;
+                position: absolute;
+                left: 180px;
+                border-left: 20px solid transparent;
+                border-right: 20px solid transparent;
+                border-bottom: 40px solid #feb17b;
+                transform: rotate(90deg);
+            }
+        }
+
+        &:nth-child(3) {
+            background-color: #29c5f6;
+        }
+
+        &:nth-child(4) {
+            background-color: #cb212a;
+        }
+
+        &:nth-child(5) {
+            background-color: #7bbf6a;
+        }
+
+
+    }
+
+    .line {
+        width: 2px;
+        height: 20px;
+        background-color: #fff;
+        margin: 0 10px;
+    }
+}
+</style>

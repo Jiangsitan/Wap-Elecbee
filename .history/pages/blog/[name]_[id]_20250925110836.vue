@@ -1,0 +1,217 @@
+<template>
+    <div class="ct-container">
+        <CommonBreadcrumb :items="breadcrumbItems" />
+        <div class="blog-container">
+            <div class="blog-content">
+                <h1>{{ blogDetail?.page_detail?.title }}</h1>
+                <div class="blog-desc">
+                    {{ blogDetail?.page_detail?.meta_description }}
+                </div>
+                <div class="blog-detail-content" v-html="blogDetail?.page_detail?.content"></div>
+                <div class="share">
+                    <div class="item">
+                        <i class="iconfont icon-Facebook"></i>
+                        <span class="line"></span>
+                        <NuxtLink to="">{{ $t('blog.share') }}</NuxtLink>
+                        <div class="triangle"></div>
+                    </div>
+                    <div class="item">
+                        <i class="iconfont icon-tuite"></i>
+                        <span class="line"></span>
+                        <NuxtLink :to="`https://facebook.com/sharer/sharer.php?u=https://www.elecbee.com`">
+                            Fackbook</NuxtLink>
+                    </div>
+                    <div class="item">
+                        <i class="iconfont icon-linkedin"></i>
+                        <span class="line"></span>
+                        <NuxtLink :to="`https://twitter.com/intent/tweet/?text=&url=https://www.elecbee.com`">
+                            Twitter</NuxtLink>
+                    </div>
+
+                </div>
+                <div class="share-other">
+                    <div class="item">
+                        <van-icon name="envelop-o" />
+                        <span class="line"></span>
+                        <NuxtLink :to="`https://www.linkedin.com/shareArticle?url=https://www.elecbee.com`">
+                            Linkedin</NuxtLink>
+                    </div>
+                    <div class="item">
+                        <van-icon name="envelop-o" />
+                        <span class="line"></span>
+                        <NuxtLink :to="`mailto:?subject=&body=https://www.elecbee.com`">Email
+                        </NuxtLink>
+                    </div>
+                </div>
+            </div>
+            <BlogTagCloud :tags="blogDetail?.tags || []" />
+            <BlogRecentPosts :recent-posts="blogDetail?.recent_posts" />
+        </div>
+
+
+    </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, toRefs, onMounted, toRaw, watch, computed } from 'vue'
+const route = useRoute();
+const breadcrumbItems = ref([
+    {
+        title: 'Home',
+        path: '/'
+    },
+    {
+        title: 'Blog',
+        path: '/blog'
+    }
+])
+
+const blogDetail = ref<any>({});
+
+const { data } = await useApi('page_detail', { id: Number(route.params.id), name: route.params.name }, false, false);
+blogDetail.value = data?.data;
+console.log('blogDetail', blogDetail.value);
+
+</script>
+<style scoped lang="scss">
+.blog-container {
+    padding: 0 20px 20px 20px;
+
+    .blog-content {
+        padding: 20px 16px;
+        background: #fff;
+        border-radius: 20px;
+        margin-bottom: 20px;
+
+        .blog-desc {
+            background: #F7F7F7;
+            border-radius: 4px 4px 4px 4px;
+            border-left: 6px solid #FFC320;
+            font-size: 20px !important;
+            color: #515151;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+
+        h1 {
+            font-size: 24px !important;
+            color: #333333 !important;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+
+    }
+}
+
+.share {
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+
+    .item {
+        width: 132px;
+        height: 40px;
+        border-radius: 30px;
+        padding: 0 20px;
+        background-color: #516eaa;
+        color: #fff;
+        line-height: 20px;
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        position: relative;
+        margin: 0 10px;
+
+        &:first-child {
+            background-color: #feb17b;
+            width: 140px;
+            border-radius: 4px;
+            padding: 0 20px;
+            margin-right: 60px;
+
+            .triangle {
+                width: 0;
+                height: 0;
+                position: absolute;
+                left: 144px;
+                border-left: 10px solid transparent;
+                border-right: 10px solid transparent;
+                border-bottom: 20px solid #feb17b;
+                transform: rotate(90deg);
+            }
+        }
+
+        &:nth-child(3) {
+            background-color: #29c5f6;
+        }
+
+        &:nth-child(4) {
+            background-color: #cb212a;
+        }
+
+        &:nth-child(5) {
+            background-color: #7bbf6a;
+        }
+
+
+    }
+
+    .line {
+        width: 2px;
+        height: 20px;
+        background-color: #fff;
+        margin: 0 10px;
+    }
+}
+
+:deep(.blog-detail-content) {
+    font-size: 20px;
+    color: #515151;
+    line-height: 30px;
+    font-family: 'MiSans', sans-serif !important;
+
+    h3 {
+        font-size: 20px !important;
+        line-height: 30px;
+        font-family: 'MiSans', sans-serif !important;
+        margin: 10px 0;
+
+        strong {
+            font-size: 20px !important;
+            line-height: 30px;
+            font-family: 'MiSans', sans-serif !important;
+
+            span {
+                font-size: 20px !important;
+                line-height: 30px;
+                font-family: 'MiSans', sans-serif !important;
+            }
+        }
+    }
+
+    p {
+        font-size: 20px !important;
+        line-height: 30px;
+        font-family: 'MiSans', sans-serif !important;
+
+        span {
+            font-size: 20px !important;
+            line-height: 30px;
+            font-family: 'MiSans', sans-serif !important;
+
+            img {
+                margin: 20px auto;
+            }
+        }
+    }
+
+    a {
+        font-size: 20px !important;
+        color: $primary-color;
+        font-family: 'MiSans', sans-serif !important;
+        text-decoration: underline;
+    }
+}
+</style>
