@@ -34,6 +34,7 @@
     "pinia": "^2.1.7",
     "pinia-plugin-persistedstate": "^4.4.1",
     "sass-loader": "^13.2.2",
+    "swiper": "^12.0.2",
     "ua-parser-js": "^1.0.37",
     "vant": "^4.9.21",
     "vue": "^3.4.21",

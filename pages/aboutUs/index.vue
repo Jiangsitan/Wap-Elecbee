@@ -1,6 +1,5 @@
 <script setup>
 import { ref, reactive } from 'vue'
-import { } from 'vant'
 </script>
 
 <template enter-class="">
@@ -111,7 +110,7 @@ img {
 .OurStrengths_text>div:nth-child(1),
 .OurStrengths_text>div:nth-child(2),
 .OurStrengths_text>div:nth-child(3) {
-    margin-top: 10px;
+    margin-top: 20px;
 }
 
 .OurStrengths_text>div:nth-child(1) h2,

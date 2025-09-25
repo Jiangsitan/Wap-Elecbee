@@ -29,7 +29,8 @@
                 <div class="subcategories-grid">
                   <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item"
                    >
-                   <NuxtLink :to="child.nuxt_url" class="flex items-center">
+                   <!--  -->
+                   <NuxtLink :to="`${child.nuxt_url}`" class="flex items-center">
                     <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />
                       <div class="subcategory-info">
                         <h5 class="subcategory-name ml-4">{{ child.name }}</h5>
@@ -73,7 +74,7 @@ const activeCategory = ref(0)
 
 
 const { data, error } = await useApi<{ categories: Category[] }>('categories_top', {}, false, false)
-categoryList.value = data?.data?.categories || []
+categoryList.value = data?.categories || []
 if (categoryList.value.length === 0) {
   selectedCategory.value = null
 } else {
