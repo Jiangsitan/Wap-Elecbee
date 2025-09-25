@@ -71,7 +71,6 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
   }
 
   let loadingInstance: any | null = null;
-  console.log('Starting API request...');
 
   try {
 
@@ -160,6 +159,7 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
         }
       }
     });
+    // 
 
     // 添加额外的响应检查
     console.log('useFetch completed');
@@ -194,8 +194,15 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
       console.error(`Error fetching ${endpoint}:`, error.value);
       return { data: null, error: error.value, pending: pending.value };
     }
-
-    return { data: data.value, error: null, pending: pending.value };
+    // return { data: data.value, error: null, pending: pending.value };
+    // 修改 useApi 的返回
+return { 
+  data: data.value?.data || null,  // ✅ 只返回业务数据
+  code: data.value?.code,
+  msg: data.value?.msg,
+  error: null, 
+  pending: pending.value 
+};
   } catch (err) {
     console.error('Unexpected error:', err);
     return { data: null, error: err, pending: false };
