@@ -38,173 +38,138 @@ async function refreshToken() {
   }
   return false
 }
+export async function useApi<T>(endpoint: any, payload: Record<string, any> = {}, isFileUpload = false, showLoading = false) {
+    const url = `/api/${endpoint}`;
+    console.log('Request URL:', url);
 
-export async function useApi<T>(endpoint:any, payload: Record<string, any> = {}, isFileUpload = false, showLoading = false) {
-  
-  // 修改请求路径以匹配新的代理配置
-  const url = `/api/${endpoint}`; // 这个路径会被代理到 https://api.ebee.com/ebee/{endpoint}
-  console.log('Request URL:', url);
-  
-  const token = useCookie('access_token');
-  const Bksessionid = useCookie('Bksessionid');
-   console.log('access_token',token.value);
+    const token = useCookie('access_token');
+    const Bksessionid = useCookie('Bksessionid');
+    console.log('access_token', token.value);
 
-  const options: any = {
-    method: 'POST',
-    headers: {}
-  };
-
-  if (isFileUpload) {
-    const formData = new FormData();
-    for (const key in payload) {
-      formData.append(key, payload[key]);
-    }
-    options.body = formData;
-    console.log('formData', options.body);
-    
-  } else {
-    options.headers['Content-Type'] = 'application/json';
-    options.body = JSON.stringify(payload);
-    console.log('access_token',token.value);
-    options.headers['Authorization'] = `Bearer ${useCookie('access_token').value}`;
-    options.headers['Bksessionid'] = Bksessionid.value ? Bksessionid.value : '';
-  }
-
-  let loadingInstance: any | null = null;
-
-  try {
-
-    const { data, error, pending } = await useFetch<ApiResponse<T>>(url, {
-      ...options,
-      lazy: false,
-      immediate: true,
-      watch: false,
-      credentials: 'include',
-      transform: (response) => {
-        console.log('Transform - Raw Response:', response);
-        return response;
-      },
-      onRequest({ request, options }) {
-        console.log('onRequest triggered');
-        console.log('Request options:', options);
-      },
-      onResponse({ request, response, options }) {
-        console.log('onResponse triggered');
-        console.log('response object:', response);
-        console.log('response._data:', response._data);
-        console.log('response.status:', response.status);
-        
-        // 检查响应状态码
-        if (response.status === 401) {
-          console.log('401 status code detected');
-          // 先尝试刷新token
-          refreshToken().then(async(success) => {
-            // 只有在刷新成功时才重新请求之前报401错误的接口
-            if (success) {
-              console.log('Token refreshed successfully, refreshing page');
-              // 刷新页面
-              window.location.reload()
-            } else {
-              // 刷新失败，跳转到登录页面
-              navigateTo('/login');
-              // showToast('Please log in again');
-            }
-          }).catch(() => {
-            // 刷新请求失败，跳转到登录页面
-            navigateTo('/login');
-            // showToast('Please log in again');
-          });
-        }
-        
-        // 检查响应数据中的code字段
-        if (response._data && response._data.code === 401) {
-          console.log('401 code in response data detected');
-          // 先尝试刷新token
-          refreshToken().then(async(success) => {
-            // 只有在刷新成功时才重新请求之前报401错误的接口
-            if (success) {
-              console.log('Token refreshed successfully, refreshing page');
-              // 刷新页面
-              window.location.reload()
-            } else {
-              // 刷新失败，跳转到登录页面
-              navigateTo('/login');
-              showToast('Please log in again');
-            }
-          }).catch(() => {
-            // 刷新请求失败，跳转到登录页面
-            navigateTo('/login');
-            showToast('Please log in again');
-          });
-        }
-      },
-      onResponseError({ request, response, options }) {
-        console.log('onResponseError triggered');
-        console.log('error response:', response);
-        console.log('error status:', response?.status);
-        
-        // 处理401错误
-        if (response?.status === 401) {
-          console.log('401 error in onResponseError');
-          refreshToken().then(async(success) => {
-            if (success) {
-              console.log('Token refreshed successfully, refreshing page');
-              window.location.reload()
-            } else {
-              navigateTo('/login');
-            }
-          }).catch(() => {
-            navigateTo('/login');
-          });
-        }
-      }
-    });
-    // 
-
-    // 添加额外的响应检查
-    console.log('useFetch completed');
-    console.log('data.value:', data.value);
-    console.log('error.value:', error.value);
-    console.log('pending.value:', pending.value);
-
-    // 手动检查响应数据中的401错误
-    if (data.value && data.value.code === 401) {
-      console.log('Manual check: 401 code detected in data');
-      refreshToken().then(async(success) => {
-        if (success) {
-          console.log('Token refreshed successfully, refreshing page');
-          window.location.reload()
+    const options: any = {
+        method: 'POST',
+        headers: {}
+    };
+    if (isFileUpload) {
+        if (payload instanceof FormData) {
+            options.body = payload;
+            console.log('使用已有的 FormData', payload);
         } else {
-          navigateTo('/login');
+            const formData = new FormData();
+            Object.keys(payload).forEach(key => {
+                const value = payload[key];
+                if (Array.isArray(value)) {
+                    value.forEach(item => {
+                        if (item instanceof File || item?.file instanceof File) {
+                            formData.append(key, item.file || item);
+                        } else {
+                            formData.append(key, item);
+                        }
+                    });
+                } else {
+                    formData.append(key, value);
+                }
+            });
+            options.body = formData;
+            console.log('转换后的 FormData:');
+            for (let [key, val] of formData.entries()) {
+                console.log(key, val);
+            }
         }
-      }).catch(() => {
-        navigateTo('/login');
-      });
+        delete options.headers['Content-Type'];
+    } else {
+        options.headers['Content-Type'] = 'application/json';
+        options.body = JSON.stringify(payload);
+        options.headers['Authorization'] = `Bearer ${token.value}`;
+        options.headers['Bksessionid'] = Bksessionid.value ? Bksessionid.value : '';
     }
 
-    // Watch for pending state to become false and close toast
-    watch(pending, (isPending) => {
-      if (!isPending && loadingInstance) {
-        console.log("Pending is false, closing toast.");
-        // closeToast();
-      }
-    }, { immediate: true }); // Immediate: true will run the watcher immediately on creation
+    console.log('最终请求配置:', {
+        url,
+        method: options.method,
+        headers: options.headers,
+        body: options.body instanceof FormData ? 'FormData' : options.body
+    });
 
-    if (error.value) {
-      console.error(`Error fetching ${endpoint}:`, error.value);
-      return { data: null, error: error.value, pending: pending.value };
+    try {
+        const { data, error, pending } = await useFetch<ApiResponse<T>>(url, {
+            ...options,
+            lazy: false,
+            immediate: true,
+            watch: false,
+            credentials: 'include',
+            transform: (response) => {
+                console.log('Transform - Raw Response:', response);
+                return response;
+            },
+            onRequest({ request, options }) {
+                console.log('onRequest - 请求头:', options.headers);
+                console.log('onRequest - 请求体类型:', options.body instanceof FormData ? 'FormData' : 'JSON');
+            },
+            onResponse({ request, response, options }) {
+                console.log('onResponse - 状态码:', response.status);
+                console.log('onResponse - 响应数据:', response._data);
+                
+                if (response.status === 401 || response._data?.code === 401) {
+                    console.log('检测到 401 错误');
+                    refreshToken().then(async (success) => {
+                        if (success) {
+                            window.location.reload();
+                        } else {
+                            navigateTo('/login');
+                        }
+                    }).catch(() => {
+                        navigateTo('/login');
+                    });
+                }
+            },
+            onResponseError({ request, response, options }) {
+                console.log('onResponseError - 错误状态:', response?.status);
+                
+                if (response?.status === 401) {
+                    refreshToken().then(async (success) => {
+                        if (success) {
+                            window.location.reload();
+                        } else {
+                            navigateTo('/login');
+                        }
+                    });
+                }
+            }
+        });
+
+        console.log('请求完成:', {
+            data: data.value,
+            error: error.value,
+            pending: pending.value
+        });
+
+        if (error.value) {
+            console.error(`请求错误 ${endpoint}:`, error.value);
+            return { 
+                data: null, 
+                code: null,
+                msg: error.value.message,
+                error: error.value, 
+                pending: pending.value 
+            };
+        }
+
+        return { 
+            data: data.value?.data || null,
+            code: data.value?.code,
+            msg: data.value?.msg,
+            error: null, 
+            pending: pending.value 
+        };
+
+    } catch (err) {
+        console.error('未预期的错误:', err);
+        return { 
+            data: null, 
+            code: null,
+            error: err, 
+            pending: false 
+        };
     }
-    // return { data: data.value, error: null, pending: pending.value };
-    // 修改 useApi 的返回
-return { 
-  data: data.value?.data || null,  // ✅ 只返回业务数据
-  code: data.value?.code,
-  msg: data.value?.msg,
-  error: null, 
-  pending: pending.value 
-};
-  } catch (err) {
-    console.error('Unexpected error:', err);
-    return { data: null, error: err, pending: false };
-  }
 }

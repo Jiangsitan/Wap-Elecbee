@@ -1,6 +1,6 @@
 <script setup>
 import { ref, reactive, computed, createApp } from 'vue'
-import { Swipe, SwipeItem, Image as VanImage, Icon, Stepper, Button, Checkbox } from 'vant'
+import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox } from 'vant'
 import { useApi } from '../../../composables/useHttp'
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/css';
@@ -20,19 +20,32 @@ const productData = reactive({
     reviews: [],
     stars: [],
     average_rating: 0,
-    recommend_product: []
+    recommend_product: [],
+    inquiry: [],
+    feature_id: null,
 })
 const popupList = ref({
     value3: 0,
     msg: "",
     fileList: [],
-    id: "",
+    id: null,
 })
-const recommendSwipeRef = ref(null)
 const numData = ref(1)
+const activeIndex = ref(0)
+const thumbStartIndex = ref(0)
+const tableDataactive = ref(0)
+const pageSize = 4
+const mainSwipeRef = ref(null)
+const username = ref("")
+const email = ref("")
+const ceshiValue = ref(0);
+const ceshiText = ref('')
+const mesg = ref("")
+const show = ref(false);
+const showFrom = ref(false)
 const pwdSubmit = async () => {
     try {
-        const res = await useApi('products', { id: "5904", name: "elecbee-10sets-gx20-aviation-connector-male-and-female-one-pair-6pin-straightflange-solder-type-connector" }, false)
+        const res = await useApi('products', { id: "6074", name: "elecbee-15-pin-d-sub-rgb-vga-cable-female-to-male-straight-overmold-type" }, false)
         productData.images = res?.data?.product?.images
         console.log(res.data, 'res,data=========?')
         productData.quantity = res.data.product.master_sku.quantity
@@ -42,11 +55,17 @@ const pwdSubmit = async () => {
         productData.attributesArray = res.data.product.attributes
         productData.sku_info = res.data.product.master_sku.model
         productData.specificationData = res.data.product.attributes
+        productData.specificationData.forEach((item, index) => {
+            item["checked"] = false
+        })
         productData.showTier_table = res.data.product.skus
-        popupList.id = res.data.product.id
+        popupList.value.id = res.data.product.feature.product_id
         productData.stars = res.data.product.reviews_data.stars
         productData.average_rating = res.data.product.reviews_data.average_rating
         productData.recommend_product = res.data.recommend_product
+        productData.inquiry.push(res.data.inquiry)
+        productData.feature_id = res.data.product.feature.product_id
+        ceshiText.value = ''
         if (productData.showTier_table[0].volume_prices.length > 0) {
             productData.showTier_blo = true
         } else {
@@ -55,52 +74,61 @@ const pwdSubmit = async () => {
         productData.reviews = res.data.product.reviews
     } catch (error) {
         console.error('获取产品数据失败:', error)
-    } finally {
-        console.log(99)
-    }
+    } finally { }
 }
 await pwdSubmit()
-
 const origin_TotalNumber = computed(() => {
     const price = Number(productData.origin_TotalNumber) || 0
-    const quantity = Number(numData.value) || 1 // 默认1
+    const quantity = Number(numData.value) || 1
     const total = price * quantity
     return total.toFixed(2)
 })
 
-const resourcesData = [
-    { type: 'Datasheet', link: 'SHOU HAN TYPE-C16PIN 2MD(073)' },
-    { type: 'Certificates', link: 'Certificates' },
-]
+const selectItem = (item, index) => {
+    ceshiValue.value = index
+    ceshiText.value = item
+    showLi.value = false
+}
 const tabData = ref([{ tit: "Specification" }, { tit: "Description" }, { tit: 'Reviews' }, { tit: "Datasheet" }])
-
-// 轮播 12344
 const popup = async () => {
-    if (popupList.value.value3 == 0 && popupList.value.msg == "") {
-        return showToast('Please select rating and input content');
-    }
-    if (popupList.value.value3 == 0) {
+    if (popupList.value.value3 === 0) {
         return showToast('Rating must be between 1-5');
-    } else if (popupList.value.msg == "") {
+    }
+    if (!popupList.value.msg?.trim()) {
         return showToast('Please write your review');
-    } else if (popupList.value.msg.length < 10) {
+    }
+    if (popupList.value.msg.length < 10) {
         return showToast('Review must be between 10 and 4000 characters');
     }
-    // 
-    const res = await useApi('product_review_submit', {
-        star: popupList.value.value3,
-        content: popupList.value.msg,
-        product_id: popupList.value.id,
-    }, false)
     if (popupList.value.fileList.length > 5) {
-        showToast('Only five can be uploaded');
+        return showToast('Only five images can be uploaded');
+    }
+    try {
+        const formData = new FormData();
+        formData.append('content', popupList.value.msg);
+        formData.append('star', popupList.value.value3.toString());
+        formData.append('product_id', popupList.value.id);
+        const validFiles = popupList.value.fileList.filter(file => file.file instanceof File);
+        if (validFiles.length === 0 && popupList.value.fileList.length > 0) {
+            return showToast('Please select valid image files');
+        }
+        validFiles.forEach((fileObj, index) => {
+            formData.append(`images[${index}]`, fileObj.file);
+        });
+        const res = await useApi('product_review_submit', formData, true);
+        if (res.code === 200) {
+            show.value = false
+            showToast('Review submitted successfully');
+            popupList.value.msg = '';
+            popupList.value.value3 = 0;
+            popupList.value.fileList = [];
+        } else {
+            showToast('Submission failed: ' + (res.msg || 'Unknown error'));
+        }
+    } catch (error) {
+        showToast('Network error, please try again');
     }
 }
-const activeIndex = ref(0)
-const thumbStartIndex = ref(0)
-const tableDataactive = ref(0)
-const pageSize = 4
-const mainSwipeRef = ref(null)
 const visibleThumbnails = computed(() => {
     return productData.images.slice(thumbStartIndex.value, thumbStartIndex.value + pageSize)
 })
@@ -156,11 +184,12 @@ const peoductDatasheet = (index) => {
         });
     }
 };
-
-const show = ref(false);
 const showPopup = () => {
     show.value = true;
 };
+const showFromLink = () => {
+    showFrom.value = true
+}
 const cartAdd = async (value) => {
     const valData = await useApi('pay_cart_add', {
         buy_now: "false",
@@ -171,11 +200,48 @@ const cartAdd = async (value) => {
         await useApi('pay_cart_mini', {}, false)
     }
 }
+const onSubmit = async (values) => {
+    const formData = {
+        ...values,
+        topic: ceshiValue.value
+    };
+    if (ceshiValue.value <= 0) {
+        return showToast('Required');
+    }
+    const valData = await useApi('rfq_submit', {
+        content: formData.textarea,
+        email: formData.email,
+        name: formData.username,
+        product_id: productData.feature_id,
+        topic: Number(formData.topic),
+    }, false)
+    if (valData.code === 200) {
+        username.value = ""
+        email.value = ""
+        mesg.value = ""
+        ceshiValue.value = 0
+        ceshiText.value = ''
+        showFrom.value = false
+    }
+}
+const showLi = ref(false)
+const showLis = (() => {
+    showLi.value = !showLi.value
+})
+const selectedItems = ref([])
+const attributeString = ref('')
 
+const handleCheckboxChange = (() => {
+    selectedItems.value = productData.specificationData.filter(item => item.checked)
+    attributeString.value = selectedItems.value
+        .flatMap(item => item.attributes)
+        .map(attr => `${attr.attribute_id}:${attr.attribute_value_id}`)
+        .join('|')
+    // console.log('拼接后的 attribute 字符串：', attributeString.value)
+})
 </script>
 
 <template>
-    <!-- product_banner -->
     <div class="product_banner">
         <div class="layout">
             <!-- 主轮播 -->
@@ -192,7 +258,8 @@ const cartAdd = async (value) => {
             <!-- 缩略图 -->
             <div class="thumbnail-swiper">
                 <div class="swiper-prev" @click="prevClick" :class="{ disabled: activeIndex === 0 }">
-                    <Icon color="#ffffff" name="arrow-left" />
+                    <!-- <Icon color="#ffffff" name="arrow-left" /> -->
+                    <img src="../../../assets/images/Products/pic_06.png" alt="">
                 </div>
                 <div class="thumbnail-container">
                     <div v-for="(image, index) in visibleThumbnails" :key="index" class="thumbnail-item"
@@ -202,21 +269,24 @@ const cartAdd = async (value) => {
                 </div>
                 <div class="swiper-next" @click="nextClick"
                     :class="{ disabled: activeIndex === productData.images.length - 1 }">
-                    <Icon color="#ffffff" name="arrow" />
+                    <!-- <Icon color="#ffffff" name="arrow" /> -->
+                    <img src="../../../assets/images/Products/pic_05.png" alt="">
                 </div>
             </div>
         </div>
     </div>
-    <!-- product_Addcart -->
     <div class="product_addcart">
         <div class="layout">
             <div class="addcart_title">
-                <h2>{{ productData.name_title }}</h2>
-                <span>SKU:{{ productData.sku_info }} <van-icon name="label-o" :size="10" /></span>
+                <div>
+                    <h2>{{ productData.name_title }}</h2>
+                </div>
+                <span>SKU:{{ productData.sku_info }}<img src="../../../assets/images/Products/pic_07.png"></img></span>
             </div>
             <div class="addcart_content">
                 <h2>In-Stock: {{ productData.quantity }}</h2>
-                <van-stepper v-model="numData" class="addcart_stepper" :integer="true" />
+                <van-stepper style="padding: 5px 0;" v-model="numData" class="addcart_stepper" :integer="true"
+                    button-size="36px" input-width="80px" />
                 <ul class="addcart_row">
                     <li>
                         <p>Qty</p>
@@ -248,7 +318,7 @@ const cartAdd = async (value) => {
                             <tr v-for="(item, index) in productData.showTier_table[0].volume_prices" :key="index">
                                 <td>{{ item.number }}+</td>
                                 <td>${{ item.price }}</td>
-                                <td>${{ item.number * Number(item.price) }}</td>
+                                <td>${{ Math.ceil(item.number * item.price * 100) / 100 }}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -256,21 +326,69 @@ const cartAdd = async (value) => {
                 <div v-else></div>
                 <div :class="['addcart_last', !productData.showTier_blo ? 'active' : '']">
                     <p>Betler price for more quantity?</p>
-                    <van-button type="primary" :size="large" class="lastBtn">Quote</van-button>
+                    <van-button type="primary" :size="large" class="lastBtn" @click="showFromLink()">Quote</van-button>
                 </div>
+
+                <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
+                    <van-form @submit="onSubmit">
+                        <van-cell-group inset class="addcartForm_cenc">
+                            <h2>Contact Sales</h2>
+                            <div class="cell_groupFlex">
+                                <div style="width: 91px;height: 91px;"><img :src="productData.images[0].popup"
+                                        alt="productData.images[0].popup"></div>
+                                <div style="flex: 1; padding-left: 19px;">
+                                    <p>{{ productData.name_title }}</p>
+                                    <span>SKU:{{ productData.sku_info }}</span>
+                                </div>
+                            </div>
+                            <div class="subscriber">
+                                <span class="tit">your Name<span style="color: red;">*</span></span>
+                                <van-field style="border-bottom: 1px solid #EEE;background-color: #F5F5F5;"
+                                    placeholder="Your Name" v-model="username" name="username"
+                                    :rules="[{ required: true, message: '请填写用户名' }]" />
+                            </div>
+                            <div class="postal_matter">
+                                <span class="tit">Your Email<span style="color: red;">*</span></span>
+                                <van-field style="border-bottom: 1px solid #EEE;background-color: #F5F5F5;"
+                                    v-model="email" type="email" name="email" placeholder="Your Email"
+                                    :rules="[{ required: true, message: '请填写密码' }]" />
+                            </div>
+                            <div class="Topic_secetion">
+                                <span class="tit">Topic<span style="color: red;">*</span></span>
+                                <div class="cell_select">
+                                    <input @click="showLis()" type="text" placeholder="Please Select" readonly
+                                        v-model="ceshiText">
+                                    <ul v-show="showLi">
+                                        <li v-for="(item, index) in productData.inquiry[0]"
+                                            @click.stop="selectItem(item, index)" :key="index" :value="index">
+                                            {{ item }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="use_msg">
+                                <span class="tit">Message</span>
+                                <van-field name="textarea"
+                                    style="border: 1px solid #eee;min-height: 120px;background-color: #F5F5F5;"
+                                    v-model="mesg" type="textarea" placeholder="Message" />
+                            </div>
+                        </van-cell-group>
+                        <div class="formBtn">
+                            <van-button color="#FFD700" round block type="primary" native-type="submit" text="SUBMIT"
+                                style="color: #000;"></van-button>
+                        </div>
+                    </van-form>
+                </van-popup>
+
             </div>
         </div>
     </div>
-    <!-- peoduct_tab -->
     <div class="peoduct_datasheet">
-        <!-- tab -->
         <div class="layout">
             <div class="datasheet_flex">
                 <div v-for="(item, index) in tabData" @click="peoductDatasheet(index)"
                     :class="{ active: tableDataactive === index }">{{ item.tit }}</div>
             </div>
         </div>
-        <!-- tabcontent -->
         <div class="datasheet_content">
             <div class="datasheet_specification" id="secetion1">
                 <div class="specification_title">
@@ -290,7 +408,7 @@ const cartAdd = async (value) => {
                             <tr v-for="(item, index) in productData.specificationData" :key="index">
                                 <td>{{ item.attribute_group_name }}</td>
                                 <td v-for="value in item.attributes" :key="index">{{ value.attribute_value }}</td>
-                                <td><van-checkbox shape="square" v-model="item.checked"
+                                <td><van-checkbox shape="square" v-model="item.checked" @change="handleCheckboxChange"
                                         checked-color="#FFC320"></van-checkbox></td>
                             </tr>
                         </tbody>
@@ -298,8 +416,7 @@ const cartAdd = async (value) => {
                 </div>
                 <span class="specification_button">Report an Error Show similar products(2683) >></span>
             </div>
-            <!-- Related Resources -->
-            <div class="datasheet_resources" id="secetion2">
+            <!-- <div class="datasheet_resources" id="secetion2">
                 <h2>Related Resources</h2>
                 <table>
                     <thead>
@@ -315,15 +432,14 @@ const cartAdd = async (value) => {
                         </tr>
                     </tbody>
                 </table>
-            </div>
-            <!-- evaluate -->
+            </div> -->
             <div class="datasheet_evaluate" id="secetion3">
                 <div class="evaluate_tit">All<span>(1)</span></div>
                 <div class="evaluate_content">
                     <div class="left_tit">
                         <h2>EELCBEE</h2>
                         <div>
-                            <van-rate :readonly="true" v-model="productData.average_rating" :size="25" color="#FFC320"
+                            <van-rate :readonly="true" v-model="productData.average_rating" :size="19" color="#FFC320"
                                 void-icon="star" void-color="#eee" />
                         </div>
                         <span>All reviews come from verified purchasers</span>
@@ -331,7 +447,7 @@ const cartAdd = async (value) => {
                         <!-- 12344 -->
                         <van-popup v-model:show="show" :style="{ padding: '20px' }" class="evaluate">
                             <span>Write a review</span>
-                            <van-rate v-model="popupList.value3" :size="25" color="#FFC320" void-icon="star"
+                            <van-rate v-model="popupList.value3" :size="19" color="#FFC320" void-icon="star"
                                 void-color="#eee" />
                             <van-cell-group inset style="margin:10px 0 0;border: 1px solid #eee;">
                                 <van-field style="padding:10px 8px;" v-model="popupList.msg" rows="2" autosize label=""
@@ -350,11 +466,10 @@ const cartAdd = async (value) => {
                             <span><van-progress :percentage="item.percent" :show-pivot="false" /></span>
                             <span> {{ item.percent }}%</span>
                         </div>
-
                     </div>
                     <div class="text" v-for="(item, index) in productData.reviews" :key="item.id">
                         <div>
-                            <van-rate :readonly="true" v-model="item.star" :size="15" color="#FFC320" void-icon="star"
+                            <van-rate :readonly="true" v-model="item.star" :size="12" color="#FFC320" void-icon="star"
                                 void-color="#eee" />
                         </div>
                         <div>
@@ -364,20 +479,19 @@ const cartAdd = async (value) => {
                     </div>
                 </div>
             </div>
-            <!-- Recommended For You -->
             <div class="datasheet_recommended" id="secetion4">
                 <div class="recommended_title">Recommended For You</div>
                 <swiper :slides-per-view="3" :space-between="50">
                     <swiper-slide v-for="(item, index) in productData.recommend_product" :key="index">
                         <div><img :src="item.image" alt=""></div>
+                        <span class="recommended_skuTit">{{ item.sku }}</span>
                         <div class="product_tit">{{ item.ajax_name }}</div>
-                        <p class="txt">{{ item.name }}</p>
                         <div class="recommended_flex">
                             <div>
                                 <span>{{ item.price_format }}</span>
                                 <span>{{ item.price_format }}</span>
                             </div>
-                            <div @click="cartAdd(item)"><img src="../../../assets/images/Products/pic_02.png" alt="">
+                            <div @click="cartAdd(item)"><img src="../../../assets/images/Products/pic_08.png" alt="">
                             </div>
                         </div>
                     </swiper-slide>
@@ -390,6 +504,140 @@ const cartAdd = async (value) => {
 </template>
 
 <style scoped>
+.subscriber,
+.postal_matter,
+.Topic_secetion,
+.use_msg {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.recommended_skuTit {
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.formBtn {
+    max-width: 283px;
+    font-weight: bold;
+    font-size: 20px;
+    color: #333333;
+    margin-top: 30px;
+    margin-left: 152px;
+}
+
+.cell_groupFlex {
+    background-color: #F5F5F5;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.cell_select {
+    position: relative;
+    width: 100%;
+}
+
+.cell_select input {
+    display: block;
+    width: 100%;
+    background-color: #F5F5F5;
+    line-height: 41px;
+    position: relative;
+    z-index: 99;
+    padding: 0px 16px;
+}
+
+.cell_select ul {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 15px;
+    overflow: auto;
+    max-height: 274px;
+    height: 274px;
+    background-color: #fff;
+    box-shadow: 0px 0px 12px #0000001f;
+    ;
+
+}
+
+.cell_select ul li {
+    font-size: 15px;
+    color: #606266;
+    margin-top: 8px;
+    transition: all .3s linear;
+}
+
+.cell_select::after {
+    content: ">";
+    font-size: 18px;
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    right: 0%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.addcartForm_cenc {
+    max-width: 710px;
+    width: 100%;
+    margin: 0;
+}
+
+.cell_groupFlex span {
+    font-weight: 400;
+    font-size: 18px;
+    color: #B3B3B3;
+}
+
+.cell_groupFlex p {
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-weight: 600;
+    font-size: 20px;
+    color: #232323;
+}
+
+.addcartForm_cenc .tit {
+    font-weight: 600;
+    font-size: 20px;
+    color: #232323;
+    display: inline-block;
+    width: calc(100% - 517px);
+    text-align: right;
+    padding-right: 14px;
+}
+
+.addcartForm_cenc h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #232323;
+    border-bottom: 1px solid #B3B3B3;
+    padding-bottom: 20px;
+}
+
+.addcartForm {
+    padding: 30px 20px 50px 20px;
+    width: 100%;
+}
+
+.van-form {
+    width: 100%;
+}
+
 .evaluate>span {
     text-align: center;
     font-size: 16px;
@@ -409,7 +657,7 @@ const cartAdd = async (value) => {
 }
 
 .evaluate {
-    min-width: 300px;
+    min-width: 360px;
 }
 
 .itemList:nth-child(n+2) {
@@ -428,9 +676,7 @@ const cartAdd = async (value) => {
     max-width: 100%;
     margin: 0px auto 0;
     background-color: #fff;
-    box-shadow: 0px -1px 3px #eee;
     margin-top: 20px;
-    overflow: hidden;
     padding: 16px 12px;
     position: relative;
 }
@@ -447,10 +693,11 @@ const cartAdd = async (value) => {
 }
 
 .datasheet_recommended .product_tit {
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1;
-    margin: 10px 0;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #535353;
+    margin: 8px 0 22px;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
@@ -461,7 +708,6 @@ const cartAdd = async (value) => {
 .recommended_flex>div:nth-child(2) {
     border-radius: 50%;
     background-color: #FDD94D;
-    padding: 6px;
 }
 
 .recommended_flex>div:nth-child(2) img {
@@ -471,14 +717,14 @@ const cartAdd = async (value) => {
 }
 
 .recommended_flex>div:nth-child(1) span:nth-child(1) {
-    color: #FFC62C;
-    font-size: 13px;
+    color: #FFC320;
+    font-size: 12px;
     font-weight: 600;
 }
 
 .recommended_flex>div:nth-child(1) span:nth-child(2) {
-    color: #C1C1C1;
-    font-size: 10px;
+    color: #B3B3B3;
+    font-size: 8px;
     display: inline-block;
     margin-left: 5px;
     text-decoration: line-through
@@ -503,10 +749,15 @@ const cartAdd = async (value) => {
 
 .datasheet_recommended .recommended_title {
     position: relative;
-    font-size: 16px;
+    font-size: 22px;
     color: #232323;
     font-weight: 600;
     line-height: 1;
+    margin-bottom: 22px;
+}
+
+.swiper-backface-hidden .swiper-slide {
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25);
 }
 
 .recommended_products {
@@ -530,7 +781,7 @@ const cartAdd = async (value) => {
     max-width: 100%;
     margin: 0 auto;
     background-color: #fff;
-    border: 1px solid #F6F6F6;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25);
     margin-top: 20px;
     overflow: hidden;
     border-radius: 10px 10px 0px 0px;
@@ -558,6 +809,11 @@ const cartAdd = async (value) => {
     margin-top: 8px;
 }
 
+.evaluate_content>.right span {
+    font-size: 13px;
+    font-weight: 500;
+}
+
 .evaluate_content>.right span:nth-child(2),
 .evaluate_content>.right span:nth-child(3) {
     width: 10%;
@@ -577,13 +833,14 @@ const cartAdd = async (value) => {
 }
 
 .evaluate_content>.text span {
-    font-size: 12px;
+    font-size: 14px;
     margin-bottom: 4px;
     display: inline-block;
 }
 
 .evaluate_content>.text p {
     color: #535353;
+    font-size: 20px;
 }
 
 .evaluate_content {
@@ -591,19 +848,19 @@ const cartAdd = async (value) => {
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
-    padding: 16px 12px;
+    padding: 32px 40px 54px;
 }
 
 .evaluate_tit {
     background-color: #232323;
-    padding: 10px 8px 12px 9%;
+    padding: 15px 12px 12px 40px;
     color: #FFC300;
-    font-size: 15px;
+    font-size: 25px;
     font-weight: 500;
 }
 
 .evaluate_content .left_tit h2 {
-    font-size: 16px;
+    font-size: 25px;
     font-weight: 600;
     color: #232323;
 }
@@ -611,11 +868,12 @@ const cartAdd = async (value) => {
 .evaluate_content .left_tit button {
     display: block;
     border-radius: 5px;
-    padding: 6px 15px;
+    padding: 5px 5px;
     background-color: #232323;
     color: white;
     cursor: pointer;
     margin: 12px 0px 20px;
+    font-size: 16px;
 }
 
 .evaluate_content .left_tit span {
@@ -628,16 +886,16 @@ const cartAdd = async (value) => {
 .datasheet_resources {
     max-width: 100%;
     margin: 0 auto;
-    padding: 16px 0px 16px 8px;
+    padding: 39px 16px 22px;
     background-color: #fff;
-    border: 1px solid #F6F6F6;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
     border-radius: 10px;
     margin-top: 20px;
 }
 
 .datasheet_resources>h2 {
     position: relative;
-    font-size: 16px;
+    font-size: 23px;
     color: #232323;
     font-weight: 600;
     line-height: 1;
@@ -671,41 +929,56 @@ const cartAdd = async (value) => {
     padding-left: 3vw;
 }
 
+.datasheet_resources td:nth-child(1) {
+    color: #232323;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.datasheet_resources td:nth-child(2) {
+    color: #232323;
+    font-size: 16px;
+    font-weight: 400;
+}
+
 .datasheet_resources th {
     color: #232323;
+    font-size: 22px;
+    font-weight: 600;
 }
 
 /* 4 */
 .datasheet_content {
     max-width: 100%;
     margin: 0 auto;
-    padding: 16px 0px 16px 8px;
     background-color: #fff;
 }
 
 .datasheet_specification {
     background-color: #fff;
+    box-shadow: 0px 0px 2px 0px rgba(209, 209, 209, 0.25);
+    padding: 30px 16px 24px;
 }
 
 .specification_title span {
     color: #FFC320;
-    font-size: 14px;
+    font-size: 19px;
     display: inline-block;
     margin-top: 10px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .specification_button {
     color: #FFC320;
-    font-size: 14px;
+    font-size: 16px;
     display: inline-block;
     margin-top: 10px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .specification_title h2 {
     position: relative;
-    font-size: 16px;
+    font-size: 26px;
     color: #232323;
     font-weight: 600;
     line-height: 1;
@@ -742,8 +1015,15 @@ const cartAdd = async (value) => {
     padding-left: 3vw;
 }
 
+.specification_table td {
+    font-size: 16px;
+    font-weight: 500;
+}
+
 .specification_table th {
     color: #232323;
+    font-size: 22px;
+    font-weight: 600;
 }
 
 /* 3 */
@@ -761,7 +1041,7 @@ const cartAdd = async (value) => {
 }
 
 .datasheet_flex>div {
-    font-size: 16px;
+    font-size: 26px;
     font-weight: 600;
     text-align: left;
     position: relative;
@@ -791,40 +1071,42 @@ const cartAdd = async (value) => {
 
 /* 2 */
 .addcart_last p {
-    font-size: 15px;
+    font-size: 20px;
     color: #232323;
     font-weight: 600;
 }
 
 .addcart_last {
-    padding-left: 10%;
+    padding-left: 46px;
     margin-top: 12px;
 }
 
 .addcart_last.active {
-    padding-left: 0%;
+    padding-left: 0px;
 }
 
 .addcart_content ::v-deep .lastBtn {
     color: #232323;
     border-radius: 20px;
     margin-top: 10px;
-    height: 3.6vw;
-    font-size: 16px;
+    height: 50px;
+    font-weight: 600;
+    font-size: 20px;
+    width: 212px;
 }
 
 .addcart_content .van-stepper {
-    border: 1px solid #FFD257;
+    border: 1px solid #FFC320;
     border-radius: 4px;
-    max-width: 200px;
 }
 
 .addcart_content .addcart_stepper {
     margin: 12px 0;
+    border-radius: 14px;
 }
 
 .addcart_content .price span {
-    font-size: 25px;
+    font-size: 46px;
     font-weight: 700;
     display: inline-block;
     margin-top: 12px;
@@ -834,13 +1116,13 @@ const cartAdd = async (value) => {
 .addcart_content ::v-deep .van-stepper__plus,
 .addcart_content ::v-deep .van-stepper__input {
     background: transparent !important;
-    font-size: 12px;
+    font-size: 36px;
 }
 
 .addcart_content .van-stepper__minus,
 .addcart_content .van-stepper__plus {
-    width: 24px;
-    height: 24px;
+    width: 36px;
+    height: 84px;
     line-height: 24px;
     text-align: center;
     font-size: 16px;
@@ -872,14 +1154,14 @@ const cartAdd = async (value) => {
 }
 
 .addcart_row li p {
-    font-size: 12px;
+    font-size: 22px;
     color: #232323;
     font-weight: 700;
 }
 
 .addcart_row li span {
     color: #B3B3B3;
-    font-size: 10px;
+    font-size: 16px;
 }
 
 .addcart_table {
@@ -901,12 +1183,15 @@ const cartAdd = async (value) => {
     color: #232323;
     padding: 10px 8px;
     font-weight: 600;
+    font-size: 22px;
 }
 
 .addcart_table td {
     padding: 10px 8px;
     border-bottom: 1px solid #f0f0f0;
     color: #B2B2B2;
+    font-size: 20px;
+    font-weight: 600;
 }
 
 .addcart_table td:nth-child(1) {
@@ -924,7 +1209,7 @@ const cartAdd = async (value) => {
 
 .addcart_content>h2 {
     position: relative;
-    font-size: 12px;
+    font-size: 22px;
     color: #232323;
     font-weight: 700;
     line-height: 1;
@@ -961,24 +1246,34 @@ const cartAdd = async (value) => {
 
 .addcart_title span {
     display: block;
-    font-size: 10px;
+    font-size: 20px;
     color: #B3B3B3;
     position: relative;
     margin-top: 10px;
 }
 
+.addcart_title span img {
+    display: inline-block;
+    max-width: 20px;
+    margin-left: 8px;
+}
+
 .addcart_title h2 {
-    font-size: 3vw;
+    font-size: 26px;
     font-weight: 700;
     line-height: 1.3;
     color: #232323;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #B3B3B3;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.addcart_title>div {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #B3B3B3;
+    width: 100%;
 }
 
 /* 1 */
@@ -1068,14 +1363,7 @@ const cartAdd = async (value) => {
 
 .swiper-prev,
 .swiper-next {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: #DBDBDB;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
+    width: 30px;
+    height: 30px;
 }
 </style>

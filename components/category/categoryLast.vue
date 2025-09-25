@@ -51,7 +51,8 @@
     <CommonProductCard :products="productsStore.products.productsList.products_format" @add-to-cart="addToCart"
       @click="onProductClick" :layout="viewType" containerType="grid" />
 
-    <van-pagination v-model="currentPage" :total-items="productsStore.products.productsList.total" :show-page-size="5" class="mt-4 mb-2" @change="handlePageChange">
+    <van-pagination v-model="currentPage" :total-items="productsStore.products.productsList.total" :show-page-size="5"
+      class="mt-4 mb-2" @change="handlePageChange">
       <template #prev-text>
         <van-icon name="arrow-left" />
       </template>
@@ -383,7 +384,8 @@ watch(
     width: 100%;
     height: 100%;
   }
-  .van-icon-clear{
+
+  .van-icon-clear {
     width: 20px;
     height: 20px;
     font-size: 20px !important;
@@ -619,12 +621,14 @@ watch(
   min-width: 60px;
   border-radius: 12px;
 }
-:deep(.van-pagination__item){
+
+:deep(.van-pagination__item) {
   width: 60px;
   height: 60px;
   min-width: 60px;
 }
-:deep(.van-pagination__item--active){
+
+:deep(.van-pagination__item--active) {
   background: $primary-color !important;
 }
 </style>
