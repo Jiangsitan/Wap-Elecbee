@@ -3,15 +3,15 @@
     <div class="login-content">
 
       <div class="login-form">
-        <h1>Login to ELECBEE</h1>
-        <p class="login-desc text-center">All data will be encrypted</p>
+        <h1>{{ $t('login.login_to_elecbee') }}</h1>
+        <p class="login-desc text-center">{{ $t('login.all_data_will_be_encrypted') }}</p>
         <van-form @submit="pwdSubmit" label-align="top" required :show-error="true">
           <van-cell-group inset>
-            <van-field v-model="form.email" name="email" label="Email or Username" placeholder="" :rules="[
-              { required: true, message: 'Please enter email or username' },
+            <van-field v-model="form.email" name="email" :label="$t('login.email_or_username')" placeholder="" :rules="[
+              { required: true, message: $t('login.please_enter_email_or_username') },
             ]" />
             <van-field v-model="form.password" :type="showPassword ? 'text' : 'password'" name="password"
-              label="Password" placeholder="" :rules="[{ required: true, message: 'Please enter password' }]">
+              :label="$t('login.password')" placeholder="" :rules="[{ required: true, message: $t('login.please_enter_password') }]">
               <template #right-icon>
                 <van-icon :name="showPassword ? 'eye-o' : 'closed-eye'" @click="showPassword = !showPassword" />
               </template>
@@ -19,20 +19,20 @@
           </van-cell-group>
 
           <div class="form-options">
-            <van-checkbox v-model="form.remember" shape="square" icon-size="12px">Remember me</van-checkbox>
-            <van-button type="default" size="small" @click="$router.push('/reset')">Forgot password?</van-button>
+            <van-checkbox v-model="form.remember" shape="square" icon-size="12px">{{ $t('login.remember_me') }}</van-checkbox>
+            <van-button type="default" size="small" @click="$router.push('/reset')">{{ $t('login.forgot_password') }}</van-button>
           </div>
+          <van-checkbox v-model="checked1" shape="square" icon-size="12px">{{ $t('login.subscribe_our_latest_news') }}</van-checkbox>
 
-          <div style="margin: 16px;">
-            <van-button block type="primary" native-type="submit" :loading="loading"
-              :disabled="!form.email && !form.password">
-              Login
+          <div style="margin: 16px 0;">
+            <van-button block type="primary" native-type="submit" :loading="loading" class="login-btn">
+              {{ $t('login.login') }}
             </van-button>
           </div>
         </van-form>
 
         <div class="register-link">
-          No account? <nuxt-link to="/register">Register now</nuxt-link>
+          {{ $t('login.no_account') }} <nuxt-link to="/register">{{ $t('login.register_now') }}</nuxt-link>
         </div>
 
         <van-divider>or</van-divider>
@@ -68,7 +68,7 @@ definePageMeta({
 
 const router = useRouter()
 const route = useRoute()
-const checked1 = ref(true)
+const checked1 = ref(false)
 const showPassword = ref(false)
 const loading = ref(false)
 
@@ -155,6 +155,9 @@ loginText.value = data?.data
   justify-content: space-between;
   align-items: center;
   padding: 4px 0;
+  :deep(.van-button){
+    padding: 0;
+  }
 
   .subscribe-text {
     display: flex;
@@ -170,9 +173,8 @@ loginText.value = data?.data
 
 .register-link {
   text-align: center;
-  margin: 32px 0;
   color: #969799;
-  font-size: 28px;
+  font-size: 24px;
 
   a {
     color: $primary-color;
@@ -203,6 +205,7 @@ loginText.value = data?.data
 }
 
 .google-btn {
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -210,6 +213,7 @@ loginText.value = data?.data
   background: #fff;
   border: 2px solid #ebedf0;
   color: #323233;
+  font-size: 28px;
 
   .google-icon {
     width: 40px;
@@ -390,4 +394,16 @@ loginText.value = data?.data
 :deep(.van-cell){
   padding: 21px 0;
 }
+:deep(.login-btn){
+  height: 70px;
+  width: 100%;
+  border-radius: 40px;
+  color:#000;
+  margin: 69px 0 15px 0;
+}
+:deep(.van-divider){
+  margin: 28px 0;
+  border-color: #B3B3B3;
+}
+
 </style>

@@ -4,43 +4,43 @@
 
 
       <div class="register-form">
-        <h1>Register</h1>
-        <p class="register-desc text-center">All data will be encrypted</p>
+        <h1>{{ $t('common.register') }}</h1>
+        <p class="register-desc text-center">{{ $t('common.all_data_will_be_encrypted') }}</p>
 
         <van-form @submit="onSubmit" label-align="top" required :show-error="true">
           <van-cell-group inset>
-            <van-field v-model="form.userName" name="userName" label="Username" placeholder="" :rules="[
-              { required: true, message: 'Please enter user name' }
+            <van-field v-model="form.userName" name="userName" :label="$t('register.username')" placeholder="" :rules="[
+              { required: true, message: $t('register.please_enter_username') }
             ]" />
-            <van-field v-model="form.email" name="email" label="Email" placeholder="" :rules="[
-              { required: true, message: 'Please enter email' },
-              { pattern: /.+@.+\..+/, message: 'Please enter valid email' }
+            <van-field v-model="form.email" name="email" :label="$t('register.email')" placeholder="" :rules="[
+              { required: true, message: $t('register.please_enter_email') },
+              { pattern: /.+@.+\..+/, message: $t('register.please_enter_valid_email') }
             ]" />
 
             <van-field v-model="form.password" :type="showPassword ? 'text' : 'password'" name="password"
-              label="Password" placeholder="" :rules="[
-                { required: true, message: 'Please enter password' },
-                { validator: (val) => val.length >= 6, message: 'Password must be at least 6 characters' }
+              :label="$t('register.password')" placeholder="" :rules="[
+                { required: true, message: $t('register.please_enter_password') },
+                { validator: (val) => val.length >= 6, message: $t('register.password_min_length') }
               ]">
               <template #right-icon>
                 <van-icon :name="showPassword ? 'eye-o' : 'closed-eye'" @click="showPassword = !showPassword" />
               </template>
             </van-field>
             <van-field v-model="form.confirmPassword" :type="showConfirmPassword ? 'text' : 'password'"
-              name="confirmPassword" label="Confirm Password" placeholder="" :rules="[
-                { required: true, message: 'Please confirm password' },
-                { validator: validateConfirmPassword, message: 'Passwords do not match' }
+              name="confirmPassword" :label="$t('register.confirm_password')" placeholder="" :rules="[
+                { required: true, message: $t('register.please_confirm_password') },
+                { validator: validateConfirmPassword, message: $t('register.passwords_do_not_match') }
               ]">
               <template #right-icon>
                 <van-icon :name="showConfirmPassword ? 'eye-o' : 'closed-eye'"
                   @click="showConfirmPassword = !showConfirmPassword" />
               </template>
             </van-field>
-            <van-field v-model="form.code" center clearable label="Verification Code" placeholder=""
-              :rules="[{ required: true, message: 'Please enter verification code' }]">
+            <van-field v-model="form.code" center clearable :label="$t('register.verification_code')" placeholder=""
+              :rules="[{ required: true, message: $t('register.please_enter_verification_code') }]">
               <template #button>
                 <van-button class="code-btn" size="small" type="primary" @click="onSendCode" :disabled="counting > 0">
-                  {{ counting > 0 ? `Resend in ${counting}s` : 'Send Code' }}
+                  {{ counting > 0 ? $t('register.resend_in', { s: counting }) : $t('register.send_code') }}
                 </van-button>
               </template>
             </van-field>
@@ -48,25 +48,25 @@
 
           <div class="form-options">
             <van-checkbox v-model="form.agreeTerms" shape="square" icon-size="12px">
-              l agree to Elecbee of Use and Privacy Policy.
+              {{ $t('register.agree_terms_text') }}
             </van-checkbox>
-            <van-checkbox v-model="form.agreeTerms" shape="square" icon-size="12px">
-              Subscribe Our Latest News
+            <van-checkbox v-model="form.subscribe" shape="square" icon-size="12px">
+              {{ $t('register.subscribe_latest_news') }}
             </van-checkbox>
           </div>
 
           <div style="margin: 16px 0;">
             <van-button class="register-btn" block type="primary" native-type="submit" :loading="loading" @click="onSubmit">
-              Creat Account
+              {{ $t('register.create_account') }}
             </van-button>
           </div>
         </van-form>
 
         <div class="login-link">
-          Already have an account? <nuxt-link to="/login">Login</nuxt-link>
+          {{ $t('register.already_have_account') }} <nuxt-link to="/login">{{ $t('login.login') }}</nuxt-link>
         </div>
 
-        <van-divider>or</van-divider>
+        <van-divider>{{ $t('register.or') }}</van-divider>
 
         <nuxt-link to="https://api.ebee.com/social/redirect/google">
           <van-button round block class="google-btn">
@@ -74,7 +74,7 @@
               <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
                 class="google-icon" />
             </template>
-            <span class="text-[#2B2B2B] ml-2">Continue with Google</span>
+            <span class="text-[#2B2B2B] ml-2">{{ $t('common.continue_with_google') }}</span>
           </van-button>
         </nuxt-link>
       </div>
@@ -87,6 +87,7 @@ import { ref, reactive } from 'vue'
 import { showToast, showSuccessToast } from 'vant'
 import { useRouter } from 'vue-router'
 import store from '~/store'
+import { useI18n } from 'vue-i18n'
 const { siteName, description, shortDescription, siteImage } = useAppConfig()
 definePageMeta({
   middleware: 'guest' // 使用guest中间件
@@ -97,6 +98,7 @@ const showConfirmPassword = ref(false)
 const loading = ref(false)
 const counting = ref(0)
 const userStore = store()
+const { t } = useI18n()
 const checked1 = ref(true)
 const form = reactive({
   email: '',
@@ -131,7 +133,7 @@ const onSubmit = async (values: any) => {
     )
 
     if (res?.data?.code === 200) {
-      showToast('Registration successful')
+      showToast(t('register.registration_successful'))
       userStore.login.token = res.data.data.access_token
       const userToken = useCookie('access_token')
       const refreshToken = useCookie('refresh_token')
@@ -146,10 +148,10 @@ const onSubmit = async (values: any) => {
       }
       router.push('/')
     } else {
-      showToast('Registration failed: ' + res?.data?.message)
+      showToast(t('register.registration_failed_with_reason', { reason: res?.data?.message }))
     }
   } catch (error) {
-    showToast('Registration failed')
+    showToast(t('register.registration_failed'))
   } finally {
     loading.value = false
   }
@@ -157,7 +159,7 @@ const onSubmit = async (values: any) => {
 
 const onSendCode = async () => {
   if (!form.email) {
-    showToast('Please enter email first')
+    showToast(t('register.please_enter_email_first'))
     return
   }
 
@@ -170,7 +172,7 @@ const onSendCode = async () => {
 
     if (res.data.code === 200) {
       showSuccessToast({
-        message: 'Verification code has sent. Please input the code',
+        message: t('register.verification_code_sent'),
         wordBreak: 'break-word',
       })
       counting.value = 60
@@ -182,7 +184,7 @@ const onSendCode = async () => {
       }, 1000)
     }
   } catch (error) {
-    showToast('Failed to send verification code')
+    showToast(t('register.send_code_failed'))
   }
 }
 
