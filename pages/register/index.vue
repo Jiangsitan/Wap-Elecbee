@@ -1,13 +1,11 @@
 <template>
   <div class="register-container">
     <div class="register-content">
-      <div class="logo-section">
-        <img src="@/assets/images/elecbee-black.png" alt="elecbee" class="cursor-pointer logo" @click="$router.push('/')" />
-      </div>
+
 
       <div class="register-form">
-        <h1>Create ELECBEE Account</h1>
-        <p class="register-desc text-[#999] text-center fz-12 mt-2">All data will be encrypted</p>
+        <h1>Register</h1>
+        <p class="register-desc text-center">All data will be encrypted</p>
 
         <van-form @submit="onSubmit" label-align="top" required :show-error="true">
           <van-cell-group inset>
@@ -19,8 +17,8 @@
               { pattern: /.+@.+\..+/, message: 'Please enter valid email' }
             ]" />
 
-            <van-field v-model="form.password" :type="showPassword ? 'text' : 'password'" name="password" label="Password"
-              placeholder="" :rules="[
+            <van-field v-model="form.password" :type="showPassword ? 'text' : 'password'" name="password"
+              label="Password" placeholder="" :rules="[
                 { required: true, message: 'Please enter password' },
                 { validator: (val) => val.length >= 6, message: 'Password must be at least 6 characters' }
               ]">
@@ -50,21 +48,22 @@
 
           <div class="form-options">
             <van-checkbox v-model="form.agreeTerms" shape="square" icon-size="12px">
-              I agree to the <a href="#" class="text-[#ffc320]">Terms of Service</a> and <a href="#"
-                class="text-[#ffc320]">Privacy Policy</a>
+              l agree to Elecbee of Use and Privacy Policy.
+            </van-checkbox>
+            <van-checkbox v-model="form.agreeTerms" shape="square" icon-size="12px">
+              Subscribe Our Latest News
             </van-checkbox>
           </div>
 
-          <div style="margin: 16px;">
-            <van-button block type="primary" native-type="submit" :loading="loading"
-              :disabled="!form.email || !form.password || !form.confirmPassword || !form.code || !form.agreeTerms">
-              Register
+          <div style="margin: 16px 0;">
+            <van-button class="register-btn" block type="primary" native-type="submit" :loading="loading" @click="onSubmit">
+              Creat Account
             </van-button>
           </div>
         </van-form>
 
         <div class="login-link">
-          Already have an account? <nuxt-link to="/login">Login now</nuxt-link>
+          Already have an account? <nuxt-link to="/login">Login</nuxt-link>
         </div>
 
         <van-divider>or</van-divider>
@@ -75,25 +74,9 @@
               <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
                 class="google-icon" />
             </template>
-            <span class="text-[#606266] font-bold ml-2">Continue with Google</span>
+            <span class="text-[#2B2B2B] ml-2">Continue with Google</span>
           </van-button>
         </nuxt-link>
-      </div>
-      <div class="login-extra-info">
-        <div class="info-list">
-          <div class="info-title">Parts Sourcing: More Asian Brands, Best Prices </div>
-          <ul>
-            <li>5,000 Daily Orders</li>
-            <li>3,000+ Suppliers</li>
-            <li>20,000,000+ SKUs</li>
-            <li>50,000㎡ In-stock Warehouses </li>
-            <li>500,000 In stock </li>
-          </ul>
-          <div class="info-title" style="margin-top:16px;">Custom Cables & Connectors and Front Panels </div>
-          <ul>
-            <li>No minimum, more Flexible and Faster Delivery</li>
-          </ul>
-        </div>
       </div>
     </div>
   </div>
@@ -105,15 +88,6 @@ import { showToast, showSuccessToast } from 'vant'
 import { useRouter } from 'vue-router'
 import store from '~/store'
 const { siteName, description, shortDescription, siteImage } = useAppConfig()
-interface ApiResponse {
-  data: {
-    code: number
-    data: {
-      token: string
-    }
-    message?: string
-  }
-}
 definePageMeta({
   middleware: 'guest' // 使用guest中间件
 })
@@ -123,7 +97,7 @@ const showConfirmPassword = ref(false)
 const loading = ref(false)
 const counting = ref(0)
 const userStore = store()
-
+const checked1 = ref(true)
 const form = reactive({
   email: '',
   password: '',
@@ -133,10 +107,14 @@ const form = reactive({
   subscribe: false,
   userName: ''
 })
-
+const loginText = ref<any>(null)
 const validateConfirmPassword = (val: string) => {
   return val === form.password
 }
+
+const { data, error } = await useApi('language_login_register', {}, false, false)
+console.log(data);
+loginText.value = data?.data
 
 const onSubmit = async (values: any) => {
   loading.value = true
@@ -163,7 +141,7 @@ const onSubmit = async (values: any) => {
       await nextTick()
 
       if (userToken.value) {
-        const user_data:any = await useApi('account_user_index', {}, false)
+        const user_data: any = await useApi('account_user_index', {}, false)
         userStore.login.userInfo = user_data.data.data.customer
       }
       router.push('/')
@@ -224,45 +202,48 @@ useSeoMeta({
   display: flex;
   justify-content: center;
   align-items: center;
+  margin: 40px 0;
 }
 
 .logo-section {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 24px;
-  padding: 0 16px;
+  margin-bottom: 48px;
+  padding: 0 32px;
 
   .logo {
-    width: 190px;
-    height: 60px;
+    width: 380px;
+    height: 120px;
     margin-right: 12px;
   }
 }
 
 .register-form {
+  width: 700px;
   background: #fff;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 4px 24px #ff66001a;
+  border-radius: 32px;
+  padding: 48px 72px;
+  box-shadow: 0 8px 48px #ff66001a;
 
   h1 {
-    font-size: 20px;
+    font-size: 40px;
     color: #000;
     text-align: center;
+    font-weight: 600;
   }
 }
 
 .form-options {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin: 16px;
+  gap: 13px;
+  margin: 44px 0px;
 }
 
 .register-link {
   text-align: center;
-  margin: 16px 0;
+  margin: 32px 0;
   color: #666;
 
   a {
@@ -272,21 +253,21 @@ useSeoMeta({
 }
 
 .fz-12 {
-  font-size: 12px;
+  font-size: 24px;
 }
 
 .divider {
   position: relative;
   text-align: center;
-  margin: 20px 0;
+  margin: 40px 0;
 
   &::before,
   &::after {
     content: '';
     position: absolute;
     top: 50%;
-    width: calc(50% - 30px);
-    height: 1px;
+    width: calc(50% - 60px);
+    height: 2px;
     background-color: #ebedf0;
   }
 
@@ -300,9 +281,9 @@ useSeoMeta({
 
   span {
     display: inline-block;
-    padding: 0 12px;
+    padding: 0 24px;
     color: #969799;
-    font-size: 14px;
+    font-size: 28px;
     background-color: #fff;
   }
 }
@@ -312,26 +293,27 @@ useSeoMeta({
   align-items: center;
   justify-content: center;
   background: #fff;
-  border: 1px solid #dcdee0;
+  border: 2px solid #dcdee0;
+  font-size: 28px;
 
   .google-icon {
-    width: 18px;
-    height: 18px;
+    width: 36px;
+    height: 36px;
   }
 }
 
 .register-extra-info {
   flex: 1;
-  max-width: 400px;
-  padding: 24px;
+  max-width: 800px;
+  padding: 48px;
   background: #f7f8fa;
-  border-radius: 8px;
+  border-radius: 16px;
 
   .info-list {
     .info-title {
-      font-size: 16px;
+      font-size: 32px;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 24px;
     }
 
     ul {
@@ -341,8 +323,8 @@ useSeoMeta({
 
       li {
         color: #666;
-        margin-bottom: 8px;
-        font-size: 14px;
+        margin-bottom: 16px;
+        font-size: 28px;
       }
     }
   }
@@ -352,19 +334,8 @@ useSeoMeta({
   color: #1989fa;
 }
 
-@media (max-width: 768px) {
-  .register-content {
-    flex-direction: column;
-    padding: 20px;
-  }
-
-  .register-extra-info {
-    display: none;
-  }
-}
-
 :deep(.van-cell) {
-  padding: 6px 0;
+  padding: 12px 0;
 
   &::after {
     border-bottom: none;
@@ -372,18 +343,18 @@ useSeoMeta({
 }
 
 :deep(.van-field__body) {
-  border: 1px solid #D8D8D8;
-  border-radius: 4px;
-  padding: 6px 0;
+  border: 2px solid #D8D8D8;
+  border-radius: 8px;
+  padding: 12px 0;
 }
 
 :deep(.van-field__control) {
-  padding: 0 8px;
+  padding: 0 16px;
 }
 
 :deep(.van-field__right-icon) {
-  margin-right: 8px;
-  font-size: 14px;
+  margin-right: 16px;
+  font-size: 28px;
 }
 
 :deep(.van-field__label) {
@@ -392,32 +363,31 @@ useSeoMeta({
 }
 
 :deep(.van-checkbox__label) {
-  font-size: 12px;
-  color: #777;
+  font-size: 24px;
+  color: #2B2B2B;
 }
 
 :deep(.van-button--normal) {
-  height: 40px;
+  height: 80px;
 }
 
 :deep(.code-btn) {
   border: none;
   color: $primary-color;
   background: transparent;
-  font-size: 14px;
-  height: 20px;
+  font-size: 28px;
+  height: 40px;
 }
 
 :deep(.van-field__button) {
-  height: 20px;
-  margin-top: -14px;
+  height: 40px;
+  margin-top: -28px;
 }
 
 .login-link {
   text-align: center;
-  margin: 16px 0;
   color: #969799;
-  font-size: 14px;
+  font-size: 24px;
 
   a {
     color: $primary-color;
@@ -426,25 +396,25 @@ useSeoMeta({
 
 .login-extra-info {
   margin: 0 auto 0;
-  max-width: 350px;
-  padding: 24px 20px 20px 20px;
-  font-size: 15px;
+  max-width: 700px;
+  padding: 48px 40px 40px 40px;
+  font-size: 30px;
 
   .info-title {
     font-weight: bold;
     color: #222;
-    margin-bottom: 8px;
+    margin-bottom: 16px;
   }
 
   ul {
-    margin: 0 0 8px 0;
-    padding-left: 18px;
+    margin: 0 0 16px 0;
+    padding-left: 36px;
     color: #222;
 
     li {
       list-style: disc;
-      margin-bottom: 4px;
-      font-size: 14px;
+      margin-bottom: 8px;
+      font-size: 28px;
 
       &::marker {
         color: $primary-color;
@@ -453,10 +423,10 @@ useSeoMeta({
   }
 
   .create-account-btn {
-    margin-top: 18px;
+    margin-top: 36px;
     font-weight: bold;
-    font-size: 15px;
-    border-radius: 6px;
+    font-size: 30px;
+    border-radius: 12px;
   }
 }
 
@@ -468,5 +438,31 @@ useSeoMeta({
     }
   }
 
+}
+
+.register-desc {
+  font-size: 24px;
+  margin-bottom: 62px;
+  color: #B3B3B3;
+}
+
+:deep(.van-field__label) {
+  color: #B3B3B3;
+  font-size: 28px;
+}
+
+:deep(.van-cell-group) {
+  margin: 0 !important;
+}
+:deep(.register-btn){
+  width: 100%;
+  border-radius: 40px;
+  color:#2B2B2B;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+:deep(.van-divider){
+  border-color: #B3B3B3;
 }
 </style>
