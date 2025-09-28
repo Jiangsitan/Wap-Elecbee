@@ -1,17 +1,15 @@
 <script setup>
 import { ref, reactive, computed, createApp } from 'vue'
 import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox } from 'vant'
-import { useApi } from '../../../composables/useHttp'
+import { useApi } from '../../../../composables/useHttp'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Pagination, Navigation } from 'swiper/modules'
-// 必须导入样式
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
-const modules = [Pagination, Navigation]
 const route = useRoute();
-
+const modules = [Pagination, Navigation]
 const productData = reactive({
     images: [],
     quantity: 0,
@@ -29,6 +27,7 @@ const productData = reactive({
     recommend_product: [],
     inquiry: [],
     feature_id: null,
+    categorys:[]
 })
 const popupList = ref({
     value3: 0,
@@ -51,11 +50,11 @@ const show = ref(false);
 const showFrom = ref(false)
 const pwdSubmit = async () => {
     try {
-        const res = await useApi('products', { id: "15119", name: "elecbee-bnc-cable-solder-4-hole-flange-female-straight-connector" }, false)
-        console.log(res, 'ssssssssssssssssssssss')
+        const res = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
         productData.images = res.data.data.product.images
         productData.quantity = res.data.data.product.master_sku.quantity
         productData.name_title = res.data.data.product.name
+        productData.categorys = res.data.data.category
         productData.origin_price_format = res.data.data.product.master_sku.origin_price_format
         productData.origin_TotalNumber = res.data.data.product.master_sku.price
         productData.attributesArray = res.data.data.product.attributes
@@ -237,13 +236,16 @@ const showLis = (() => {
 const selectedItems = ref([])
 const attributeString = ref('')
 
-const handleCheckboxChange = (() => {
+const handleCheckboxChange = (async (value) => {
     selectedItems.value = productData.specificationData.filter(item => item.checked)
     attributeString.value = selectedItems.value
         .flatMap(item => item.attributes)
         .map(attr => `${attr.attribute_id}:${attr.attribute_value_id}`)
         .join('|')
-    // console.log('拼接后的 attribute 字符串：', attributeString.value)
+    await useApi('product_attribute_filter', {
+        attr: attributeString.value,
+        category_id: productData.categorys[3].id
+    }, false)
 })
 </script>
 
@@ -287,7 +289,8 @@ const handleCheckboxChange = (() => {
                 <div>
                     <h2>{{ productData.name_title }}</h2>
                 </div>
-                <span>SKU:{{ productData.sku_info }}<img src="../../../assets/images/Products/pic_07.png"></img></span>
+                <span>SKU:{{ productData.sku_info }}<img
+                        src="../../../../assets/images/Products/pic_07.png"></img></span>
             </div>
             <div class="addcart_content">
                 <h2>In-Stock: {{ productData.quantity }}</h2>
