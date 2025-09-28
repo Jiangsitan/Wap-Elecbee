@@ -1,12 +1,12 @@
 <template>
   <div class="home-container">
-      <van-swipe class="banner" :autoplay="3000" indicator-color="#fff">
-        <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners" :key="index">
-          <div class="banner-content">
-            <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
-          </div>
-        </van-swipe-item>
-      </van-swipe>
+    <van-swipe class="banner" :autoplay="3000" indicator-color="#fff">
+      <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners" :key="index">
+        <div class="banner-content">
+          <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
+        </div>
+      </van-swipe-item>
+    </van-swipe>
 
     <div class="nav-grid">
       <div class="nav-item">
@@ -46,15 +46,83 @@
 
     <div class="category-section">
       <van-tabs v-model:active="activeTab">
-        <van-tab v-for="(tabItem, index) in homeStore.home.homeData?.index_tab_list" :key="index"
-          :name="index.toString()">
+        <van-tab>
           <template #title>
-            <span v-html="tabItem.title.replace(' ', '<br>')"></span>
+            <div class="font-bold">
+              HOT
+            </div>
+            <div class="fz-18">
+              CATEGORIES
+            </div>
           </template>
           <div class="tab-content">
-            <div v-for="(categoryItem, itemIndex) in tabItem.data" :key="itemIndex" class="category-item"
-              @click="navigateToCategory(categoryItem)">
-              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image" :alt="categoryItem.detail.name">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[0].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
+              <div class="category-overlay">
+                <h3>{{ categoryItem.detail.name }}</h3>
+              </div>
+            </div>
+          </div>
+        </van-tab>
+        <van-tab>
+
+          <template #title>
+            <div class="font-bold">
+              NEW
+            </div>
+            <div  class="fz-18">
+              ARRIVALS
+            </div>
+          </template>
+          <div class="tab-content">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[1].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
+              <div class="category-overlay">
+                <h3>{{ categoryItem.detail.name }}</h3>
+              </div>
+            </div>
+          </div>
+        </van-tab>
+        <van-tab>
+
+          <template #title>
+            <div class="font-bold">
+              US
+            </div>
+            <div  class="fz-18">
+              LOCAL STOCK
+            </div>
+          </template>
+          <div class="tab-content">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[2].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
+              <div class="category-overlay">
+                <h3>{{ categoryItem.detail.name }}</h3>
+              </div>
+            </div>
+          </div>
+        </van-tab>
+        <van-tab>
+
+          <template #title>
+            <div class="font-bold">
+              PROMOTION
+            </div>
+            <div  class="fz-18">
+              PRODUCTS
+            </div>
+          </template>
+          <div class="tab-content">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[3].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -62,7 +130,7 @@
           </div>
         </van-tab>
       </van-tabs>
-      
+
     </div>
 
 
@@ -72,7 +140,8 @@
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.recommendation') }}
         </h2>
-        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i class="iconfont icon-arrow-double-left"></i></van-button>
+        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i
+            class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
 
 
@@ -90,12 +159,8 @@
         ref="productSwipeRef">
         <van-swipe-item v-for="(series, seriesIndex) in homeStore.home.homeData?.recommend_product || []"
           :key="seriesIndex">
-            <CommonProductCard 
-              :products="series.detail.slice(0,6) || []" 
-              @add-to-cart="addToCart"
-              layout="grid"
-              containerType="grid"
-            />
+          <CommonProductCard :products="series.detail.slice(0, 6) || []" @add-to-cart="addToCart" layout="grid"
+            containerType="grid" />
         </van-swipe-item>
       </van-swipe>
     </div>
@@ -106,7 +171,8 @@
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.featured_blogs_and_news') }}
         </h2>
-        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i class="iconfont icon-arrow-double-left"></i></van-button>
+        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i
+            class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
       <van-swipe :loop="false" :width="280" :show-indicators="false">
         <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index">
@@ -211,7 +277,7 @@ const onClear = () => {
       .icon-fenlei {
         font-size: 44px;
         transform: translateX(8px) translateY(2px);
-        color:#fff;
+        color: #fff;
       }
     }
 
@@ -707,8 +773,9 @@ const onClear = () => {
   font-size: 20px;
   background: transparent;
   float: right;
-  padding:0;
-  .van-button__text{
+  padding: 0;
+
+  .van-button__text {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -722,7 +789,12 @@ const onClear = () => {
   height: 28px;
   background: $primary-color;
 }
-.icon-arrow-double-left{
+
+.icon-arrow-double-left {
   font-size: 24px;
+}
+.fz-18{
+  font-size: 18px;
+  margin-top: 4px;
 }
 </style>
