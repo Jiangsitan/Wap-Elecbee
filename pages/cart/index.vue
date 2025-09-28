@@ -4,89 +4,52 @@
         <div class="cart-content">
             <CartNoProduct v-if="cart && cart.carts.length === 0"></CartNoProduct>
             <div v-else>
-                <div class="cart-list mb-4" v-for="item in cart.carts" :key="item.id">
+                <div class="cart-list mb-2" v-for="(item, index) in cart.carts" :key="item.id">
                     <div class="cart-card">
-                        <div class="cart-card-header p-2">
-                            <span class="fz-14 font-bold">{{ item.quantity ? item.quantity : '##' }} can ship in 1-2
-                                business days</span>
-                            <div>
-                                <div class="fz-14 text-[#1c1f23] inline-block cursor-pointer"
-                                    @click="saveFavorite(item)">
-                                    Save to My Favorites</div>
-                                <div class="fz-14 text-[#1c1f23] inline-block cursor-pointer ml-8"
-                                    @click="deleteItem(item)">Delete</div>
-                            </div>
+                        <div class="cart-shopping-title" v-if="index == 0">
+                            Shopping Cart
                         </div>
-                        <van-divider :style="{ borderColor: '#D8D8D8' }" />
+
                         <div class="cart-card-body p-2 pt-4 flex items-start">
-                            <van-checkbox v-model="item.selected" shape="square" icon-size="16px"
-                                @click.stop="selectedItem(item)" class="mr-4" />
-                            <div>
-                                <img width="60" height="60" :src="item.image ? item.image : ''" fit="cover"
-                                    class="rounded" />
-                                <div class="pt-4 flex-2">
-                                    <div class="fz-14 mb-1 font-bold">ebee#: <span class="text-[#FF6600]"><nuxt-link
-                                                :to="item.nuxt_url
-                                                    ">{{ item.sku }}</nuxt-link></span>
+                            <div class="flex justify-between">
+                                <img :src="item.image ? item.image : ''" fit="cover" class="rounded" />
+                                <div class="product-info-lf">
+                                    <div class="product-info-lf-title">
+                                        {{ item.name }}
                                     </div>
-                                    <div class="fz-14 mb-1 font-bold">Mfr.#: <span class="text-[#FF6600]"><nuxt-link
-                                                :to="item.nuxt_url">{{
-                                                    item.brand_name
-                                                }}</nuxt-link></span>
+                                    <div class="product-sku mb-2">
+                                        SKU: {{ item.sku }} <span class="ml-2">Weight: {{ item.product_weight }}{{
+                                            item.product_weight_class }}</span>
                                     </div>
-                                    <div class="fz-14 mb-1"><span class=" font-bold">Mfr. Part #:</span> {{
-                                        item.product_mfr }}
-                                    </div>
+                                    <van-divider :style="{ borderColor: '#D8D8D8' }" />
 
-                                    <van-row>
-                                        <van-col span="12" class="mb-2">
-                                            <van-field v-model="item.quantity"
-                                                @input="quantityChange(item)" /></van-col>
-                                        <van-col span="12">
-                                            <div class="fz-14 unit-text">Unit</div>
-                                        </van-col>
-                                        <van-col span="24">
-                                            <div class="fz-14 mb-1">In-Stock: {{ item.product_stock }}</div>
-                                        </van-col>
-                                        <van-col span="12">
-                                            <div class="fz-14">Min: {{ item.min_buy_number }}</div>
-                                        </van-col>
-                                        <van-col span="12">
-                                            <div class="fz-14 mb-1">Mult: {{ item.multiples }}</div>
-                                        </van-col>
-                                        <van-col span="12">
-                                            <div class="fz-14">Ext. Price: {{ item.price_format }}</div>
-                                        </van-col>
-                                        <van-col span="12">
-                                            <div class="fz-14 mb-1">Unit Price: {{ item.subtotal_format }}</div>
-                                        </van-col>
-                                    </van-row>
-
+                                    <div class="product-price-delete flex items-center justify-between mt-2">
+                                        <van-icon name="delete-o" color="#B3B3B3" size="16px" />
+                                        <div class="product-price flex items-center">
+                                            <van-stepper v-model="item.quantity" />
+                                            <div class="price ml-2">
+                                                {{ item.price_format }}
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
                         </div>
                     </div>
                 </div>
-               
+
                 <div class="cartRightWrap">
-                    
                     <div class="content">
-                        <div class="flex justify-between">
-                            <div class="font-bold fz-14">Product Total</div>
-                            <div class="major2--text fz-14">
+                        <div class="flex justify-between price-item">
+                            <div>Product Total</div>
+                            <div class="major2--text">
                                 {{ cart.amount_format }}
                             </div>
                         </div>
                         <div class="flex justify-between mt-3">
-                            <div class="font-bold fz-14">Handling Fee</div>
-                            <div class="major2--text fz-14">
-                                <!-- $ {{ getHandlingFee(cart.amount) }} -->
-                            </div>
-                        </div>
-                        <div class="flex justify-between mt-3">
-                            <div class="font-bold fz-14">Ship To</div>
-                            <div class="fz-14" style="width: 160px;">
+                            <div>Ship To</div>
+                            <div class="" style="width: 160px;">
                                 <CustomSelect v-model="countryItem" placeholder="" label="">
                                     <CustomOption v-for="country in countryList" :key="country.id" :label="country.name"
                                         :value="country.code" />
@@ -99,20 +62,22 @@
                                 <div class="shipping-fee-content" @click.stop="isOpen = !isOpen">
                                     <div class="flex items-center justify-between">
                                         <div class="shipping-fee-title">
-                                            <div class="shipping-fee-text fz-14 font-bold text-[#333]">
-                                                {{ shippingMethodActive.express_name_en ?
+                                            <div class="shipping-fee-text text-[#232323]">
+                                                <div>{{ shippingMethodActive.express_name_en ?
                                                     shippingMethodActive.express_name_en :
-                                                    '##' }}
-                                                <span class="font-normal"> $ {{ shippingMethodActive.cost_origin ?
-                                                    shippingMethodActive.cost_origin : '##'
-                                                }}</span>
+                                                    '##' }}</div>
+
+
                                             </div>
-                                            <div class="date fz-12 text-[#999] mt-1">Weight: {{ shippingMethodActive.weight }}
+                                            <div class="date text-[#999] mt-1">Weight: {{ shippingMethodActive.weight }}
                                             </div>
                                         </div>
                                         <div class="shipping-fee-icon">
+                                            <div class="font-normal flex"> ${{ shippingMethodActive.cost_origin ?
+                                                shippingMethodActive.cost_origin : '##'
+                                            }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
-                                                color="#FF6600" />
+                                                color="#ffc320" />
                                         </div>
                                     </div>
 
@@ -123,12 +88,15 @@
                                         <li v-for="item in shippingList" :key="item.id" @click="changeShipping(item)">
                                             <div class="flex items-center pl-4 pt-2 pb-2 shipping-fee-item">
                                                 <div class="shipping-fee-title">
-                                                    <div class="shipping-fee-text fz-14 font-bold text-[#333]">
-                                                        {{ item.express_name_en ? item.express_name_en : '##' }}
-                                                        <span class="font-normal"> $ {{ item.cost_origin ?
-                                                            item.cost_origin : '##' }}</span>
+                                                    <div class="shipping-fee-text text-[#333]">
+                                                        <div>{{ item.express_name_en ? item.express_name_en : '##' }}
+                                                        </div>
+
+                                                        <div class="font-normal flex">${{ item.cost_origin ?
+                                                            item.cost_origin : '##' }}</div>
                                                     </div>
-                                                    <div class="date fz-12 text-[#999] mt-1">Weight: {{ item.weight }}</div>
+                                                    <div class="date text-[#999] mt-1">Weight: {{ item.weight }}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </li>
@@ -136,38 +104,25 @@
                                 </transition>
                             </div>
                         </div>
-                        <div class="flex justify-between mt-3">
-                            <div class="font-bold fz-20">Total</div>
-                            <!-- <div class="font-bold fz-20 text-[#FF6600]">
-                                ${{ shippingMethodActive.cost_origin ? (cart.amount + getHandlingFee(cart.amount) +
-                                    shippingMethodActive.cost_origin).toFixed(4) : (cart.amount +
-                                        getHandlingFee(cart.amount)).toFixed(4) }}
-                            </div> -->
+                        <div class="flex justify-between mt-4">
+                            <div class="font-bold total-price">Total</div>
+                            <div class="font-bold total-price-text text-[#ffc320]">
+                                $123
+                            </div>
                         </div>
-                        <div class="mt-3 fz-14 flex justify-between">
-                            Weight：
-                            <span class="font-bold text-[#1c1f23]">{{ shippingMethodActive.weight }}</span>
+                        <div class="mt-2 flex justify-between weight-text">
+                            <span class="text-[#B3B3B3]">Weight：</span>
+                            <span class=" text-[#232323]">{{ shippingMethodActive.weight }}</span>
+                        </div>
+                        <van-button type="primary" class="secure-checkout-btn"><i
+                                class="iconfont icon-24gl-lock2"></i>Secure Checkout</van-button>
+                        <div class="log-in-text mt-4">
+                            <span class="text-[#B3B3B3]">Already Registered?</span>
+                            <span class="text-[#ffc320] ml-1">Log in</span>
                         </div>
                     </div>
                 </div>
-                <div class="floatCheckoutBtnWrap">
-                    <van-button type="primary" @click="$router.push('/pay/order')">
-                        <div class="flex  items-center justify-center pb-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" fill="#fff"
-                                class="mt-1">
-                                <path d="M6 9.99938V10.9994H10V9.99938H6Z"></path>
-                                <path
-                                    d="M4.5 4.99023V5.99937H3C2.72386 5.99937 2.5 6.22323 2.5 6.49937V13.4994C2.5 13.7755 2.72386 13.9994 3 13.9994H13C13.2761 13.9994 13.5 13.7755 13.5 13.4994V6.49937C13.5 6.22323 13.2761 5.99937 13 5.99937H11.5V4.99023C11.5 3.05724 9.933 1.49023 8 1.49023C6.067 1.49023 4.5 3.05724 4.5 4.99023ZM10.5 5.99937H5.5V4.99023C5.5 3.60952 6.61929 2.49023 8 2.49023C9.38071 2.49023 10.5 3.60952 10.5 4.99023V5.99937ZM3.5 6.99937H12.5V12.9994H3.5V6.99937Z">
-                                </path>
-                            </svg>
-                            <span class="ml-2 pt-1">Secure Checkout</span>
-                        </div>
-                    </van-button>
-                    <div class="continue-button-cart">
-                        <div id="paypal-button-container-top" class="mt-4"
-                            :class="{ 'disabled-button': selectedCount() === 0 }"></div>
-                    </div>
-                </div>
+
 
             </div>
 
@@ -559,7 +514,7 @@ loadPayPalScript();
 
 <style scoped lang="scss">
 .cart-content {
-    padding: 20px 30px 20px;
+    padding: 0px 30px 0 20px;
 
     :deep(.van-cell) {
         padding: 0;
@@ -602,29 +557,37 @@ loadPayPalScript();
     }
 }
 
-:deep(.van-checkbox) {
-    align-items: flex-start;
-    flex-shrink: 0;
-}
-
-:deep(.van-checkbox__icon .van-icon) {
-    border-radius: 8px;
-}
-
 .cart-list {
-    border: 2px solid #D8D8D8;
-    border-radius: 8px;
+    border-radius: 16px;
+}
 
-    .cart-card-header {
-        background: #F4F4F4;
+.cart-card {
+    background: #fff;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25);
+}
+
+.cart-card-body {
+    img {
+        width: 153px;
+        height: 161px;
     }
 
-    :deep(.van-checkbox__label) {
-        width: 520px;
-    }
+    .product-info-lf {
+        margin-left: 32px;
 
-    &:last-of-type {
-        margin-bottom: 80px;
+        .product-info-lf-title {
+            width: 450px;
+            font-weight: 600;
+            font-size: 20px;
+            color: #232323;
+        }
+
+        .product-sku {
+            font-weight: 400;
+            font-size: 19px;
+            color: #B3B3B3;
+            margin-top: 10px;
+        }
     }
 }
 
@@ -657,9 +620,11 @@ loadPayPalScript();
 }
 
 .cartRightWrap {
-    border: 2px solid #dcdcdc;
-    border-radius: 8px !important;
+    box-shadow: 2px 2px 9px 0px rgba(206, 206, 206, 0.55);
+    border-radius: 10px !important;
     margin-top: 32px;
+    background: #fff;
+    font-size: 28px;
 
     .tip {
         border-bottom: 2px solid #dcdcdc;
@@ -731,7 +696,7 @@ loadPayPalScript();
 
 .shipping-fee {
     margin: 20px 0;
-    background: rgb(255, 102, 0, .1);
+    background: #F4F4F4;
     border-radius: 8px;
 }
 
@@ -766,14 +731,126 @@ loadPayPalScript();
 }
 
 .shipping-fee-item {
-    background: rgb(255, 102, 0, .1);
+    background: #F4F4F4;
     padding: 12px;
     border-radius: 8px;
     margin-bottom: 12px;
+    font-size: 28px;
 }
 
 .disabled-button {
     pointer-events: none;
     opacity: 0.5;
+}
+
+:deep(.price-item) {
+    padding-bottom: 27px;
+    border-bottom: 2px solid rgb(0, 0, 0, 0.2);
+}
+
+:deep(.shipping-fee-title) {
+    width: 100%;
+
+    .date {
+        font-size: 24px;
+    }
+}
+
+:deep(.shipping-fee-text) {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+}
+
+:deep(.shipping-fee-icon) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+:deep(.total-price) {
+    font-size: 42px;
+}
+
+:deep(.weight-text) {
+    font-size: 28px;
+}
+
+:deep(.total-price-text) {
+    font-size: 42px;
+}
+
+:deep(.secure-checkout-btn) {
+    margin-top: 52px;
+    color: #232323;
+}
+
+:deep(.icon-24gl-lock2) {
+    font-size: 32px;
+    font-weight: 600;
+    margin-right: 12px;
+}
+
+:deep(.log-in-text) {
+    font-size: 24px;
+}
+
+:deep(.van-stepper) {
+    border: 1px solid #3f3f3f;
+    border-radius: 8px;
+    height: 46px;
+}
+
+:deep(.van-stepper__minus) {
+    width: 40px;
+    height: 36px;
+    background: transparent;
+    color: #000;
+    font-size: 24px;
+    font-weight: 400;
+    transform: translateY(-4px);
+}
+
+:deep(.van-stepper__plus) {
+    width: 40px;
+    height: 36px;
+    background: transparent;
+    color: #000;
+    font-size: 24px;
+    font-weight: 400;
+    transform: translateY(-4px);
+}
+:deep(.van-stepper__minus--disabled){
+    color:#999;
+}
+
+:deep(.van-stepper__input) {
+    width: 80px;
+    height: 36px;
+    background: transparent;
+    color: #000;
+    font-size: 26px;
+    transform: translateY(-4px);
+}
+
+:deep(.product-price-delete) {
+    .price {
+        font-size: 33px;
+        font-weight: 600;
+        color: #232323;
+        margin-left: 40px;
+    }
+}
+
+:deep(.cart-shopping-title) {
+    width: 100%;
+    height: 60px;
+    background: #3F3F3F;
+    font-weight: 600;
+    font-size: 22px;
+    color: #FFC320;
+    padding-left: 20px;
+    line-height: 60px;
+    border-radius: 10px 10px 0 0;
 }
 </style>

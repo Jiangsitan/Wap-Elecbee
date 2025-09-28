@@ -27,7 +27,7 @@ export default defineNuxtConfig({
     "@/assets/css/vant.css",
     '~/assets/css/global.css',
     '@/assets/css/font.scss',
-    '@/assets/iconfont/font_5008887_xih7fgssy3/iconfont.css'
+    '@/assets/iconfont/font_5008887_we1gypxr7m/iconfont.css'
   ],
 
   devtools: { enabled: false },
