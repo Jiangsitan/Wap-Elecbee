@@ -6,11 +6,15 @@
             </h3>
             <h3 class="title-purchase text-center fz-30 underline">{{
                 $t('common.off_your_first_purchase') }}</h3>
-            <div class="newsletter mb-8">
+            <div class="newsletter">
                 <div class="subscribe">
                     <input v-model="email" type="email" :placeholder="$t('common.enter_your_email_address')" />
+
                     <van-button type="primary" size="small" @click="subscribeEmail">{{ $t('common.subscribe_button')
-                        }}</van-button>
+                    }}</van-button>
+                </div>
+                <div class="subscirbe-tip" v-if="subcribeTip != ''" :style="{ color: successTip ? '#ffc320' : '#ff0000' }">
+                    {{ subcribeTip }}
                 </div>
                 <div class="terms-checkbox">
                     <van-checkbox v-model="agreeTerms" checked-color="#ffc320" shape="square">
@@ -33,7 +37,7 @@
                         <van-row>
                             <van-col span="12">
                                 <NuxtLink to="/faqs/category_shipping-delivering_12.html">{{ $t('common.privacy_policy')
-                                    }}</NuxtLink>
+                                }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
                                 <NuxtLink to="/faqs/category_return-refund_15.html">{{ $t('common.return_refund') }}
@@ -107,7 +111,8 @@
                 <NuxtLink to="https://www.youtube.com/channel/UCWAzJGG0wVpQtI9FFnL7smQ"><i
                         class="iconfont icon-youtube"></i></NuxtLink>
                 <NuxtLink to="https://www.instagram.com/elecbee_ins/"><i class="iconfont icon-instagram"></i></NuxtLink>
-                <NuxtLink to="https://www.tiktok.com/@elecbeeconnectors"><i class="iconfont icon-icon_tictok"></i></NuxtLink>
+                <NuxtLink to="https://www.tiktok.com/@elecbeeconnectors"><i class="iconfont icon-icon_tictok"></i>
+                </NuxtLink>
             </div>
 
         </footer>
@@ -120,19 +125,22 @@ import { showToast } from 'vant';
 const activeNames = ref([''])
 const email = ref('')
 const agreeTerms = ref(true)
+const subcribeTip = ref('')
+const successTip = ref(false)
 const subscribeEmail = async () => {
     if (email.value != '') {
-        const data: any = await useApi(
+        const data: any = await useCSRApi(
             'form_subscribe',
-            { email: email.value },
-            false,
-            true
+            { email: email.value, is_push: agreeTerms.value },
+            true,
+            false
         )
-        email.value = ''
         if (data.data.code === 200) {
-            showToast('Subscribe Successfully!')
+            successTip.value = true
+            subcribeTip.value = $t('common.subscription_success')
         } else {
-            showToast(data.data.msg.email[0])
+            successTip.value = false
+            subcribeTip.value = $t('common.subscription_failed')
         }
     }
 }
@@ -225,6 +233,7 @@ const subscribeEmail = async () => {
 
     .newsletter {
         padding: 40px 0 20px;
+        margin-bottom: 43px;
 
         .subscribe {
             display: flex;
@@ -267,7 +276,7 @@ const subscribeEmail = async () => {
 
         .terms-checkbox {
             width: 500px;
-            margin: 40px auto 0;
+            margin: 20px auto 0;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -287,7 +296,8 @@ const subscribeEmail = async () => {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                :deep(.van-icon){
+
+                :deep(.van-icon) {
                     width: 24px;
                     height: 24px;
                 }
@@ -320,7 +330,8 @@ const subscribeEmail = async () => {
     font-weight: 600;
     color: #fff;
 }
-.title-purchase{
+
+.title-purchase {
     font-size: 30px !important;
     font-weight: 400;
     color: #fff;
@@ -355,16 +366,24 @@ const subscribeEmail = async () => {
         font-size: 42px !important;
     }
 }
-:deep(.van-checkbox__icon .van-icon){
+
+:deep(.van-checkbox__icon .van-icon) {
     width: 28px;
     height: 28px;
     font-size: 24px;
 }
-:deep(.icon-tuite){
+
+:deep(.icon-tuite) {
     font-size: 52px !important;
 }
-:deep(.icon-linkedin){
+
+:deep(.icon-linkedin) {
     font-size: 36px !important;
     transform: translateY(-2px);
+}
+
+:deep(.subscirbe-tip) {
+    font-size: 24px;
+    margin-left: 20px;
 }
 </style>

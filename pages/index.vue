@@ -8,11 +8,6 @@
         </van-swipe-item>
       </van-swipe>
 
-    <div class="free-shipping">
-      <img src="@/assets/images/wap-home/about-icon-4.png" alt="about-icon" class="about-icon">
-      <span>{{ $t('common.header_coupon_title') }}</span>
-    </div>
-
     <div class="nav-grid">
       <div class="nav-item">
         <div class="nav-icon hot">
@@ -59,7 +54,7 @@
           <div class="tab-content">
             <div v-for="(categoryItem, itemIndex) in tabItem.data" :key="itemIndex" class="category-item"
               @click="navigateToCategory(categoryItem)">
-              <img :src="categoryItem.image" :alt="categoryItem.detail.name">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image" :alt="categoryItem.detail.name">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -72,7 +67,7 @@
 
 
 
-    <div class="product-section mt-4">
+    <div class="product-section">
       <div class="section-header">
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.recommendation') }}
@@ -98,7 +93,6 @@
             <CommonProductCard 
               :products="series.detail.slice(0,6) || []" 
               @add-to-cart="addToCart"
-              @click="onProductClick"
               layout="grid"
               containerType="grid"
             />
@@ -136,7 +130,7 @@ import type { HomeApiResponse } from '@/types/home';
 import store from '@/store'
 const homeStore = store()
 const searchValue = ref('')
-const agreeTerms = ref(false)
+const localePath = useLocalePath()
 const activeTab = ref('0')
 const activeSeriesIndex = ref(0)
 const productSwipeRef = ref()
@@ -167,12 +161,6 @@ const addToCart = (product: any) => {
   // 比如调用store或API来添加商品
 }
 
-// 产品点击事件
-const onProductClick = (product: any) => {
-  console.log('产品点击:', product)
-  // 这里可以添加导航到产品详情页的逻辑
-  // 比如 navigateTo(`/product/${product.id}`)
-}
 
 // 导航到分类页面
 const navigateToCategory = (categoryItem: any) => {
@@ -355,6 +343,7 @@ const onClear = () => {
     border-radius: 20px;
     margin: 0 auto;
     box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.1);
+    margin-top: 40px;
 
     .nav-item {
       display: flex;
@@ -515,7 +504,7 @@ const onClear = () => {
 
 // 推荐产品区域样式
 .product-section {
-  margin: 40px 0 20px 0;
+  margin: 90px 0 20px 0;
 }
 
 .section-header {
@@ -596,7 +585,7 @@ const onClear = () => {
 
 
 .blog-section {
-  margin: 52px 0;
+  margin: 60px 0;
 
   .blog-card {
     margin: 0 16px 32px;

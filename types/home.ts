@@ -19,6 +19,7 @@ export interface Banner {
     sort: number;
     status: number;
     created_at: string;
+    image: string;
     detail: {
         title: string;
         image: string;
@@ -39,6 +40,7 @@ export interface Banner {
     detail:{
       name: string;
       nuxt_url: string;
+      image: string;
     }
     isNew?: boolean;
     
