@@ -16,39 +16,7 @@
       </div>
     </NuxtLink>
   </div>
-  <!-- <div v-else-if="product" :class="{ 'list-layout': layout === 'list' }"
-    @click="onProductClick(product)">
-    <NuxtLink :to="localePath(product.nuxt_url)">
-      <img :src="product.image" :alt="product.name || 'Product'">
-      <div class="product-info">
-        <h4>{{ product.sku || product.name || 'Product Name' }}</h4>
-        <div class="product-desc">{{ product.meta_description || product.description || '' }}</div>
-
-        <div class="price-cart-row"
-          v-if="product.variables && product.variables.length > 0 && product.variables[0]?.values">
-          <div class="product-card-lf flex items-center gap-2">
-            <template v-if="product.variables && product.variables[0]?.values">
-              <van-tag v-for="(tag, index) in product.variables[0].values.slice(0, 2)" :key="index" plain type="primary"
-                color="#535353">
-                <span>{{ typeof tag === 'string' ? tag : tag.name || tag }}</span>
-              </van-tag>
-              <span v-if="product.variables[0].values.length > 2" class="tags-more">...</span>
-            </template>
-          </div>
-          <button class="add-cart" @click.stop.prevent="() => product && onAddToCart(product)">
-            <van-icon name="shopping-cart-o" />
-          </button>
-        </div>
-        <div class="price-cart-row" v-else>
-          <div class="price">$ {{ product.skus[0].price ? product.skus[0].price.toFixed(2) : '0.00' }}</div>
-          <button class="add-cart" @click.stop="() => product && onAddToCart(product)">
-            <van-icon name="shopping-cart-o" />
-          </button>
-        </div>
-
-      </div>
-    </NuxtLink>
-  </div> -->
+ 
 </template>
 
 <script setup lang="ts">

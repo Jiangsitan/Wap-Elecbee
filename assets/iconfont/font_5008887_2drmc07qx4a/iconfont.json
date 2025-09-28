@@ -6,6 +6,48 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45688413",
+      "name": "huobi",
+      "font_class": "nav_US",
+      "unicode": "e613",
+      "unicode_decimal": 58899
+    },
+    {
+      "icon_id": "45688407",
+      "name": "search",
+      "font_class": "nav_search",
+      "unicode": "e612",
+      "unicode_decimal": 58898
+    },
+    {
+      "icon_id": "45688371",
+      "name": "fenlei",
+      "font_class": "nav_cd",
+      "unicode": "e610",
+      "unicode_decimal": 58896
+    },
+    {
+      "icon_id": "45688393",
+      "name": "cart",
+      "font_class": "nav_gwc",
+      "unicode": "e611",
+      "unicode_decimal": 58897
+    },
+    {
+      "icon_id": "45685576",
+      "name": "delete",
+      "font_class": "ic_ljt",
+      "unicode": "e60f",
+      "unicode_decimal": 58895
+    },
+    {
+      "icon_id": "41633970",
+      "name": "discover",
+      "font_class": "discover",
+      "unicode": "e60e",
+      "unicode_decimal": 58894
+    },
+    {
       "icon_id": "7501118",
       "name": "爱心块状",
       "font_class": "aixinkuaizhuang",
