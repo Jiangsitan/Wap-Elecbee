@@ -51,25 +51,25 @@
                         <div class="flex justify-between mt-3">
                             <div>Ship To</div>
 
-                                <div class="country-select-wrap custom-select" ref="countryRef">
-                                    <div class="country-select" @click.stop="isCountryOpen = !isCountryOpen">
-                                        <div class="text-[#232323]">{{ countryActive?.name || 'Select Country' }}</div>
-                                        <div class="country-select-icon">
-                                            <van-icon name="arrow-down" :class="{ 'arrow-rotate': isCountryOpen }" />
-                                        </div>
-                                        
+                            <div class="country-select-wrap custom-select" ref="countryRef">
+                                <div class="country-select" @click.stop="isCountryOpen = !isCountryOpen">
+                                    <div class="text-[#232323]">{{ countryActive?.name || 'Select Country' }}</div>
+                                    <div class="country-select-icon">
+                                        <van-icon name="arrow-down" :class="{ 'arrow-rotate': isCountryOpen }" />
                                     </div>
-                                    <transition name="slide">
-                                        <ul v-show="isCountryOpen" class="options-country">
-                                            <li v-for="country in countryList" :key="country.id"
-                                                :class="{ 'is-active': country.code === countryItem }"
-                                                @click="changeCountry(country)">
-                                                {{ country.name }}
-                                            </li>
-                                        </ul>
-                                    </transition>
+
                                 </div>
-                            
+                                <transition name="slide">
+                                    <ul v-show="isCountryOpen" class="options-country">
+                                        <li v-for="country in countryList" :key="country.id"
+                                            :class="{ 'is-active': country.code === countryItem }"
+                                            @click="changeCountry(country)">
+                                            {{ country.name }}
+                                        </li>
+                                    </ul>
+                                </transition>
+                            </div>
+
                         </div>
 
                         <div class="shipping-fee" v-show="countryItem && shippingList.length > 0">
@@ -90,7 +90,7 @@
                                         <div class="shipping-fee-icon">
                                             <div class="font-normal flex"> ${{ shippingMethodActive.cost_origin ?
                                                 shippingMethodActive.cost_origin : '##'
-                                            }}</div>
+                                                }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
                                         </div>
@@ -188,7 +188,6 @@ const timer = ref<NodeJS.Timeout | null>(null);
 const countryList = ref<any>([])
 const shippingList = ref<any>([])
 const cart = ref<any>({})
-
 const shippingMethodActive = ref<any>([])
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('data', data);
@@ -404,7 +403,7 @@ const loadPayPalScript = () => {
                 tagline: false,
                 borderRadius: 40,
             },
-            createOrder: async function (data:any, actions:any) {
+            createOrder: async function (data: any, actions: any) {
                 const selectedItems = cart.value.carts.filter((item: any) => item.selected);
                 const items = selectedItems.map((item: any) => ({
                     name: item.name,
@@ -422,7 +421,7 @@ const loadPayPalScript = () => {
                     console.log('Create order error:', error);
                 }
             },
-            onApprove: async function (data:any, actions:any) {
+            onApprove: async function (data: any, actions: any) {
                 try {
                     const response = await useApi('pay_payment_paypal_capture', {
                         paypal_order_id: data.orderID,
@@ -521,8 +520,9 @@ loadPayPalScript();
             font-weight: 600;
             font-size: 20px;
             color: #232323;
-            &:active{
-                color:$primary-color;
+
+            &:active {
+                color: $primary-color;
             }
         }
 
@@ -642,7 +642,7 @@ loadPayPalScript();
     margin: 32px 0;
     background: #F4F4F4;
     border-radius: 8px;
-    padding:24px 32px;
+    padding: 24px 32px;
 }
 
 .fz-12 {
@@ -807,7 +807,7 @@ loadPayPalScript();
 }
 
 :deep(.pay-method-list) {
-    img {   
+    img {
         width: 149px;
         height: 74px;
     }
@@ -862,16 +862,18 @@ loadPayPalScript();
     color: #ffc320;
     font-weight: 600;
 }
-:deep(.country-select-icon){
+
+:deep(.country-select-icon) {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    border:2px solid $primary-color;
+    border: 2px solid $primary-color;
     background: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
-    .van-icon-arrow-down{
+
+    .van-icon-arrow-down {
         font-size: 22px;
         color: $primary-color;
     }
