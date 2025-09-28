@@ -23,12 +23,13 @@
                                     </div>
                                     <van-divider :style="{ borderColor: '#D8D8D8' }" />
 
-                                    <div class="product-price-delete flex items-center justify-between mt-2">
-                                        <van-icon name="delete-o" color="#B3B3B3" size="16px" />
+                                    <div class="product-price-delete flex items-center justify-between">
+                                        <van-icon name="delete-o" color="#B3B3B3" size="16px"
+                                            @click="deleteItem(item)" />
                                         <div class="product-price flex items-center">
-                                            <van-stepper v-model="item.quantity" />
+                                            <van-stepper v-model="item.quantity" @change="quantityChange(item)" />
                                             <div class="price ml-2">
-                                                {{ item.price_format }}
+                                                {{ item.subtotal_format }}
                                             </div>
                                         </div>
                                     </div>
@@ -75,7 +76,7 @@
                                         <div class="shipping-fee-icon">
                                             <div class="font-normal flex"> ${{ shippingMethodActive.cost_origin ?
                                                 shippingMethodActive.cost_origin : '##'
-                                            }}</div>
+                                                }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
                                         </div>
@@ -118,8 +119,27 @@
                                 class="iconfont icon-24gl-lock2"></i>Secure Checkout</van-button>
                         <div class="log-in-text mt-4">
                             <span class="text-[#B3B3B3]">Already Registered?</span>
-                            <span class="text-[#ffc320] ml-1">Log in</span>
+                            <span class="text-[#ffc320] ml-1" @click="navigateTo(localePath('/login'))">Log in</span>
                         </div>
+                    </div>
+                </div>
+
+                <div class="payment-method">
+                    <div class="form-bm mt-6">
+                        <div class="ssl-encry flex items-center" style="width: 300px;">
+                            <img src="@/assets/images/carts/ssl.png" alt="ssl"
+                                style="width: 40px;margin-right: 10px;" />
+                            <div class="ssl-text text-center text-[#B3B3B3]">{{
+                                $t('cart.all_personal_transmitted_using_encryption') }}
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-4">
+                            <img src="@/assets/images/carts/paypal.png"  />
+                            <img src="@/assets/images/carts/visa.png"  />
+                            <img src="@/assets/images/carts/payment-3.png"  />
+                            <img src="@/assets/images/carts/payment-4.png"  />
+                        </div>
+
                     </div>
                 </div>
 
@@ -138,6 +158,7 @@ import { showToast } from 'vant';
 // import addCartCount from '~/hooks/addCartCount'
 import _ from 'lodash';
 import store from '~/store';
+const localePath = useLocalePath()
 const selectTotal = ref<boolean>(false)
 const stockVal = ref<boolean>(false)
 const isOpen = ref(false);
@@ -362,15 +383,6 @@ watch(
     },
 )
 
-const { siteName, description, shortDescription, siteImage } = useAppConfig()
-useSeoMeta({
-    title: `Shopping Cart`,
-    ogTitle: siteName,
-    description: description,
-    ogDescription: shortDescription,
-    ogImage: siteImage,
-})
-
 // Add click outside handler
 const handleClickOutside = (event: MouseEvent) => {
     if (selectRef.value && !selectRef.value.contains(event.target as Node)) {
@@ -514,7 +526,7 @@ loadPayPalScript();
 
 <style scoped lang="scss">
 .cart-content {
-    padding: 0px 30px 0 20px;
+    padding: 0px 30px 30px 20px;
 
     :deep(.van-cell) {
         padding: 0;
@@ -711,7 +723,7 @@ loadPayPalScript();
 }
 
 .options-shipping-fee {
-    width: 640px;
+    width: 618px;
     position: absolute;
     left: 60px;
     border: 2px solid #e4e7ed;
@@ -820,20 +832,23 @@ loadPayPalScript();
     font-weight: 400;
     transform: translateY(-4px);
 }
-:deep(.van-stepper__minus--disabled){
-    color:#999;
+
+:deep(.van-stepper__minus--disabled) {
+    color: #999;
 }
 
 :deep(.van-stepper__input) {
-    width: 80px;
+    width: 60px;
     height: 36px;
     background: transparent;
     color: #000;
-    font-size: 26px;
-    transform: translateY(-4px);
+    font-size: 24px;
+    transform: translateY(-6px);
 }
 
 :deep(.product-price-delete) {
+    margin: 20px 0 10px 0;
+
     .price {
         font-size: 33px;
         font-weight: 600;
@@ -852,5 +867,8 @@ loadPayPalScript();
     padding-left: 20px;
     line-height: 60px;
     border-radius: 10px 10px 0 0;
+}
+:deep(.payment-method){
+    font-size: 28px;
 }
 </style>
