@@ -14,7 +14,7 @@
                             <div class="flex justify-between">
                                 <img :src="item.image ? item.image : ''" fit="cover" class="rounded" />
                                 <div class="product-info-lf">
-                                    <div class="product-info-lf-title">
+                                    <div class="product-info-lf-title" @click="navigateTo(localePath(item.nuxt_url))">
                                         {{ item.name }}
                                     </div>
                                     <div class="product-sku mb-2">
@@ -50,11 +50,14 @@
                         </div>
                         <div class="flex justify-between mt-3">
                             <div>Ship To</div>
-                            <div class="" style="width: 160px;">
+
                                 <div class="country-select-wrap custom-select" ref="countryRef">
                                     <div class="country-select" @click.stop="isCountryOpen = !isCountryOpen">
                                         <div class="text-[#232323]">{{ countryActive?.name || 'Select Country' }}</div>
-                                        <i class="iconfont icon-arrow-drop-down-fill" :class="{ 'arrow-rotate': isCountryOpen }"  color="#ffc320" />
+                                        <div class="country-select-icon">
+                                            <van-icon name="arrow-down" :class="{ 'arrow-rotate': isCountryOpen }" />
+                                        </div>
+                                        
                                     </div>
                                     <transition name="slide">
                                         <ul v-show="isCountryOpen" class="options-country">
@@ -66,10 +69,10 @@
                                         </ul>
                                     </transition>
                                 </div>
-                            </div>
+                            
                         </div>
 
-                        <div class="shipping-fee p-2" v-show="countryItem && shippingList.length > 0">
+                        <div class="shipping-fee" v-show="countryItem && shippingList.length > 0">
                             <div class="custom-select" ref="selectRef">
                                 <div class="shipping-fee-content" @click.stop="isOpen = !isOpen">
                                     <div class="flex items-center justify-between">
@@ -107,7 +110,7 @@
                                                         <div class="font-normal flex">${{ item.cost_origin ?
                                                             item.cost_origin : '##' }}</div>
                                                     </div>
-                                                    <div class="date text-[#999] mt-1">Weight: {{ item.weight }}
+                                                    <div class="date text-[#999]">Weight: {{ item.weight }}
                                                     </div>
                                                 </div>
                                             </div>
@@ -166,14 +169,11 @@
 import { ref, watch, onUnmounted, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { showToast } from 'vant';
-// import addCartCount from '~/hooks/addCartCount'
 import _ from 'lodash';
 import store from '~/store';
-const localePath = useLocalePath()
-const selectTotal = ref<boolean>(false)
-const stockVal = ref<boolean>(false)
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
+const localePath = useLocalePath()
 const isCountryOpen = ref(false);
 const countryRef = ref<HTMLElement | null>(null);
 const countryActive = ref<any>({});
@@ -181,51 +181,22 @@ const breadcrumbItems = ref([
     { title: 'Home', path: '/' },
     { title: 'Shopping Cart', path: '' },
 ])
-const cartStore = store()
 const userStore = store()
 const orderStore = store()
 const countryItem = ref<string>('')
-const selectedIds = ref<Array<number | string>>([])
 const timer = ref<NodeJS.Timeout | null>(null);
 const countryList = ref<any>([])
 const shippingList = ref<any>([])
-const orderSummary = ref<any>([])
 const cart = ref<any>({})
-// const { addCart, getHandlingFee } = addCartCount()
 
 const shippingMethodActive = ref<any>([])
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('data', data);
-cart.value = data.data
+cart.value = data?.data ?? { carts: [] }
 cart.value.carts.forEach((item: any) => {
     item.selected = Boolean(item.selected)
     item.favorites = false
 })
-
-// 初始化已选中 ID 列表
-selectedIds.value = cart.value.carts
-    .filter((item: any) => item.selected)
-    .map((item: any) => item.cart_id)
-
-if (cart.value.carts.length > 0) {
-    // 判断 selected 属性的状态
-    const allSelected = cart.value.carts.every((item: any) => item.selected)
-    const anySelected = cart.value.carts.some((item: any) => item.selected)
-    // 设置 stockVal.value 和 selectTotal.value
-    if (allSelected) {
-        stockVal.value = true
-        selectTotal.value = true
-    } else if (anySelected) {
-        stockVal.value = false
-        selectTotal.value = false
-    } else {
-        stockVal.value = false
-        selectTotal.value = false
-    }
-} else {
-    stockVal.value = false
-    selectTotal.value = false
-}
 
 const res: any = await useApi('country_ship', {
     country_code: '',
@@ -243,82 +214,14 @@ const getCountryList = async () => {
 getCountryList()
 
 const deleteItem = async (item: any) => {
-    const res: any = await useApi('pay_cart_destroy', { cart_id: item.cart_id }, false, true)
+    const res: any = await useCSRApi('pay_cart_destroy', { cart_id: item.cart_id }, true, false)
     cart.value = res.data.data
     // addCart()
 }
 
-// 切换全选
-const toggleSelectAll = async (val: any) => {
-    let cartsId: any = []
-    cart.value.carts.forEach((item: any) => {
-        cartsId.push(item.cart_id)
-    })
-    if (val == 'selectTotal') {
-        stockVal.value = selectTotal.value
-        if (stockVal.value) {
-            const res: any = await useApi('pay_cart_select', { cart_ids: cartsId }, false, true)
-            cart.value = res.data.data
-
-        } else {
-            const res: any = await useApi('pay_cart_unselect', { cart_ids: cartsId }, false, true)
-            cart.value = res.data.data
-
-        }
-    } else {
-        selectTotal.value = stockVal.value
-        if (selectTotal.value) {
-            const res: any = await useApi('pay_cart_select', { cart_ids: cartsId }, false, true)
-            cart.value = res.data.data
-
-        } else {
-            const res: any = await useApi('pay_cart_unselect', { cart_ids: cartsId }, false, true)
-            cart.value = res.data.data
-
-        }
-    }
-
-}
-
-const selectedItem = async (item: any) => {
-    if (item.selected) {
-        const res: any = await useApi('pay_cart_select', { cart_ids: [item.cart_id] }, false, true)
-        cart.value = res.data.data
-        // Update the selectTotal and stockVal based on the new selection state
-        const allSelected = cart.value.carts.every((item: any) => item.selected)
-        const anySelected = cart.value.carts.some((item: any) => item.selected)
-        if (allSelected) {
-            stockVal.value = true
-            selectTotal.value = true
-        } else if (anySelected) {
-            stockVal.value = false
-            selectTotal.value = false
-        } else {
-            stockVal.value = false
-            selectTotal.value = false
-        }
-    } else {
-        const res: any = await useApi('pay_cart_unselect', { cart_ids: [item.cart_id] }, false, true)
-        cart.value = res.data.data
-        const allSelected = cart.value.carts.every((item: any) => item.selected == 0)
-        console.log(123123, allSelected);
-        if (allSelected) {
-            stockVal.value = false
-            selectTotal.value = false
-        }
-
-
-    }
-
-}
-
-const selectedCount = () => {
-    return cart.value.carts.filter((item: any) => item.selected == 1).length
-}
-
 const saveFavorite = async (item: any) => {
     try {
-        const res = await useApi('account_wish_add', { product_id: item.cart_id }, false, true);
+        const res = await useCSRApi('account_wish_add', { product_id: item.cart_id }, true, false);
         if (res.data) {
             item.favorites = true;
             timer.value = setTimeout(() => {
@@ -361,10 +264,10 @@ const quantityChange = _.debounce(async (product: any) => {
             }
         }
     }
-    const res: any = await useApi(
+    const res: any = await useCSRApi(
         'pay_cart_update',
         { cart_id: product.cart_id, quantity: product.quantity },
-        false, true
+        true, false
     )
     console.log(res);
 
@@ -384,9 +287,9 @@ watch(
             if (matched) countryActive.value = matched
             console.log(countryItem.value);
 
-            const res: any = await useApi('country_ship', {
+            const res: any = await useCSRApi('country_ship', {
                 country_code: countryItem.value,
-            }, false, true)
+            }, true, false)
             console.log('关闭');
             if (res.data.data.length > 0) {
                 shippingList.value = res.data.data
@@ -456,9 +359,8 @@ onUnmounted(() => {
 
 const amountData = computed(() => {
     const subtotal = Number(cart.value.amount || 0);
-    // const handlingFee = getHandlingFee(subtotal);
     const shippingFee = shippingMethodActive.value?.cost_origin || 0;
-    // const total = subtotal + handlingFee + shippingFee;
+
 
     return [
         {
@@ -502,9 +404,9 @@ const loadPayPalScript = () => {
                 tagline: false,
                 borderRadius: 40,
             },
-            createOrder: async function (data, actions) {
+            createOrder: async function (data:any, actions:any) {
                 const selectedItems = cart.value.carts.filter((item: any) => item.selected);
-                const items = selectedItems.map(item => ({
+                const items = selectedItems.map((item: any) => ({
                     name: item.name,
                     sku: item.sku,
                     quantity: item.quantity,
@@ -520,7 +422,7 @@ const loadPayPalScript = () => {
                     console.log('Create order error:', error);
                 }
             },
-            onApprove: async function (data, actions) {
+            onApprove: async function (data:any, actions:any) {
                 try {
                     const response = await useApi('pay_payment_paypal_capture', {
                         paypal_order_id: data.orderID,
@@ -619,6 +521,9 @@ loadPayPalScript();
             font-weight: 600;
             font-size: 20px;
             color: #232323;
+            &:active{
+                color:$primary-color;
+            }
         }
 
         .product-sku {
@@ -734,9 +639,10 @@ loadPayPalScript();
 }
 
 .shipping-fee {
-    margin: 20px 0;
+    margin: 32px 0;
     background: #F4F4F4;
     border-radius: 8px;
+    padding:24px 32px;
 }
 
 .fz-12 {
@@ -791,7 +697,7 @@ loadPayPalScript();
     width: 100%;
 
     .date {
-        font-size: 24px;
+        font-size: 23px;
     }
 }
 
@@ -901,7 +807,7 @@ loadPayPalScript();
 }
 
 :deep(.pay-method-list) {
-    img {
+    img {   
         width: 149px;
         height: 74px;
     }
@@ -909,17 +815,19 @@ loadPayPalScript();
 
 .country-select-wrap {
     position: relative;
+    width: 260px;
 }
 
 .country-select {
-    border: 2px solid #D8D8D8;
+    border: 2px solid $primary-color;
     border-radius: 8px;
-    height: 64px;
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 12px;
     background: #fff;
+    font-size: 24px;
 }
 
 .options-country {
@@ -937,7 +845,7 @@ loadPayPalScript();
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
     max-height: 360px;
     overflow-y: auto;
-    font-size: 28px;
+    font-size: 24px;
     color: #333;
 }
 
@@ -954,11 +862,18 @@ loadPayPalScript();
     color: #ffc320;
     font-weight: 600;
 }
-:deep(.icon-arrow-drop-down-fill){
-    font-size: 42px;
-    color: #ffc320;
-}
-:deep(.country-select){
-    font-size: 28px;
+:deep(.country-select-icon){
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border:2px solid $primary-color;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .van-icon-arrow-down{
+        font-size: 22px;
+        color: $primary-color;
+    }
 }
 </style>
