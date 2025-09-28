@@ -4,7 +4,8 @@ import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Chec
 import { useApi } from '../../../composables/useHttp'
 import { Swiper, SwiperSlide } from 'swiper/vue';
 import 'swiper/css';
-
+import { useRoute } from 'vue-router';
+const route = useRoute();
 
 const productData = reactive({
     images: [],
@@ -45,35 +46,35 @@ const show = ref(false);
 const showFrom = ref(false)
 const pwdSubmit = async () => {
     try {
-        const res = await useApi('products', { id: "6074", name: "elecbee-15-pin-d-sub-rgb-vga-cable-female-to-male-straight-overmold-type" }, false)
-        productData.images = res?.data?.product?.images
-        console.log(res.data, 'res,data=========?')
-        productData.quantity = res.data.product.master_sku.quantity
-        productData.name_title = res.data.product.name
-        productData.origin_price_format = res.data.product.master_sku.origin_price_format
-        productData.origin_TotalNumber = res.data.product.master_sku.price
-        productData.attributesArray = res.data.product.attributes
-        productData.sku_info = res.data.product.master_sku.model
-        productData.specificationData = res.data.product.attributes
+        const res = await useApi('products', { id: "15119", name: "elecbee-bnc-cable-solder-4-hole-flange-female-straight-connector" }, false)
+        console.log(res, 'ssssssssssssssssssssss')
+        productData.images = res.data.data.product.images
+        productData.quantity = res.data.data.product.master_sku.quantity
+        productData.name_title = res.data.data.product.name
+        productData.origin_price_format = res.data.data.product.master_sku.origin_price_format
+        productData.origin_TotalNumber = res.data.data.product.master_sku.price
+        productData.attributesArray = res.data.data.product.attributes
+        productData.sku_info = res.data.data.product.master_sku.model
+        productData.specificationData = res.data.data.product.attributes
         productData.specificationData.forEach((item, index) => {
             item["checked"] = false
         })
-        productData.showTier_table = res.data.product.skus
-        popupList.value.id = res.data.product.feature.product_id
-        productData.stars = res.data.product.reviews_data.stars
-        productData.average_rating = res.data.product.reviews_data.average_rating
-        productData.recommend_product = res.data.recommend_product
-        productData.inquiry.push(res.data.inquiry)
-        productData.feature_id = res.data.product.feature.product_id
+        productData.showTier_table = res.data.data.product.skus
+        popupList.value.id = res.data.data.product.feature.product_id
+        productData.stars = res.data.data.product.reviews_data.stars
+        productData.average_rating = res.data.data.product.reviews_data.average_rating
+        productData.recommend_product = res.data.data.recommend_product
+        productData.inquiry.push(res.data.data.inquiry)
+        productData.feature_id = res.data.data.product.feature.product_id
         ceshiText.value = ''
         if (productData.showTier_table[0].volume_prices.length > 0) {
             productData.showTier_blo = true
         } else {
             productData.showTier_blo = false
         }
-        productData.reviews = res.data.product.reviews
+        productData.reviews = res.data.data.product.reviews
     } catch (error) {
-        console.error('获取产品数据失败:', error)
+        console.error('获取产品数据失败:', error);
     } finally { }
 }
 await pwdSubmit()
@@ -89,7 +90,8 @@ const selectItem = (item, index) => {
     ceshiText.value = item
     showLi.value = false
 }
-const tabData = ref([{ tit: "Specification" }, { tit: "Description" }, { tit: 'Reviews' }, { tit: "Datasheet" }])
+// { tit: "Description" }
+const tabData = ref([{ tit: "Specification" }, { tit: 'Reviews' }, { tit: "Datasheet" }])
 const popup = async () => {
     if (popupList.value.value3 === 0) {
         return showToast('Rating must be between 1-5');
@@ -104,19 +106,18 @@ const popup = async () => {
         return showToast('Only five images can be uploaded');
     }
     try {
-        const formData = new FormData();
-        formData.append('content', popupList.value.msg);
-        formData.append('star', popupList.value.value3.toString());
-        formData.append('product_id', popupList.value.id);
         const validFiles = popupList.value.fileList.filter(file => file.file instanceof File);
-        if (validFiles.length === 0 && popupList.value.fileList.length > 0) {
-            return showToast('Please select valid image files');
+        const formDatas = {
+            content: popupList.value.msg,
+            star: popupList.value.value3,
+            product_id: popupList.value.id
         }
         validFiles.forEach((fileObj, index) => {
-            formData.append(`images[${index}]`, fileObj.file);
+            formDatas[`images[${index}]`] = fileObj.file;
         });
-        const res = await useApi('product_review_submit', formData, true);
-        if (res.code === 200) {
+
+        const res = await useApi('product_review_submit', formDatas, true, true);
+        if (res.data.code === 200) {
             show.value = false
             showToast('Review submitted successfully');
             popupList.value.msg = '';
@@ -130,7 +131,7 @@ const popup = async () => {
     }
 }
 const visibleThumbnails = computed(() => {
-    return productData.images.slice(thumbStartIndex.value, thumbStartIndex.value + pageSize)
+    return productData?.images?.slice(thumbStartIndex.value, thumbStartIndex.value + pageSize)
 })
 const syncThumbView = () => {
     if (activeIndex.value < thumbStartIndex.value) {
@@ -149,7 +150,7 @@ const prevClick = function () {
     }
 }
 const nextClick = function () {
-    if (activeIndex.value < productData.images.length - 1) {
+    if (activeIndex.value < productData?.images?.length - 1) {
         activeIndex.value += 1
         if (mainSwipeRef.value) {
             mainSwipeRef.value.swipeTo(activeIndex.value)
@@ -215,7 +216,7 @@ const onSubmit = async (values) => {
         product_id: productData.feature_id,
         topic: Number(formData.topic),
     }, false)
-    if (valData.code === 200) {
+    if (valData.data.code === 200) {
         username.value = ""
         email.value = ""
         mesg.value = ""
@@ -249,7 +250,7 @@ const handleCheckboxChange = (() => {
                 <van-swipe ref="mainSwipeRef" :initial-swipe="activeIndex" :duration="600" :touchable="true"
                     :show-indicators="false" @change="handleMainSwipeChange" :lazy-render="true" :loop="false"
                     class="main-swiper-container">
-                    <van-swipe-item v-for="(image, index) in productData.images" :key="index" class="swipe-item">
+                    <van-swipe-item v-for="(image, index) in productData?.images" :key="index" class="swipe-item">
                         <van-image :src="image.popup" fit="cover" class="main-image" :alt="image.preview"
                             :class="{ active: activeIndex === index }" />
                     </van-swipe-item>
@@ -268,7 +269,7 @@ const handleCheckboxChange = (() => {
                     </div>
                 </div>
                 <div class="swiper-next" @click="nextClick"
-                    :class="{ disabled: activeIndex === productData.images.length - 1 }">
+                    :class="{ disabled: activeIndex === productData?.images?.length - 1 }">
                     <!-- <Icon color="#ffffff" name="arrow" /> -->
                     <img src="../../../assets/images/Products/pic_05.png" alt="">
                 </div>
@@ -334,7 +335,7 @@ const handleCheckboxChange = (() => {
                         <van-cell-group inset class="addcartForm_cenc">
                             <h2>Contact Sales</h2>
                             <div class="cell_groupFlex">
-                                <div style="width: 91px;height: 91px;"><img :src="productData.images[0].popup"
+                                <div style="width: 91px;height: 91px;"><img :src="productData?.images[0]?.popup"
                                         alt="productData.images[0].popup"></div>
                                 <div style="flex: 1; padding-left: 19px;">
                                     <p>{{ productData.name_title }}</p>
@@ -433,7 +434,7 @@ const handleCheckboxChange = (() => {
                     </tbody>
                 </table>
             </div> -->
-            <div class="datasheet_evaluate" id="secetion3">
+            <div class="datasheet_evaluate" id="secetion2">
                 <div class="evaluate_tit">All<span>(1)</span></div>
                 <div class="evaluate_content">
                     <div class="left_tit">
@@ -479,19 +480,22 @@ const handleCheckboxChange = (() => {
                     </div>
                 </div>
             </div>
-            <div class="datasheet_recommended" id="secetion4">
+            <div class="datasheet_recommended" id="secetion3">
                 <div class="recommended_title">Recommended For You</div>
-                <swiper :slides-per-view="3" :space-between="50">
+                <swiper :slides-per-view="3" :space-between="10">
                     <swiper-slide v-for="(item, index) in productData.recommend_product" :key="index">
                         <div><img :src="item.image" alt=""></div>
-                        <span class="recommended_skuTit">{{ item.sku }}</span>
-                        <div class="product_tit">{{ item.ajax_name }}</div>
-                        <div class="recommended_flex">
-                            <div>
-                                <span>{{ item.price_format }}</span>
-                                <span>{{ item.price_format }}</span>
-                            </div>
-                            <div @click="cartAdd(item)"><img src="../../../assets/images/Products/pic_08.png" alt="">
+                        <div class="recommended_bottom">
+                            <span class="recommended_skuTit">{{ item.sku }}</span>
+                            <div class="product_tit">{{ item.ajax_name }}</div>
+                            <div class="recommended_flex">
+                                <div>
+                                    <span>{{ item.price_format }}</span>
+                                    <span>{{ item.price_format }}</span>
+                                </div>
+                                <div @click="cartAdd(item)"><img src="../../../assets/images/Products/pic_08.png"
+                                        alt="">
+                                </div>
                             </div>
                         </div>
                     </swiper-slide>
@@ -504,6 +508,9 @@ const handleCheckboxChange = (() => {
 </template>
 
 <style scoped>
+.recommended_bottom{
+    padding: 8px 15px;
+}
 .subscriber,
 .postal_matter,
 .Topic_secetion,

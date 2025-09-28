@@ -1,5 +1,8 @@
 <script setup>
 import { ref, reactive } from 'vue'
+import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
+const route = useRoute()
+console.log('route', useRouter, route);
 </script>
 
 <template enter-class="">
@@ -224,7 +227,7 @@ img {
     position: relative;
     border-radius: 10px;
     overflow: hidden;
-    height: 200px;
+    height: 400px;
     margin-top: 15px;
     padding: 0px 12px;
 }
