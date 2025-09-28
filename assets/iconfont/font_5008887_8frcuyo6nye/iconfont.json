@@ -6,6 +6,20 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "7501118",
+      "name": "爱心块状",
+      "font_class": "aixinkuaizhuang",
+      "unicode": "e66f",
+      "unicode_decimal": 58991
+    },
+    {
+      "icon_id": "42191210",
+      "name": "arrow-drop-down-fill",
+      "font_class": "arrow-drop-down-fill",
+      "unicode": "e744",
+      "unicode_decimal": 59204
+    },
+    {
       "icon_id": "7577415",
       "name": "24gl-lock2",
       "font_class": "24gl-lock2",

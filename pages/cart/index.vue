@@ -51,10 +51,21 @@
                         <div class="flex justify-between mt-3">
                             <div>Ship To</div>
                             <div class="" style="width: 160px;">
-                                <CustomSelect v-model="countryItem" placeholder="" label="">
-                                    <CustomOption v-for="country in countryList" :key="country.id" :label="country.name"
-                                        :value="country.code" />
-                                </CustomSelect>
+                                <div class="country-select-wrap custom-select" ref="countryRef">
+                                    <div class="country-select" @click.stop="isCountryOpen = !isCountryOpen">
+                                        <div class="text-[#232323]">{{ countryActive?.name || 'Select Country' }}</div>
+                                        <i class="iconfont icon-arrow-drop-down-fill" :class="{ 'arrow-rotate': isCountryOpen }"  color="#ffc320" />
+                                    </div>
+                                    <transition name="slide">
+                                        <ul v-show="isCountryOpen" class="options-country">
+                                            <li v-for="country in countryList" :key="country.id"
+                                                :class="{ 'is-active': country.code === countryItem }"
+                                                @click="changeCountry(country)">
+                                                {{ country.name }}
+                                            </li>
+                                        </ul>
+                                    </transition>
+                                </div>
                             </div>
                         </div>
 
@@ -76,7 +87,7 @@
                                         <div class="shipping-fee-icon">
                                             <div class="font-normal flex"> ${{ shippingMethodActive.cost_origin ?
                                                 shippingMethodActive.cost_origin : '##'
-                                                }}</div>
+                                            }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
                                         </div>
@@ -133,11 +144,11 @@
                                 $t('cart.all_personal_transmitted_using_encryption') }}
                             </div>
                         </div>
-                        <div class="flex items-center justify-between mt-4">
-                            <img src="@/assets/images/carts/paypal.png"  />
-                            <img src="@/assets/images/carts/visa.png"  />
-                            <img src="@/assets/images/carts/payment-3.png"  />
-                            <img src="@/assets/images/carts/payment-4.png"  />
+                        <div class="flex items-center justify-between mt-4 pay-method-list">
+                            <img src="@/assets/images/carts/paypal.png" />
+                            <img src="@/assets/images/carts/visa.png" />
+                            <img src="@/assets/images/carts/payment-3.png" />
+                            <img src="@/assets/images/carts/payment-4.png" />
                         </div>
 
                     </div>
@@ -163,6 +174,9 @@ const selectTotal = ref<boolean>(false)
 const stockVal = ref<boolean>(false)
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
+const isCountryOpen = ref(false);
+const countryRef = ref<HTMLElement | null>(null);
+const countryActive = ref<any>({});
 const breadcrumbItems = ref([
     { title: 'Home', path: '/' },
     { title: 'Shopping Cart', path: '' },
@@ -224,6 +238,7 @@ shippingMethodActive.value = res.data.data[0] || {}
 const getCountryList = async () => {
     const res_country: any = await useApi('pay_cart_address')
     countryList.value = res_country.data.data.countries
+    countryActive.value = countryList.value.find((c: any) => c.code === countryItem.value) || {}
 }
 getCountryList()
 
@@ -365,6 +380,8 @@ watch(
                     countryItem.value = item.code
                 }
             })
+            const matched = countryList.value.find((c: any) => c.code === countryItem.value || c.id == countryItem.value)
+            if (matched) countryActive.value = matched
             console.log(countryItem.value);
 
             const res: any = await useApi('country_ship', {
@@ -385,8 +402,12 @@ watch(
 
 // Add click outside handler
 const handleClickOutside = (event: MouseEvent) => {
-    if (selectRef.value && !selectRef.value.contains(event.target as Node)) {
+    const targetNode = event.target as Node
+    if (selectRef.value && !selectRef.value.contains(targetNode)) {
         isOpen.value = false;
+    }
+    if (countryRef.value && !countryRef.value.contains(targetNode)) {
+        isCountryOpen.value = false;
     }
 };
 
@@ -394,6 +415,12 @@ const changeShipping = (item: any) => {
     shippingMethodActive.value = item
     isOpen.value = false;
 
+}
+
+const changeCountry = (country: any) => {
+    countryItem.value = country.code
+    countryActive.value = country
+    isCountryOpen.value = false
 }
 
 // Add and remove event listener
@@ -868,7 +895,70 @@ loadPayPalScript();
     line-height: 60px;
     border-radius: 10px 10px 0 0;
 }
-:deep(.payment-method){
+
+:deep(.payment-method) {
+    font-size: 28px;
+}
+
+:deep(.pay-method-list) {
+    img {
+        width: 149px;
+        height: 74px;
+    }
+}
+
+.country-select-wrap {
+    position: relative;
+}
+
+.country-select {
+    border: 2px solid #D8D8D8;
+    border-radius: 8px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    background: #fff;
+}
+
+.options-country {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: 100%;
+    border: 2px solid #e4e7ed;
+    list-style: none;
+    padding: 8px 0;
+    margin: 8px 0 0 0;
+    background-color: #fff;
+    z-index: 1000;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+    max-height: 360px;
+    overflow-y: auto;
+    font-size: 28px;
+    color: #333;
+}
+
+.options-country li {
+    padding: 12px 16px;
+    cursor: pointer;
+}
+
+.options-country li:hover {
+    background: #f5f7fa;
+}
+
+.options-country li.is-active {
+    color: #ffc320;
+    font-weight: 600;
+}
+:deep(.icon-arrow-drop-down-fill){
+    font-size: 42px;
+    color: #ffc320;
+}
+:deep(.country-select){
     font-size: 28px;
 }
 </style>
