@@ -2,9 +2,14 @@
 import { ref, reactive, computed, createApp } from 'vue'
 import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox } from 'vant'
 import { useApi } from '../../../composables/useHttp'
-import { Swiper, SwiperSlide } from 'swiper/vue';
-import 'swiper/css';
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Pagination, Navigation } from 'swiper/modules'
+// 必须导入样式
+import 'swiper/css'
+import 'swiper/css/pagination'
+import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
+const modules = [Pagination, Navigation]
 const route = useRoute();
 
 const productData = reactive({
@@ -482,7 +487,7 @@ const handleCheckboxChange = (() => {
             </div>
             <div class="datasheet_recommended" id="secetion3">
                 <div class="recommended_title">Recommended For You</div>
-                <swiper :slides-per-view="3" :space-between="10">
+                <!-- <swiper :slides-per-view="3" :space-between="10">
                     <swiper-slide v-for="(item, index) in productData.recommend_product" :key="index">
                         <div><img :src="item.image" alt=""></div>
                         <div class="recommended_bottom">
@@ -499,7 +504,26 @@ const handleCheckboxChange = (() => {
                             </div>
                         </div>
                     </swiper-slide>
-                </swiper>
+                </swiper> -->
+
+
+                <Swiper :slides-per-view="3" :space-between="10" :modules="modules" class="mySwiper">
+                    <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
+                        <div><img :src="item.image" alt=""></div>
+                        <div class="recommended_bottom">
+                            <span class="recommended_skuTit">{{ item.sku }}</span>
+                            <div class="product_tit">{{ item.ajax_name }}</div>
+                            <div class="recommended_flex">
+                                <div>
+                                    <span>{{ item.price_format }}</span>
+                                </div>
+                                <div @click="cartAdd(item)">
+                                    <img src="../../../assets/images/Products/pic_08.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </SwiperSlide>
+                </Swiper>
                 <!-- </div> -->
             </div>
         </div>
@@ -508,9 +532,10 @@ const handleCheckboxChange = (() => {
 </template>
 
 <style scoped>
-.recommended_bottom{
+.recommended_bottom {
     padding: 8px 15px;
 }
+
 .subscriber,
 .postal_matter,
 .Topic_secetion,
