@@ -7,7 +7,7 @@
           <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
           <div class="product-desc">{{ productItem.meta_description || productItem.description || '' }}</div>
           <div class="price-cart-row" >
-            <div class="price">$ {{ productItem.skus[0].price ? productItem.skus[0].price.toFixed(2) : '0.00' }}</div>
+            <div class="price">$ {{ productItem.master_sku.price ? productItem.master_sku.price.toFixed(2) : '0.00' }}</div>
             <button class="add-cart" @click.stop="() => onAddToCart(productItem)">
               <van-icon name="shopping-cart-o" />
             </button>
@@ -16,7 +16,7 @@
       </div>
     </NuxtLink>
   </div>
-  <div v-else-if="product" class="product-card" :class="{ 'list-layout': layout === 'list' }"
+  <!-- <div v-else-if="product" :class="{ 'list-layout': layout === 'list' }"
     @click="onProductClick(product)">
     <NuxtLink :to="localePath(product.nuxt_url)">
       <img :src="product.image" :alt="product.name || 'Product'">
@@ -48,7 +48,7 @@
 
       </div>
     </NuxtLink>
-  </div>
+  </div> -->
 </template>
 
 <script setup lang="ts">
@@ -103,11 +103,6 @@ const onProductClick = (productItem?: Product) => {
   transition: all 0.3s ease;
   height: 360px;
   cursor: pointer;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-  }
 
   img {
     width: 168px;
@@ -261,6 +256,14 @@ const onProductClick = (productItem?: Product) => {
     }
   }
 }
+.list-layout .product-card{
+  height: 240px;
+  display: flex;
+  align-items: center;
+  .price-cart-row{
+    margin-top: 20px;
+  }
+}
 
 // Product grid container styles
 .product-grid {
@@ -277,5 +280,20 @@ const onProductClick = (productItem?: Product) => {
 
 :deep(.van-tag) {
   font-size: 20px;
+}
+:deep(.list-layout){
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 200px;
+  padding: 0 20px 0px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 1px 1px 5px 0px rgba(209,209,209,0.25);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  
 }
 </style>

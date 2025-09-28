@@ -42,8 +42,8 @@
 
     <div class="results-header">
       <div class="view-toggle">
-        <i class="iconfont icon-fenlei1" @click="viewType = 'grid'"></i>
-        <i class="iconfont icon-liebiaoshipailie" @click="viewType = 'list'"></i>
+        <i class="iconfont icon-fenlei1" @click="viewType = 'grid'" :style="{ color: viewType === 'grid' ? '#ffc320' : '#333' }"></i>
+        <i class="iconfont icon-liebiaoshipailie" @click="viewType = 'list'" :style="{ color: viewType === 'list' ? '#ffc320' : '#333' }"></i>
 
       </div>
     </div>
@@ -455,7 +455,7 @@ watch(
 
 
 .reset {
-  width: 140px;
+  width: 144px;
   height: 40px;
   background: transparent;
   border: 1px solid #333;
