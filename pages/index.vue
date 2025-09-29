@@ -1,11 +1,25 @@
 <template>
   <div class="home-container">
-    <van-swipe class="banner" :autoplay="3000" indicator-color="#fff">
-      <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners" :key="index">
+    <van-swipe class="banner" :autoplay="5000" indicator-color="#fff" ref="bannerSwipeRef">
+      <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.video" :key="index">
+        <div class="banner-content">
+          <video
+            :src="banner"
+            autoplay
+            loop
+            muted
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+          ></video>
+          <!-- <img :src="banner.images_url" :alt="banner.name" class="banner-bg"> -->
+        </div>
+      </van-swipe-item>
+      <!-- <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.image" :key="index">
         <div class="banner-content">
           <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
         </div>
-      </van-swipe-item>
+      </van-swipe-item> -->
     </van-swipe>
 
     <div class="nav-grid">
@@ -72,7 +86,7 @@
             <div class="font-bold">
               NEW
             </div>
-            <div  class="fz-18">
+            <div class="fz-18">
               ARRIVALS
             </div>
           </template>
@@ -93,7 +107,7 @@
             <div class="font-bold">
               US
             </div>
-            <div  class="fz-18">
+            <div class="fz-18">
               LOCAL STOCK
             </div>
           </template>
@@ -114,7 +128,7 @@
             <div class="font-bold">
               PROMOTION
             </div>
-            <div  class="fz-18">
+            <div class="fz-18">
               PRODUCTS
             </div>
           </template>
@@ -191,7 +205,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onMounted, watch, type ComponentPublicInstance } from 'vue'
 import type { HomeApiResponse } from '@/types/home';
 import store from '@/store'
 const homeStore = store()
@@ -208,6 +222,19 @@ console.log(data);
 homeData.value = ((data as any)?.data as HomeApiResponse) || null;
 homeStore.home.homeData = homeData.value
 
+// 预加载首个视频资源
+if (homeStore.home.homeData?.banners?.video?.[0]) {
+  useHead({
+    link: [
+      {
+        rel: 'preload',
+        as: 'video',
+        href: homeStore.home.homeData.banners.video[0],
+        crossorigin: 'anonymous'
+      }
+    ]
+  })
+}
 
 // 当系列轮播图切换时，同步产品列表
 const onSeriesChange = (index: number) => {
@@ -532,27 +559,32 @@ const onClear = () => {
     }
 
     .category-item {
-      width: 324px;
-      background: #fff;
+      width: 325px;
+      height: 360px;
+      background: #FFFFFF;
+      box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.45);
       border-radius: 16px;
       flex-shrink: 0;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     }
 
     img {
       border-radius: 16px 16px 0 0;
       width: 100%;
-      height: 240px;
+      height: 290px;
       object-fit: cover;
     }
 
     .category-overlay {
-      padding: 24px;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: #fff;
       border-radius: 0 0 16px 16px;
 
       h3 {
-        font-size: 20px;
+        font-size: 14px;
         margin: 0;
         font-weight: 600;
         color: #535353;
@@ -793,7 +825,8 @@ const onClear = () => {
 .icon-arrow-double-left {
   font-size: 24px;
 }
-.fz-18{
+
+.fz-18 {
   font-size: 18px;
   margin-top: 4px;
 }

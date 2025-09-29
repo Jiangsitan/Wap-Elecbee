@@ -149,6 +149,9 @@ watch(currentPage, async (newPage) => {
     }, true, false)
     console.log('data', data);
     blogData.value = data.data.data
+    if (process.client) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+    }
 })
 
 // 计算总数据量 - 根据API返回的数据结构
