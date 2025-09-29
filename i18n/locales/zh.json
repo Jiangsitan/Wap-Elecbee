@@ -93,7 +93,8 @@
     "save_to_my_favorites": "保存至我的收藏",
     "delete_text": "确定要删除此商品吗？",
     "cart_empty_text": "请使用",
-    "to_add_items": "添加商品"
+    "to_add_items": "添加商品",
+    "log_in": "登录"
   },
   "category": {
     "results": "结果",

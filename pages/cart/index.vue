@@ -7,7 +7,7 @@
                 <div class="cart-list mb-2" v-for="(item, index) in cart.carts" :key="item.id">
                     <div class="cart-card">
                         <div class="cart-shopping-title" v-if="index == 0">
-                            Shopping Cart
+                            {{ $t('cart.shopping_cart') }}
                         </div>
 
                         <div class="cart-card-body p-2 pt-4 flex items-start">
@@ -18,8 +18,9 @@
                                         {{ item.name }}
                                     </div>
                                     <div class="product-sku mb-2">
-                                        SKU: {{ item.sku }} <span class="ml-2">Weight: {{ item.product_weight }}{{
-                                            item.product_weight_class }}</span>
+                                        SKU: {{ item.sku }} <span class="ml-2">{{ $t('cart.weight') }}: {{
+                                            item.product_weight }}{{
+                                                item.product_weight_class }}</span>
                                     </div>
                                     <van-divider :style="{ borderColor: '#D8D8D8' }" />
 
@@ -43,7 +44,7 @@
                 <div class="cartRightWrap">
                     <div class="content">
                         <div class="flex justify-between price-item">
-                            <div>Product Total</div>
+                            <div>{{ $t('cart.product_total') }}</div>
                             <div class="major2--text">
                                 {{ cart.amount_format }}
                             </div>
@@ -84,13 +85,14 @@
 
 
                                             </div>
-                                            <div class="date text-[#999] mt-1">Weight: {{ shippingMethodActive.weight }}
+                                            <div class="date text-[#999] mt-1">{{ $t('cart.weight') }}: {{
+                                                shippingMethodActive.weight }}
                                             </div>
                                         </div>
                                         <div class="shipping-fee-icon">
                                             <div class="font-normal flex"> ${{ shippingMethodActive.cost_origin ?
                                                 shippingMethodActive.cost_origin : '##'
-                                                }}</div>
+                                            }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
                                         </div>
@@ -110,7 +112,8 @@
                                                         <div class="font-normal flex">${{ item.cost_origin ?
                                                             item.cost_origin : '##' }}</div>
                                                     </div>
-                                                    <div class="date text-[#999]">Weight: {{ item.weight }}
+                                                    <div class="date text-[#999]">{{ $t('cart.weight') }}: {{
+                                                        item.weight }}
                                                     </div>
                                                 </div>
                                             </div>
@@ -120,20 +123,20 @@
                             </div>
                         </div>
                         <div class="flex justify-between mt-4">
-                            <div class="font-bold total-price">Total</div>
+                            <div class="font-bold total-price">{{ $t('cart.total') }}</div>
                             <div class="font-bold total-price-text text-[#ffc320]">
-                                $123
+                                ${{ Number(totalAmount).toFixed(2) }}
                             </div>
                         </div>
                         <div class="mt-2 flex justify-between weight-text">
-                            <span class="text-[#B3B3B3]">Weight：</span>
+                            <span class="text-[#B3B3B3]">{{ $t('cart.weight') }}：</span>
                             <span class=" text-[#232323]">{{ shippingMethodActive.weight }}</span>
                         </div>
                         <van-button type="primary" class="secure-checkout-btn"><i
-                                class="iconfont icon-24gl-lock2"></i>Secure Checkout</van-button>
+                                class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
                         <div class="log-in-text mt-4">
-                            <span class="text-[#B3B3B3]">Already Registered?</span>
-                            <span class="text-[#ffc320] ml-1" @click="navigateTo(localePath('/login'))">Log in</span>
+                            <span class="text-[#B3B3B3]">{{ $t('cart.already_registered')}}?</span>
+                            <span class="text-[#ffc320] ml-1" @click="navigateTo(localePath('/login'))">{{ $t('cart.log_in') }}</span>
                         </div>
                     </div>
                 </div>
@@ -301,6 +304,16 @@ watch(
         }
     },
 )
+
+// 计算总金额（包含商品总价、运费和手续费）
+const totalAmount = computed(() => {
+  const productTotal = Number(cart.value.amount || 0)
+  const shippingFee = Number(shippingMethodActive.value.cost_origin || 0)
+  console.log(cart.value.amount,productTotal ,shippingFee);
+  
+
+  return Number(productTotal + shippingFee).toFixed(4)
+})
 
 // Add click outside handler
 const handleClickOutside = (event: MouseEvent) => {
