@@ -1,9 +1,10 @@
 <script setup>
 import { ref, reactive, computed, createApp } from 'vue'
-import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox } from 'vant'
+import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox, showNotify } from 'vant'
 import { useApi } from '../../../../composables/useHttp'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Pagination, Navigation } from 'swiper/modules'
+import Headers from "@/components/common/header.vue"
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
@@ -14,7 +15,7 @@ const productData = reactive({
     images: [],
     quantity: 0,
     name_title: "",
-    origin_price_format: "",
+    originSku: {},
     origin_TotalNumber: 0.00,
     attributesArray: [],
     sku_info: "",
@@ -27,7 +28,9 @@ const productData = reactive({
     recommend_product: [],
     inquiry: [],
     feature_id: null,
-    categorys:[]
+    categorys: [],
+    certificates: [],
+    parameter: {},
 })
 const popupList = ref({
     value3: 0,
@@ -54,12 +57,14 @@ const pwdSubmit = async () => {
         productData.images = res.data.data.product.images
         productData.quantity = res.data.data.product.master_sku.quantity
         productData.name_title = res.data.data.product.name
+        productData.certificates = res.data.data.product.certificates
         productData.categorys = res.data.data.category
-        productData.origin_price_format = res.data.data.product.master_sku.origin_price_format
+        productData.originSku = res.data.data.product.master_sku
         productData.origin_TotalNumber = res.data.data.product.master_sku.price
         productData.attributesArray = res.data.data.product.attributes
         productData.sku_info = res.data.data.product.master_sku.model
         productData.specificationData = res.data.data.product.attributes
+        productData.parameter = res.data.data.product.parameter
         productData.specificationData.forEach((item, index) => {
             item["checked"] = false
         })
@@ -77,25 +82,97 @@ const pwdSubmit = async () => {
             productData.showTier_blo = false
         }
         productData.reviews = res.data.data.product.reviews
+        console.log(productData.certificates, 'productData.reviews')
     } catch (error) {
         console.error('获取产品数据失败:', error);
     } finally { }
 }
 await pwdSubmit()
-const origin_TotalNumber = computed(() => {
-    const price = Number(productData.origin_TotalNumber) || 0
-    const quantity = Number(numData.value) || 1
-    const total = price * quantity
-    return total.toFixed(2)
+const totals = ref(0)
+const priceFormat = ref(0)
+priceFormat.value = productData.originSku.price_format
+totals.value = productData.originSku.price
+const stepperChange = ((val) => {
+    let total = 0
+    if (val == 1) {
+        const originSku_price = productData.originSku.price
+        total = originSku_price * val
+    }
+    if (val > 1 && val < 10) {
+        const originSku_price = productData.originSku.price
+        total = originSku_price * val
+    }
+    if (val >= 10 && val < 20) {
+        const originSku_price = productData.originSku.volume_prices.find((v) => {
+            return v.number >= 10 && v.number < 20
+        })
+        priceFormat.value = originSku_price.price_format
+        total = Number(originSku_price.price) * val
+    }
+    if (val >= 20 && val < 100) {
+        const originSku_price = productData.originSku.volume_prices.find((v) => {
+            return v.number >= 20 && v.number < 100
+        })
+        priceFormat.value = originSku_price.price_format
+        total = Number(originSku_price.price) * val
+    }
+    if (val >= 100) {
+        const originSku_price = productData.originSku.volume_prices.find((v) => {
+            return v.number >= 100
+        })
+        priceFormat.value = originSku_price.price_format
+        total = Number(originSku_price.price) * val
+    }
+    return totals.value = total.toFixed(2)
 })
 
+// 切割图片和pdf
+const normalizeImageUrls = (input, domain = 'https://cdn.elecbee.com') => {
+  if (!input) return []
+  const str = String(input)
+
+  return str.split(',').map(path => {
+    path = path.trim()
+    if (!path) return null
+
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return path
+    } else {
+      return domain + (path.startsWith('/') ? path : '/' + path)
+    }
+  }).filter(Boolean)
+}
+const images = normalizeImageUrls(
+  "https://cdn.elecbee.com/image/catalog/elecbee/certificates/17124527948540495.png,/image/catalog/elecbee/certificates/17124686329473598.png"
+)
+console.log(images,'000000')
+if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
+    const unshiftArray = {
+        id: productData.showTier_table[0].id,
+        number: 1,
+        price: productData.showTier_table[0].price,
+        price_format: productData.showTier_table[0].price_format,
+        product_id: productData.showTier_table[0].product_id,
+        sku_id: productData.showTier_table[0].id,
+        type: 1
+    }
+    productData.showTier_table[0].volume_prices.unshift(unshiftArray)
+}
+
+const copiedClick = async (text) => {
+    try {
+        await navigator.clipboard.writeText(text)
+        showNotify({ type: 'success', message: 'Copied!', duration: "1500" })
+    } catch (err) {
+        showNotify({ type: 'danger', message: 'Copy failed!', duration: "1500" })
+    }
+}
 const selectItem = (item, index) => {
     ceshiValue.value = index
     ceshiText.value = item
     showLi.value = false
 }
-// { tit: "Description" }
-const tabData = ref([{ tit: "Specification" }, { tit: 'Reviews' }, { tit: "Datasheet" }])
+const tabData = ref([{ tit: "Specification" }, { tit: "Description" }, { tit: 'Reviews' }, { tit: "Datasheet" }])
 const popup = async () => {
     if (popupList.value.value3 === 0) {
         return showToast('Rating must be between 1-5');
@@ -123,7 +200,7 @@ const popup = async () => {
         const res = await useApi('product_review_submit', formDatas, true, true);
         if (res.data.code === 200) {
             show.value = false
-            showToast('Review submitted successfully');
+            showToast(res.data.msg);
             popupList.value.msg = '';
             popupList.value.value3 = 0;
             popupList.value.fileList = [];
@@ -210,8 +287,8 @@ const onSubmit = async (values) => {
         ...values,
         topic: ceshiValue.value
     };
-    if (ceshiValue.value <= 0) {
-        return showToast('Required');
+    if (values.username == "" || values.email == "" || formData.topic < 1) {
+        return showNotify({ type: 'warning', message: 'Required' });
     }
     const valData = await useApi('rfq_submit', {
         content: formData.textarea,
@@ -220,6 +297,7 @@ const onSubmit = async (values) => {
         product_id: productData.feature_id,
         topic: Number(formData.topic),
     }, false)
+    showNotify({ type: 'success', message: 'success' });
     if (valData.data.code === 200) {
         username.value = ""
         email.value = ""
@@ -229,12 +307,21 @@ const onSubmit = async (values) => {
         showFrom.value = false
     }
 }
+const crossLink = (() => {
+    username.value = ""
+    email.value = ""
+    mesg.value = ""
+    ceshiValue.value = 0
+    ceshiText.value = ''
+    showFrom.value = false
+})
 const showLi = ref(false)
 const showLis = (() => {
     showLi.value = !showLi.value
 })
 const selectedItems = ref([])
 const attributeString = ref('')
+const checkboxNum = ref(0)
 
 const handleCheckboxChange = (async (value) => {
     selectedItems.value = productData.specificationData.filter(item => item.checked)
@@ -242,14 +329,16 @@ const handleCheckboxChange = (async (value) => {
         .flatMap(item => item.attributes)
         .map(attr => `${attr.attribute_id}:${attr.attribute_value_id}`)
         .join('|')
-    await useApi('product_attribute_filter', {
+    const res = await useApi('product_attribute_filter', {
         attr: attributeString.value,
         category_id: productData.categorys[3].id
     }, false)
+    checkboxNum.value = res.data.data.total
 })
 </script>
 
 <template>
+    <!-- <Headers /> -->
     <div class="product_banner">
         <div class="layout">
             <!-- 主轮播 -->
@@ -266,8 +355,7 @@ const handleCheckboxChange = (async (value) => {
             <!-- 缩略图 -->
             <div class="thumbnail-swiper">
                 <div class="swiper-prev" @click="prevClick" :class="{ disabled: activeIndex === 0 }">
-                    <!-- <Icon color="#ffffff" name="arrow-left" /> -->
-                    <img src="../../../assets/images/Products/pic_06.png" alt="">
+                    <img src="../../../../assets/images/Products/pic_06.png" alt="">
                 </div>
                 <div class="thumbnail-container">
                     <div v-for="(image, index) in visibleThumbnails" :key="index" class="thumbnail-item"
@@ -277,8 +365,7 @@ const handleCheckboxChange = (async (value) => {
                 </div>
                 <div class="swiper-next" @click="nextClick"
                     :class="{ disabled: activeIndex === productData?.images?.length - 1 }">
-                    <!-- <Icon color="#ffffff" name="arrow" /> -->
-                    <img src="../../../assets/images/Products/pic_05.png" alt="">
+                    <img src="../../../../assets/images/Products/pic_05.png" alt="">
                 </div>
             </div>
         </div>
@@ -289,38 +376,38 @@ const handleCheckboxChange = (async (value) => {
                 <div>
                     <h2>{{ productData.name_title }}</h2>
                 </div>
-                <span>SKU:{{ productData.sku_info }}<img
+                <span>SKU:{{ productData.sku_info }}<img @click="copiedClick(`${productData.sku_info}`)"
                         src="../../../../assets/images/Products/pic_07.png"></img></span>
             </div>
             <div class="addcart_content">
-                <h2>In-Stock: {{ productData.quantity }}</h2>
+                <h2>{{ $t("product.in_stock") }} {{ productData.quantity }}</h2>
                 <van-stepper style="padding: 5px 0;" v-model="numData" class="addcart_stepper" :integer="true"
-                    button-size="36px" input-width="80px" />
+                    button-size="36px" input-width="80px" @change="stepperChange" />
                 <ul class="addcart_row">
                     <li>
-                        <p>Qty</p>
+                        <p>{{ $t("product.qty") }}</p>
                         <span>{{ numData }}</span>
                     </li>
                     <li>
-                        <p>Unit Price</p>
-                        <span>{{ productData.origin_price_format }}</span>
+                        <p>{{ $t("pay.unit_price") }}</p>
+                        <span>{{ priceFormat }}</span>
                     </li>
                     <li>
-                        <p>Ext Price</p>
-                        <span>${{ origin_TotalNumber }}</span>
+                        <p>{{ $t("cart.ext_price") }}</p>
+                        <span>${{ totals }}</span>
                     </li>
                 </ul>
                 <div class="price">
                     <span>$</span>
-                    <span>{{ origin_TotalNumber }}</span>
+                    <span>{{ totals }}</span>
                 </div>
                 <div class="addcart_table" v-if="productData.showTier_blo">
                     <table>
                         <thead>
                             <tr>
-                                <th>Qty.</th>
-                                <th>Unit Price</th>
-                                <th>Ext. Price</th>
+                                <th>{{ $t("product.qty") }}</th>
+                                <th>{{ $t("pay.unit_price") }}</th>
+                                <th>{{ $t("cart.ext_price") }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -341,7 +428,10 @@ const handleCheckboxChange = (async (value) => {
                 <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
                     <van-form @submit="onSubmit">
                         <van-cell-group inset class="addcartForm_cenc">
-                            <h2>Contact Sales</h2>
+                            <h2>{{ $t("product.contact_sales") }}</h2>
+                            <div class="cross" @click="crossLink()">
+                                <van-icon class="child_cross" name="cross" size="2vw" color="#fff" />
+                            </div>
                             <div class="cell_groupFlex">
                                 <div style="width: 91px;height: 91px;"><img :src="productData?.images[0]?.popup"
                                         alt="productData.images[0].popup"></div>
@@ -352,21 +442,21 @@ const handleCheckboxChange = (async (value) => {
                             </div>
                             <div class="subscriber">
                                 <span class="tit">your Name<span style="color: red;">*</span></span>
-                                <van-field style="border-bottom: 1px solid #EEE;background-color: #F5F5F5;"
-                                    placeholder="Your Name" v-model="username" name="username"
-                                    :rules="[{ required: true, message: '请填写用户名' }]" />
+                                <van-field style="background-color: #F5F5F5;" placeholder="Your Name" v-model="username"
+                                    name="username" size="41px" />
                             </div>
                             <div class="postal_matter">
                                 <span class="tit">Your Email<span style="color: red;">*</span></span>
-                                <van-field style="border-bottom: 1px solid #EEE;background-color: #F5F5F5;"
-                                    v-model="email" type="email" name="email" placeholder="Your Email"
-                                    :rules="[{ required: true, message: '请填写密码' }]" />
+                                <van-field style="background-color: #F5F5F5;" v-model="email" type="email" name="email"
+                                    placeholder="Your Email" />
                             </div>
                             <div class="Topic_secetion">
                                 <span class="tit">Topic<span style="color: red;">*</span></span>
                                 <div class="cell_select">
                                     <input @click="showLis()" type="text" placeholder="Please Select" readonly
                                         v-model="ceshiText">
+                                    <i class="select_icon"><img src="../../../../assets/images/Products/pic_09.png"
+                                            alt=""></i>
                                     <ul v-show="showLi">
                                         <li v-for="(item, index) in productData.inquiry[0]"
                                             @click.stop="selectItem(item, index)" :key="index" :value="index">
@@ -382,8 +472,8 @@ const handleCheckboxChange = (async (value) => {
                             </div>
                         </van-cell-group>
                         <div class="formBtn">
-                            <van-button color="#FFD700" round block type="primary" native-type="submit" text="SUBMIT"
-                                style="color: #000;"></van-button>
+                            <van-button color="#FFD700" round block type="primary" native-type="submit"
+                                style="color: #000;">{{ $t("product.submit") }}</van-button>
                         </div>
                     </van-form>
                 </van-popup>
@@ -402,14 +492,16 @@ const handleCheckboxChange = (async (value) => {
             <div class="datasheet_specification" id="secetion1">
                 <div class="specification_title">
                     <h2>Products Specifications</h2>
-                    <span class="specification_link">Show similar products(2683) >></span>
+                    <span class="specification_link">{{ $t("product.show_similal_products") }}<span
+                            v-if="checkboxNum">({{ checkboxNum
+                            }})</span> >></span>
                 </div>
                 <div class="specification_table">
                     <table>
                         <thead>
                             <tr>
-                                <th>Type</th>
-                                <th>Description</th>
+                                <th>{{ $t("cart.type") }}</th>
+                                <th>{{ $t("product.description") }}</th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -423,27 +515,33 @@ const handleCheckboxChange = (async (value) => {
                         </tbody>
                     </table>
                 </div>
-                <span class="specification_button">Report an Error Show similar products(2683) >></span>
+                <span class="specification_button">Report an Error Show similar products <span v-if="checkboxNum">({{
+                    checkboxNum
+                        }})</span> >></span>
             </div>
-            <!-- <div class="datasheet_resources" id="secetion2">
+            <div class="datasheet_resources" id="secetion2">
                 <h2>Related Resources</h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Type</th>
-                            <th>Link</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="(item, index) in resourcesData" :key="index">
-                            <td>{{ item.type }}</td>
-                            <td>{{ item.link }}</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div> -->
+                <div>
+                    <span>{{ $t("cart.datasheet") }}</span>
+                    <div>
+                        <img :src="productData.parameter.datasheet" alt="">
+                        <span>{{ productData.parameter.product_code }}</span>
+                    </div>
+                </div>
+                <div>
+                    <span>Certificates</span>
+                    <div v-for="(item, index) in productData.certificates":key="index">
+                         {{ item.images[0] }}
+                    </div>
+                    <!-- <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper">
+                        <SwiperSlide class="swiper-slide" >
+                            <div><img :src="item.images[0]" alt=""></div>
+                        </SwiperSlide>
+                    </Swiper> -->
+                </div>
+            </div>
             <div class="datasheet_evaluate" id="secetion2">
-                <div class="evaluate_tit">All<span>(1)</span></div>
+                <div class="evaluate_tit">{{ $t('product.all') }}<span>({{ productData.reviews.length }})</span></div>
                 <div class="evaluate_content">
                     <div class="left_tit">
                         <h2>EELCBEE</h2>
@@ -451,11 +549,10 @@ const handleCheckboxChange = (async (value) => {
                             <van-rate :readonly="true" v-model="productData.average_rating" :size="19" color="#FFC320"
                                 void-icon="star" void-color="#eee" />
                         </div>
-                        <span>All reviews come from verified purchasers</span>
-                        <button type="button" @click="showPopup">Write a review</button>
-                        <!-- 12344 -->
+                        <span>{{ $t("product.all_reviews_come_from_verified_purchasers") }}</span>
+                        <button type="button" @click="showPopup">{{ $t("product.write_a_review") }}</button>
                         <van-popup v-model:show="show" :style="{ padding: '20px' }" class="evaluate">
-                            <span>Write a review</span>
+                            <span>{{ $t("product.write_a_review") }}</span>
                             <van-rate v-model="popupList.value3" :size="19" color="#FFC320" void-icon="star"
                                 void-color="#eee" />
                             <van-cell-group inset style="margin:10px 0 0;border: 1px solid #eee;">
@@ -465,13 +562,12 @@ const handleCheckboxChange = (async (value) => {
                             </van-cell-group>
                             <van-uploader style="margin-top: 10px;" v-model="popupList.fileList" multiple
                                 :max-count="5" />
-                            <button type="button" @click="popup()">SUBMIT</button>
+                            <button type="button" @click="popup()">{{ $t("product.submit") }}</button>
                         </van-popup>
-                        <!--  -->
                     </div>
                     <div class="right">
                         <div v-for="(item, index) in productData.stars" :key="index">
-                            <span>{{ index + 1 }} stars</span>
+                            <span>{{ index + 1 }} {{ $t("product.stars") }}</span>
                             <span><van-progress :percentage="item.percent" :show-pivot="false" /></span>
                             <span> {{ item.percent }}%</span>
                         </div>
@@ -489,27 +585,7 @@ const handleCheckboxChange = (async (value) => {
                 </div>
             </div>
             <div class="datasheet_recommended" id="secetion3">
-                <div class="recommended_title">Recommended For You</div>
-                <!-- <swiper :slides-per-view="3" :space-between="10">
-                    <swiper-slide v-for="(item, index) in productData.recommend_product" :key="index">
-                        <div><img :src="item.image" alt=""></div>
-                        <div class="recommended_bottom">
-                            <span class="recommended_skuTit">{{ item.sku }}</span>
-                            <div class="product_tit">{{ item.ajax_name }}</div>
-                            <div class="recommended_flex">
-                                <div>
-                                    <span>{{ item.price_format }}</span>
-                                    <span>{{ item.price_format }}</span>
-                                </div>
-                                <div @click="cartAdd(item)"><img src="../../../assets/images/Products/pic_08.png"
-                                        alt="">
-                                </div>
-                            </div>
-                        </div>
-                    </swiper-slide>
-                </swiper> -->
-
-
+                <div class="recommended_title">{{ $t("product.recommended_for_you") }}</div>
                 <Swiper :slides-per-view="3" :space-between="10" :modules="modules" class="mySwiper">
                     <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
                         <div><img :src="item.image" alt=""></div>
@@ -519,24 +595,40 @@ const handleCheckboxChange = (async (value) => {
                             <div class="recommended_flex">
                                 <div>
                                     <span>{{ item.price_format }}</span>
+                                    <span>{{ item.skus[0].price_format }}</span>
                                 </div>
                                 <div @click="cartAdd(item)">
-                                    <img src="../../../assets/images/Products/pic_08.png" alt="">
+                                    <img src="../../../../assets/images/Products/pic_08.png" alt="">
                                 </div>
                             </div>
                         </div>
                     </SwiperSlide>
                 </Swiper>
-                <!-- </div> -->
             </div>
         </div>
     </div>
-    <!-- end -->
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 .recommended_bottom {
     padding: 8px 15px;
+}
+
+.cross {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #898989;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+
+    .child_cross {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
 }
 
 .subscriber,
@@ -582,10 +674,32 @@ const handleCheckboxChange = (async (value) => {
     display: block;
     width: 100%;
     background-color: #F5F5F5;
-    line-height: 41px;
+    padding: 5px 10px;
+    min-height: 41px;
+    max-height: 41px;
     position: relative;
     z-index: 99;
-    padding: 0px 16px;
+    font-size: 14px;
+    color: #232323;
+}
+
+.cell_select .select_icon {
+    font-size: 18px;
+    color: #999;
+    position: absolute;
+    top: 2.6vw;
+    right: 16px;
+    z-index: 999;
+    transform: rotate(-90deg);
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+.cell_select input::placeholder {
+    color: #999;
+    font-style: 2.8vw;
+    opacity: 0.6;
 }
 
 .cell_select ul {
@@ -651,7 +765,7 @@ const handleCheckboxChange = (async (value) => {
     font-size: 20px;
     color: #232323;
     display: inline-block;
-    width: calc(100% - 517px);
+    width: calc(100% - 57.6vw);
     text-align: right;
     padding-right: 14px;
 }
@@ -816,7 +930,7 @@ const handleCheckboxChange = (async (value) => {
     max-width: 100%;
     margin: 0 auto;
     background-color: #fff;
-    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25);
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
     margin-top: 20px;
     overflow: hidden;
     border-radius: 10px 10px 0px 0px;
@@ -926,61 +1040,63 @@ const handleCheckboxChange = (async (value) => {
     box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
     border-radius: 10px;
     margin-top: 20px;
+    .my_Swiper {
+      .swiper-slide{
+        >div{
+            >img{
+                width: 92px;
+                height: 131px;
+            }
+        }
+      }
+    }
+
+    >h2 {
+        position: relative;
+        font-size: 23px;
+        color: #232323;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    >div:nth-child(2) {
+        margin-top: 21px;
+
+        div {
+            padding: 28px 0 28px 39px;
+            img {
+                width: 22px;
+                height: 22px;
+            }
+
+            span {
+                display: inline-block;
+                font-weight: 600;
+                font-size: 16px;
+                color: #FFC320;
+                text-align: left;
+                font-style: normal;
+                text-transform: none;
+                margin-left: 6px;
+            }
+        }
+    }
+
+    >div>span {
+        display: block;
+        font-weight: 500;
+        font-size: 22px;
+        color: #232323;
+        text-align: left;
+        font-style: normal;
+        text-transform: none;
+        line-height: 1;
+        background-color: #FFC320;
+        padding: 11px 8px 10px 40px;
+        border-radius: 12px 12px 0px 0px;
+    }
 }
 
-.datasheet_resources>h2 {
-    position: relative;
-    font-size: 23px;
-    color: #232323;
-    font-weight: 600;
-    line-height: 1;
-}
-
-.datasheet_resources table {
-    width: 100%;
-    border-radius: 10px 10px 0px 0px;
-    overflow: hidden;
-    margin-top: 20px;
-}
-
-.specification_table table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.datasheet_resources thead tr {
-    background-color: #FFC300;
-    color: white;
-}
-
-.datasheet_resources tr:nth-child(even) {
-    background-color: #F4F4F4;
-}
-
-.datasheet_resources th,
-.datasheet_resources td {
-    padding: 8px;
-    text-align: left;
-    padding-left: 3vw;
-}
-
-.datasheet_resources td:nth-child(1) {
-    color: #232323;
-    font-size: 22px;
-    font-weight: 500;
-}
-
-.datasheet_resources td:nth-child(2) {
-    color: #232323;
-    font-size: 16px;
-    font-weight: 400;
-}
-
-.datasheet_resources th {
-    color: #232323;
-    font-size: 22px;
-    font-weight: 600;
-}
 
 /* 4 */
 .datasheet_content {
@@ -1071,7 +1187,7 @@ const handleCheckboxChange = (async (value) => {
 
 .datasheet_flex {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
 }
 
@@ -1081,6 +1197,10 @@ const handleCheckboxChange = (async (value) => {
     text-align: left;
     position: relative;
     color: #232323;
+}
+
+.datasheet_flex>div:nth-child(n+2) {
+    margin-left: 32px;
 }
 
 .datasheet_flex>div::before {
@@ -1118,6 +1238,13 @@ const handleCheckboxChange = (async (value) => {
 
 .addcart_last.active {
     padding-left: 0px;
+}
+
+.van-cell ::v-deep {
+    padding: 5px 10px !important;
+    font-size: 14px !important;
+    min-height: 41px;
+    max-height: 41px;
 }
 
 .addcart_content ::v-deep .lastBtn {
@@ -1197,6 +1324,7 @@ const handleCheckboxChange = (async (value) => {
 .addcart_row li span {
     color: #B3B3B3;
     font-size: 16px;
+    display: block;
 }
 
 .addcart_table {
@@ -1224,9 +1352,9 @@ const handleCheckboxChange = (async (value) => {
 .addcart_table td {
     padding: 10px 8px;
     border-bottom: 1px solid #f0f0f0;
-    color: #B2B2B2;
+    color: #b3b3b3;
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .addcart_table td:nth-child(1) {
@@ -1271,7 +1399,7 @@ const handleCheckboxChange = (async (value) => {
 }
 
 .product_addcart>.layout {
-    border: 1px solid #eee;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
     background-color: #fff;
     border-radius: 10px;
     overflow: hidden;
@@ -1320,7 +1448,7 @@ const handleCheckboxChange = (async (value) => {
 }
 
 .product_banner>.layout {
-    border: 1px solid #eee;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
     background-color: #fff;
     border-radius: 10px;
     overflow: hidden;
@@ -1332,6 +1460,7 @@ const handleCheckboxChange = (async (value) => {
     border-radius: 12px;
     overflow: hidden;
     transition: transform 0.3s ease;
+    height: 710px;
 }
 
 .main-swiper:hover {
@@ -1339,7 +1468,7 @@ const handleCheckboxChange = (async (value) => {
 }
 
 .main-swiper-container {
-    height: 300px;
+    height: 710px;
 }
 
 .swipe-item {
@@ -1377,7 +1506,7 @@ const handleCheckboxChange = (async (value) => {
 
 .thumbnail-item {
     width: calc((100% - 60px) /4);
-    height: 60px;
+    height: 132px;
     border: 2px solid transparent;
     border-radius: 6px;
     overflow: hidden;
@@ -1396,8 +1525,8 @@ const handleCheckboxChange = (async (value) => {
     object-fit: cover;
 }
 
-.swiper-prev,
-.swiper-next {
+.swiper-prev img,
+.swiper-next img {
     width: 30px;
     height: 30px;
 }

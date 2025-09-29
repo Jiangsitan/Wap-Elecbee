@@ -1,42 +1,10 @@
 <script setup>
 import { ref, reactive, computed, createApp } from 'vue'
-import { showToast, Button } from 'vant'
+import { showToast, Button, showNotify } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import pull_down from "../../components/contact/pull_down.vue"
 
-// 测试数据
-const contactList = reactive([
-    {
-        img: "https://h5.elecbee.com/_nuxt/order-related.KauVOLIM.png",
-        title: "Order related",
-        link: "mailto:Sale@elecbee.com",
-        linkTitle: "Sale@elecbee.com"
-    },
-    {
-        img: "https://h5.elecbee.com/_nuxt/product-inquiry.D-WHtccM.png",
-        title: "Product inquiry",
-        link: "mailto:Sale@elecbee.com",
-        linkTitle: "Sale@elecbee.com"
-    },
-    {
-        img: "https://h5.elecbee.com/_nuxt/custom-cable.BW8riPDO.png",
-        title: "Custom cable",
-        link: "mailto:Sale@elecbee.com",
-        linkTitle: "Sale@elecbee.com"
-    },
-    {
-        img: "https://h5.elecbee.com/_nuxt/bulk-purchase.H-8t6CBO.png",
-        title: "Bulk purchase",
-        link: "mailto:Sale@elecbee.com",
-        linkTitle: "Sale@elecbee.com"
-    },
-    {
-        img: "data:image/png;base64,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",
-        title: "Enterprise cooperation",
-        link: "mailto:Sale@elecbee.com",
-        linkTitle: "Sale@elecbee.com"
-    }
-])
+const contactLink = ref("mailto:Sale@elecbee.com")
 const subjectData = reactive(["Get bulk discount", "Ask for datesheet/drawing", "Get a warranty", "Inquiry for similar items"])
 let options = [];
 const hdfg = async function () {
@@ -67,13 +35,11 @@ const listChange = function (val) {
     subjectIndex.value = val.index + 1
 }
 const onSubmit = (async (value) => {
-    console.log(value)
-    console.log(subjectIndex.value)
 
     if (contactFromData.value.full_Name == "" || contactFromData.value.email_Address == "" || subjectIndex.value <= 0 || contactFromData.value.textarea == "") {
         return showToast("required")
     }
-    const resdata = await useApi('form_order_relation', {
+    await useApi('form_order_relation', {
         name: contactFromData.value.full_Name,
         phone_number: contactFromData.value.phone_Number,
         email: contactFromData.value.email_Address,
@@ -82,6 +48,7 @@ const onSubmit = (async (value) => {
         topic: subjectIndex.value,
         country_id: companyCode.value
     }, false);
+    showNotify({ type: 'success', message: 'success' });
     Object.assign(contactFromData.value, {
         full_Name: "",
         phone_Number: "",
@@ -91,7 +58,7 @@ const onSubmit = (async (value) => {
         country: "",
         textarea: ""
     })
-    const res = await useApi('search_recommend_popular_products', {}, false);
+    await useApi('search_recommend_popular_products', {}, false);
 })
 </script>
 <template>
@@ -100,13 +67,45 @@ const onSubmit = (async (value) => {
             <h2>Customer Service & Address</h2>
         </div>
         <div class="contact-grid">
-            <div v-for="(item, index) in contactList" :key="index">
-                <div><img :src="item.img" alt="item.img"></div>
-                <div>{{ item.title }}</div>
+            <div>
+                <div><img src="https://h5.elecbee.com/_nuxt/order-related.KauVOLIM.png" alt=""></div>
+                <div>{{ $t("contact.order_related") }}</div>
                 <div>
-                    <nuxt-link :to="item.link">{{ item.linkTitle }}</nuxt-link>
+                    <nuxt-link :to="contactLink">Sale@elecbee.com</nuxt-link>
                 </div>
             </div>
+            <div>
+                <div><img src="https://h5.elecbee.com/_nuxt/product-inquiry.D-WHtccM.png" alt=""></div>
+                <div>{{ $t("contact.product_inquiry") }}</div>
+                <div>
+                    <nuxt-link :to="contactLink">Sale@elecbee.com</nuxt-link>
+                </div>
+            </div>
+            <div>
+                <div><img src="https://h5.elecbee.com/_nuxt/custom-cable.BW8riPDO.png" alt=""></div>
+                <div>{{ $t("contact.custom_cable") }}</div>
+                <div>
+                    <nuxt-link :to="contactLink">Sale@elecbee.com</nuxt-link>
+                </div>
+            </div>
+            <div>
+                <div><img src="https://h5.elecbee.com/_nuxt/bulk-purchase.H-8t6CBO.png" alt=""></div>
+                <div>{{ $t("contact.buld_purchase") }}</div>
+                <div>
+                    <nuxt-link :to="contactLink">Sale@elecbee.com</nuxt-link>
+                </div>
+            </div>
+            <div>
+                <div><img
+                        src="data:image/png;base64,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"
+                        alt=""></div>
+                <div>{{ $t("contact.enterprise_cooperation") }}</div>
+                <div>
+                    <nuxt-link :to="contactLink">Sale@elecbee.com</nuxt-link>
+                </div>
+            </div>
+
+
         </div>
     </div>
     <div class="content_from">
@@ -143,7 +142,7 @@ const onSubmit = (async (value) => {
                 </div>
                 <div class="textarea_last">
                     <p><span>*</span>Tell us how we can help you</p>
-                    <van-field style="min-height: 150px;" class="contact_inp" v-model="contactFromData.textarea"
+                    <van-field style="min-height: 120px;" class="contact_inp" v-model="contactFromData.textarea"
                         type="textarea" name="textarea" />
                 </div>
             </van-cell-group>
@@ -156,6 +155,10 @@ const onSubmit = (async (value) => {
 </template>
 
 <style scoped lang="scss">
+:deep(.contact_inp .van-field__control) {
+    font-size: 16px;
+}
+
 .content_from {
     background: #F5F5F5;
     padding: 0px 20px;
@@ -183,10 +186,10 @@ const onSubmit = (async (value) => {
 
         .conatct_btn {
             color: #fff !important;
-            font-weight: 500;
-            width: 200px;
-            line-height: 40px;
-            font-size: 25px;
+            font-weight: bold;
+            width: 313px;
+            line-height: 41px;
+            font-size: 24px;
             display: inline-block;
         }
     }
@@ -210,13 +213,14 @@ const onSubmit = (async (value) => {
             margin-top: 20px;
 
             p {
-                color: #1c1f23;
-                font-size: 16px;
+                font-weight: 400;
+                font-size: 20px;
+                color: #232323;
                 line-height: 22px;
                 margin-bottom: 8px;
 
                 >span {
-                    color: red;
+                    color: #f30000;
                     display: inline-block;
                     margin-right: 6px;
                 }
@@ -231,7 +235,7 @@ const onSubmit = (async (value) => {
     .contact_inp {
         border-radius: 6px;
         height: 40px;
-        padding: 10px 11px;
+        padding: 0px 11px;
         border: 1px solid #eee;
     }
 }
@@ -261,7 +265,7 @@ const onSubmit = (async (value) => {
             box-shadow: 0 4px 20px #ffc32033;
             text-align: center;
             width: calc((100% - 20px) /2);
-            height: 230px;
+            height: 193px;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
@@ -277,22 +281,23 @@ const onSubmit = (async (value) => {
             }
 
             >div:nth-child(2) {
-                font-size: 18px;
                 margin: 10px 0px 6px;
-                color: #000;
+                font-weight: 600;
+                font-size: 24px;
+                color: #232323;
                 width: 100%;
             }
 
             >div:nth-child(3) {
-                font-size: 16px;
-                font-weight: 600;
-                color: #ffc320;
+                font-weight: 400;
+                font-size: 18px;
+                color: #FFC320;
                 width: 100%;
             }
         }
 
         >div:nth-child(1) {
-            height: 480px;
+            height: 402px;
             display: flex;
             align-items: center;
             flex-wrap: wrap;

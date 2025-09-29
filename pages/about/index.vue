@@ -1,8 +1,10 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
-const route = useRoute()
-console.log('route', useRouter, route);
+
+const highlightElecbee = (text) => {
+    return text?.replace(/ELECBEE/i, '<strong style="color:#232323;font-weight: 500;">$&</strong>') || ''
+}
 </script>
 
 <template enter-class="">
@@ -12,11 +14,12 @@ console.log('route', useRouter, route);
         <div class="about_Text">
             <h2>{{ $t('about.we_make_it_happen') }}</h2>
             <p>{{ $t('about.your_global_electronic_components_factory_online') }}</p>
+
         </div>
     </div>
     <!-- wrappers -->
     <div class="about_wrappers">
-        <p>{{ $t("about.elecbee_about_introduction") }}</p>
+        <p v-html="highlightElecbee($t('about.elecbee_about_introduction'))" />
         <img src="https://h5.elecbee.com/_nuxt/about-elecbee.DY7eFmmM.png" alt="">
     </div>
     <!-- characteristic -->
@@ -54,28 +57,28 @@ console.log('route', useRouter, route);
         <div class="OurStrengths_text">
             <div>
                 <h2>{{ $t("about.in_stock_inventory") }}</h2>
-                <p>{{ $t("about.elecbee_in_stock_inventory") }}</p>
+                <p v-html="highlightElecbee($t('about.elecbee_in_stock_inventory'))" />
             </div>
             <div>
-                <h2>QUANTITY & SECURITY</h2>
+                <h2> {{ $t("about.quantity_security") }}</h2>
                 <div class="text_images">
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-1.COwEO1YW.webp" alt="">
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-2.RTbR4vhO.webp" alt="">
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-3.rSZ74FP4.webp" alt="">
                 </div>
-                <p>{{ $t("about.elecbee_quantity_security") }}</p>
+                <p v-html="highlightElecbee($t('about.elecbee_quantity_security'))" />
                 <div class="OurStrengths_link"><a href="">{{ $t("about.view_certifications") }}</a></div>
                 <img src="https://h5.elecbee.com/_nuxt/about-service.BXt1v6yU.png" alt="">
             </div>
             <div>
                 <h2>{{ $t("about.service_team") }}</h2>
-                <p>{{ $t("about.elecbee_service_team") }}</p>
+                <p v-html="highlightElecbee($t('about.elecbee_service_team'))" />
             </div>
         </div>
     </div>
     <!-- end -->
 </template>
-<style scoped>
+<style scoped lang="scss">
 img {
     width: 100%;
 }
@@ -83,22 +86,23 @@ img {
 /* 4 */
 .about_OurStrengths {
     width: 100%;
-    padding: 0px 12px 12px;
-    margin-top: 18px;
+    padding: 0px 20px 50px;
+    margin-top: 40px;
 }
 
 .OurStrengths_title {
     position: relative;
-    padding-left: 5.6vw;
-    font-size: 20px;
-    font-weight: 700;
-    color: #111;
+    padding-left: 22px;
+    font-weight: 600;
+    font-size: 32px;
+    line-height: 1;
+    color: #333333;
 }
 
 .OurStrengths_title::before {
     content: "";
     display: block;
-    width: 5px;
+    width: 10px;
     height: 100%;
     position: absolute;
     top: 0;
@@ -107,33 +111,30 @@ img {
 }
 
 .OurStrengths_images {
-    margin-top: 18px;
-}
-
-.OurStrengths_text>div:nth-child(1),
-.OurStrengths_text>div:nth-child(2),
-.OurStrengths_text>div:nth-child(3) {
-    margin-top: 20px;
+    margin-top: 28px;
 }
 
 .OurStrengths_text>div:nth-child(1) h2,
 .OurStrengths_text>div:nth-child(2) h2,
 .OurStrengths_text>div:nth-child(3) h2 {
-    font-size: 15px;
     font-weight: 600;
-    display: inline-block;
-    width: 100%;
-    border-bottom: 1px solid #7D8086;
-    padding-bottom: 3px;
+    font-size: 28px;
+    color: #333333;
+    margin-top: 32px;
+    border-bottom: 1px solid #B3B3B3;
+    padding-bottom: 16px;
 }
 
 .OurStrengths_text>div:nth-child(1) p,
 .OurStrengths_text>div:nth-child(2) p,
 .OurStrengths_text>div:nth-child(3) p {
-    line-height: 2;
-    font-size: 2.3vw;
-    color: #232323;
-    margin-top: 8px;
+    font-weight: 500;
+    font-size: 20px;
+    color: #535353;
+    line-height: 30px;
+    font-style: normal;
+    text-transform: none;
+    margin-top: 16px;
 }
 
 .text_images {
@@ -141,7 +142,7 @@ img {
     justify-content: space-between;
     align-items: flex-start;
     text-align: center;
-    margin: 15px 0 0;
+    margin: 30px 0 0;
 }
 
 .text_images img {
@@ -150,8 +151,8 @@ img {
 }
 
 .OurStrengths_link {
-    margin-top: 12px;
-    margin-bottom: 12px;
+    margin-top: 20px;
+    margin-bottom: 32px;
     text-align: right;
 }
 
@@ -177,21 +178,22 @@ img {
 }
 
 .about_characteristic .item_text {
-    font-size: 1.8vw;
-    color: #999;
+    font-size: 10px;
+    color: #999999;
+    font-weight: 400;
     width: 100%;
 }
 
 .about_characteristic .item_number {
-    font-size: 2.2vw;
-    color: #FEC31F;
+    font-weight: 600;
+    font-size: 16px;
+    color: #232323;
     width: 100%;
-    font-weight: 700;
-    margin: 4px 0px;
+    margin: 9px 0px 2px;
 }
 
 .about_characteristic .item img {
-    max-height: 20px;
+    height: 40px;
     width: auto;
 }
 
@@ -207,18 +209,23 @@ img {
 .about_wrappers {
     width: 100%;
     padding: 0px 12px;
-    margin-top: 18px;
     overflow: hidden;
 }
 
 .about_wrappers p {
     line-height: 2;
+    font-weight: 500;
+    font-size: 20px;
+    color: #535353;
+    line-height: 30px;
+    margin: 32px 0;
+    font-style: normal;
+    text-transform: none;
 }
 
 .about_wrappers img {
     border-radius: 10px;
     display: inline-block;
-    margin-top: 12px;
 }
 
 /* 1 */
@@ -227,7 +234,7 @@ img {
     position: relative;
     border-radius: 10px;
     overflow: hidden;
-    height: 400px;
+    height: 314px;
     margin-top: 15px;
     padding: 0px 12px;
 }
