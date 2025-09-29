@@ -1,17 +1,26 @@
 <template>
   <div class="home-container">
-      <van-swipe class="banner" :autoplay="3000" indicator-color="#fff">
-        <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners" :key="index">
-          <div class="banner-content">
-            <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
-          </div>
-        </van-swipe-item>
-      </van-swipe>
-
-    <div class="free-shipping">
-      <img src="@/assets/images/wap-home/about-icon-4.png" alt="about-icon" class="about-icon">
-      <span>{{ $t('common.header_coupon_title') }}</span>
-    </div>
+    <van-swipe class="banner" :autoplay="5000" indicator-color="#fff" ref="bannerSwipeRef">
+      <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.video" :key="index">
+        <div class="banner-content">
+          <video
+            :src="banner"
+            autoplay
+            loop
+            muted
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+          ></video>
+          <!-- <img :src="banner.images_url" :alt="banner.name" class="banner-bg"> -->
+        </div>
+      </van-swipe-item>
+      <!-- <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.image" :key="index">
+        <div class="banner-content">
+          <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
+        </div>
+      </van-swipe-item> -->
+    </van-swipe>
 
     <div class="nav-grid">
       <div class="nav-item">
@@ -51,15 +60,83 @@
 
     <div class="category-section">
       <van-tabs v-model:active="activeTab">
-        <van-tab v-for="(tabItem, index) in homeStore.home.homeData?.index_tab_list" :key="index"
-          :name="index.toString()">
+        <van-tab>
           <template #title>
-            <span v-html="tabItem.title.replace(' ', '<br>')"></span>
+            <div class="font-bold">
+              HOT
+            </div>
+            <div class="fz-18">
+              CATEGORIES
+            </div>
           </template>
           <div class="tab-content">
-            <div v-for="(categoryItem, itemIndex) in tabItem.data" :key="itemIndex" class="category-item"
-              @click="navigateToCategory(categoryItem)">
-              <img :src="categoryItem.image" :alt="categoryItem.detail.name">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[0].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
+              <div class="category-overlay">
+                <h3>{{ categoryItem.detail.name }}</h3>
+              </div>
+            </div>
+          </div>
+        </van-tab>
+        <van-tab>
+
+          <template #title>
+            <div class="font-bold">
+              NEW
+            </div>
+            <div class="fz-18">
+              ARRIVALS
+            </div>
+          </template>
+          <div class="tab-content">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[1].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
+              <div class="category-overlay">
+                <h3>{{ categoryItem.detail.name }}</h3>
+              </div>
+            </div>
+          </div>
+        </van-tab>
+        <van-tab>
+
+          <template #title>
+            <div class="font-bold">
+              US
+            </div>
+            <div class="fz-18">
+              LOCAL STOCK
+            </div>
+          </template>
+          <div class="tab-content">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[2].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
+              <div class="category-overlay">
+                <h3>{{ categoryItem.detail.name }}</h3>
+              </div>
+            </div>
+          </div>
+        </van-tab>
+        <van-tab>
+
+          <template #title>
+            <div class="font-bold">
+              PROMOTION
+            </div>
+            <div class="fz-18">
+              PRODUCTS
+            </div>
+          </template>
+          <div class="tab-content">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[3].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -67,17 +144,18 @@
           </div>
         </van-tab>
       </van-tabs>
-      
+
     </div>
 
 
 
-    <div class="product-section mt-4">
+    <div class="product-section">
       <div class="section-header">
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.recommendation') }}
         </h2>
-        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i class="iconfont icon-arrow-double-left"></i></van-button>
+        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i
+            class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
 
 
@@ -95,13 +173,8 @@
         ref="productSwipeRef">
         <van-swipe-item v-for="(series, seriesIndex) in homeStore.home.homeData?.recommend_product || []"
           :key="seriesIndex">
-            <CommonProductCard 
-              :products="series.detail.slice(0,6) || []" 
-              @add-to-cart="addToCart"
-              @click="onProductClick"
-              layout="grid"
-              containerType="grid"
-            />
+          <CommonProductCard :products="series.detail.slice(0, 6) || []" @add-to-cart="addToCart" layout="grid"
+            containerType="grid" />
         </van-swipe-item>
       </van-swipe>
     </div>
@@ -112,7 +185,8 @@
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.featured_blogs_and_news') }}
         </h2>
-        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i class="iconfont icon-arrow-double-left"></i></van-button>
+        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i
+            class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
       <van-swipe :loop="false" :width="280" :show-indicators="false">
         <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index">
@@ -131,12 +205,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, nextTick } from 'vue'
+import { ref, nextTick, onMounted, watch, type ComponentPublicInstance } from 'vue'
 import type { HomeApiResponse } from '@/types/home';
 import store from '@/store'
 const homeStore = store()
 const searchValue = ref('')
-const agreeTerms = ref(false)
+const localePath = useLocalePath()
 const activeTab = ref('0')
 const activeSeriesIndex = ref(0)
 const productSwipeRef = ref()
@@ -148,6 +222,19 @@ console.log(data);
 homeData.value = ((data as any)?.data as HomeApiResponse) || null;
 homeStore.home.homeData = homeData.value
 
+// 预加载首个视频资源
+if (homeStore.home.homeData?.banners?.video?.[0]) {
+  useHead({
+    link: [
+      {
+        rel: 'preload',
+        as: 'video',
+        href: homeStore.home.homeData.banners.video[0],
+        crossorigin: 'anonymous'
+      }
+    ]
+  })
+}
 
 // 当系列轮播图切换时，同步产品列表
 const onSeriesChange = (index: number) => {
@@ -167,12 +254,6 @@ const addToCart = (product: any) => {
   // 比如调用store或API来添加商品
 }
 
-// 产品点击事件
-const onProductClick = (product: any) => {
-  console.log('产品点击:', product)
-  // 这里可以添加导航到产品详情页的逻辑
-  // 比如 navigateTo(`/product/${product.id}`)
-}
 
 // 导航到分类页面
 const navigateToCategory = (categoryItem: any) => {
@@ -223,7 +304,7 @@ const onClear = () => {
       .icon-fenlei {
         font-size: 44px;
         transform: translateX(8px) translateY(2px);
-        color:#fff;
+        color: #fff;
       }
     }
 
@@ -355,6 +436,7 @@ const onClear = () => {
     border-radius: 20px;
     margin: 0 auto;
     box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.1);
+    margin-top: 40px;
 
     .nav-item {
       display: flex;
@@ -477,27 +559,32 @@ const onClear = () => {
     }
 
     .category-item {
-      width: 324px;
-      background: #fff;
+      width: 325px;
+      height: 360px;
+      background: #FFFFFF;
+      box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.45);
       border-radius: 16px;
       flex-shrink: 0;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
     }
 
     img {
       border-radius: 16px 16px 0 0;
       width: 100%;
-      height: 240px;
+      height: 290px;
       object-fit: cover;
     }
 
     .category-overlay {
-      padding: 24px;
+      padding: 0 20px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: #fff;
       border-radius: 0 0 16px 16px;
 
       h3 {
-        font-size: 20px;
+        font-size: 14px;
         margin: 0;
         font-weight: 600;
         color: #535353;
@@ -515,7 +602,7 @@ const onClear = () => {
 
 // 推荐产品区域样式
 .product-section {
-  margin: 40px 0 20px 0;
+  margin: 90px 0 20px 0;
 }
 
 .section-header {
@@ -596,7 +683,7 @@ const onClear = () => {
 
 
 .blog-section {
-  margin: 52px 0;
+  margin: 60px 0;
 
   .blog-card {
     margin: 0 16px 32px;
@@ -718,8 +805,9 @@ const onClear = () => {
   font-size: 20px;
   background: transparent;
   float: right;
-  padding:0;
-  .van-button__text{
+  padding: 0;
+
+  .van-button__text {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -733,7 +821,13 @@ const onClear = () => {
   height: 28px;
   background: $primary-color;
 }
-.icon-arrow-double-left{
+
+.icon-arrow-double-left {
   font-size: 24px;
+}
+
+.fz-18 {
+  font-size: 18px;
+  margin-top: 4px;
 }
 </style>

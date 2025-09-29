@@ -69,7 +69,9 @@ const breadcrumbItems = ref([
 const blogDetail = ref<any>({});
 
 const { data } = await useApi('page_detail', { id: Number(route.params.id), name: route.params.name }, false, false);
-blogDetail.value = data;
+console.log('data', data);
+
+blogDetail.value = data?.data;
 console.log('blogDetail', blogDetail.value);
 
 </script>

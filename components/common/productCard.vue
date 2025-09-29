@@ -1,66 +1,22 @@
 <template>
   <div v-if="containerType === 'grid'" :class="['product-grid', { 'list-layout': layout === 'list' }]">
-    <div class="product-card" :class="{ 'list-layout': layout === 'list' }" @click="onProductClick"
-      v-for="(productItem, index) in products" :key="index">
-      <img :src="productItem.image" :alt="productItem.name || 'Product'">
-      <div class="product-info">
-        <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
-        <div class="product-desc">{{ productItem.meta_description || productItem.description || '' }}</div>
-
-        <div class="price-cart-row"
-          v-if="productItem.variables && productItem.variables.length > 0 && productItem.variables[0]?.values">
-          <div class="product-card-lf flex items-center gap-2">
-            <template v-if="productItem.variables && productItem.variables[0]?.values">
-              <van-tag v-for="(tag, tagIndex) in productItem.variables[0].values.slice(0, 2)" :key="tagIndex" plain
-                type="primary" color="#535353">
-                <span>{{ typeof tag === 'string' ? tag : tag.name || tag }}</span>
-              </van-tag>
-              <span v-if="productItem.variables[0].values.length > 2" class="tags-more">...</span>
-            </template>
+    <NuxtLink class="product-card" :to="localePath(productItem.nuxt_url)" v-for="(productItem, index) in products" :key="index">
+      <div  :class="{ 'list-layout': layout === 'list' }">
+        <img :src="productItem.image" :alt="productItem.name || 'Product'">
+        <div class="product-info">
+          <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
+          <div class="product-desc">{{ productItem.meta_description || productItem.description || '' }}</div>
+          <div class="price-cart-row" >
+            <div class="price">$ {{ productItem.master_sku.price ? productItem.master_sku.price.toFixed(2) : '0.00' }}</div>
+            <button class="add-cart" @click.stop="() => onAddToCart(productItem)">
+              <van-icon name="shopping-cart-o" />
+            </button>
           </div>
-          <button class="add-cart" @click.stop="() => onAddToCart(productItem)">
-            <van-icon name="shopping-cart-o" />
-          </button>
-        </div>
-        <div class="price-cart-row" v-else>
-          <div class="price">$ {{ productItem.skus[0].price ? productItem.skus[0].price.toFixed(2) : '0.00' }}</div>
-          <button class="add-cart" @click.stop="() => onAddToCart(productItem)">
-            <van-icon name="shopping-cart-o" />
-          </button>
         </div>
       </div>
-    </div>
+    </NuxtLink>
   </div>
-  <div v-else-if="product" class="product-card" :class="{ 'list-layout': layout === 'list' }" @click="onProductClick">
-    <img :src="product.image" :alt="product.name || 'Product'">
-    <div class="product-info">
-      <h4>{{ product.sku || product.name || 'Product Name' }}</h4>
-      <div class="product-desc">{{ product.meta_description || product.description || '' }}</div>
-
-      <div class="price-cart-row"
-        v-if="product.variables && product.variables.length > 0 && product.variables[0]?.values">
-        <div class="product-card-lf flex items-center gap-2">
-          <template v-if="product.variables && product.variables[0]?.values">
-            <van-tag v-for="(tag, index) in product.variables[0].values.slice(0, 2)" :key="index" plain type="primary"
-              color="#535353">
-              <span>{{ typeof tag === 'string' ? tag : tag.name || tag }}</span>
-            </van-tag>
-            <span v-if="product.variables[0].values.length > 2" class="tags-more">...</span>
-          </template>
-        </div>
-        <button class="add-cart" @click.stop="() => product && onAddToCart(product)">
-          <van-icon name="shopping-cart-o" />
-        </button>
-      </div>
-      <div class="price-cart-row" v-else>
-        <div class="price">$ {{ product.skus[0].price ? product.skus[0].price.toFixed(2) : '0.00' }}</div>
-        <button class="add-cart" @click.stop="() => product && onAddToCart(product)">
-          <van-icon name="shopping-cart-o" />
-        </button>
-      </div>
-
-    </div>
-  </div>
+ 
 </template>
 
 <script setup lang="ts">
@@ -97,16 +53,13 @@ const props = withDefaults(defineProps<Props>(), {
   containerType: 'single'
 })
 const emit = defineEmits<Emits>()
-
+const localePath = useLocalePath()
 const onAddToCart = (productItem: Product) => {
   emit('add-to-cart', productItem)
 }
 
 const onProductClick = (productItem?: Product) => {
-  const selectedProduct = productItem || props.product
-  if (selectedProduct) {
-    emit('click', selectedProduct)
-  }
+  return navigateTo(localePath(productItem?.nuxt_url))
 }
 </script>
 
@@ -114,15 +67,10 @@ const onProductClick = (productItem?: Product) => {
 .product-card {
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 1px 1px 5px 0px rgba(209,209,209,0.25);
   transition: all 0.3s ease;
   height: 360px;
   cursor: pointer;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
-  }
 
   img {
     width: 168px;
@@ -276,6 +224,14 @@ const onProductClick = (productItem?: Product) => {
     }
   }
 }
+.list-layout .product-card{
+  height: 240px;
+  display: flex;
+  align-items: center;
+  .price-cart-row{
+    margin-top: 20px;
+  }
+}
 
 // Product grid container styles
 .product-grid {
@@ -292,5 +248,20 @@ const onProductClick = (productItem?: Product) => {
 
 :deep(.van-tag) {
   font-size: 20px;
+}
+:deep(.list-layout){
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 200px;
+  padding: 0 20px 0px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 1px 1px 5px 0px rgba(209,209,209,0.25);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  
 }
 </style>

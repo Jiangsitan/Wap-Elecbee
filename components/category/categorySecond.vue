@@ -1,7 +1,7 @@
 <template>
     <div class="products-page">
       <CommonBreadcrumb :items="breadcrumbItems" />
-      <!-- 侧边导航布局 -->
+
       <div class="sidebar-container">
         <van-row gutter="10">
           <van-col span="8">
@@ -15,16 +15,14 @@
             </div>
           </van-col>
           <van-col span="16">
-            <!-- 右侧内容区域 -->
+ 
             <div class="content-area">
               <div v-if="props.categoryList.children" class="category-content">
-                <!-- 当前分类信息 -->
-                 <img :src="props.categoryList.detail.image" :alt="props.categoryList.detail.name" class="category-image-main">
                 <div class="category-header">
                   <h3 class="category-name">{{props.categoryList.detail.name}}</h3>
                 </div>
  
-                <!-- 子分类列表 -->
+
                 <div v-if="props.categoryList.children" class="subcategories">
                   <div class="subcategories-grid">
                     <div v-for="child in props.categoryList.children" :key="child.id" class="subcategory-item"
@@ -157,7 +155,7 @@ if (productsStore.products.productsList.category_path) {
     font-size: 28px;
     font-weight: 600;
     color: #333;
-    margin: 24px 0;
+    margin-bottom: 24px;
   }
 
   .product-count {

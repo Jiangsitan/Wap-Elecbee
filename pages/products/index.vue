@@ -1,7 +1,7 @@
 <template>
   <div class="products-page">
     <CommonBreadcrumb :items="breadcrumbItems" />
-    <!-- 侧边导航布局 -->
+
     <div class="sidebar-container">
       <van-row gutter="10">
         <van-col span="8">
@@ -15,21 +15,19 @@
           </div>
         </van-col>
         <van-col span="16">
-          <!-- 右侧内容区域 -->
+
           <div class="content-area">
             <div v-if="selectedCategory" class="category-content">
-              <!-- 当前分类信息 -->
-               <img :src="selectedCategory.image" :alt="selectedCategory.name" class="category-image-main">
               <div class="category-header">
                 <h3 class="category-name">{{ selectedCategory.name }}</h3>
               </div>
 
-              <!-- 子分类列表 -->
+    
               <div v-if="selectedCategory.children && selectedCategory.children.length > 0" class="subcategories">
                 <div class="subcategories-grid">
                   <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item"
                    >
-                   <!--  -->
+        
                    <NuxtLink :to="`${child.nuxt_url}`" class="flex items-center">
                     <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />
                       <div class="subcategory-info">
@@ -74,7 +72,7 @@ const activeCategory = ref(0)
 
 
 const { data, error } = await useApi<{ categories: Category[] }>('categories_top', {}, false, false)
-categoryList.value = data?.categories || []
+categoryList.value = data?.data?.categories || []
 if (categoryList.value.length === 0) {
   selectedCategory.value = null
 } else {
@@ -158,7 +156,7 @@ const onCategoryChange = (index: number) => {
   font-size: 28px;
   font-weight: 600;
   color: #333;
-  margin: 24px 0;
+  margin-bottom: 24px;
 }
 
 .product-count {

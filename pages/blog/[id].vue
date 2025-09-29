@@ -159,7 +159,7 @@ await fetchBlogData(page.value)
 watch(currentPage, async (newPage, oldPage) => {
     // 避免初始化时的重复请求
     if (newPage === oldPage) return
-    
+
     page.value = newPage
     const data: any = await useCSRApi('page_category', {
         category_id: category_id.value,
@@ -168,28 +168,31 @@ watch(currentPage, async (newPage, oldPage) => {
     console.log('分页数据:', data);
     if (data?.data?.data) {
         blogData.value = data.data.data
+        if (process.client) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
+        }
         // 分页时不需要重新设置active tab，保持当前状态
     }
 })
 
 // 监听路由参数变化
 watch(
-  () => route.params.id,
-  async (newVal, oldVal) => {    
-    if (newVal !== oldVal) {
-        console.log('路由参数发生了变化，重新获取数据...', { newVal, oldVal });
-        // 更新category_id
-        category_id.value = newVal ? newVal : 0
-        // 重新获取数据
-        await fetchBlogData(1)
-        // 重置分页
-        currentPage.value = 1
-        page.value = 1
+    () => route.params.id,
+    async (newVal, oldVal) => {
+        if (newVal !== oldVal) {
+            console.log('路由参数发生了变化，重新获取数据...', { newVal, oldVal });
+            // 更新category_id
+            category_id.value = newVal ? newVal : 0
+            // 重新获取数据
+            await fetchBlogData(1)
+            // 重置分页
+            currentPage.value = 1
+            page.value = 1
+        }
+    },
+    {
+        immediate: false  // 不在初始化时触发，避免重复请求
     }
-  },
-  { 
-    immediate: false  // 不在初始化时触发，避免重复请求
-  }
 )
 
 // 计算总数据量 - 根据API返回的数据结构
@@ -198,7 +201,7 @@ const totalItems = computed(() => {
 })
 
 // tab点击事件处理
-const handleTabClick = async(tab: any) => {
+const handleTabClick = async (tab: any) => {
     console.log('=== Tab点击事件 ===');
     console.log('点击的tab:', tab);
     console.log('当前路由:', route.path, route.params);
