@@ -1,8 +1,36 @@
 <script lang="ts" setup>
 import { ref, reactive, computed } from 'vue'
 import { useApi } from '../../composables/useHttp'
+const breadcrumbItems = ref([
+    {
+        title: 'Home',
+        path: '/'
+    },
+    {
+        title: 'Custome',
+        path: `/customcables`
+    }
+])
+const slideDemo = (id: string) => {
+    const element = document.getElementById(id)
+    if (element) {
+        const rect = element.getBoundingClientRect()
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop
+        const offset = 60
+        window.scrollTo({
+            top: scrollTop + rect.top - offset,
+            behavior: 'smooth'
+        })
+    }
+}
+const email = 'Support@elecb.com'
+const emailLink = `<span class="email-link">(${email})</span>`
+const formattedMessage = $t('customcables.for_more_cable_request_please_email_us', {
+    emailLink: emailLink
+})
 </script>
 <template>
+    <CommonBreadcrumb :items="breadcrumbItems" />
     <div class="content">
         <div class="layout">
 
@@ -11,7 +39,8 @@ import { useApi } from '../../composables/useHttp'
                 <div>
                     <p>{{ $t('customcables.design_custom_cable') }}</p>
                     <p>{{ $t('customcables.receive_quotation_and_order_online') }}</p>
-                    <a href="#">{{ $t('customcables.design_now') }}</a>
+                    <button type="button" @click="slideDemo('target-section')">{{ $t('customcables.design_now')
+                        }}</button>
                 </div>
             </div>
             <div class="customcables_text">
@@ -66,32 +95,30 @@ import { useApi } from '../../composables/useHttp'
                     </li>
                 </ul>
             </div>
-            <div class="customcables_lastTxt">
+            <div class="customcables_lastTxt" id="target-section">
                 <div>
-                    <h2>For more cable request, please<br> email us(<span>Support@elecbee.com</span>) including:</h2>
+                    <h2>For more cable request,<br></br> please email us(<span>Support@elecbee.com</span>) including:</h2>
                     <ul>
-                        <li>1. Full Contact Information with your name, company name, address, phone number</li>
+                        <li>{{ $t("customcables.full_contact_information") }}</li>
                         <li>
-                            <span>2. Attach Drawing</span>
-                            <p>* Assembly request. <br>* Wire request: length, wire gauge, etc. <br>* If your
-                                designs contain
-                                Elecbee stocking components, please list them.</p>
+                            <span> {{ $t("customcables.attach_drawing") }}</span>
+                            <p>{{ $t("customcables.assembly_request") }} <br>{{ $t("customcables.wire_request") }}
+                                <br>{{ $t("customcables.list_stocking_components") }}</p>
                         </li>
                         <li>
-                            3. Application area and specific usage.
+                            {{ $t("customcables.application_area_and_specific_usage") }}
                         </li>
                         <li>
-                            4. Order Quantity.
+                            {{ $t("customcables.order_quantity") }}
                         </li>
-                        <li>5. Annual quantity and target price(if you have).</li>
+                        <li>{{ $t("customcables.annual_quantity_and_target_price") }}</li>
                     </ul>
                 </div>
                 <div>
                     <h2>Please Note:</h2>
                     <ul>
-                        <li>1. Elecbee will keep your files absolutely confidential and protect your intellectual
-                            property rights.</li>
-                        <li>2. No Returns,Exchanges or cancels on Custom Cables.</li>
+                        <li>{{ $t("customcables.confidentiality_note") }}</li>
+                        <li>{{ $t("customcables.no_returns_exchanges_cancels") }}</li>
                     </ul>
                 </div>
             </div>
@@ -145,7 +172,7 @@ import { useApi } from '../../composables/useHttp'
                 line-height: 1.3;
                 margin-bottom: 20px;
 
-                span {
+                span{
                     color: #FFC320;
                 }
             }
@@ -306,7 +333,7 @@ import { useApi } from '../../composables/useHttp'
     }
 
 
-    a {
+    button {
         background: #ffc320;
         border-radius: 4px;
         color: #333;

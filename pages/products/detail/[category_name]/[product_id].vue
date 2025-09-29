@@ -4,13 +4,23 @@ import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Chec
 import { useApi } from '../../../../composables/useHttp'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Pagination, Navigation } from 'swiper/modules'
-import Headers from "@/components/common/header.vue"
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
 const route = useRoute();
 const modules = [Pagination, Navigation]
+const pathArray = route.path.split('/').filter(Boolean)
+const breadcrumbItems = ref([
+    {
+        title: 'Home',
+        path: '/'
+    },
+    {
+        title: 'Detail',
+        path: `/products/${pathArray[2]}/${pathArray[3]}/${pathArray[4]}`
+    }
+])
 const productData = reactive({
     images: [],
     quantity: 0,
@@ -99,9 +109,13 @@ const stepperChange = ((val) => {
         const originSku_price = productData.originSku.price
         total = originSku_price * val
     }
+    if (val == "" || val <= 1) {
+        numData.value = 1
+    }
     if (val > 1 && val < 10) {
         const originSku_price = productData.originSku.price
         total = originSku_price * val
+        priceFormat.value = productData.originSku.price_format
     }
     if (val >= 10 && val < 20) {
         const originSku_price = productData.originSku.volume_prices.find((v) => {
@@ -126,27 +140,6 @@ const stepperChange = ((val) => {
     }
     return totals.value = total.toFixed(2)
 })
-
-// 切割图片和pdf
-const normalizeImageUrls = (input, domain = 'https://cdn.elecbee.com') => {
-    if (!input) return []
-    const str = String(input)
-
-    return str.split(',').map(path => {
-        path = path.trim()
-        if (!path) return null
-
-        if (path.startsWith('http://') || path.startsWith('https://')) {
-            return path
-        } else {
-            return domain + (path.startsWith('/') ? path : '/' + path)
-        }
-    }).filter(Boolean)
-}
-const images = normalizeImageUrls(
-    "https://cdn.elecbee.com/image/catalog/elecbee/certificates/17124527948540495.png,/image/catalog/elecbee/certificates/17124686329473598.png"
-)
-console.log(images, '000000')
 if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
     const unshiftArray = {
         id: productData.showTier_table[0].id,
@@ -339,7 +332,7 @@ const handleCheckboxChange = (async (value) => {
 </script>
 
 <template>
-    <Headers />
+    <CommonBreadcrumb :items="breadcrumbItems" />
     <div class="product_banner">
         <div class="layout">
             <!-- 主轮播 -->
@@ -423,7 +416,7 @@ const handleCheckboxChange = (async (value) => {
                 <div v-else></div>
                 <div :class="['addcart_last', !productData.showTier_blo ? 'active' : '']">
                     <p>Betler price for more quantity?</p>
-                    <van-button type="primary" :size="large" class="lastBtn" @click="showFromLink()">Quote</van-button>
+                    <van-button type="primary" class="lastBtn" @click="showFromLink()">Quote</van-button>
                 </div>
 
                 <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
@@ -533,8 +526,16 @@ const handleCheckboxChange = (async (value) => {
                     <span>Certificates</span>
                     <div v-for="(item, index) in productData.certificates" :key="index">
                         <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper">
-                            <SwiperSlide class="swiper-slide" v-for="v,i in item.images" :key="i">
-                                <div><img :src="v" alt=""></div>
+                            <SwiperSlide class="swiper-slide" v-for="v, i in item.images" :key="i">
+                                <div>
+                                    <div><span>{{ item.name }}</span></div>
+                                    <div><img :src="v" alt=""></div>
+                                    <div class="pdf_img">
+                                        <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
+                                            <img :src="pdfImg" alt="">
+                                        </div>
+                                    </div>
+                                </div>
                             </SwiperSlide>
                         </Swiper>
                     </div>
@@ -847,7 +848,7 @@ const handleCheckboxChange = (async (value) => {
     font-weight: 400;
     line-height: 1.3;
     color: #535353;
-    margin: 8px 0 22px;
+    margin: 8px 0 7px;
     overflow: hidden;
     text-overflow: ellipsis;
     display: -webkit-box;
@@ -858,11 +859,23 @@ const handleCheckboxChange = (async (value) => {
 .recommended_flex>div:nth-child(2) {
     border-radius: 50%;
     background-color: #FDD94D;
+    width: 30px;
+    position: relative;
+    height: 30px;
+
+    img {
+        display: inline-block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
 }
 
 .recommended_flex>div:nth-child(2) img {
     filter: brightness(0) invert(1);
     max-width: 18px;
+    width: 100%;
     height: auto;
 }
 
@@ -1044,11 +1057,58 @@ const handleCheckboxChange = (async (value) => {
 
     .my_Swiper {
         margin-top: 21px;
+
         .swiper-slide {
+            overflow: hidden;
+            border-radius: 4px 4px 4px 4px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 16px 12px 16px 16px;
+
+            span {
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-weight: 500;
+                font-size: 18px;
+                color: #232323;
+            }
+
             >div {
-                >img {
+                margin-top: 6;
+                padding: 0px 16px;
+
+                img {
                     width: 100%;
                     height: 100%;
+                }
+            }
+
+            .pdf_img {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                margin-top: 6px;
+                width: 100%;
+
+                >div {
+                    margin-right: 4px;
+                    width: 34px;
+                    height: 34px;
+                }
+
+                >div:last-child {
+                    margin-right: 0;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
+
+                >img:nth-child(n+2) {
+                    margin-right: 4px;
                 }
             }
         }
@@ -1067,6 +1127,9 @@ const handleCheckboxChange = (async (value) => {
 
         div {
             padding: 28px 0 28px 39px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
 
             img {
                 width: 22px;

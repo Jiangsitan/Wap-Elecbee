@@ -90,8 +90,6 @@ const paginationItems = computed(() => {
             range.push(total)
         }
     }
-
-    console.log('生成的分页项:', range)
     return range
 })
 const searchKeyword = (async (val: number) => {
@@ -102,9 +100,21 @@ const searchKeyword = (async (val: number) => {
     resData.value = data?.data as any;
     show.value = false
 })
+const breadcrumbItems = ref([
+    {
+        title: 'Home',
+        path: '/'
+    },
+    {
+        title: 'New Arrivals',
+        path: `/newarrivals`
+    }
+])
+
 </script>
 
 <template>
+    <CommonBreadcrumb :items="breadcrumbItems" />
     <div class="newarri">
         <div class="layout">
             <div class="newarriBanner">
