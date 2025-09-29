@@ -92,6 +92,7 @@ const totals = ref(0)
 const priceFormat = ref(0)
 priceFormat.value = productData.originSku.price_format
 totals.value = productData.originSku.price
+
 const stepperChange = ((val) => {
     let total = 0
     if (val == 1) {
@@ -128,24 +129,24 @@ const stepperChange = ((val) => {
 
 // 切割图片和pdf
 const normalizeImageUrls = (input, domain = 'https://cdn.elecbee.com') => {
-  if (!input) return []
-  const str = String(input)
+    if (!input) return []
+    const str = String(input)
 
-  return str.split(',').map(path => {
-    path = path.trim()
-    if (!path) return null
+    return str.split(',').map(path => {
+        path = path.trim()
+        if (!path) return null
 
-    if (path.startsWith('http://') || path.startsWith('https://')) {
-      return path
-    } else {
-      return domain + (path.startsWith('/') ? path : '/' + path)
-    }
-  }).filter(Boolean)
+        if (path.startsWith('http://') || path.startsWith('https://')) {
+            return path
+        } else {
+            return domain + (path.startsWith('/') ? path : '/' + path)
+        }
+    }).filter(Boolean)
 }
 const images = normalizeImageUrls(
-  "https://cdn.elecbee.com/image/catalog/elecbee/certificates/17124527948540495.png,/image/catalog/elecbee/certificates/17124686329473598.png"
+    "https://cdn.elecbee.com/image/catalog/elecbee/certificates/17124527948540495.png,/image/catalog/elecbee/certificates/17124686329473598.png"
 )
-console.log(images,'000000')
+console.log(images, '000000')
 if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
     const unshiftArray = {
         id: productData.showTier_table[0].id,
@@ -338,7 +339,7 @@ const handleCheckboxChange = (async (value) => {
 </script>
 
 <template>
-    <!-- <Headers /> -->
+    <Headers />
     <div class="product_banner">
         <div class="layout">
             <!-- 主轮播 -->
@@ -530,14 +531,14 @@ const handleCheckboxChange = (async (value) => {
                 </div>
                 <div>
                     <span>Certificates</span>
-                    <div v-for="(item, index) in productData.certificates":key="index">
-                         {{ item.images[0] }}
+                    <div v-for="(item, index) in productData.certificates" :key="index">
+                        <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper">
+                            <SwiperSlide class="swiper-slide" v-for="v,i in item.images" :key="i">
+                                <div><img :src="v" alt=""></div>
+                            </SwiperSlide>
+                        </Swiper>
                     </div>
-                    <!-- <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper">
-                        <SwiperSlide class="swiper-slide" >
-                            <div><img :src="item.images[0]" alt=""></div>
-                        </SwiperSlide>
-                    </Swiper> -->
+
                 </div>
             </div>
             <div class="datasheet_evaluate" id="secetion2">
@@ -1040,15 +1041,17 @@ const handleCheckboxChange = (async (value) => {
     box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
     border-radius: 10px;
     margin-top: 20px;
+
     .my_Swiper {
-      .swiper-slide{
-        >div{
-            >img{
-                width: 92px;
-                height: 131px;
+        margin-top: 21px;
+        .swiper-slide {
+            >div {
+                >img {
+                    width: 100%;
+                    height: 100%;
+                }
             }
         }
-      }
     }
 
     >h2 {
@@ -1064,6 +1067,7 @@ const handleCheckboxChange = (async (value) => {
 
         div {
             padding: 28px 0 28px 39px;
+
             img {
                 width: 22px;
                 height: 22px;
