@@ -248,6 +248,8 @@ $shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         padding: 12px 16px;
         border-bottom: 1px solid #eee;
         color: $text-color;
+        font-weight: 400;
+        font-size: 16px;
         cursor: pointer;
         transition: background 0.1s ease;
 

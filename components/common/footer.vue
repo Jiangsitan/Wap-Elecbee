@@ -76,7 +76,7 @@
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/blog">{{ $t('common.contact') }}</NuxtLink>
+                                <NuxtLink to="/contact-us">{{ $t('common.contact') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
                                 <NuxtLink to="/companyprofile/feedback">{{ $t('common.track_my_order') }}</NuxtLink>
