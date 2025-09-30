@@ -2,11 +2,11 @@
   <div class="breadcrumb-container">
     <div class="breadcrumb-items">
       <template v-for="(item, index) in items" :key="index">
-        <span class="breadcrumb-item" :class="{ 'active': index === items.length - 1 }" @click="handleClick(item)">
+        <li class="breadcrumb-item" :class="{ 'active': index === items.length - 1 }" @click="handleClick(item)">
           <van-icon name="wap-home" v-if="item.title.toLowerCase() === 'home'" />
           {{ item.title }}
-        </span>
-        <span class="ml-1 mr-1" v-if="index != items.length - 1">/</span>
+        </li>
+        <li class="ml-1 mr-1" v-if="index != items.length - 1">/</li>
       </template>
     </div>
   </div>
@@ -49,9 +49,8 @@ const handleClick = (item: BreadcrumbItem) => {
   .breadcrumb-items {
     display: flex;
     align-items: center;
-    flex-wrap: nowrap;
-    white-space: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    list-style: none;
   }
 
 
@@ -62,7 +61,6 @@ const handleClick = (item: BreadcrumbItem) => {
     transition: color 0.3s;
     display: inline-flex;
     align-items: center;
-    flex-shrink: 0;
     margin-right: 8px;
 
     .van-icon {
