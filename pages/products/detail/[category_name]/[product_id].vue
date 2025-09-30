@@ -3,22 +3,23 @@ import { ref, reactive, computed, createApp } from 'vue'
 import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox, showNotify } from 'vant'
 import { useApi } from '../../../../composables/useHttp'
 import { Swiper, SwiperSlide } from 'swiper/vue'
+import store from '~/store'
 import { Pagination, Navigation } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
+const stores = store()
 const route = useRoute();
 const modules = [Pagination, Navigation]
-const pathArray = route.path.split('/').filter(Boolean)
 const breadcrumbItems = ref([
     {
         title: 'Home',
         path: '/'
     },
     {
-        title: 'Detail',
-        path: `/products/${pathArray[2]}/${pathArray[3]}/${pathArray[4]}`
+        title: `Products`,
+        path: ``
     }
 ])
 const productData = reactive({
@@ -41,6 +42,7 @@ const productData = reactive({
     categorys: [],
     certificates: [],
     parameter: {},
+    products_data: {}
 })
 const popupList = ref({
     value3: 0,
@@ -64,6 +66,7 @@ const showFrom = ref(false)
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
+        productData.products_data = res.data.data.product
         productData.images = res.data.data.product.images
         productData.quantity = res.data.data.product.master_sku.quantity
         productData.name_title = res.data.data.product.name
@@ -92,7 +95,15 @@ const pwdSubmit = async () => {
             productData.showTier_blo = false
         }
         productData.reviews = res.data.data.product.reviews
-        console.log(productData.certificates, 'productData.reviews')
+        res.data.data.category.forEach((el, index) => {
+            breadcrumbItems.value.push({ title: el.name, path: el.nuxt_url })
+        });
+        if (productData.products_data && productData.products_data.skus && productData.products_data.skus[0]) {
+            breadcrumbItems.value.push({
+                title: productData.products_data.skus[0].sku,
+                path: productData.products_data.nuxt_url || '#'
+            })
+        }
     } catch (error) {
         console.error('获取产品数据失败:', error);
     } finally { }
@@ -150,7 +161,10 @@ if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 
         sku_id: productData.showTier_table[0].id,
         type: 1
     }
-    productData.showTier_table[0].volume_prices.unshift(unshiftArray)
+    if (productData.showTier_blo) {
+        productData.showTier_table[0].volume_prices.unshift(unshiftArray)
+    }
+
 }
 
 const copiedClick = async (text) => {
@@ -1483,7 +1497,8 @@ const handleCheckboxChange = (async (value) => {
 
 .addcart_title span img {
     display: inline-block;
-    max-width: 20px;
+    width: 25px;
+    height: 25px;
     margin-left: 8px;
 }
 

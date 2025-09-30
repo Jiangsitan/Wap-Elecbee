@@ -36,8 +36,8 @@ const handleChange = async function (val: any) {
     resData.value = data?.data as any;
     show.value = false
 }
-const changeLayout = async function (val: string) {
-    valType.value = val
+const changeLayout = function () {
+    valType.value = valType.value === 'row' ? 'line' : 'row'
 }
 const handlePageChange = (async (val: number) => {
     if (val == 0 && resData.value.current_page != 1) {
@@ -46,7 +46,7 @@ const handlePageChange = (async (val: number) => {
         currentPage.value = 1
     }
 
-    if (val == 1 && resData.value.current_page == 1) {
+    if (val === 1 && resData.value.current_page < resData.value.last_page) {
         currentPage.value++
     } else if (val == 1 && resData.value.current_page == resData.value.last_page) {
         currentPage.value = resData.value.last_page
@@ -107,9 +107,17 @@ const breadcrumbItems = ref([
     },
     {
         title: 'New Arrivals',
-        path: `/newarrivals`
+        path: ``
     }
 ])
+const payAdd = (async (val: any) => {
+    const obj = {
+        buy_now: false,
+        quantity: 1,
+        sku_id: val.sku_id
+    }
+    const res = await useApi('pay_cart_add', obj, false)
+})
 
 </script>
 
@@ -135,8 +143,12 @@ const breadcrumbItems = ref([
                     </div>
                     <div>
                         <span>View:</span>
-                        <span @click="changeLayout('row')">3/List</span>
-                        <span @click="changeLayout('line')">1/List</span>
+                        <span class="row" @click="changeLayout">
+                            <img v-show="valType === 'row'" src="../.././assets/images/customcables/xpy_ic_pul-sl.png"
+                                alt="">
+                            <img v-show="valType === 'line'" src="../.././assets/images/customcables/xpy_ic_pul-dl.png"
+                                alt="">
+                        </span>
                     </div>
                 </div>
                 <div class="arri_list">
@@ -150,7 +162,8 @@ const breadcrumbItems = ref([
                                 </div>
                                 <div>
                                     <span>{{ item.master_sku.origin_price_format }}</span>
-                                    <i><img src="../.././assets/images/Products/pic_08.png" alt=""></i>
+                                    <i @click="payAdd(item)"><img src="../.././assets/images/customcables/ic_gwc.png"
+                                            alt=""></i>
                                 </div>
                             </div>
                             <div v-else>
@@ -160,14 +173,16 @@ const breadcrumbItems = ref([
                                 </div>
                                 <div>
                                     <span>{{ item.master_sku.origin_price_format }}</span>
-                                    <i><img src="../.././assets/images/Products/pic_08.png" alt=""></i>
+                                    <i @click="payAdd(item)"><img src="../.././assets/images/customcables/ic_gwc.png"
+                                            alt=""></i>
                                 </div>
                             </div>
                         </li>
                     </ul>
                 </div>
                 <div class="newarri_pagination">
-                    <i class="prev" @click="handlePageChange(0)">上</i>
+                    <i class="prev" @click="handlePageChange(0)"><img
+                            src="../.././assets/images/customcables/ic_left.png" alt=""></i>
                     <div>
                         <div v-for="(page, index) in paginationItems" :key="index"
                             @click="typeof page === 'number' ? searchKeyword(page) : null" :class="{
@@ -177,7 +192,8 @@ const breadcrumbItems = ref([
                             {{ page }}
                         </div>
                     </div>
-                    <i class="next" @click="handlePageChange(1)">下</i>
+                    <i class="next" @click="handlePageChange(1)"><img
+                            src="../.././assets/images/customcables/ic_right.png" alt=""></i>
                 </div>
             </div>
         </div>
@@ -208,14 +224,22 @@ const breadcrumbItems = ref([
         margin-top: 60px;
         margin-bottom: 40px;
 
-        >i {
+        i {
+            margin-left: 32px;
+            position: relative;
             display: block;
-            // width: 16px;
-            // height: 16px;
+
+            img {
+                width: 14px;
+                height: 24px;
+            }
+        }
+
+        .prev {
+            margin-right: 32px;
         }
 
         >div {
-            // flex: 1;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -251,6 +275,27 @@ const breadcrumbItems = ref([
         >div:nth-child(2) {
             flex: 1;
             text-align: right;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            span {
+                font-weight: 500;
+                font-size: 25px;
+                color: #303030;
+                font-style: normal;
+                text-transform: none;
+            }
+
+            >span:nth-child(1) {
+                display: inline-block;
+                margin-right: 8px;
+            }
+
+            img {
+                width: 24px;
+                height: 24px;
+            }
         }
     }
 
@@ -320,8 +365,8 @@ const breadcrumbItems = ref([
                     position: relative;
 
                     img {
-                        width: 27px;
-                        height: 25px;
+                        width: 40px;
+                        height: 38px;
                         display: inline-block;
                         position: absolute;
                         top: 50%;

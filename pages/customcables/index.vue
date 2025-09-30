@@ -8,7 +8,7 @@ const breadcrumbItems = ref([
     },
     {
         title: 'Custome',
-        path: `/customcables`
+        path: ``
     }
 ])
 const slideDemo = (id: string) => {
@@ -35,18 +35,18 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
         <div class="layout">
 
             <div class="customcables_tit">
-                <div><img src="https://cdn.elecbee.com/attachment/custom_cables/banner_1.jpg" alt=""></div>
-                <div>
+                <div @click="slideDemo('target-section')"><img src="../../assets/images/customcables/customcables-banner.jpg" alt=""></div>
+                <!-- <div>
                     <p>{{ $t('customcables.design_custom_cable') }}</p>
                     <p>{{ $t('customcables.receive_quotation_and_order_online') }}</p>
                     <button type="button" @click="slideDemo('target-section')">{{ $t('customcables.design_now')
                         }}</button>
-                </div>
+                </div> -->
             </div>
             <div class="customcables_text">
                 <p class="mt-4 font-Regular"
                     v-html="$t('customcables.build_your_cable').replace('ELECBEE', '<strong>ELECBEE</strong>')"></p>
-                <div><img src="../../assets/./images/customcables/custom-cable-24hours.CvKvFyyd.png" alt=""></div>
+                <div><img src="../../assets/images/customcables/customcables-banner2.jpg" alt=""></div>
             </div>
             <div class="customcables_quote">
                 <h2 class="tit">{{ $t('customcables.cable_process') }}</h2>

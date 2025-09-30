@@ -3,7 +3,7 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
 
 const highlightElecbee = (text) => {
-    return text?.replace(/ELECBEE/i, '<strong style="color:#232323;font-weight: 500;">$&</strong>') || ''
+    return text?.replace(/ELECBEE/i, '<strong class="tits" style="color:#232323;font-weight: 500;font-family: "MiSans", Medium !important;">$&</strong>') || ''
 }
 </script>
 
@@ -67,7 +67,7 @@ const highlightElecbee = (text) => {
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-3.rSZ74FP4.webp" alt="">
                 </div>
                 <p v-html="highlightElecbee($t('about.elecbee_quantity_security'))" />
-                <div class="OurStrengths_link"><a href="">{{ $t("about.view_certifications") }}</a></div>
+                <div class="OurStrengths_link"></div>
                 <img src="https://h5.elecbee.com/_nuxt/about-service.BXt1v6yU.png" alt="">
             </div>
             <div>
@@ -81,6 +81,10 @@ const highlightElecbee = (text) => {
 <style scoped lang="scss">
 img {
     width: 100%;
+}
+
+:deep(.tits) {
+    font-family: 'MiSans', Medium !important;
 }
 
 /* 4 */
