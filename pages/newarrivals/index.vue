@@ -18,6 +18,9 @@ const show = ref(false)
 
 // 方法
 const { data } = await useApi('newarrivals', { page: currentPage.value, per_page: pageSize.value, keyword: globalSearch.value }, false)
+const navLink = (async (val: any) => {
+    await navigateTo(`${val.nuxt_url}`)
+})
 resData.value = data?.data as any;
 const handleChange = async function (val: any) {
     currentPage.value = 1
@@ -119,6 +122,7 @@ const payAdd = (async (val: any) => {
     const res = await useApi('pay_cart_add', obj, false)
 })
 
+
 </script>
 
 <template>
@@ -156,23 +160,23 @@ const payAdd = (async (val: any) => {
                         <li v-for="(item, index) in resData.data" :key="item.id">
                             <div><img :src="item.image" alt=""></div>
                             <div v-if="valType == 'line'">
-                                <div>
+                                <div @click="navLink(item)">
                                     <h2>{{ item.master_sku.sku }}</h2>
                                     <p>{{ item.meta_title }}</p>
                                 </div>
                                 <div>
-                                    <span>{{ item.master_sku.origin_price_format }}</span>
+                                    <span @click="navLink(item)">{{ item.master_sku.origin_price_format }}</span>
                                     <i @click="payAdd(item)"><img src="../.././assets/images/customcables/ic_gwc.png"
                                             alt=""></i>
                                 </div>
                             </div>
                             <div v-else>
-                                <div>
+                                <div @click="navLink(item)">
                                     <h2>{{ item.master_sku.sku }}</h2>
                                     <p>{{ item.meta_title }}</p>
                                 </div>
                                 <div>
-                                    <span>{{ item.master_sku.origin_price_format }}</span>
+                                    <span @click="navLink(item)">{{ item.master_sku.origin_price_format }}</span>
                                     <i @click="payAdd(item)"><img src="../.././assets/images/customcables/ic_gwc.png"
                                             alt=""></i>
                                 </div>

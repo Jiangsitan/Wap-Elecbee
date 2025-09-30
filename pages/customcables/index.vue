@@ -33,20 +33,22 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
     <CommonBreadcrumb :items="breadcrumbItems" />
     <div class="content">
         <div class="layout">
-
             <div class="customcables_tit">
-                <div @click="slideDemo('target-section')"><img src="../../assets/images/customcables/customcables-banner.jpg" alt=""></div>
-                <!-- <div>
+                <div><img src="../../assets/images/customcables/dzy-banner1.jpg" alt=""></div>
+                <div>
                     <p>{{ $t('customcables.design_custom_cable') }}</p>
                     <p>{{ $t('customcables.receive_quotation_and_order_online') }}</p>
                     <button type="button" @click="slideDemo('target-section')">{{ $t('customcables.design_now')
                         }}</button>
-                </div> -->
+                </div>
             </div>
             <div class="customcables_text">
                 <p class="mt-4 font-Regular"
                     v-html="$t('customcables.build_your_cable').replace('ELECBEE', '<strong>ELECBEE</strong>')"></p>
-                <div><img src="../../assets/images/customcables/customcables-banner2.jpg" alt=""></div>
+                <div>
+                    <img src="../../assets/images/customcables/customcables-banner2.jpg" alt="">
+                    <span><img src="../../assets/images/customcables/dzy_ic_24h.png" alt=""></img></span>
+                </div>
             </div>
             <div class="customcables_quote">
                 <h2 class="tit">{{ $t('customcables.cable_process') }}</h2>
@@ -97,13 +99,15 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
             </div>
             <div class="customcables_lastTxt" id="target-section">
                 <div>
-                    <h2>For more cable request,<br></br> please email us(<span>Support@elecbee.com</span>) including:</h2>
+                    <h2>For more cable request,<br></br> please email us(<span>Support@elecbee.com</span>) including:
+                    </h2>
                     <ul>
                         <li>{{ $t("customcables.full_contact_information") }}</li>
                         <li>
                             <span> {{ $t("customcables.attach_drawing") }}</span>
                             <p>{{ $t("customcables.assembly_request") }} <br>{{ $t("customcables.wire_request") }}
-                                <br>{{ $t("customcables.list_stocking_components") }}</p>
+                                <br>{{ $t("customcables.list_stocking_components") }}
+                            </p>
                         </li>
                         <li>
                             {{ $t("customcables.application_area_and_specific_usage") }}
@@ -172,7 +176,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                 line-height: 1.3;
                 margin-bottom: 20px;
 
-                span{
+                span {
                     color: #FFC320;
                 }
             }
@@ -280,7 +284,6 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
 
     .customcables_text {
         p {
-            font-family: MiSans, MiSans;
             font-weight: 500;
             font-size: 20px;
             color: #232323;
@@ -289,15 +292,39 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
             text-transform: none;
         }
 
-        img {
-            display: inline-block;
-            margin-top: 32px;
+        div {
+            position: relative;
+
+            >img {
+                display: inline-block;
+                margin-top: 32px;
+            }
+            span {
+                    display: block;
+                    position: absolute;
+                    top: 60%;
+                    left: 85%;
+                    transform: translate(-50%, -50%);
+                    width: 97px;
+                    height: 84px;
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
         }
+
     }
 }
 
 .customcables_tit {
     position: relative;
+
+    >div:nth-child(1) {
+        border-radius: 12px;
+        overflow: hidden;
+    }
 
     >div>img {
         width: 710px;

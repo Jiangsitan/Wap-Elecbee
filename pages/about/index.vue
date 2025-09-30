@@ -2,9 +2,6 @@
 import { ref, reactive } from 'vue'
 import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
 
-const highlightElecbee = (text) => {
-    return text?.replace(/ELECBEE/i, '<strong class="tits" style="color:#232323;font-weight: 500;font-family: "MiSans", Medium !important;">$&</strong>') || ''
-}
 </script>
 
 <template enter-class="">
@@ -19,7 +16,7 @@ const highlightElecbee = (text) => {
     </div>
     <!-- wrappers -->
     <div class="about_wrappers">
-        <p v-html="highlightElecbee($t('about.elecbee_about_introduction'))" />
+        <p v-html="$t('about.elecbee_about_introduction').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
         <img src="https://h5.elecbee.com/_nuxt/about-elecbee.DY7eFmmM.png" alt="">
     </div>
     <!-- characteristic -->
@@ -57,7 +54,7 @@ const highlightElecbee = (text) => {
         <div class="OurStrengths_text">
             <div>
                 <h2>{{ $t("about.in_stock_inventory") }}</h2>
-                <p v-html="highlightElecbee($t('about.elecbee_in_stock_inventory'))" />
+                <p v-html="$t('about.elecbee_in_stock_inventory').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
             </div>
             <div>
                 <h2> {{ $t("about.quantity_security") }}</h2>
@@ -66,13 +63,13 @@ const highlightElecbee = (text) => {
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-2.RTbR4vhO.webp" alt="">
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-3.rSZ74FP4.webp" alt="">
                 </div>
-                <p v-html="highlightElecbee($t('about.elecbee_quantity_security'))" />
+                <p v-html="$t('about.elecbee_quantity_security').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
                 <div class="OurStrengths_link"></div>
                 <img src="https://h5.elecbee.com/_nuxt/about-service.BXt1v6yU.png" alt="">
             </div>
             <div>
                 <h2>{{ $t("about.service_team") }}</h2>
-                <p v-html="highlightElecbee($t('about.elecbee_service_team'))" />
+                <p v-html="$t('about.elecbee_service_team').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
             </div>
         </div>
     </div>
