@@ -20,7 +20,7 @@
 
           <div class="form-options">
             <van-checkbox v-model="form.remember" shape="square" icon-size="12px">{{ $t('login.remember_me') }}</van-checkbox>
-            <van-button type="default" size="small" @click="$router.push('/reset')">{{ $t('login.forgot_password') }}</van-button>
+            <van-button type="default" size="small" @click="navigateTo('/reset')">{{ $t('login.forgot_password') }}</van-button>
           </div>
           <van-checkbox v-model="checked1" shape="square" icon-size="12px">{{ $t('login.subscribe_our_latest_news') }}</van-checkbox>
 
@@ -65,7 +65,7 @@ const { siteName, description, shortDescription, siteImage } = useAppConfig()
 definePageMeta({
   middleware: 'guest' // 使用guest中间件
 })
-
+const localePath = useLocalePath()
 const router = useRouter()
 const route = useRoute()
 const checked1 = ref(false)

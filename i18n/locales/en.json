@@ -875,7 +875,8 @@
     "email_is_required":"Email is required",
     "verification_code_has_been_sent_please_input_the_code":"Verification code has been sent. Please input the code",
     "reset_your_password_failed":"Reset Your Password failed",
-    "change_password_successfully":"Change Password Successfully!"
+    "change_password_successfully":"Change Password Successfully!",
+    "reset":"Reset"
   }
 
 

@@ -1,0 +1,46 @@
+<template>
+    <div>
+        <van-popup v-model:show="searchShow" position="top" :style="{ height: '100%' }">内容</van-popup>
+    </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, computed } from 'vue'
+import store from '@/store'
+// 侧边栏显示状态
+const searchShow = ref(false)
+const homeStore = store()
+// 关闭侧边栏
+const closeSidebar = () => {
+    searchShow.value = false
+}
+
+// 导出ref供父组件使用
+defineExpose({
+    searchShow
+})
+</script>
+
+<style scoped lang="scss">
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -560px;
+    width: 560px;
+    height: 100vh;
+    background: #fff;
+    z-index: 2000;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+
+    &.active {
+        left: 0;
+    }
+}
+
+
+// 遮罩层样式
+:deep(.van-overlay) {
+    z-index: 1999;
+}
+</style>

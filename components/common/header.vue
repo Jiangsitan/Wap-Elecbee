@@ -8,21 +8,17 @@
                 </div>
 
                 <div class="header-rg flex">
+                    <i class="iconfont icon-nav_search" @click="searchShow"></i>
+                    <i class="iconfont icon-nav_US"></i>
                     <NuxtLink to="/cart">
                         <i class="iconfont icon-nav_gwc"></i>
                     </NuxtLink>
-
-                    <i class="iconfont icon-nav_US"></i>
-
-                    <i class="iconfont icon-nav_search"></i>
-
-
-
                 </div>
             </div>
 
         </div>
         <CommonSide ref="sideRef" />
+        <CommonSearch ref="searchRef" />
     </div>
 </template>
 
@@ -33,6 +29,7 @@ import store from '~/store'
 import { showToast } from 'vant';
 const searchValue = ref('')
 const sideRef = ref()
+const searchRef = ref()
 const userStore = store()
 const searchRecommend = ref<any>({})
 const searchResult = ref<any>([])
@@ -47,6 +44,11 @@ const emptyFlag = ref<Boolean>(false)
 const showSideMenu = () => {
     sideRef.value.sideShow = true
 }
+
+const searchShow = () => {
+    searchRef.value.searchShow = true
+}
+
 
 watch(
     () => searchValue.value,
