@@ -645,7 +645,7 @@ const handleCheckboxChange = (async (value) => {
 
 .recommended_skuTit {
     font-weight: 500;
-    font-size: 12px;
+    font-size: 24px;
 }
 
 .formBtn {
@@ -844,7 +844,7 @@ const handleCheckboxChange = (async (value) => {
 }
 
 .datasheet_recommended .product_tit {
-    font-size: 12px;
+    font-size: 22px;
     font-weight: 400;
     line-height: 1.3;
     color: #535353;
@@ -874,20 +874,19 @@ const handleCheckboxChange = (async (value) => {
 
 .recommended_flex>div:nth-child(2) img {
     filter: brightness(0) invert(1);
-    max-width: 18px;
-    width: 100%;
-    height: auto;
+    width: 32px;
+    height: 32px;
 }
 
 .recommended_flex>div:nth-child(1) span:nth-child(1) {
     color: #FFC320;
-    font-size: 12px;
+    font-size: 20px;
     font-weight: 600;
 }
 
 .recommended_flex>div:nth-child(1) span:nth-child(2) {
     color: #B3B3B3;
-    font-size: 8px;
+    font-size: 16px;
     display: inline-block;
     margin-left: 5px;
     text-decoration: line-through
