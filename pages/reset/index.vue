@@ -74,7 +74,6 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
-import { showToast, showSuccessToast } from 'vant'
 import { useRouter } from 'vue-router'
 import store from '~/store'
 
@@ -103,7 +102,7 @@ const validateConfirmPassword = (val: string) => {
 
 const onSendCode = async () => {
     if (!form.email) {
-        showToast('Please enter email first')
+        showToast.error('Please enter email first')
         return
     }
 
@@ -127,7 +126,7 @@ const onSendCode = async () => {
             }, 1000)
         }
     } catch (error) {
-        showToast('Failed to send verification code')
+        showToast.error('Failed to send verification code')
     }
 }
 
@@ -164,7 +163,7 @@ const onSubmit = async () => {
 
 const submitPwd = async () => {
     if (form.password !== form.confirmPassword) {
-        showToast('Passwords do not match')
+        showToast.error('Passwords do not match')
         return
     }
     loadingPwd.value = true
@@ -178,7 +177,7 @@ const submitPwd = async () => {
         false, true
     )
     console.log(res)
-    showToast('Change Password Successfully!')
+    showToast.success('Change Password Successfully!')
     router.push('/')
 }
 </script>

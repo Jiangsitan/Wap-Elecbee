@@ -7,7 +7,7 @@
           <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
           <div class="product-desc">{{ productItem.meta_description || productItem.description || '' }}</div>
           <div class="price-cart-row" >
-            <div class="price">$ {{ productItem.master_sku.price ? productItem.master_sku.price.toFixed(2) : '0.00' }}</div>
+            <div class="price">{{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}</div>
             <button class="add-cart" @click.stop="() => onAddToCart(productItem)">
               <van-icon name="shopping-cart-o" />
             </button>

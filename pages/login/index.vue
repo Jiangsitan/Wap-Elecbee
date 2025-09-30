@@ -57,7 +57,6 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
-import { showToast, showSuccessToast } from 'vant'
 import { useRouter, useRoute } from 'vue-router'
 import store from '~/store'
 const { siteName, description, shortDescription, siteImage } = useAppConfig()
@@ -97,7 +96,7 @@ const pwdSubmit = async (values: any) => {
     console.log(res);
 
     if (res.data.code == 200) {
-      showToast('Sign In successfully')
+      showToast.success('Sign In successfully')
       userStore.login.token = res.data.data.access_token
       const userToken = useCookie('access_token')
       const refreshToken = useCookie('refresh_token')
@@ -111,11 +110,11 @@ const pwdSubmit = async (values: any) => {
       }
       router.push(route.query.redirect as string || '/')
     } else {
-      showToast('Login failed: ' + res.message)
+      showToast.error('Login failed: ' + res.message)
     }
 
   } catch (error) {
-    showToast('Login failed')
+    showToast.error('Login failed')
   } finally {
     loading.value = false
   }

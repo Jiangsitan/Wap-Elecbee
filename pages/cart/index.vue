@@ -90,8 +90,8 @@
                                             </div>
                                         </div>
                                         <div class="shipping-fee-icon">
-                                            <div class="font-normal flex"> ${{ shippingMethodActive.cost_origin ?
-                                                shippingMethodActive.cost_origin : '##'
+                                            <div class="font-normal flex"> {{ shippingMethodActive.cost_origin_format ?
+                                                shippingMethodActive.cost_origin_format : '##'
                                             }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
@@ -125,7 +125,7 @@
                         <div class="flex justify-between mt-4">
                             <div class="font-bold total-price">{{ $t('cart.total') }}</div>
                             <div class="font-bold total-price-text text-[#ffc320]">
-                                ${{ Number(totalAmount).toFixed(2) }}
+                                {{ shippingMethodActive.cart_amount_format }}
                             </div>
                         </div>
                         <div class="mt-2 flex justify-between weight-text">
@@ -304,16 +304,6 @@ watch(
         }
     },
 )
-
-// 计算总金额（包含商品总价、运费和手续费）
-const totalAmount = computed(() => {
-  const productTotal = Number(cart.value.amount || 0)
-  const shippingFee = Number(shippingMethodActive.value.cost_origin || 0)
-  console.log(cart.value.amount,productTotal ,shippingFee);
-  
-
-  return Number(productTotal + shippingFee).toFixed(4)
-})
 
 // Add click outside handler
 const handleClickOutside = (event: MouseEvent) => {

@@ -84,7 +84,6 @@
 
 <script setup lang="ts">
 import { ref, reactive } from 'vue'
-import { showToast, showSuccessToast } from 'vant'
 import { useRouter } from 'vue-router'
 import store from '~/store'
 import { useI18n } from 'vue-i18n'
@@ -133,7 +132,7 @@ const onSubmit = async (values: any) => {
     )
 
     if (res?.data?.code === 200) {
-      showToast(t('register.registration_successful'))
+      showToast.success(t('register.registration_successful'))
       userStore.login.token = res.data.data.access_token
       const userToken = useCookie('access_token')
       const refreshToken = useCookie('refresh_token')
@@ -148,10 +147,10 @@ const onSubmit = async (values: any) => {
       }
       router.push('/')
     } else {
-      showToast(t('register.registration_failed_with_reason', { reason: res?.data?.message }))
+      showToast.error(t('register.registration_failed_with_reason', { reason: res?.data?.message }))
     }
   } catch (error) {
-    showToast(t('register.registration_failed'))
+    showToast.error(t('register.registration_failed'))
   } finally {
     loading.value = false
   }
@@ -159,7 +158,7 @@ const onSubmit = async (values: any) => {
 
 const onSendCode = async () => {
   if (!form.email) {
-    showToast(t('register.please_enter_email_first'))
+    showToast.error(t('register.please_enter_email_first'))
     return
   }
 
@@ -184,7 +183,7 @@ const onSendCode = async () => {
       }, 1000)
     }
   } catch (error) {
-    showToast(t('register.send_code_failed'))
+    showToast.error(t('register.send_code_failed'))
   }
 }
 

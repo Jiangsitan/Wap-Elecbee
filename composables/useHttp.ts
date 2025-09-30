@@ -131,12 +131,12 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
             } else {
               // 刷新失败，跳转到登录页面
               navigateTo('/login');
-              showToast('Please log in again');
+              showToast.error('Please log in again');
             }
           }).catch(() => {
             // 刷新请求失败，跳转到登录页面
             navigateTo('/login');
-            showToast('Please log in again');
+            showToast.error('Please log in again');
           });
         }
       },

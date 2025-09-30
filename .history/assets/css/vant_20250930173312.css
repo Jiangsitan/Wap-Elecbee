@@ -1,0 +1,73 @@
+:root:root{
+    --van-primary-color: #ffc320 !important;
+}
+
+/* 自定义 Toast 样式，匹配设计图 */
+.eb-toast {
+    border-radius: 4px;
+    padding: 0;
+}
+/* 调整 Vant 内部样式容器 */
+.van-toast.eb-toast {
+    min-width: auto;
+    max-width: 85vw;
+    padding: 0;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+.van-toast.eb-toast .van-toast__text {
+    padding: 20px; /* 预留左侧图标空间 */
+    line-height: 22px;
+    font-size: 26px;
+    margin-left: 48px;
+}
+/* 左侧圆图标标记 */
+.van-toast.eb-toast::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+/* 不同状态颜色与图标 */
+.van-toast.eb-toast.eb-toast--success {
+    background: #F1FBF4;
+    color: #8BC34A;
+}
+.van-toast.eb-toast.eb-toast--success::before {
+    background-color: #8BC34A;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>');
+}
+
+.van-toast.eb-toast.eb-toast--error {
+    background: #FEF2F2;
+    color: #E63030;
+}
+.van-toast.eb-toast.eb-toast--error::before {
+    background-color: #E63030;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>');
+}
+
+.van-toast.eb-toast.eb-toast--warning {
+    background: #FFF7ED;
+    color: #A95B00;
+}
+.van-toast.eb-toast.eb-toast--warning::before {
+    background-color: #F59E0B;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>');
+}
+
+/* 信息默认样式 */
+.van-toast.eb-toast.eb-toast--info {
+    background: #F3F4F6;
+    color: #111827;
+}
+.van-toast.eb-toast.eb-toast--info::before {
+    background-color: #6B7280;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>');
+}
