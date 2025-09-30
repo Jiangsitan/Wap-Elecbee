@@ -3,7 +3,7 @@
         <van-popup v-model:show="searchShow" position="top" :style="{ height: '100%', background: '#f5f5f5' }">
             <div class="search-box flex items-center">
                 <van-icon name="arrow-left" color="#838386" size="16" @click="closeSidebar" />
-                <van-search v-model="searchValue" show-action :placeholder="currentPlaceholder" @search="onSearch">
+                <van-search v-model="searchValue" show-action :placeholder="currentPlaceholder">
                     <template #action>
                         <div @click="onClickButton"><i class="iconfont icon-nav_search"></i></div>
                     </template>
@@ -12,34 +12,45 @@
             <div class="search-panel">
                 <div class="section-history" v-if="historyList.length != 0">
                     <div class="section-header">
-                        <div class="section-title">History Search</div>
+                        <div class="section-title">{{ $t('common.history_search') }}</div>
                         <i class="iconfont icon-ic_ljt" @click="clearHistory"></i>
                     </div>
                     <div class="tag-list">
-                        <span v-for="(item, idx) in historyList" :key="idx" class="tag" @click="selectKeyword(item)">{{
+                        <span v-for="(item, idx) in historyList" :key="idx" class="tag" @click="historySearch(item)">{{
                             item
-                            }}</span>
+                        }}</span>
                     </div>
                 </div>
 
-                <div class="section">
+                <div class="section" v-show="searchData.recomment_products && searchData.recomment_products.length > 0">
                     <div class="section-header">
-                        <div class="section-title">Popular Search</div>
+                        <div class="section-title">{{ $t('common.popular_search') }}</div>
                     </div>
                     <div class="popular-list">
                         <span v-for="(item, idx) in searchData.recomment_products" :key="'p' + idx" class="popular-item"
-                            @click="selectKeyword(item)">{{
-                            item.name}}</span>
+                            >
+                            <NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink>
+                        </span>
                     </div>
                 </div>
 
-                <div class="section">
+                <div class="section" v-show="searchData.recomment_products && searchData.recomment_products.length > 0">
                     <div class="section-header">
-                        <div class="section-title">Hot Category</div>
+                        <div class="section-title">{{ $t('common.hot_category') }}</div>
                     </div>
                     <div class="category-grid">
                         <div v-for="(item, idx) in searchData.recomment_products" :key="'c' + idx" class="category-item"
-                            @click="selectKeyword(item)">{{ item.name }}</div>
+                            ><NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink></div>
+                    </div>
+                </div>
+
+                <div class="section product-suggestions" v-show="searchData.data && searchData.data.length > 0">
+                    <div class="section-header">
+                        <div class="section-title">{{ $t('common.product_suggestions') }}</div>
+                    </div>
+                    <div class="category-grid">
+                        <div v-for="(item, idx) in searchData.data" :key="'c' + idx" class="category-item"
+                            ><NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink></div>
                     </div>
                 </div>
             </div>
@@ -49,10 +60,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import store from '@/store'
 import debounce from 'lodash/debounce'
-type SearchRecommendData = { carousel_words?: Array<{ name: string }>,recomment_products?:any,data?:any }
+type SearchRecommendData = { carousel_words?: Array<{ name: string }>, recomment_products?: any, data?: any }
 // 侧边栏显示状态
 const searchShow = ref(false)
 const stores = store()
@@ -65,13 +76,45 @@ const clearHistory = () => stores.common.clearSearchHistory()
 const searchData = ref<SearchRecommendData>({})
 const carouselWords = ref<string[]>([])
 
-const selectKeyword = (keyword: string) => {
-    searchValue.value = keyword
-    onSearch(keyword)
+// 轮播占位符
+const currentPlaceholder = ref('')
+const placeholderIndex = ref(0)
+let placeholderTimer: number | null = null
+
+const startPlaceholderRotation = () => {
+    if (placeholderTimer) {
+        clearInterval(placeholderTimer)
+        placeholderTimer = null
+    }
+    const list = carouselWords.value
+    if (!list || list.length === 0) {
+        currentPlaceholder.value = ''
+        return
+    }
+    placeholderIndex.value = 0
+    currentPlaceholder.value = list[0]
+    placeholderTimer = window.setInterval(() => {
+        placeholderIndex.value = (placeholderIndex.value + 1) % list.length
+        currentPlaceholder.value = list[placeholderIndex.value]
+    }, 3000)
 }
 
+onMounted(() => {
+    // 当轮播词更新或初次获取时启动/重启轮播
+    watch(carouselWords, () => {
+        startPlaceholderRotation()
+    }, { immediate: true })
+})
+
+onUnmounted(() => {
+    if (placeholderTimer) {
+        clearInterval(placeholderTimer)
+        placeholderTimer = null
+    }
+})
+
 const getSearchData = async () => {
-    const { data } = await useApi('search_recommend_popular_products', {}, false, false);
+    const { data } = await useCSRApi('search_recommend_popular_products', {}, false, false);
     searchData.value = (data?.data || {}) as SearchRecommendData;
     carouselWords.value = (searchData.value.carousel_words || []).map((p) => p.name);
     console.log('searchData', searchData.value);
@@ -79,40 +122,46 @@ const getSearchData = async () => {
 }
 getSearchData()
 
-// 实时搜索函数
-const performSearch = async (query: string) => {
-
-try {
-    isSearching.value = true;
-    // 这里调用你的搜索API
-    const { data: response } = await useApi('product_search_fast', { keyword: query }, false, false);
-    searchData.value = response?.data || {};
-    console.log('Search results:', searchData.value);
-} catch (error) {
-    console.error('Search error:', error);
-    // 搜索失败时恢复默认数据（但不重启定时器）
-    await restoreDefaultSearchData();
-} finally {
-    isSearching.value = false;
+const historySearch = (keyword: string) => {
+    searchValue.value = keyword
+    return navigateTo('/search?keyword=' + keyword)
 }
-};
 
-// 使用lodash的debounce创建防抖搜索函数
-const debouncedSearch = debounce(performSearch, 500);
+// 实时搜索函数
+const performSearch = debounce(async () => {
 
+    try {
+        isSearching.value = true;
+        // 这里调用你的搜索API
+        const { data: response } = await useCSRApi('product_search_fast', { keyword: searchValue.value }, true, false);
+        searchData.value = response?.data || {};
+        console.log('Search results:', searchData.value, response);
+    } catch (error) {
+        console.error('Search error:', error);
+        // 搜索失败时恢复默认数据（但不重启定时器）
+        await restoreDefaultSearchData();
+    } finally {
+        isSearching.value = false;
+    }
+}, 500);
+
+
+watch(searchValue, (newVal) => {
+    if (newVal) {
+        if (newVal != '') {
+            performSearch()
+        } else {
+            getSearchData()
+        }
+    }
+})
 // 恢复默认搜索数据的函数（不重启定时器）
 const restoreDefaultSearchData = async () => {
     const { data: response } = await useApi('search_recommend_popular_products', {}, false, false);
     searchData.value = response?.data || {};
 };
-
-const onSearch = (val: string) => {
-    addToHistory(val)
-    // 在此处触发真实搜索或路由跳转
-    console.log('search:', val)
-}
 const onClickButton = () => {
-    onSearch(searchValue.value)
+    performSearch()
 }
 // 关闭侧边栏
 const closeSidebar = () => {
@@ -189,7 +238,8 @@ defineExpose({
 
 .popular-item {
     cursor: pointer;
-    &:active{
+
+    &:active {
         color: $primary-color;
     }
 }
@@ -208,6 +258,15 @@ defineExpose({
     color: #333;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+/* 仅在 Product Suggestions 区块中一行显示一个 */
+.product-suggestions .category-grid {
+    grid-template-columns: 1fr;
+}
+
+.product-suggestions .category-item {
+    width: 100%;
 }
 
 

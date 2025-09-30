@@ -235,7 +235,7 @@ const navigateToAllProducts = () => {
 
 // 导航到New arrivals
 const navigateToNewArrivals = () => {
-  router.push('/new-arrivals')
+  router.push('/newarrivals')
   closeSidebar()
 }
 
