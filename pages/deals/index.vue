@@ -384,13 +384,22 @@ const showBoole = () => {
             </div>
             <div class="bar_tab">
                 <div :class="{ 'active': contentActive === 'best-match' }" @click="activeTab('best-match')">
-                    {{ $t('deals.best_match') }}
+                    <p>{{ $t('deals.best_match') }}</p>
+                    <span v-if="contentActive === 'best-match'"><img src="../../assets/images/deail/cx_ic_ss.png"
+                            alt=""></span>
+                    <span v-else><img src="../../assets/images/deail/cx_ic_xj.png" alt=""></span>
                 </div>
                 <div :class="{ 'active': contentActive === 'best-selling' }" @click="activeTab('best-selling')">
-                    {{ $t('deals.best_selling') }}
+                    <p>{{ $t('deals.best_selling') }}</p>
+                    <span v-if="contentActive === 'best-selling'"><img src="../../assets/images/deail/cx_ic_ss.png"
+                            alt=""></span>
+                    <span v-else><img src="../../assets/images/deail/cx_ic_xj.png" alt=""></span>
                 </div>
                 <div :class="{ 'active': contentActive === 'discount' }" @click="activeTab('discount')">
-                    {{ $t('deals.discount') }}
+                    <p>{{ $t('deals.discount') }}</p>
+                    <span v-if="contentActive === 'discount'"><img src="../../assets/images/deail/cx_ic_ss.png"
+                            alt=""></span>
+                    <span v-else><img src="../../assets/images/deail/cx_ic_xj.png" alt=""></span>
                 </div>
             </div>
         </div>
@@ -459,7 +468,7 @@ const showBoole = () => {
     </div>
     <div v-else></div>
     <!-- 分页器 -->
-    <div class="deals_perPage">
+    <div class="deals_perPage" v-if="data_List.length">
         <div class="left">
             <span>Showing</span>
             <div>
@@ -904,6 +913,18 @@ const showBoole = () => {
         align-items: center;
         margin-top: 11px;
 
+        span {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            margin-left: 10px;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+
         >div {
             width: calc((100% - 42px) /3);
             border: 1px solid #3F3F3F;
@@ -912,6 +933,9 @@ const showBoole = () => {
             color: #3F3F3F;
             text-align: center;
             border-radius: 6px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         >div.active {
