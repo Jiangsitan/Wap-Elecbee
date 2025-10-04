@@ -67,7 +67,7 @@ const isOpen = ref(category_tabData.value.categories.map(() => false));
 const show = async function (index: number) {
     isOpen.value[index] = !isOpen.value[index];
 }
-const redirect_page = async (val: string) => {
+const redirect_page = (val: string) => {
     navigateTo(val)
 }
 // 分页逻辑
@@ -161,7 +161,7 @@ const goToPage = async (targetPage: number | string) => {
                 <img src="../../assets/images/deail/ic_left.png" alt="Previous">
             </button>
 
-            <div class="currentPage">
+            <div class="currentPages">
                 <div v-for="pageNum in visiblePages" :key="pageNum">
                     <button v-if="pageNum !== '...'" @click="goToPage(pageNum)"
                         :class="{ pageNumber: true, active: currentPage === pageNum }">
@@ -193,7 +193,7 @@ const goToPage = async (targetPage: number | string) => {
     margin-top: 20px;
     align-items: center;
 
-    .currentPage {
+    .currentPages {
         display: flex;
         justify-content: flex-start;
     }
