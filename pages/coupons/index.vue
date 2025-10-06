@@ -1,0 +1,290 @@
+<script lang="ts" setup>
+import { ref, reactive, computed, createApp } from 'vue'
+import { Icon, Toast, Stepper, Button, Checkbox } from 'vant'
+import { useApi } from '../../composables/useHttp'
+import store from '~/store'
+const breadcrumbItems = ref([
+    {
+        title: 'Home',
+        path: '/'
+    },
+    {
+        title: `Coupons`,
+        path: `/coupons`
+    }
+])
+const coupons_data = ref<any>({})
+const coupons_list = async () => {
+    const res = await useApi('coupons', {}, false, false)
+    coupons_data.value = res?.data?.data
+}
+await coupons_list()
+const formatDate = (timestamp: number | string): string => {
+    const date = new Date(Number(timestamp) * 1000)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    return `${year}/${month}/${day}`
+}
+const requests = async (coupon: any) => {
+
+}
+</script>
+
+<template>
+    <CommonBreadcrumb :items="breadcrumbItems" />
+    <div class="layout">
+        <div class="header_section">
+            <h2 class="coupons_title">{{ $t('coupons.coupons_are_waiting_them_expire') }}</h2>
+            <!-- :to="localePath('/myaccount/coupons')" -->
+            <NuxtLink class="view_coupons">
+                <span>{{ $t('coupons.view_my_coupons') }}</span>
+                <i class="iconfont icon-arrow-double-left ml-1"></i>
+            </NuxtLink>
+        </div>
+        <div class="item_data" v-for="value in coupons_data.coupons" :key="value.id">
+            <h2>{{ value.activity_type }}</h2>
+            <ul>
+                <li>
+                    <div class="discount_format"><span>{{ value.discount_format }}</span> <span>{{ value.type == "p" ?
+                        '%' : 'OFF'
+                            }}</span></div>
+                    <div class="right">
+                        <p class="tit">{{ value.activity_type }}</p>
+                        <span class="name">{{ value.name }}</span>
+                        <div class="link_flex">
+                            <button type="button" @click="requests(value)">{{ value.has_get === 0 ? 'Collect Coupon' :
+                                'Claimed' }}</button>
+                            <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+        <div class="coupon_terms">
+            <h3>{{ $t('coupons.coupon_terms') }}</h3>
+            <ul class="terms_list">
+                <li>{{ $t('coupons.terms_list_1') }}</li>
+                <li>{{ $t('coupons.terms_list_2') }}</li>
+                <li>{{ $t('coupons.terms_list_3') }}</li>
+                <li>{{ $t('coupons.terms_list_4') }}</li>
+                <li>{{ $t('coupons.terms_list_5') }}</li>
+                <li>{{ $t('coupons.terms_list_6') }}</li>
+                <li>{{ $t('coupons.terms_list_7') }}</li>
+                <li>{{ $t('coupons.terms_list_8') }} <NuxtLink class="f3" to="../contact-us">{{
+                    $t("coupons.terms_list_8_1") }}</NuxtLink>.
+                </li>
+                <li>{{ $t('coupons.terms_list_9_1') }} <NuxtLink class="f3" to="../contact-us">{{
+                    $t('coupons.terms_list_9_2') }}</NuxtLink>.</li>
+            </ul>
+        </div>
+        <div class="terms_tip">{{ $t('coupons.terms_list_10') }}</div>
+    </div>
+</template>
+<style scoped lang="scss">
+.layout {
+    padding: 0px 20px;
+
+    .f3 {
+        color: #FFC320 !important;
+    }
+}
+
+.terms_tip {
+    font-weight: 500;
+    font-size: 12px;
+    color: #B3B3B3;
+    margin-top: 24px;
+    margin-bottom: 60px;
+}
+
+.coupon_terms {
+    background: #FFFFFF;
+    box-shadow: 1px 1px 5px 0px rgba(209, 209, 209, 0.55);
+    margin-top: 40px;
+    padding: 32px 24px;
+    border-radius: 12px;
+
+    .terms_list {
+        margin-top: 24px;
+    }
+
+    .terms_list li {
+        position: relative;
+        padding-left: 20px;
+        list-style: none;
+        counter-increment: term-counter;
+        break-inside: avoid;
+        margin-bottom: 6px;
+        font-size: 14px;
+        color: #595959;
+        line-height: 2;
+
+
+        &::before {
+            content: counter(term-counter);
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: #222;
+            color: #ffc700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+    }
+
+}
+
+
+.coupon_terms h3 {
+    position: relative;
+    font-weight: 600;
+    font-size: 24px;
+    color: #333333;
+    padding-left: 16px;
+    line-height: 1;
+}
+
+.coupon_terms h3::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 100%;
+    background-color: #FFC320;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.item_data {
+    margin-top: 28px;
+
+    ul {
+        padding: 0px 25px;
+    }
+
+    li {
+        list-style: none;
+        box-shadow: 2px 2px 6px 0px rgba(37, 37, 36, 0.1);
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .right {
+        background-color: #fff;
+        flex: 1;
+        padding: 20px 40px;
+
+        .tit {
+            font-weight: 600;
+            font-size: 24px;
+            color: #232323;
+        }
+
+        .name {
+            display: block;
+            font-weight: 400;
+            font-size: 20px;
+            margin-top: 8px;
+            color: #8A8A8A;
+        }
+
+        .link_flex {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 20px;
+            align-items: center;
+
+            button {
+                width: 183px;
+                line-height: 35px;
+                background: #FFBA00;
+                border-radius: 4px 4px 4px 4px;
+                font-weight: 600;
+                font-size: 20px;
+                padding: 4px 5px;
+                color: #FFFFFF;
+            }
+
+            span {
+                font-weight: 400;
+                font-size: 16px;
+                color: #8A8A8A;
+                display: inline-block;
+                margin-left: 12px;
+            }
+        }
+    }
+
+    >h2 {
+        position: relative;
+        font-weight: 600;
+        font-size: 24px;
+        color: #333333;
+        padding-left: 16px;
+        line-height: 1;
+    }
+
+    >h2::before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 100%;
+        background-color: #FFC320;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+
+    .discount_format {
+        background-color: #FFC320;
+        display: flex;
+        width: 200px;
+        align-items: center;
+        justify-content: center;
+
+        >span:nth-child(1) {
+            font-weight: 600;
+            font-size: 44px;
+            color: #FFFFFF;
+        }
+
+        >span:nth-child(2) {
+            font-weight: 600;
+            font-size: 18px;
+            display: inline-block;
+            transform: translateY(5px);
+            color: #FFFFFF;
+        }
+    }
+}
+
+.header_section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .coupons_title {
+        h2 {
+            font-weight: 500;
+            font-size: 28px;
+            color: #232323;
+        }
+
+        span {
+            font-weight: 400;
+            font-size: 24px;
+            color: #232323;
+        }
+    }
+}
+</style>
