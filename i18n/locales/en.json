@@ -597,7 +597,7 @@
     "elecbee_service_team": "ELECBEE has a specialized quotes team to assist our customers in sourcing electronic components from a global network of suppliers at very competitive prices. Additionally, our customer service team is available 24/7 to ensure the smooth processing of your orders. If you're having trouble finding out-of-stock, obsolete, or end-of-life parts, or if you want to reduce your procurement costs, consider requesting a quote from Elecbee to meet your needs."
   },
   "coupons": {
-    "coupons_are_waiting_them_expire": "Your Coupons Are Waiting – Don’t Let Them Expire!",
+    "coupons_are_waiting_them_expire": "Claim Your Discount",
     "view_my_coupons": "View My Coupons",
     "valid_until": "Valid until",
     "no_coupons_available_for_the_moment": "No coupons available for the moment",
@@ -609,7 +609,8 @@
     "terms_list_5": "The discount is applied to the product subtotal. Shipping fees are not included.",
     "terms_list_6": "Abuse of coupons would reduce trust and coupons can't be redeemed.",
     "terms_list_7": "Elecbee reserves the right to interpret the terms.",
-    "terms_list_8": "You can check your available coupons under 'My Account' > 'Coupons'",
+    "terms_list_8": "You can check your available coupons under",
+    "terms_list_8_1":"My Account > Coupons",
     "terms_list_9_1": "If you have any questions, please feel free to contact our",
     "terms_list_9_2": "customer service",
     "terms_list_10": "*Please read the rules carefully. By participating, users are considered to have fully read and understood the rules and agree to abide by them voluntarily.",

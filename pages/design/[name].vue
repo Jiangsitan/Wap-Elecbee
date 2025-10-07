@@ -1,0 +1,438 @@
+<script lang="ts" setup>
+import { ref, reactive, computed } from 'vue'
+import { useApi } from '../../composables/useHttp'
+import { useRoute } from 'vue-router';
+import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
+const breadcrumbItems = ref([
+    {
+        title: 'Home',
+        path: '/'
+    },
+    {
+        title: $t('common.deals'),
+        path: `/deals`
+    }, {
+        title: "Servo Connectors",
+        path: '/design/1'
+    }
+])
+const route = useRoute();
+const checked = ref(true)
+const allData = ref<(any)>({})
+const page_data = async () => {
+    const res = await useApi('design_general', { name: route.params.name }, false, false);
+    allData.value = res?.data?.data;
+    allData.value.general.product_item.forEach((item: any) => {
+        item.products.forEach((product: any) => {
+            if (!product.hasOwnProperty('count')) {
+                product.count = 1;
+            }
+        });
+    });
+};
+await page_data()
+const swipeRef = ref<SwipeInstance | null>(null);
+const prev = () => {
+    if (swipeRef.value && typeof swipeRef.value.prev === 'function') {
+        swipeRef.value.prev();
+    }
+}
+
+const next = () => {
+    if (swipeRef.value && typeof swipeRef.value.next === 'function') {
+        swipeRef.value.next();
+    }
+}
+const add_cart = async (item: any) => {
+    const form_data = {
+        buy_now: false,
+        quantity: item.cont,
+        sku_id: item.sku_id,
+    }
+    await useApi('pay_cart_add', form_data, false, false);
+}
+const navTourl = function (url: string) {
+    navigateTo(url)
+}
+</script>
+<template>
+    <CommonBreadcrumb :items="breadcrumbItems" />
+    <div class="layout">
+        <!--  -->
+        <div class="design_title">
+            <div>
+                <h2>{{ allData.name }}</h2>
+                <p class="tit">{{ allData.general.summary_title }}</p>
+                <p class="txt">{{ allData.general.summary }}</p>
+            </div>
+            <div class="swipers">
+                <van-swipe ref="swipeRef" class="design_swiper" :show-indicators="false" lazy-render :loop="true">
+                    <van-swipe-item v-for="item, index in allData.general.images" :key="index">
+                        <img :src="item" alt="">
+                    </van-swipe-item>
+                </van-swipe>
+                <!-- 切换 -->
+                <div class="swipe_buttons">
+                    <button @click="prev">上</button>
+                    <button @click="next">下</button>
+                </div>
+            </div>
+            <div class="feture">
+                <h3>{{ $t('design.features') }}</h3>
+                <ul>
+                    <li v-for="feature in allData.general.fetures">
+                        <van-checkbox v-model="checked" icon-size="14" shape="square"></van-checkbox>
+                        <p>{{ feature }}</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="typical_application">
+                <h3>{{ $t('design.typical_applications') }}</h3>
+                <ul>
+                    <li v-for="item in allData.general.typical_applications">
+                        <input type="checkbox" checked></input>
+                        <p>{{ item }}</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- data_list -->
+        <div class="design_list">
+            <div v-for="item, index in allData.general.product_item" :key="index">
+                <h2 class="tit">{{ item.title }}</h2>
+                <ul v-for="value in item.products">
+                    <li class="flex_row">
+                        <div class="left_img">
+                            <NuxtLink :to="value.nuxt_url">
+                                <img :src="value.image" />
+                            </NuxtLink>
+                        </div>
+                        <div class="right_text">
+                            <p>
+                                <NuxtLink :to="value.nuxt_url">{{ value.name }}</NuxtLink>
+                            </p>
+                            <div class="text_flex">
+                                <div>
+                                    <span class="sku_model">{{ value.sku }}</span>
+                                    <span class="price_format">{{ value.price_format }}</span>
+                                </div>
+                                <div>
+                                    <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
+                                        button-size="18px" input-width="40px" />
+                                    <button type="button" @click="add_cart(value)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- RELATED THEMES -->
+        <div class="design_themes">
+            <h2>{{ $t('design.related_themes') }}</h2>
+            <div class="themes_swipe">
+                <van-swipe :loop="false" :width="300">
+                    <van-swipe-item class="swipe_slide" v-for="(item, index) in allData.general.related_themes"
+                        :key="item.id" @click="navTourl(item.url)">
+                        <div class="themes_img"><img :src="item.image" :alt="item.name"></div>
+                        <p class="themes_tit">{{ item.name }}</p>
+                    </van-swipe-item>
+                </van-swipe>
+            </div>
+        </div>
+    </div>
+</template>
+<style scoped lang="scss">
+.layout {
+    padding: 0px 20px 41px;
+    position: relative;
+}
+
+.design_themes {
+    margin-top: 35px;
+
+    >h2 {
+        font-weight: 600;
+        font-size: 25px;
+        color: #303030;
+        margin-bottom: 32px;
+    }
+
+    .themes_swipe {
+        .swipe_slide {
+            background-color: #fff;
+        }
+
+        .swipe_slide:nth-child(n+2) {
+            padding: 0px 0px 0px 16px;
+        }
+
+        .themes_img {
+            img {
+                width: 100%;
+            }
+        }
+    }
+
+    .themes_tit {
+        font-weight: 400;
+        font-size: 16px;
+        color: #000000;
+        line-height: 1;
+        padding: 30px 50px 39px 19px;
+    }
+}
+
+.addcart_stepper ::v-deep .van-stepper__minus,
+.addcart_stepper ::v-deep .van-stepper__plus,
+.addcart_stepper ::v-deep .van-stepper__input {
+    background: transparent !important;
+    font-size: 18px;
+}
+
+.design_list {
+    >div {
+        margin-top: 20px;
+    }
+
+    .tit {
+        border-radius: 8px 8px 0px 0px;
+        background-color: #232323;
+        font-weight: 600;
+        font-size: 25px;
+        color: #FFC320;
+        padding: 17px 37px 18px;
+    }
+
+    li:nth-child(n+2) {
+        margin-top: 1px;
+    }
+
+    li.flex_row {
+        display: flex;
+        justify-content: space-between;
+        background-color: #fff;
+        box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25);
+        border-bottom: 1px solid rgba(209, 209, 209, 0.25);
+
+        .left_img {
+            width: 210px;
+        }
+
+        .right_text {
+            flex: 1;
+            padding: 31px;
+
+            .text_flex {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 31px;
+
+                .addcart_stepper {
+                    width: 156px;
+                    display: flex;
+                    justify-content: flex-start;
+                    border-radius: 4px 4px 4px 4px;
+                    overflow: hidden;
+                    border: 1px solid #FFC320;
+                }
+
+                button {
+                    width: 156px;
+                    line-height: 37px;
+                    background: #FFC320;
+                    display: block;
+                    font-weight: 500;
+                    text-align: center;
+                    font-size: 18px;
+                    color: #232323;
+                    border-radius: 8px;
+                    margin-top: 17px;
+                }
+
+                span {
+                    display: block;
+                }
+
+                .sku_model {
+                    font-weight: 500;
+                    font-size: 14px;
+                    color: #8E8E8E;
+                }
+
+                .price_format {
+                    font-weight: 600;
+                    font-size: 27px;
+                    margin-top: 32px;
+                    color: #232323;
+                }
+            }
+
+            >p {
+                font-weight: 600;
+                font-size: 18px;
+                color: #232323;
+            }
+        }
+    }
+}
+
+.design_title {
+    box-shadow: 0px 0px 2px 0px rgba(209, 209, 209, 0.25);
+    background-color: #fff;
+    padding-bottom: 43px;
+
+    .feture {
+        padding: 0px 38px;
+        margin-top: 31px;
+
+        >h3 {
+            font-weight: 600;
+            font-size: 21px;
+            position: relative;
+            color: #232323;
+            line-height: 1;
+            padding-left: 10px;
+        }
+
+        h3::before {
+            content: "";
+            display: block;
+            width: 2px;
+            height: 100%;
+            background: #FFC320;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        ul {
+            margin-top: 23px;
+
+            >li:nth-child(n+2) {
+                margin-top: 11px;
+            }
+
+            li {
+                width: 100%;
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+            }
+
+            p {
+                font-weight: 400;
+                font-size: 14px;
+                padding-left: 5px;
+                color: #232323;
+            }
+        }
+    }
+
+    .typical_application {
+        padding: 0px 38px;
+        margin-top: 31px;
+
+        >h3 {
+            font-weight: 600;
+            font-size: 21px;
+            position: relative;
+            color: #232323;
+            line-height: 1;
+            padding-left: 10px;
+        }
+
+        h3::before {
+            content: "";
+            display: block;
+            width: 2px;
+            height: 100%;
+            background: #FFC320;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        ul {
+            margin-top: 23px;
+
+            >li:nth-child(n+2) {
+                margin-top: 11px;
+            }
+
+            li {
+                width: 100%;
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+            }
+
+            p {
+                font-weight: 400;
+                font-size: 14px;
+                padding-left: 5px;
+                color: #232323;
+            }
+        }
+    }
+
+    .swipers {
+        padding: 0px 38px;
+        margin-top: 30px;
+        position: relative;
+
+        .swipe_buttons {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 93%;
+
+            button {
+                display: block;
+                width: 36px;
+                height: 36px;
+                background-color: #DBDBDB;
+                border-radius: 8px;
+            }
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    h2 {
+        display: block;
+        background-color: #232323;
+        box-shadow: 0px 0px 2px 0px rgba(209, 209, 209, 0.25);
+        width: 100%;
+        font-weight: 600;
+        font-size: 25px;
+        border-radius: 8px 8px 0px 0px;
+        color: #FFC320;
+        padding: 13px 38px 10px;
+    }
+
+    .tit {
+        font-weight: 500;
+        font-size: 18px;
+        line-height: 1;
+        color: #232323;
+        padding: 0px 38px;
+        margin-top: 31px;
+        margin-bottom: 21px;
+    }
+
+    .txt {
+        font-weight: 400;
+        font-size: 16px;
+        padding: 0px 38px;
+        color: #8E8E8E;
+        line-height: 1.5;
+    }
+}
+</style>
