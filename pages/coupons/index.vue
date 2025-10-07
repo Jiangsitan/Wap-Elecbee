@@ -117,10 +117,6 @@ const requests = async (coupon: any) => {
 <style scoped lang="scss">
 .layout {
     padding: 0px 20px;
-
-    .f3 {
-        color: #FFC320 !important;
-    }
 }
 
 .terms_tip {
@@ -319,5 +315,9 @@ const requests = async (coupon: any) => {
             color: #232323;
         }
     }
+}
+
+.f3 {
+    color: #FFC320 !important;
 }
 </style>
