@@ -14,6 +14,8 @@ const breadcrumbItems = ref([
     }
 ])
 const coupons_data = ref<any>({})
+const loadingStates = ref<Record<number, boolean>>({})
+const token = useCookie('access_token')
 const coupons_list = async () => {
     const res = await useApi('coupons', {}, false, false)
     coupons_data.value = res?.data?.data
@@ -27,7 +29,36 @@ const formatDate = (timestamp: number | string): string => {
     return `${year}/${month}/${day}`
 }
 const requests = async (coupon: any) => {
+    if (coupon.has_get !== 0 || loadingStates.value[coupon.id]) {
+        return
+    }
+    loadingStates.value[coupon.id] = true
 
+    if (token.value && token.value != '') {
+        try {
+            const { data: claimData, error: claimError } = await useCSRApi(
+                'account_coupon_receive',
+                { coupon_id: coupon.id },
+                true
+            )
+            if (claimError) {
+                throw claimError
+            }
+            if (claimData?.code === 200) {
+                await coupons_list()
+            } else {
+                console.log(claimData.msg);
+
+                throw new Error(claimData.msg)
+            }
+        } catch (err) {
+            console.error('Failed to claim coupon:', err)
+        } finally {
+            loadingStates.value[coupon.id] = false
+        }
+    } else {
+        return navigateTo('/login')
+    }
 }
 </script>
 
@@ -53,8 +84,10 @@ const requests = async (coupon: any) => {
                         <p class="tit">{{ value.activity_type }}</p>
                         <span class="name">{{ value.name }}</span>
                         <div class="link_flex">
-                            <button type="button" @click="requests(value)">{{ value.has_get === 0 ? 'Collect Coupon' :
-                                'Claimed' }}</button>
+                            <button type="button" :loading="loadingStates[value.id]"
+                                :disabled="value.has_get !== 0 || loadingStates[value.id]" @click="requests(value)">{{
+                                    value.has_get === 0 ? 'Collect Coupon' :
+                                        'Claimed' }}</button>
                             <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
                         </div>
                     </div>
