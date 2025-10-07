@@ -26,4 +26,4 @@ export const showToast = Object.assign(base, {
 	}
 })
 
-export default showToast 
+export default showToast
