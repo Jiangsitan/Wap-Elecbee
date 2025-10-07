@@ -28,7 +28,7 @@
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/companyprofile/about">{{ $t('common.about_us') }}</NuxtLink>
+                                <NuxtLink to="/about">{{ $t('common.about_us') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
                                 <NuxtLink to="/faqs/privacy-policy_44.html">{{ $t('common.payment_method') }}</NuxtLink>
@@ -66,7 +66,7 @@
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/myaccount/rfq-history">{{ $t('common.coupon') }}</NuxtLink>
+                                <NuxtLink to="/coupons">{{ $t('common.coupon') }}</NuxtLink>
                             </van-col>
                         </van-row>
                     </div>
