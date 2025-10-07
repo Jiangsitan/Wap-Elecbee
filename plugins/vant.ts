@@ -44,7 +44,8 @@ import {
   SkeletonImage,
   SkeletonAvatar,
   SkeletonParagraph,
-  Lazyload
+  Lazyload,
+  Search
 
 } from "vant";
 
@@ -95,6 +96,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     .use(SkeletonImage)
     .use(SkeletonAvatar)
     .use(SkeletonParagraph)
+    .use(Search)
     .use(Lazyload, {
       lazyComponent: true,
     });

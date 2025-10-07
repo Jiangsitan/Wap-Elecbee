@@ -253,7 +253,7 @@ const navigateToContact = () => {
 
 // 导航到Support
 const navigateToSupport = () => {
-  router.push('/support')
+  router.push('/faqs')
   closeSidebar()
 }
 

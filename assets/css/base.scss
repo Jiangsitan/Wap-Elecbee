@@ -28,6 +28,16 @@ body,
   font-size: 20px !important;
 }
 
+#nprogress .bar {
+  background: #ffc320 !important;
+}
+
+#nprogress .peg {
+  box-shadow:
+    0 0 10px rgb(250, 205, 19,0.2),
+    0 0 5px rgb(250, 205, 19,0.2) !important;
+}
+
 
 h1{
   font-size: 18px;
