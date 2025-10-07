@@ -1,5 +1,5 @@
 <script setup>
-import { ref, reactive, computed, createApp } from 'vue'
+import { ref, reactive, computed, createApp, watch } from 'vue'
 import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox, showNotify } from 'vant'
 import { useApi } from '../../../../composables/useHttp'
 import { Swiper, SwiperSlide } from 'swiper/vue'
@@ -9,8 +9,10 @@ import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
+import { useCartStore } from '../../../../store/module/cartStore'
 const stores = store()
 const route = useRoute();
+const cartStore = useCartStore()
 const modules = [Pagination, Navigation]
 const breadcrumbItems = ref([
     {
@@ -50,7 +52,7 @@ const popupList = ref({
     fileList: [],
     id: null,
 })
-const numData = ref(1)
+const numData = ref(cartStore.numData)
 const activeIndex = ref(0)
 const thumbStartIndex = ref(0)
 const tableDataactive = ref(0)
@@ -113,42 +115,34 @@ const totals = ref(0)
 const priceFormat = ref(0)
 priceFormat.value = productData.originSku.price_format
 totals.value = productData.originSku.price
-
+watch(numData, (newVal) => {
+    cartStore.updateNumData(newVal)
+})
 const stepperChange = ((val) => {
     let total = 0
-    if (val == 1) {
-        const originSku_price = productData.originSku.price
-        total = originSku_price * val
-    }
-    if (val == "" || val <= 1) {
+    let finalPrice = productData.originSku.price
+
+    if (val <= 1) {
         numData.value = 1
-    }
-    if (val > 1 && val < 10) {
-        const originSku_price = productData.originSku.price
-        total = originSku_price * val
+        finalPrice = productData.originSku.price
+    } else if (productData.originSku.volume_prices && productData.originSku.volume_prices.length > 0) {
+        const matchedPrice = [...productData.originSku.volume_prices]
+            .sort((a, b) => b.number - a.number)
+            .find(v => val >= v.number)
+
+        if (matchedPrice) {
+            finalPrice = Number(matchedPrice.price)
+            priceFormat.value = matchedPrice.price_format
+        } else {
+            finalPrice = productData.originSku.price
+            priceFormat.value = productData.originSku.price_format
+        }
+    } else {
+        finalPrice = productData.originSku.price
         priceFormat.value = productData.originSku.price_format
     }
-    if (val >= 10 && val < 20) {
-        const originSku_price = productData.originSku.volume_prices.find((v) => {
-            return v.number >= 10 && v.number < 20
-        })
-        priceFormat.value = originSku_price.price_format
-        total = Number(originSku_price.price) * val
-    }
-    if (val >= 20 && val < 100) {
-        const originSku_price = productData.originSku.volume_prices.find((v) => {
-            return v.number >= 20 && v.number < 100
-        })
-        priceFormat.value = originSku_price.price_format
-        total = Number(originSku_price.price) * val
-    }
-    if (val >= 100) {
-        const originSku_price = productData.originSku.volume_prices.find((v) => {
-            return v.number >= 100
-        })
-        priceFormat.value = originSku_price.price_format
-        total = Number(originSku_price.price) * val
-    }
+
+    total = finalPrice * val
     return totals.value = total.toFixed(2)
 })
 if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
@@ -289,6 +283,7 @@ const cartAdd = async (value) => {
     if (valData.code == 200) {
         await useApi('pay_cart_mini', {}, false)
     }
+    window.dispatchEvent(new CustomEvent('cart-updated'))
 }
 const onSubmit = async (values) => {
     const formData = {
@@ -339,10 +334,12 @@ const handleCheckboxChange = (async (value) => {
         .join('|')
     const res = await useApi('product_attribute_filter', {
         attr: attributeString.value,
-        category_id: productData.categorys[3].id
     }, false)
     checkboxNum.value = res.data.data.total
 })
+const specificationLink = async () => {
+    return navigateTo('/search/attr_' + attributeString.value,)
+}
 </script>
 
 <template>
@@ -390,7 +387,7 @@ const handleCheckboxChange = (async (value) => {
             <div class="addcart_content">
                 <h2>{{ $t("product.in_stock") }} {{ productData.quantity }}</h2>
                 <van-stepper style="padding: 5px 0;" v-model="numData" class="addcart_stepper" :integer="true"
-                    button-size="36px" input-width="80px" @change="stepperChange" />
+                    button-size="36px" :max="999" input-width="80px" @change="stepperChange" />
                 <ul class="addcart_row">
                     <li>
                         <p>{{ $t("product.qty") }}</p>
@@ -500,8 +497,8 @@ const handleCheckboxChange = (async (value) => {
             <div class="datasheet_specification" id="secetion1">
                 <div class="specification_title">
                     <h2>Products Specifications</h2>
-                    <span class="specification_link">{{ $t("product.show_similal_products") }}<span
-                            v-if="checkboxNum">({{ checkboxNum
+                    <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
+                    }}<span v-if="checkboxNum">({{ checkboxNum
                             }})</span> >></span>
                 </div>
                 <div class="specification_table">
@@ -572,7 +569,7 @@ const handleCheckboxChange = (async (value) => {
                             <van-rate v-model="popupList.value3" :size="19" color="#FFC320" void-icon="star"
                                 void-color="#eee" />
                             <van-cell-group inset style="margin:10px 0 0;border: 1px solid #eee;">
-                                <van-field style="padding:10px 8px;" v-model="popupList.msg" rows="2" autosize label=""
+                                <van-field class="text_area" v-model="popupList.msg" rows="2" autosize label=""
                                     type="textarea" maxlength="4000" placeholder="Please write your comments"
                                     show-word-limit />
                             </van-cell-group>
@@ -804,8 +801,8 @@ const handleCheckboxChange = (async (value) => {
 }
 
 .evaluate>span {
-    text-align: center;
-    font-size: 16px;
+    text-align: left;
+    font-size: 1px;
     font-weight: 600;
     color: #232323;
     display: inline-block;
@@ -822,7 +819,13 @@ const handleCheckboxChange = (async (value) => {
 }
 
 .evaluate {
-    min-width: 360px;
+    // min-width: 360px;
+    padding: 30px 20px 50px 20px;
+    width: 100%;
+
+    .text_area {
+        min-height: 100px;
+    }
 }
 
 .itemList:nth-child(n+2) {
@@ -1053,7 +1056,7 @@ const handleCheckboxChange = (async (value) => {
 }
 
 .evaluate_content .left_tit span {
-    font-size: 12px;
+    font-size: 20px;
     color: #696969;
     display: block;
 }
