@@ -8,10 +8,10 @@ import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
-// import { useCartStore } from '../../store/module/cartStore'
+import { useCartStore } from '../../store/module/cart'
 const stores = store()
 const route = useRoute();
-// const cartStore = useCartStore()
+const cartStore = useCartStore()
 const modules = [Pagination, Navigation]
 const breadcrumbItems = ref([
     {
@@ -51,7 +51,7 @@ const popupList = ref({
     fileList: [],
     id: null,
 })
-// const numData = ref(cartStore.numData)
+const numData = ref(1)
 const activeIndex = ref(0)
 const thumbStartIndex = ref(0)
 const tableDataactive = ref(0)
@@ -114,9 +114,7 @@ const totals = ref(0)
 const priceFormat = ref(0)
 priceFormat.value = productData.originSku.price_format
 totals.value = productData.originSku.price
-watch(numData, (newVal) => {
-    // cartStore.updateNumData(newVal)
-})
+
 const stepperChange = ((val) => {
     let total = 0
     let finalPrice = productData.originSku.price
@@ -140,6 +138,7 @@ const stepperChange = ((val) => {
         finalPrice = productData.originSku.price
         priceFormat.value = productData.originSku.price_format
     }
+    cartStore.updateNumData(numData.value)
 
     total = finalPrice * val
     return totals.value = total.toFixed(2)
@@ -359,7 +358,7 @@ const specificationLink = async () => {
             <!-- 缩略图 -->
             <div class="thumbnail-swiper">
                 <div class="swiper-prev" @click="prevClick" :class="{ disabled: activeIndex === 0 }">
-                    <img src="../../../../assets/images/Products/pic_06.png" alt="">
+                    <img src="../../assets/images/Products/pic_06.png" alt="">
                 </div>
                 <div class="thumbnail-container">
                     <div v-for="(image, index) in visibleThumbnails" :key="index" class="thumbnail-item"
@@ -369,7 +368,7 @@ const specificationLink = async () => {
                 </div>
                 <div class="swiper-next" @click="nextClick"
                     :class="{ disabled: activeIndex === productData?.images?.length - 1 }">
-                    <img src="../../../../assets/images/Products/pic_05.png" alt="">
+                    <img src="../../assets/images/Products/pic_05.png" alt="">
                 </div>
             </div>
         </div>
@@ -381,7 +380,7 @@ const specificationLink = async () => {
                     <h2>{{ productData.name_title }}</h2>
                 </div>
                 <span>SKU:{{ productData.sku_info }}<img @click="copiedClick(`${productData.sku_info}`)"
-                        src="../../../../assets/images/Products/pic_07.png"></img></span>
+                        src="../../assets/images/Products/pic_07.png"></img></span>
             </div>
             <div class="addcart_content">
                 <h2>{{ $t("product.in_stock") }} {{ productData.quantity }}</h2>
@@ -459,7 +458,7 @@ const specificationLink = async () => {
                                 <div class="cell_select">
                                     <input @click="showLis()" type="text" placeholder="Please Select" readonly
                                         v-model="ceshiText">
-                                    <i class="select_icon"><img src="../../../../assets/images/Products/pic_09.png"
+                                    <i class="select_icon"><img src="../../assets/images/Products/pic_09.png"
                                             alt=""></i>
                                     <ul v-show="showLi">
                                         <li v-for="(item, index) in productData.inquiry[0]"
@@ -610,7 +609,7 @@ const specificationLink = async () => {
                                     <span>{{ item.skus[0].price_format }}</span>
                                 </div>
                                 <div @click="cartAdd(item)">
-                                    <img src="../../../../assets/images/Products/pic_08.png" alt="">
+                                    <img src="../../assets/images/Products/pic_08.png" alt="">
                                 </div>
                             </div>
                         </div>

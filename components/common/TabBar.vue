@@ -55,9 +55,10 @@ import { useCartStore } from '../../store/module/cart'
 const cartStores = useCartStore()
 
 const route = useRoute()
+console.log(route,"route")
 const active = ref<number>(-1)
 const showSwitch = computed(() => {
-  return route.matched[0].path === "/en/products/detail/:category_name()/:product_id()"
+  return route.matched[0].path === "/en/product-detail/:category()_:id()"
 })
 const cartStore = store()
 const router = useRouter()
@@ -110,7 +111,7 @@ const handleCartUpdate = () => {
   refreshCart()
 }
 const Shopping_CartList = async () => {
-  const res: any = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
+  const res: any = await useApi('products', { id: route.params.id, name: route.params.category }, false)
   await cartStores.addCart(res.data.data.product, cartStores.numData, false)
   await refreshCart()
 }
