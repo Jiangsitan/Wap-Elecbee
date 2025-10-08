@@ -14,6 +14,7 @@ const breadcrumbItems = ref([
     }
 ])
 const coupons_data = ref<any>({})
+const localePath = useLocalePath()
 const loadingStates = ref<Record<number, boolean>>({})
 const token = useCookie('access_token')
 const coupons_list = async () => {
@@ -68,7 +69,7 @@ const requests = async (coupon: any) => {
         <div class="header_section">
             <h2 class="coupons_title">{{ $t('coupons.coupons_are_waiting_them_expire') }}</h2>
             <!-- :to="localePath('/myaccount/coupons')" -->
-            <NuxtLink class="view_coupons">
+            <NuxtLink class="view_coupons" :to="localePath('/myaccount/coupons')">
                 <span>{{ $t('coupons.view_my_coupons') }}</span>
                 <i class="iconfont icon-arrow-double-left ml-1"></i>
             </NuxtLink>
