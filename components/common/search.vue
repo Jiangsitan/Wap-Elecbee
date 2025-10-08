@@ -165,6 +165,7 @@ const restoreDefaultSearchData = async () => {
     searchData.value = response?.data || {};
 };
 const onClickButton = () => {
+    stores.common.searchHistory.push(searchValue.value)
     closeSearch()
     return navigateTo(localePath('/search/' + searchValue.value))
 }
