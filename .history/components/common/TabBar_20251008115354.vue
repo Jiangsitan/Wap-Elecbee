@@ -1,0 +1,154 @@
+<template>
+  <van-tabbar v-model="active" :fixed="true" :placeholder="true" :safe-area-inset-bottom="true">
+    <van-tabbar-item v-show="showSwitch == false" to="/">
+      <template #icon="{ active }">
+        <img src="@/assets/images/wap-home/home-icon.png" alt="shop"
+          :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
+      </template>
+      {{ $t('common.category') }}
+    </van-tabbar-item>
+    <van-tabbar-item to="/wishlist" badge="5">
+      <template #icon="{ active }">
+        <img src="@/assets/images/wap-home/like.png" alt="wishlist"
+          :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
+      </template>
+      {{ $t('common.wishlist_tab') }}
+    </van-tabbar-item>
+    <van-tabbar-item to="/cart" :badge="cartStore.cart.cartCount">
+      <template #icon="{ active }">
+        <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart"
+          :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
+      </template>
+      {{ $t('common.cart_tab') }}
+    </van-tabbar-item>
+    <van-tabbar-item to="/account" v-show="showSwitch == false">
+      <template #icon="{ active }">
+        <img src="@/assets/images/wap-home/user.png" alt="account"
+          :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
+      </template>
+      {{ $t('common.my_account_tab') }}
+    </van-tabbar-item>
+    <van-tabbar-item v-show="showSwitch">
+      <button type="button" class="add_btn" @click="Shopping_CartList">{{ $t("product_card.add_to_cart") }}</button>
+    </van-tabbar-item>
+    <van-tabbar-item v-show="showSwitch">
+      <button type="button" class="buy_btn" @click="Checkout">{{ $t("product_card.buy_now") }}</button>
+    </van-tabbar-item>
+  </van-tabbar>
+</template>
+
+<script setup lang="ts">
+
+import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import store from '~/store'
+
+const route = useRoute()
+const active = ref(0)
+const showSwitch = computed(() => {
+  return route.matched[0].path === "/en/products/detail/:category_name()/:product_id()"
+})
+const cartStore = store()
+const router = useRouter()
+const { locale } = useI18n()
+const currentProductQuantity = ref(1)
+const Checkout = () => {
+  router.push(`/${locale.value}/pay/order`)
+}
+
+// 根据当前路由设置激活的标签
+const routeMap: Record<string, number> = {
+  '/': 0,
+  '/wishlist': 1,
+  '/cart': 2,
+  '/account': 3
+}
+
+// 监听路由变化
+watch(() => route.path, (newPath) => {
+  active.value = routeMap[newPath] ?? 0
+}, { immediate: true })
+
+// 刷新购物车数据的方法
+const cartQuantity = ref<number | null>(null)
+const isLoading = ref(false)
+const refreshCart = async () => {
+  try {
+    isLoading.value = true
+    const result: any = await useApi('pay_cart', {}, false, false)
+    let quantity = 0
+    result?.data?.data?.carts.forEach((item: any, index: any) => {
+      quantity += item.quantity
+    })
+    cartQuantity.value = quantity
+
+  } catch (err) {
+    console.error('获取购物车数据失败:', err)
+  } finally {
+    isLoading.value = false
+  }
+}
+
+const handleCartUpdate = () => {
+  refreshCart()
+}
+const Shopping_CartList = async () => {
+  // const res: any = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
+  // await useApi("pay_cart_add", {
+  //   buy_now: false,
+  //   quantity: numData.numData.value,
+  //   sku_id: res.data.data.product.sku_id,
+  // }, false)
+  // await refreshCart()
+}
+
+onMounted(() => {
+  window.addEventListener('cart-updated', handleCartUpdate)
+  setTimeout(() => {
+    refreshCart()
+  }, 500)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('cart-updated', handleCartUpdate)
+})
+
+// 显示真实数据
+const number = computed(() => {
+  return cartQuantity.value !== null ? cartQuantity.value : ''
+})
+</script>
+
+<style lang="scss" scoped>
+.van-tabbar {
+  :deep(.van-tabbar-item) {
+    .van-tabbar-item__icon {
+      img {
+        width: 44px !important;
+        height: 44px !important;
+      }
+    }
+  }
+}
+
+.add_btn {
+  border-radius: 60px;
+  font-weight: 500;
+  font-size: 20px;
+  border: 1px solid #272727;
+  color: #333333;
+  width: 175px;
+  line-height: 45px;
+}
+
+.buy_btn {
+  background: #FFC320;
+  border-radius: 60px 60px 60px 60px;
+  font-weight: 500;
+  font-size: 20px;
+  color: #333333;
+  width: 175px;
+  line-height: 45px;
+}
+</style>
