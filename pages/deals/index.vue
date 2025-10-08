@@ -48,7 +48,7 @@ const deail_listData = ref({
 })
 
 const first_Load = (async () => {
-    const res = await useApi('product_promotion', deail_listData.value, false, false);
+    const res:any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
 })
@@ -60,13 +60,13 @@ await first_Load()
 await first_api()
 const onSearch = async function () {
     deail_listData.value.keyword = input_value.value
-    const res = await useApi('product_promotion', deail_listData.value, false, false);
+    const res:any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
 }
 const square_link = (async (id: string) => {
     deail_listData.value.category_id = id
-    const res = await useApi('product_promotion', deail_listData.value, false, false);
+    const res:any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
 })
@@ -126,27 +126,27 @@ const costComplete = async (Fist: string, Last: string) => {
 const handleInputComplete = async () => {
     deail_listData.value.discount_range_start = discount_Range.hundred
     deail_listData.value.discount_range_end = discount_Range.percent
-    const res = await useApi('product_promotion', deail_listData.value, false, false);
+    const res:any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
 }
 const priceComplete = async () => {
     deail_listData.value.price_range_start = discount_Range.price
     deail_listData.value.price_range_end = discount_Range.cost
-    const res = await useApi('product_promotion', deail_listData.value, false, false);
+    const res:any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
 }
 const handleHotSellingChange = async () => {
     deail_listData.value.hot = squareHot.value
-    const res = await useApi('product_promotion', deail_listData.value, false, false);
+    const res:any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     // data_List.value = Array.isArray(res.data.data.data) ? res.data.data.data : []
     data_List.value = res.data.data.data
 }
 const handleDiscountFilterChange = async () => {
     deail_listData.value.discount = squareDiscount.value
-    const res = await useApi('product_promotion', deail_listData.value, false, false);
+    const res:any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
 }
@@ -166,7 +166,7 @@ const remove_all = async () => {
     deail_listData.value.price_range_end = '';
     deail_listData.value.page = 1;
     deail_listData.value.per_page = 10;
-    const res = await useApi('product_promotion', deail_listData.value, false, false);
+    const res:any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
 }
@@ -175,7 +175,7 @@ const activeTab = async (val: string) => {
         deail_listData.value.order_best_match = "1"
         deail_listData.value.order_best_selling = "0"
         deail_listData.value.order_discount = "0"
-        const res = await useApi('product_promotion', deail_listData.value, false, false);
+        const res:any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
     }
@@ -183,7 +183,7 @@ const activeTab = async (val: string) => {
         deail_listData.value.order_best_match = "0"
         deail_listData.value.order_best_selling = "1"
         deail_listData.value.order_discount = "0"
-        const res = await useApi('product_promotion', deail_listData.value, false, false);
+        const res:any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
     }
@@ -191,7 +191,7 @@ const activeTab = async (val: string) => {
         deail_listData.value.order_discount = "1"
         deail_listData.value.order_best_match = "0"
         deail_listData.value.order_best_selling = "0"
-        const res = await useApi('product_promotion', deail_listData.value, false, false);
+        const res:any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
     }
@@ -236,28 +236,28 @@ const navtoPage = async (num: number) => {
     if (num == 1) {
         number_Items.value = "1-10"
         deail_listData.value.per_page = num
-        const res = await useApi('product_promotion', deail_listData.value, false, false);
+        const res:any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
     }
     if (num == 20) {
         number_Items.value = "10-20"
         deail_listData.value.per_page = num
-        const res = await useApi('product_promotion', deail_listData.value, false, false);
+        const res:any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
     }
     if (num == 50) {
         number_Items.value = "20-50"
         deail_listData.value.per_page = num
-        const res = await useApi('product_promotion', deail_listData.value, false, false);
+        const res:any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
     }
     if (num == 100) {
         number_Items.value = "50-100"
         deail_listData.value.per_page = num
-        const res = await useApi('product_promotion', deail_listData.value, false, false);
+        const res:any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
     }
