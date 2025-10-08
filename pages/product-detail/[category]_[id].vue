@@ -336,7 +336,9 @@ const handleCheckboxChange = (async (value) => {
     checkboxNum.value = res.data.data.total
 })
 const specificationLink = async () => {
-    return navigateTo('/search/attr_' + attributeString.value,)
+    if (attributeString.value) {
+        return navigateTo('/search/attr_' + attributeString.value,)
+    }
 }
 </script>
 
@@ -518,8 +520,9 @@ const specificationLink = async () => {
                         </tbody>
                     </table>
                 </div>
-                <span class="specification_button">Report an Error Show similar products <span v-if="checkboxNum">({{
-                    checkboxNum
+                <span class="specification_button" @click="specificationLink"> Show similar products <span
+                        v-if="checkboxNum">({{
+                            checkboxNum
                         }})</span> >></span>
             </div>
             <div class="datasheet_resources" id="secetion2">
@@ -623,6 +626,7 @@ const specificationLink = async () => {
 <style scoped lang="scss">
 .recommended_bottom {
     padding: 8px 15px;
+    background-color: #fff;
 }
 
 .cross {
@@ -724,8 +728,6 @@ const specificationLink = async () => {
     height: 274px;
     background-color: #fff;
     box-shadow: 0px 0px 12px #0000001f;
-    ;
-
 }
 
 .cell_select ul li {
@@ -841,7 +843,7 @@ const specificationLink = async () => {
 .datasheet_recommended {
     max-width: 100%;
     margin: 0px auto 0;
-    background-color: #fff;
+    background-color: #f6f6f6;
     margin-top: 20px;
     padding: 16px 12px;
     position: relative;
@@ -935,6 +937,8 @@ const specificationLink = async () => {
 
 .swiper-backface-hidden .swiper-slide {
     box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25);
+    border-radius: 10px;
+    overflow: hidden;
 }
 
 .recommended_products {
@@ -1183,13 +1187,15 @@ const specificationLink = async () => {
 .datasheet_content {
     max-width: 100%;
     margin: 0 auto;
-    background-color: #fff;
+    background-color: #f6f6f6;
 }
 
 .datasheet_specification {
     background-color: #fff;
     box-shadow: 0px 0px 2px 0px rgba(209, 209, 209, 0.25);
     padding: 30px 16px 24px;
+    margin-top: 29px;
+    border-radius: 10px;
 }
 
 .specification_title span {
@@ -1262,8 +1268,8 @@ const specificationLink = async () => {
 .peoduct_datasheet {
     max-width: 100%;
     margin: 0 auto;
-    padding: 16px 12px;
-    background-color: #fff;
+    padding: 30px 12px;
+    background-color: #f6f6f6;
 }
 
 .datasheet_flex {
@@ -1290,9 +1296,9 @@ const specificationLink = async () => {
     width: 100%;
     background-color: #f5a623;
     width: 0;
-    height: 1px;
+    height: 5px;
     position: absolute;
-    bottom: 0;
+    bottom: -1.4vw;
     left: 0;
     transition: all .3s linear;
 }
@@ -1476,7 +1482,7 @@ const specificationLink = async () => {
     max-width: 100%;
     margin: 0 auto;
     padding: 16px 12px;
-    background-color: #fff;
+    background-color: #f6f6f6;
 }
 
 .product_addcart>.layout {
@@ -1521,12 +1527,11 @@ const specificationLink = async () => {
     width: 100%;
 }
 
-/* 1 */
 .product_banner {
     max-width: 100%;
     margin: 0 auto;
     padding: 16px 12px;
-    background-color: #fff;
+    background-color: #f6f6f6;
 }
 
 .product_banner>.layout {
@@ -1534,6 +1539,7 @@ const specificationLink = async () => {
     background-color: #fff;
     border-radius: 10px;
     overflow: hidden;
+    padding-bottom: 30px;
     width: 100%;
 }
 
