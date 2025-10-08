@@ -1,30 +1,38 @@
 <template>
   <van-tabbar v-model="active" :fixed="true" :placeholder="true" :safe-area-inset-bottom="true">
-    <van-tabbar-item v-show="showSwitch == false" to="/">
-      <template #icon="{ active }">
+    <van-tabbar-item v-show="showSwitch == false" to="/products">
+      <template #icon>
         <img src="@/assets/images/wap-home/home-icon.png" alt="shop"
-          :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
+          :style="{ width: '22px', height: '22px' }" v-show="active != 0" />
+        <img src="@/assets/images/wap-home/category-active.png" alt="shop"
+          :style="{ width: '22px', height: '22px' }" v-show="active == 0" />
       </template>
-      {{ $t('common.shop_tab') }}
+      {{ $t('common.category') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/wishlist" badge="5">
-      <template #icon="{ active }">
-        <img src="@/assets/images/wap-home/like.png" alt="wishlist"
-          :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
+    <van-tabbar-item to="/myaccount/favourites" badge="5">
+      <template #icon>
+        <img src="@/assets/images/wap-home/like.png" alt="wishlist" 
+          :style="{ width: '22px', height: '22px' }" v-show="active != 1" />
+        <img src="@/assets/images/wap-home/like-active.png" alt="wishlist"
+          :style="{ width: '22px', height: '22px' }" v-show="active == 1" />
       </template>
       {{ $t('common.wishlist_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/cart" :badge="number">
-      <template #icon="{ active }">
+    <van-tabbar-item to="/cart" :badge="cartStore.cart.cartCount">
+      <template #icon>
         <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart"
-          :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
+          :style="{ width: '24px', height: '24px'}" v-show="active != 2" />
+        <img src="@/assets/images/wap-home/cart-active.png" alt="cart"
+          :style="{ width: '24px', height: '24px'}" v-show="active == 2" />
       </template>
       {{ $t('common.cart_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/account" v-show="showSwitch == false">
-      <template #icon="{ active }">
+    <van-tabbar-item to="/myaccount/setting" v-show="showSwitch == false">
+      <template #icon>
         <img src="@/assets/images/wap-home/user.png" alt="account"
-          :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
+          :style="{ width: '22px', height: '22px' }" v-show="active != 3" />
+        <img src="@/assets/images/wap-home/user-active.png" alt="account"
+          :style="{ width: '22px', height: '22px' }" v-show="active == 3" />
       </template>
       {{ $t('common.my_account_tab') }}
     </van-tabbar-item>
@@ -47,28 +55,35 @@ import { useCartStore } from '../../store/module/cart'
 const cartStores = useCartStore()
 
 const route = useRoute()
-const active = ref(0)
+const active = ref<number>(-1)
 const showSwitch = computed(() => {
   return route.matched[0].path === "/en/products/detail/:category_name()/:product_id()"
 })
 const cartStore = store()
 const router = useRouter()
 const { locale } = useI18n()
-const currentProductQuantity = ref(1)
 const Checkout = () => {
   router.push(`/${locale.value}/pay/order`)
 }
-// 根据当前路由设置激活的标签
-const routeMap: Record<string, number> = {
-  '/': 0,
-  '/wishlist': 1,
-  '/cart': 2,
-  '/account': 3
+
+// 根据当前路由设置激活的标签（支持多语言前缀与子路径）
+const normalizePath = (path: string) => {
+  return path.replace(/^\/(en|zh)(?=\/|$)/, '')
+}
+
+const computeActiveIndex = (path: string) => {
+  const p = normalizePath(path)
+  if (p.startsWith('/products')) return 0
+  if (p.startsWith('/myaccount/favourites')) return 1
+  if (p.startsWith('/cart')) return 2
+  if (p.startsWith('/myaccount/setting')) return 3
+  if (p === '/' || p === '') return -1
+  return -1
 }
 
 // 监听路由变化
 watch(() => route.path, (newPath) => {
-  active.value = routeMap[newPath] ?? 0
+  active.value = computeActiveIndex(newPath)
 }, { immediate: true })
 
 // 刷新购物车数据的方法

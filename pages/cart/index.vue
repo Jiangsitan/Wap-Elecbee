@@ -10,7 +10,11 @@
                             {{ $t('cart.shopping_cart') }}
                         </div>
 
-                        <div class="cart-card-body p-2 pt-4 flex items-start">
+                        <div class="cart-card-body p-2 pt-4 flex items-center">
+                            <div class="checkbox-wrap mr-2 mt-2">
+                                <van-checkbox v-model="item.selected" shape="round" @change="onItemSelectChange"
+                                    icon-size="14px" />
+                            </div>
                             <div class="flex justify-between">
                                 <img :src="item.image ? item.image : ''" fit="cover" class="rounded" />
                                 <div class="product-info-lf">
@@ -21,17 +25,22 @@
                                         SKU: {{ item.sku }} <span class="ml-2">{{ $t('cart.weight') }}: {{
                                             item.product_weight }}{{
                                                 item.product_weight_class }}</span>
+                                        <van-icon :name="item.favorites ? 'like' : 'like-o'" size="14"
+                                            :color="item.favorites ? '#ffc320' : '#B3B3B3'" class="ml-14"
+                                            @click="saveFavorite(item)" />
                                     </div>
                                     <van-divider :style="{ borderColor: '#D8D8D8' }" />
 
                                     <div class="product-price-delete flex items-center justify-between">
-                                        <van-icon name="delete-o" color="#B3B3B3" size="16px"
-                                            @click="deleteItem(item)" />
+                                        <!-- <van-icon name="delete-o" color="#B3B3B3" size="16px"
+                                            @click="deleteItem(item)" /> -->
                                         <div class="product-price flex items-center">
-                                            <van-stepper v-model="item.quantity" @change="quantityChange(item)" />
-                                            <div class="price ml-2">
+                                            <div class="price">
                                                 {{ item.subtotal_format }}
                                             </div>
+                                            <van-stepper v-model="item.quantity" theme="round" button-size="22"
+                                                disable-input @change="quantityChange(item)" />
+
                                         </div>
                                     </div>
                                 </div>
@@ -39,6 +48,16 @@
 
                         </div>
                     </div>
+                </div>
+
+                <!-- Select All Bar -->
+                <div class="cart-select-all flex items-center justify-between" v-if="cart.carts && cart.carts.length">
+                    <div class="flex items-center">
+                        <van-checkbox v-model="selectAll" shape="round" icon-size="14px" />
+                        <span class="ml-2 select-all-text">Select All</span>
+                        <span class="ml-4 select-all-count">{{ selectedCount }} Items Selected</span>
+                    </div>
+                    <van-icon name="delete-o" color="#B3B3B3" size="18px" @click="deleteSelected" />
                 </div>
 
                 <div class="cartRightWrap">
@@ -122,12 +141,19 @@
                                 </transition>
                             </div>
                         </div>
+                        <!-- <div class="flex justify-between">
+                            <div>{{ $t('cart.discounts') }}</div>
+                            <div class="discount-text">
+                                {{ cart.amount_format }}
+                            </div>
+                        </div> -->
                         <div class="flex justify-between mt-4">
                             <div class="font-bold total-price">{{ $t('cart.total') }}</div>
                             <div class="font-bold total-price-text text-[#ffc320]">
                                 {{ shippingMethodActive.cart_amount_format }}
                             </div>
                         </div>
+
                         <div class="mt-2 flex justify-between weight-text">
                             <span class="text-[#B3B3B3]">{{ $t('cart.weight') }}：</span>
                             <span class=" text-[#232323]">{{ shippingMethodActive.weight }}</span>
@@ -135,8 +161,9 @@
                         <van-button type="primary" class="secure-checkout-btn"><i
                                 class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
                         <div class="log-in-text mt-4">
-                            <span class="text-[#B3B3B3]">{{ $t('cart.already_registered')}}?</span>
-                            <span class="text-[#ffc320] ml-1" @click="navigateTo(localePath('/login'))">{{ $t('cart.log_in') }}</span>
+                            <span class="text-[#B3B3B3]">{{ $t('cart.already_registered') }}?</span>
+                            <span class="text-[#ffc320] ml-1" @click="navigateTo(localePath('/login'))">{{
+                                $t('cart.log_in') }}</span>
                         </div>
                     </div>
                 </div>
@@ -171,7 +198,6 @@
 <script setup lang="ts">
 import { ref, watch, onUnmounted, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { showToast } from 'vant';
 import _ from 'lodash';
 import store from '~/store';
 const isOpen = ref(false);
@@ -227,7 +253,7 @@ const saveFavorite = async (item: any) => {
         if (res.data) {
             item.favorites = true;
             timer.value = setTimeout(() => {
-                showToast({ message: res.data.msg, forbidClick: true });
+                showToast.success({ message: res.data.msg, forbidClick: true });
             }, 800);
         }
     } catch (error) {
@@ -246,7 +272,7 @@ const quantityChange = _.debounce(async (product: any) => {
         // 如果输入的数量小于最小购买数量，设置为最小购买数量
         if (inputQuantity < minBuyNumber) {
             product.quantity = minBuyNumber
-            showToast({
+            showToast.error({
                 message: `${minBuyNumber} modified according to minmum quantity`,
             })
             inputQuantity = minBuyNumber
@@ -260,7 +286,7 @@ const quantityChange = _.debounce(async (product: any) => {
             product.quantity = adjustedQuantity
 
             if (adjustedQuantity !== inputQuantity) {
-                showToast({
+                showToast.error({
                     message: `${minBuyNumber} modified according to multiple`,
                 })
             }
@@ -275,6 +301,40 @@ const quantityChange = _.debounce(async (product: any) => {
 
     cart.value = res.data.data
 }, 500);
+
+// 选择逻辑
+const selectedCount = computed(() => {
+    if (!cart.value || !Array.isArray(cart.value.carts)) return 0
+    return cart.value.carts.filter((i: any) => i.selected).length
+})
+
+const selectAll = computed({
+    get() {
+        if (!cart.value || !Array.isArray(cart.value.carts) || cart.value.carts.length === 0) return false
+        return cart.value.carts.every((i: any) => i.selected)
+    },
+    set(val: boolean) {
+        if (!cart.value || !Array.isArray(cart.value.carts)) return
+        cart.value.carts.forEach((i: any) => { i.selected = val })
+    }
+})
+
+const onItemSelectChange = () => {
+    // 保持与 selectAll 的联动，由 computed 自动处理
+}
+
+const deleteSelected = async () => {
+    const { data, error } = await useCSRApi('pay_cart_destroy', {
+        cart_id: cart.value.carts.filter((item:any) => item.selected).map((item:any) => item.cart_id)
+    }, true, false)
+    if (data?.code == 200) {
+        cart.value = (data.data as any)
+        userStore.cart.getCartCount()
+        showToast.success(data?.msg)
+    } else {
+        showToast.error(data?.msg)
+    }
+}
 
 watch(
     () => countryItem.value,
@@ -331,7 +391,7 @@ const changeCountry = (country: any) => {
 // Add and remove event listener
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
-    // addCart()
+    userStore.cart.getCartCount()
     console.log(cart.value);
 
     const productList: any = []
@@ -534,6 +594,19 @@ loadPayPalScript();
             font-size: 19px;
             color: #B3B3B3;
             margin-top: 10px;
+            position: relative;
+
+            :deep(.van-icon-like-o) {
+                position: absolute;
+                right: 20px;
+                top: 0;
+            }
+
+            :deep(.van-icon-like) {
+                position: absolute;
+                right: 20px;
+                top: 0;
+            }
         }
     }
 }
@@ -694,53 +767,19 @@ loadPayPalScript();
     font-size: 24px;
 }
 
-:deep(.van-stepper) {
-    border: 1px solid #3f3f3f;
-    border-radius: 8px;
-    height: 46px;
-}
-
-:deep(.van-stepper__minus) {
-    width: 40px;
-    height: 36px;
-    background: transparent;
-    color: #000;
-    font-size: 24px;
-    font-weight: 400;
-    transform: translateY(-4px);
-}
-
-:deep(.van-stepper__plus) {
-    width: 40px;
-    height: 36px;
-    background: transparent;
-    color: #000;
-    font-size: 24px;
-    font-weight: 400;
-    transform: translateY(-4px);
-}
-
-:deep(.van-stepper__minus--disabled) {
-    color: #999;
-}
-
-:deep(.van-stepper__input) {
-    width: 60px;
-    height: 36px;
-    background: transparent;
-    color: #000;
-    font-size: 24px;
-    transform: translateY(-6px);
+:deep(.product-price) {
+    width: 100%;
+    padding-right: 20px;
+    justify-content: space-between;
 }
 
 :deep(.product-price-delete) {
     margin: 20px 0 10px 0;
 
     .price {
-        font-size: 33px;
+        font-size: 32px;
         font-weight: 600;
         color: #232323;
-        margin-left: 40px;
     }
 }
 
@@ -831,5 +870,52 @@ loadPayPalScript();
         font-size: 22px;
         color: $primary-color;
     }
+}
+
+:deep(.cart-select-all) {
+    background: #FFFFFF;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.15);
+    border-radius: 8px 8px 8px 8px;
+    padding: 24px;
+    margin-top: 30px;
+
+    .select-all-text {
+        font-size: 28px;
+        color: #232323;
+    }
+
+    .select-all-count {
+        font-size: 24px;
+        color: rgba(0, 0, 0, 0.3);
+    }
+
+}
+
+:deep(.van-stepper__minus) {
+    width: 40px !important;
+    height: 40px !important;
+    background: #F0F0F0;
+    border: 1px solid #F0F0F0;
+
+    &:before {
+        background-color: #232323;
+    }
+}
+
+:deep(.van-stepper__plus) {
+    width: 40px !important;
+    height: 40px !important;
+}
+
+:deep(.van-stepper__input) {
+    font-size: 20px;
+    font-weight: 600;
+
+}
+
+:deep(.discount-text) {
+    font-weight: 500;
+    font-size: 33px;
+    color: #FFC320;
 }
 </style>

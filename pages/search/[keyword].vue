@@ -1,6 +1,6 @@
 <template>
     <div class="products-page">
-      <h1 class="title">Results: <span class="font-bold">{{ searchData.total }}</span></h1>
+      <h1 class="title">{{ $t('category.results') }}: <span class="font-bold">{{ searchData.total }}</span></h1>
   
       <div class="results-header">
         <div class="view-toggle">

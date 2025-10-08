@@ -29,7 +29,8 @@ async function refreshToken() {
       return true
     }
   } else {
-    navigateTo('/login')
+    const route = useRoute();
+    navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`)
     useCookie('access_token').value = ''
     useCookie('refresh_token').value = ''
     userStore.login.token = ''
@@ -108,13 +109,15 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
               window.location.reload()
             } else {
               // 刷新失败，跳转到登录页面
-              navigateTo('/login');
-              // showToast('Please log in again');
+              const route = useRoute();
+              navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+              showToast.error('Please log in again');
             }
           }).catch(() => {
             // 刷新请求失败，跳转到登录页面
-            navigateTo('/login');
-            // showToast('Please log in again');
+            const route = useRoute();
+            navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+            showToast.error('Please log in again');
           });
         }
         
@@ -153,10 +156,12 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
               console.log('Token refreshed successfully, refreshing page');
               window.location.reload()
             } else {
-              navigateTo('/login');
+              const route = useRoute();
+              navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
             }
           }).catch(() => {
-            navigateTo('/login');
+            const route = useRoute();
+            navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
           });
         }
       }
@@ -176,10 +181,12 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
           console.log('Token refreshed successfully, refreshing page');
           window.location.reload()
         } else {
-          navigateTo('/login');
+          const route = useRoute();
+          navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
         }
       }).catch(() => {
-        navigateTo('/login');
+        const route = useRoute();
+        navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
       });
     }
 

@@ -2,7 +2,7 @@
     <div>
         <van-popup v-model:show="searchShow" position="top" :style="{ height: '100%', background: '#f5f5f5' }">
             <div class="search-box flex items-center">
-                <van-icon name="arrow-left" color="#838386" size="16" @click="closeSidebar" />
+                <van-icon name="arrow-left" color="#838386" size="16" @click="closeSearch" />
                 <van-search v-model="searchValue" show-action :placeholder="currentPlaceholder">
                     <template #action>
                         <div @click="onClickButton"><i class="iconfont icon-nav_search"></i></div>
@@ -18,7 +18,7 @@
                     <div class="tag-list">
                         <span v-for="(item, idx) in historyList" :key="idx" class="tag" @click="historySearch(item)">{{
                             item
-                        }}</span>
+                            }}</span>
                     </div>
                 </div>
 
@@ -27,8 +27,8 @@
                         <div class="section-title">{{ $t('common.popular_search') }}</div>
                     </div>
                     <div class="popular-list">
-                        <span v-for="(item, idx) in searchData.recomment_products" :key="'p' + idx" class="popular-item"
-                            >
+                        <span v-for="(item, idx) in searchData.recomment_products" :key="'p' + idx"
+                            class="popular-item">
                             <NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink>
                         </span>
                     </div>
@@ -39,8 +39,10 @@
                         <div class="section-title">{{ $t('common.hot_category') }}</div>
                     </div>
                     <div class="category-grid">
-                        <div v-for="(item, idx) in searchData.recomment_products" :key="'c' + idx" class="category-item"
-                            ><NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink></div>
+                        <div v-for="(item, idx) in searchData.recomment_products" :key="'c' + idx"
+                            class="category-item">
+                            <NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink>
+                        </div>
                     </div>
                 </div>
 
@@ -49,8 +51,9 @@
                         <div class="section-title">{{ $t('common.product_suggestions') }}</div>
                     </div>
                     <div class="category-grid">
-                        <div v-for="(item, idx) in searchData.data" :key="'c' + idx" class="category-item"
-                            ><NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink></div>
+                        <div v-for="(item, idx) in searchData.data" :key="'c' + idx" class="category-item">
+                            <NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -75,6 +78,7 @@ const addToHistory = (keyword: string) => stores.common.addSearchHistory(keyword
 const clearHistory = () => stores.common.clearSearchHistory()
 const searchData = ref<SearchRecommendData>({})
 const carouselWords = ref<string[]>([])
+const localePath = useLocalePath()
 
 // 轮播占位符
 const currentPlaceholder = ref('')
@@ -124,7 +128,7 @@ getSearchData()
 
 const historySearch = (keyword: string) => {
     searchValue.value = keyword
-    return navigateTo('/search?keyword=' + keyword)
+    return navigateTo(localePath('/search/' + keyword))
 }
 
 // 实时搜索函数
@@ -161,10 +165,12 @@ const restoreDefaultSearchData = async () => {
     searchData.value = response?.data || {};
 };
 const onClickButton = () => {
-    performSearch()
+    stores.common.searchHistory.push(searchValue.value)
+    closeSearch()
+    return navigateTo(localePath('/search/' + searchValue.value))
 }
 // 关闭侧边栏
-const closeSidebar = () => {
+const closeSearch = () => {
     searchShow.value = false
 }
 
