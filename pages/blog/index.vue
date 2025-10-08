@@ -320,9 +320,10 @@ const closeDropdown = () => {
                     margin-top: auto;
 
                     .ct-meta-element-date {
-                        font-size: 14px;
+                        font-size: 16px;
                         color: #B3B3B3;
                         line-height: 42px;
+                        transform: translateY(2px);
                     }
 
                     .entry-button {

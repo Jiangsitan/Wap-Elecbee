@@ -55,7 +55,7 @@ const handleClick = (item: BreadcrumbItem) => {
 
 
   .breadcrumb-item {
-    font-size: 18px;
+    font-size: 24px;
     cursor: pointer;
     color: #333;
     transition: color 0.3s;

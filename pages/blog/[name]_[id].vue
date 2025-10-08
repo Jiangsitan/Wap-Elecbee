@@ -152,17 +152,20 @@ console.log('blogDetail', blogDetail.value);
         &:nth-child(4) {
             background-color: #cb212a;
         }
-        i{
+
+        i {
             font-size: 20px;
         }
-        .icon-tuite{
+
+        .icon-tuite {
             font-size: 28px;
         }
-        .icon-fenxiang{
+
+        .icon-fenxiang {
             font-size: 22px;
         }
 
-        
+
 
         &:nth-child(5) {
             background-color: #7bbf6a;
@@ -208,9 +211,10 @@ console.log('blogDetail', blogDetail.value);
 
 
     }
-    .icon-linkedin{
-            font-size: 20px;
-        }
+
+    .icon-linkedin {
+        font-size: 20px;
+    }
 
     .line {
         width: 2px;
@@ -267,8 +271,28 @@ console.log('blogDetail', blogDetail.value);
         font-family: 'MiSans', sans-serif !important;
         text-decoration: underline;
     }
-}
-:deep(.van-icon-envelop-o){
-            font-size: 24px;
+
+    h4 {
+        font-size: 22px !important;
+        line-height: 30px;
+        font-family: 'MiSans', sans-serif !important;
+        margin: 10px 0;
+
+        strong {
+            font-size: 22px !important;
+            line-height: 30px;
+            font-family: 'MiSans', sans-serif !important;
+
+            span {
+                font-size: 22px !important;
+                line-height: 30px;
+                font-family: 'MiSans', sans-serif !important;
+            }
         }
+    }
+}
+
+:deep(.van-icon-envelop-o) {
+    font-size: 24px;
+}
 </style>
