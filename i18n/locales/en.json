@@ -96,7 +96,8 @@
     "delete_text":"Are you sure you want to Delete the item?",
     "cart_empty_text":"Please use the",
     "to_add_items":"to add items",
-    "log_in":"Log in"
+    "log_in":"Log in",
+    "discounts":"Discounts"
   },
   "category": {
     "results": "Results",

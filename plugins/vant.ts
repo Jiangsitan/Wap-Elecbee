@@ -39,6 +39,8 @@ import {
   Progress,
   RadioGroup,
   Radio,
+  Checkbox,
+  CheckboxGroup,
   Loading,
   SkeletonTitle,
   SkeletonImage,
@@ -90,6 +92,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     .use(ImagePreview)
     .use(Radio)
     .use(RadioGroup)
+    .use(Checkbox)
+    .use(CheckboxGroup)
     .use(BackTop)
     .use(Skeleton)
     .use(SkeletonTitle)
