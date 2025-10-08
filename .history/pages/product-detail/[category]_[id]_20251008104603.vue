@@ -9,7 +9,7 @@ import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
-import { useCartStore } from '../../../../store/module/cartStore'
+import { useCartStore } from '../../../../store/module/cart'
 const stores = store()
 const route = useRoute();
 const cartStore = useCartStore()
@@ -52,7 +52,7 @@ const popupList = ref({
     fileList: [],
     id: null,
 })
-const numData = ref(cartStore.numData)
+const numData = ref(1)
 const activeIndex = ref(0)
 const thumbStartIndex = ref(0)
 const tableDataactive = ref(0)
@@ -115,9 +115,7 @@ const totals = ref(0)
 const priceFormat = ref(0)
 priceFormat.value = productData.originSku.price_format
 totals.value = productData.originSku.price
-watch(numData, (newVal) => {
-    cartStore.updateNumData(newVal)
-})
+
 const stepperChange = ((val) => {
     let total = 0
     let finalPrice = productData.originSku.price
@@ -141,6 +139,7 @@ const stepperChange = ((val) => {
         finalPrice = productData.originSku.price
         priceFormat.value = productData.originSku.price_format
     }
+    cartStore.updateNumData(numData.value)
 
     total = finalPrice * val
     return totals.value = total.toFixed(2)
@@ -338,7 +337,10 @@ const handleCheckboxChange = (async (value) => {
     checkboxNum.value = res.data.data.total
 })
 const specificationLink = async () => {
-    return navigateTo('/search/attr_' + attributeString.value,)
+    if (attributeString.value) {
+        return navigateTo('/search/attr_' + attributeString.value,)
+    }
+
 }
 </script>
 
@@ -498,8 +500,8 @@ const specificationLink = async () => {
                 <div class="specification_title">
                     <h2>Products Specifications</h2>
                     <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
-                    }}<span v-if="checkboxNum">({{ checkboxNum
-                            }})</span> >></span>
+                        }}<span v-if="checkboxNum">({{ checkboxNum
+                        }})</span> >></span>
                 </div>
                 <div class="specification_table">
                     <table>
@@ -520,8 +522,9 @@ const specificationLink = async () => {
                         </tbody>
                     </table>
                 </div>
-                <span class="specification_button">Report an Error Show similar products <span v-if="checkboxNum">({{
-                    checkboxNum
+                <span class="specification_button" @click="specificationLink"> Show similar products <span
+                        v-if="checkboxNum">({{
+                            checkboxNum
                         }})</span> >></span>
             </div>
             <div class="datasheet_resources" id="secetion2">
@@ -1292,9 +1295,9 @@ const specificationLink = async () => {
     width: 100%;
     background-color: #f5a623;
     width: 0;
-    height: 1px;
+    height: 5px;
     position: absolute;
-    bottom: 0;
+    bottom: -1.4vw;
     left: 0;
     transition: all .3s linear;
 }

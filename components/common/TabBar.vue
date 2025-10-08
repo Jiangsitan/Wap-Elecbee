@@ -51,6 +51,8 @@ import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import store from '~/store'
+import { useCartStore } from '../../store/module/cart'
+const cartStores = useCartStore()
 
 const route = useRoute()
 const active = ref<number>(-1)
@@ -108,13 +110,9 @@ const handleCartUpdate = () => {
   refreshCart()
 }
 const Shopping_CartList = async () => {
-  // const res: any = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
-  // await useApi("pay_cart_add", {
-  //   buy_now: false,
-  //   quantity: numData.numData.value,
-  //   sku_id: res.data.data.product.sku_id,
-  // }, false)
-  // await refreshCart()
+  const res: any = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
+  await cartStores.addCart(res.data.data.product, cartStores.numData, false)
+  await refreshCart()
 }
 
 onMounted(() => {
@@ -125,7 +123,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  window.removeEventListener('cart-updated', handleCartUpdate)
+  // window.removeEventListener('cart-updated', handleCartUpdate)
 })
 
 // 显示真实数据
