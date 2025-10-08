@@ -18,7 +18,7 @@
       </template>
       {{ $t('common.wishlist_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/cart" :badge="cartStore.cart.cartCount">
+    <van-tabbar-item to="/cart" :badge="number">
       <template #icon>
         <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart"
           :style="{ width: '24px', height: '24px'}" v-show="active != 2" />
