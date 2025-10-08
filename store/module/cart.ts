@@ -70,6 +70,10 @@ export const useCartStore = defineStore(
       }
       
     }
+    const numData = ref(1)
+   const updateNumData = (value:any)=> {
+      numData.value = value
+    }
     const getCartCount = async() => {
       if(process.client){
         // 并发发起接口请求
@@ -109,7 +113,7 @@ export const useCartStore = defineStore(
       }
     }
 
-    return { cartCount,cartTotalAmount,addCart,getCartCount,cartData,count_ship_value,countryItem,country_ship_list,getCountryFreeList }
+    return {updateNumData,numData, cartCount,cartTotalAmount,addCart,getCartCount,cartData,count_ship_value,countryItem,country_ship_list,getCountryFreeList }
   },
   {
     persist: {

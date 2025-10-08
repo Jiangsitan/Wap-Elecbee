@@ -14,7 +14,7 @@
       </template>
       {{ $t('common.wishlist_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/cart" :badge="cartStore.cart.cartCount">
+    <van-tabbar-item to="/cart" :badge="number">
       <template #icon="{ active }">
         <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart"
           :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
@@ -43,6 +43,8 @@ import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import store from '~/store'
+import { useCartStore } from '../../store/module/cart'
+const cartStores = useCartStore()
 
 const route = useRoute()
 const active = ref(0)
@@ -56,7 +58,6 @@ const currentProductQuantity = ref(1)
 const Checkout = () => {
   router.push(`/${locale.value}/pay/order`)
 }
-
 // 根据当前路由设置激活的标签
 const routeMap: Record<string, number> = {
   '/': 0,
@@ -94,13 +95,9 @@ const handleCartUpdate = () => {
   refreshCart()
 }
 const Shopping_CartList = async () => {
-  // const res: any = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
-  // await useApi("pay_cart_add", {
-  //   buy_now: false,
-  //   quantity: numData.numData.value,
-  //   sku_id: res.data.data.product.sku_id,
-  // }, false)
-  // await refreshCart()
+  const res: any = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
+  await cartStores.addCart(res.data.data.product, cartStores.numData, false)
+  await refreshCart()
 }
 
 onMounted(() => {
@@ -111,7 +108,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  window.removeEventListener('cart-updated', handleCartUpdate)
+  // window.removeEventListener('cart-updated', handleCartUpdate)
 })
 
 // 显示真实数据
