@@ -8,7 +8,7 @@
           <div class="product-desc">{{ productItem.meta_description || productItem.description || '' }}</div>
           <div class="price-cart-row" >
             <div class="price">{{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}</div>
-            <button class="add-cart" @click.stop="() => onAddToCart(productItem)">
+            <button class="add-cart" @click.stop.prevent="onAddToCart(productItem)">
               <van-icon name="shopping-cart-o" />
             </button>
           </div>
@@ -20,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import store from '~/store'
 interface Product {
   image?: string
   name?: string
@@ -54,17 +55,24 @@ const props = withDefaults(defineProps<Props>(), {
 })
 const emit = defineEmits<Emits>()
 const localePath = useLocalePath()
-const onAddToCart = (productItem: Product) => {
-  emit('add-to-cart', productItem)
-}
-
-const onProductClick = (productItem?: Product) => {
-  return navigateTo(localePath(productItem?.nuxt_url))
+const commonStore = store()
+const onAddToCart = async (productItem: Product) => {
+  const res: any = await commonStore.cart.addCart(productItem, 1, false)
+    console.log(res);
+    if (res.data.code == 200) {
+        commonStore.cart.getCartCount()
+        showToast.success('Add to cart successfully')
+        return true
+    } else {
+      showToast.error(res.data.msg)
+        return false
+    }
 }
 </script>
 
 <style lang="scss" scoped>
 .product-card {
+  width: 100%;
   background: #fff;
   border-radius: 16px;
   box-shadow: 1px 1px 5px 0px rgba(209,209,209,0.25);
@@ -85,14 +93,12 @@ const onProductClick = (productItem?: Product) => {
     padding: 0 20px 20px 20px;
 
     h4 {
+      width: 300px;
       font-size: 20px;
       margin: 0 0 8px;
       color: #333;
       font-weight: 500;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -187,8 +193,6 @@ const onProductClick = (productItem?: Product) => {
     h4 {
       font-size: 28px;
       margin: 0;
-      -webkit-line-clamp: 2;
-      line-clamp: 2;
     }
 
     .product-desc {

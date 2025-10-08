@@ -1,0 +1,264 @@
+<template>
+  <div v-if="containerType === 'grid'" :class="['product-grid', { 'list-layout': layout === 'list' }]">
+    <NuxtLink class="product-card" :to="localePath(productItem.nuxt_url)" v-for="(productItem, index) in products" :key="index">
+      <div  :class="{ 'list-layout': layout === 'list' }">
+        <img :src="productItem.image" :alt="productItem.name || 'Product'">
+        <div class="product-info">
+          <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
+          <div class="product-desc">{{ productItem.meta_description || productItem.description || '' }}</div>
+          <div class="price-cart-row" >
+            <div class="price">{{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}</div>
+            <button class="add-cart" @click.stop="() => onAddToCart(productItem)">
+              <van-icon name="shopping-cart-o" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </NuxtLink>
+  </div>
+ 
+</template>
+
+<script setup lang="ts">
+interface Product {
+  image?: string
+  name?: string
+  sku?: string
+  meta_description?: string
+  description?: string
+  variables?: Array<{
+    values?: Array<{
+      name?: string
+    } | string>
+  }>
+  origin_price?: string | number
+  price?: string | number
+  [key: string]: any
+}
+
+interface Props {
+  product?: Product
+  products?: Product[]
+  layout?: 'grid' | 'list'
+  containerType?: 'single' | 'grid'
+}
+
+interface Emits {
+  (e: 'add-to-cart', product: Product): void
+  (e: 'click', product: Product): void
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  layout: 'grid',
+  containerType: 'single'
+})
+const emit = defineEmits<Emits>()
+const localePath = useLocalePath()
+const onAddToCart = (productItem: Product) => {
+  emit('add-to-cart', productItem)
+}
+
+const onProductClick = (productItem?: Product) => {
+  return navigateTo(localePath(productItem?.nuxt_url))
+}
+</script>
+
+<style lang="scss" scoped>
+.product-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 1px 1px 5px 0px rgba(209,209,209,0.25);
+  transition: all 0.3s ease;
+  height: 360px;
+  cursor: pointer;
+
+  img {
+    width: 168px;
+    margin: 12px auto 12px;
+    height: 168px;
+    object-fit: cover;
+    background: #f8f9fa;
+    display: block;
+  }
+
+  .product-info {
+    padding: 0 20px 20px 20px;
+
+    h4 {
+      width: 200px;
+      font-size: 20px;
+      margin: 0 0 8px;
+      color: #333;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .price-cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .price {
+      color: #333;
+      font-weight: 600;
+      font-size: 28px;
+    }
+
+    .product-desc {
+      font-size: 20px;
+      color: #999;
+      margin-top: 8px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      white-space: pre-line;
+    }
+
+    .add-cart {
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      background: $primary-color;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(255, 107, 53, 0.3);
+      transition: all 0.2s ease;
+      cursor: pointer;
+
+      :deep(.van-icon) {
+        color: #fff;
+        font-size: 24px;
+      }
+    }
+  }
+}
+
+// 产品标签样式
+.product-card-lf {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+
+  .tags-more {
+    font-size: 24px;
+    font-weight: 500;
+    margin-left: 8px;
+  }
+}
+
+.fz-10 {
+  font-size: 20px;
+}
+
+// List layout styles
+.product-card.list-layout {
+  height: auto;
+  display: flex;
+  align-items: center;
+  padding: 32px;
+
+  img {
+    width: 160px;
+    height: 160px;
+    margin: 0 32px 0 0;
+    flex-shrink: 0;
+  }
+
+  .product-info {
+    flex: 1;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    h4 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .product-desc {
+      font-size: 24px;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+
+    .price-cart-row {
+      margin-top: 16px;
+
+      .price {
+        font-size: 32px;
+      }
+
+      .add-cart {
+        width: 64px;
+        height: 64px;
+
+        :deep(.van-icon) {
+          font-size: 32px;
+        }
+      }
+    }
+
+    .product-card-lf {
+      flex-wrap: wrap;
+      gap: 8px;
+
+      :deep(.van-tag) {
+        font-size: 20px;
+      }
+    }
+  }
+}
+.list-layout .product-card{
+  height: 240px;
+  display: flex;
+  align-items: center;
+  .price-cart-row{
+    margin-top: 20px;
+  }
+}
+
+// Product grid container styles
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 0 20px 0px;
+  height: 100%; // 填充整个轮播项高度
+}
+
+.product-grid.list-layout {
+  grid-template-columns: 1fr;
+}
+
+:deep(.van-tag) {
+  font-size: 20px;
+}
+:deep(.list-layout){
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 200px;
+  padding: 0 20px 0px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 1px 1px 5px 0px rgba(209,209,209,0.25);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  
+}
+</style>

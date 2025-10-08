@@ -4,6 +4,7 @@ import { useHomeStore } from './module/home'
 import { useCommonStore } from './module/common'
 import { useProductsStore } from './module/products'
 import { useLoginStore } from './module/login'
+import { useCartStore } from './module/cart'
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
 
@@ -13,5 +14,6 @@ export default function store() {
     common: useCommonStore(),
     products: useProductsStore(),
     login:useLoginStore(),
+    cart:useCartStore(),
   } 
 }

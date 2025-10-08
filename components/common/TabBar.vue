@@ -14,7 +14,7 @@
       </template>
       {{ $t('common.wishlist_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/cart" :badge="number">
+    <van-tabbar-item to="/cart" :badge="cartStore.cart.cartCount">
       <template #icon="{ active }">
         <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart"
           :style="{ width: '22px', height: '22px', opacity: active ? 1 : 0.6 }" />
@@ -42,15 +42,14 @@
 import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { useCartStore } from '../../store/module/cartStore'
+import store from '~/store'
 
 const route = useRoute()
 const active = ref(0)
 const showSwitch = computed(() => {
   return route.matched[0].path === "/en/products/detail/:category_name()/:product_id()"
 })
-const cartStore = useCartStore()
-const numData: any = storeToRefs(cartStore)
+const cartStore = store()
 const router = useRouter()
 const { locale } = useI18n()
 const currentProductQuantity = ref(1)
@@ -95,13 +94,13 @@ const handleCartUpdate = () => {
   refreshCart()
 }
 const Shopping_CartList = async () => {
-  const res: any = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
-  await useApi("pay_cart_add", {
-    buy_now: false,
-    quantity: numData.numData.value,
-    sku_id: res.data.data.product.sku_id,
-  }, false)
-  await refreshCart()
+  // const res: any = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
+  // await useApi("pay_cart_add", {
+  //   buy_now: false,
+  //   quantity: numData.numData.value,
+  //   sku_id: res.data.data.product.sku_id,
+  // }, false)
+  // await refreshCart()
 }
 
 onMounted(() => {
