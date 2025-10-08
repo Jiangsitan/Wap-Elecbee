@@ -8,10 +8,10 @@ import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
-import { useCartStore } from '../../store/module/cartStore'
+// import { useCartStore } from '../../store/module/cartStore'
 const stores = store()
 const route = useRoute();
-const cartStore = useCartStore()
+// const cartStore = useCartStore()
 const modules = [Pagination, Navigation]
 const breadcrumbItems = ref([
     {
@@ -51,7 +51,7 @@ const popupList = ref({
     fileList: [],
     id: null,
 })
-const numData = ref(cartStore.numData)
+// const numData = ref(cartStore.numData)
 const activeIndex = ref(0)
 const thumbStartIndex = ref(0)
 const tableDataactive = ref(0)
@@ -115,7 +115,7 @@ const priceFormat = ref(0)
 priceFormat.value = productData.originSku.price_format
 totals.value = productData.originSku.price
 watch(numData, (newVal) => {
-    cartStore.updateNumData(newVal)
+    // cartStore.updateNumData(newVal)
 })
 const stepperChange = ((val) => {
     let total = 0
