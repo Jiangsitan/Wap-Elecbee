@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, reactive, computed, createApp, nextTick } from 'vue'
+import { ref, reactive, computed, createApp, nextTick, onMounted } from 'vue'
 import { showToast, Button } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import pull_down from "../../components/contact/pull_down.vue"
@@ -22,6 +22,7 @@ const navLink = (async (val: any) => {
     await navigateTo(`${val.nuxt_url}`)
 })
 resData.value = data?.data as any;
+console.log(resData.value, '0000000000000000----123')
 const handleChange = async function (val: any) {
     currentPage.value = 1
     if (val.index == 0) {
@@ -35,8 +36,9 @@ const handleChange = async function (val: any) {
     }
     show.value = true
     await nextTick()
-    const { data } = await useApi('newarrivals', { page: currentPage.value, per_page: pageSize.value, keyword: globalSearch.value }, false)
-    resData.value = data?.data as any;
+    const res = await useApi('newarrivals', { page: currentPage.value, per_page: pageSize.value, keyword: globalSearch.value }, false)
+    resData.value = res?.data?.data as any;
+    console.log(resData.value, '0000000000000000----999')
     show.value = false
 }
 const changeLayout = function () {
@@ -113,15 +115,17 @@ const breadcrumbItems = ref([
         path: ``
     }
 ])
+
 const payAdd = (async (val: any) => {
+    const quantity = ref(1)
     const obj = {
         buy_now: false,
-        quantity: 1,
+        quantity: quantity.value,
         sku_id: val.sku_id
     }
-    const res = await useApi('pay_cart_add', obj, false)
+    await useApi('pay_cart_add', obj, false)
+    window.dispatchEvent(new CustomEvent('cart-updated'))
 })
-
 
 </script>
 
@@ -162,7 +166,7 @@ const payAdd = (async (val: any) => {
                             <div v-if="valType == 'line'">
                                 <div @click="navLink(item)">
                                     <h2>{{ item.master_sku.sku }}</h2>
-                                    <p>{{ item.meta_title }}</p>
+                                    <p>{{ item.ajax_name }}</p>
                                 </div>
                                 <div>
                                     <span @click="navLink(item)">{{ item.master_sku.origin_price_format }}</span>
@@ -173,7 +177,7 @@ const payAdd = (async (val: any) => {
                             <div v-else>
                                 <div @click="navLink(item)">
                                     <h2>{{ item.master_sku.sku }}</h2>
-                                    <p>{{ item.meta_title }}</p>
+                                    <p>{{ item.ajax_name }}</p>
                                 </div>
                                 <div>
                                     <span @click="navLink(item)">{{ item.master_sku.origin_price_format }}</span>
@@ -249,7 +253,8 @@ const payAdd = (async (val: any) => {
             align-items: center;
 
             >div {
-                width: 44px;
+                // width: 44px;
+                padding: 0px 22px;
                 text-align: center;
                 line-height: 44px;
                 background-color: #fff;
@@ -471,25 +476,24 @@ const payAdd = (async (val: any) => {
 
     >.newarriBanner_txt {
         position: absolute;
-        top: 50%;
-        left: 30%;
-        transform: translate(-50%, -50%);
+        top: 86px;
+        left: 47px;
 
         >p:nth-child(1) {
-            font-size: 13px;
+            font-size: 18px;
             color: #fff;
             font-weight: 600;
         }
 
         >p:nth-child(2) {
-            font-size: 13px;
+            font-size: 20px;
             color: #fff;
             font-weight: 600;
             margin-top: 16px;
         }
 
         >p:nth-child(3) {
-            font-size: 16px;
+            font-size: 24px;
             color: #fff;
             font-weight: 400;
             margin-top: 22px;
