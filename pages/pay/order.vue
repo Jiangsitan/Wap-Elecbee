@@ -236,6 +236,7 @@ const payment_Submit = () => {
         <!--  -->
     </div>
 </template>
+
 <style lang="scss" scoped>
 .layout {
     padding: 30px 20px 30px 20px;
