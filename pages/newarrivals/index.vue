@@ -342,7 +342,7 @@ const payAdd = (async (val: any) => {
                 }
 
                 h2 {
-                    font-size: 24px;
+                    font-size: 2.6vw;
                     color: #232323;
                     font-weight: 500;
                     margin-bottom: 12px;
@@ -351,7 +351,7 @@ const payAdd = (async (val: any) => {
 
                 P {
                     color: #535353;
-                    font-size: 24px;
+                    font-size: 2.6vw;
                     display: -webkit-box;
                     -webkit-box-orient: vertical;
                     -webkit-line-clamp: 2;

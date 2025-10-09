@@ -39,7 +39,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                     <p>{{ $t('customcables.design_custom_cable') }}</p>
                     <p>{{ $t('customcables.receive_quotation_and_order_online') }}</p>
                     <button type="button" @click="slideDemo('target-section')">{{ $t('customcables.design_now')
-                        }}</button>
+                    }}</button>
                 </div>
             </div>
             <div class="customcables_text">
@@ -99,7 +99,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
             </div>
             <div class="customcables_lastTxt" id="target-section">
                 <div>
-                    <h2>For more cable request,<br></br> please email us(<span>Support@elecbee.com</span>) including:
+                    <h2>For more cable request,<br></br> please email us(<span>Sale@elecbee.com</span>) including:
                     </h2>
                     <ul>
                         <li>{{ $t("customcables.full_contact_information") }}</li>
@@ -167,7 +167,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
 
         >div:nth-child(1) {
             h2 {
-                font-weight: 500;
+                font-weight: 600;
                 font-size: 24px;
                 color: #232323;
                 text-align: left;
@@ -241,7 +241,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
             top: 0;
             left: 0;
             width: 8px;
-            height: 100%;
+            height: 26px;
             background-color: #FFC320;
         }
 
@@ -252,6 +252,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
             color: #303030;
             font-style: normal;
             padding-left: 20px;
+            line-height: 1;
             text-transform: none;
         }
 
@@ -290,6 +291,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
             line-height: 32px;
             font-style: normal;
             text-transform: none;
+            text-indent: 6vw;
         }
 
         div {
@@ -299,20 +301,21 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                 display: inline-block;
                 margin-top: 32px;
             }
-            span {
-                    display: block;
-                    position: absolute;
-                    top: 60%;
-                    left: 85%;
-                    transform: translate(-50%, -50%);
-                    width: 97px;
-                    height: 84px;
 
-                    img {
-                        width: 100%;
-                        height: 100%;
-                    }
+            span {
+                display: block;
+                position: absolute;
+                top: 60%;
+                left: 85%;
+                transform: translate(-50%, -50%);
+                width: 97px;
+                height: 84px;
+
+                img {
+                    width: 100%;
+                    height: 100%;
                 }
+            }
         }
 
     }
