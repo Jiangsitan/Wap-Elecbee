@@ -36,7 +36,7 @@
                                             @click="deleteItem(item)" /> -->
                                         <div class="product-price flex items-center">
                                             <div class="price">
-                                                {{ item.subtotal_format }}
+                                                {{ $t('cart.total') }}：{{ item.subtotal_format }}
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />
@@ -161,7 +161,7 @@
                         <van-button type="primary" class="secure-checkout-btn"><i
                                 class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
                         <div class="log-in-text mt-4">
-                            <span class="text-[#B3B3B3]">{{ $t('cart.already_registered') }}?</span>
+                            <span class="text-[#B3B3B3]">{{ $t('cart.already_registered') }}</span>
                             <span class="text-[#ffc320] ml-1" @click="navigateTo(localePath('/login'))">{{
                                 $t('cart.log_in') }}</span>
                         </div>
@@ -777,7 +777,7 @@ loadPayPalScript();
     margin: 20px 0 10px 0;
 
     .price {
-        font-size: 32px;
+        font-size: 24px;
         font-weight: 600;
         color: #232323;
     }

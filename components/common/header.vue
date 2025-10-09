@@ -117,7 +117,7 @@ export default {
         height: 100px;
         background: #272727;
         box-sizing: border-box;
-        padding: 20px 40px;
+        padding: 20px 26px;
         display: flex;
         align-items: center;
         position: fixed;

@@ -131,7 +131,7 @@ const handlePageChange = async (page: number) => {
       (item: any) => `${item.parentId}:${item.childId}`,
     )
     const attr = formattedPairs.join('|')
-    const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category_id, page: page, per_page: pageSize.value, attr: attr }, true);
+    const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: page, per_page: pageSize.value, attr: attr }, true);
     productsStore.products.productsList = data?.data
     initCategoryFilterData();
   }
@@ -162,7 +162,7 @@ const onProductClick = (product: any) => {
 const resetAllFilters = () => {
   searchText.value = ''
   productsStore.products.productsList.filter_data.attr.forEach(async (category: any) => {
-    const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category_id, page: currentPage.value, per_page: pageSize.value }, true);
+    const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: currentPage.value, per_page: pageSize.value }, true);
     productsStore.products.productsList = data?.data
     initCategoryFilterData();
   })
@@ -198,7 +198,7 @@ const handleSearch = async () => {
   pageSize.value = 20
   if (searchText.value !== '') {
     if (process.client) {
-      const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category_id, page: currentPage.value, per_page: pageSize.value, search: searchText.value }, true);
+      const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: currentPage.value, per_page: pageSize.value, search: searchText.value }, true);
       productsStore.products.productsList = data?.data
       initCategoryFilterData();
     }
@@ -214,7 +214,7 @@ watch(
         (item: any) => `${item.parentId}:${item.childId}`,
       )
       const attr = formattedPairs.join('|')
-      const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category_id, page: currentPage.value, per_page: pageSize.value, search: searchText.value, attr: attr }, true);
+      const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: currentPage.value, per_page: pageSize.value, search: searchText.value, attr: attr }, true);
       productsStore.products.productsList = data?.data
       initCategoryFilterData();
       // 新增：数据更新后滚动到顶部

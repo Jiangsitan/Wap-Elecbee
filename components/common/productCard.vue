@@ -240,10 +240,15 @@ const onAddToCart = async (productItem: Product) => {
 // Product grid container styles
 .product-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 340px);
+  justify-content: space-between;
   gap: 20px;
   padding: 0 20px 0px;
   height: 100%; // 填充整个轮播项高度
+}
+
+.product-grid:not(.list-layout) .product-card {
+  width: 340px;
 }
 
 .product-grid.list-layout {
