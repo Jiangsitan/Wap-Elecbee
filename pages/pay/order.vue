@@ -60,12 +60,12 @@ const onSubmit = async () => {
                         <option value="3">3</option>
                     </select> -->
                     <div class="submit_select">
-                        <input type="text" v-model="delivery_form.discount">
+                        <input type="text" v-model="delivery_form.discount" placeholder="Country/Region">
                         <ul>
-                           <li>
-                             <input type="text"></input>
-                             <button type="button">搜索</button>
-                           </li>
+                            <li>
+                                <input type="text"></input>
+                                <button type="button">搜索</button>
+                            </li>
                             <li>1</li>
                             <li>2</li>
                             <li>3</li>
@@ -103,16 +103,78 @@ const onSubmit = async () => {
 .layout {
     padding: 30px 20px 30px 20px;
     background-color: #fff;
+
+    .order_head {
+        h2 {
+            font-weight: 600;
+            font-size: 26px;
+            color: #3F3F3F;
+            line-height: 1;
+        }
+
+        .had_btn {
+            height: 57px;
+            background: #FFC439;
+            border-radius: 8px 8px 8px 8px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            margin: 16px 0px 32px;
+
+            img {
+                width: 100px;
+                height: auto;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .had_or::before {
+            content: "";
+            display: block;
+            width: 100%;
+            height: 1px;
+            background-color: #B3B3B3;
+            position: absolute;
+            top: 60%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+
+        .had_or {
+            text-align: center;
+            position: relative;
+
+            p {
+                font-weight: 400;
+                font-size: 17px;
+                color: #B3B3B3;
+                line-height: 1;
+                position: relative;
+                background-color: #fff;
+                display: inline-block;
+                padding: 0px 20px;
+                z-index: 99;
+            }
+        }
+    }
 }
 
 .order_delivery {
     width: 100%;
-    .submit_select{
+
+    .submit_select {
         position: relative;
-        >input{
+
+        >input {
             width: 100%;
             border: 1px solid #B3B3B3;
             line-height: 56px;
+            border-radius: 10px;
+            padding: 16px 30px;
         }
     }
 
@@ -120,9 +182,11 @@ const onSubmit = async () => {
         width: 100%;
         border: 1px solid #B3B3B3;
     }
-    &:deep(.van-cell-group--inset){
+
+    :deep(.van-cell-group--inset) {
         overflow: visible;
         padding: 0;
+        margin: 0;
     }
 }
 
@@ -162,64 +226,6 @@ const onSubmit = async () => {
             font-size: 17px;
             margin-left: 13px;
             color: #3F3F3F;
-        }
-    }
-}
-
-.order_head {
-    h2 {
-        font-weight: 600;
-        font-size: 26px;
-        color: #3F3F3F;
-        line-height: 1;
-    }
-
-    .had_btn {
-        height: 57px;
-        background: #FFC439;
-        border-radius: 8px 8px 8px 8px;
-        width: 100%;
-        position: relative;
-        overflow: hidden;
-        margin: 16px 0px 32px;
-
-        img {
-            width: 100px;
-            height: auto;
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-        }
-    }
-
-    .had_or::before {
-        content: "";
-        display: block;
-        width: 100%;
-        height: 1px;
-        background-color: #B3B3B3;
-        position: absolute;
-        top: 60%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 1;
-    }
-
-    .had_or {
-        text-align: center;
-        position: relative;
-
-        p {
-            font-weight: 400;
-            font-size: 17px;
-            color: #B3B3B3;
-            line-height: 1;
-            position: relative;
-            background-color: #fff;
-            display: inline-block;
-            padding: 0px 20px;
-            z-index: 99;
         }
     }
 }

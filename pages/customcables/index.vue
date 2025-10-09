@@ -7,7 +7,7 @@ const breadcrumbItems = ref([
         path: '/'
     },
     {
-        title: 'Custome',
+        title: 'Customcables',
         path: ``
     }
 ])
