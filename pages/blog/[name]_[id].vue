@@ -1,6 +1,13 @@
 <template>
     <div class="ct-container">
-        <CommonBreadcrumb :items="breadcrumbItems" />
+        <div class="flex justify-between pr-3">
+            <CommonBreadcrumb :items="breadcrumbItems" />
+            <div class="blog-title-rg">
+                <i class="iconfont icon-bk_ic_date"></i> <span>{{ blogDetail?.page_detail?.time }}</span>
+                <van-icon name="eye-o" /> <span>{{ blogDetail?.page_detail?.views }}</span>
+            </div>
+        </div>
+
         <div class="blog-container">
             <div class="blog-content">
                 <h1>{{ blogDetail?.page_detail?.title }}</h1>
@@ -294,5 +301,28 @@ console.log('blogDetail', blogDetail.value);
 
 :deep(.van-icon-envelop-o) {
     font-size: 24px;
+}
+
+:deep(.icon-bk_ic_date) {
+    font-size: 30px;
+    color: $primary-color;
+}
+
+:deep(.van-icon-eye-o) {
+    font-size: 36px;
+    color: $primary-color;
+    margin-left: 20px;
+}
+
+:deep(.blog-title-rg) {
+    // gap: 20px;
+    display: flex;
+    align-items: center;
+
+    span {
+        font-size: 20px;
+        color: rgba(0, 0, 0, 0.6);
+        margin-left: 13px;
+    }
 }
 </style>

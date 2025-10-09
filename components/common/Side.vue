@@ -34,6 +34,9 @@
           <div class="menu-item" @click="navigateToContact">
             <span>{{ $t("common.contact_us") }}</span>
           </div>
+          <div class="menu-item" @click="navigateToCustom">
+            <span>{{ $t("common.custom_cables") }}</span>
+          </div>
           <div class="menu-item" @click="navigateToSupport">
             <span>{{ $t("common.support") }}</span>
           </div>
@@ -254,6 +257,11 @@ const navigateToContact = () => {
 // 导航到Support
 const navigateToSupport = () => {
   router.push('/faqs')
+  closeSidebar()
+}
+
+const navigateToCustom = () => {
+  router.push('/customcables')
   closeSidebar()
 }
 

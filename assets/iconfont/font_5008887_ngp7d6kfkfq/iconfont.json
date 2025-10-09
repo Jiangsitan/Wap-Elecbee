@@ -6,6 +6,27 @@
   "description": "",
   "glyphs": [
     {
+      "icon_id": "45718529",
+      "name": "bk_ic_zz",
+      "font_class": "bk_ic_zz",
+      "unicode": "e616",
+      "unicode_decimal": 58902
+    },
+    {
+      "icon_id": "45718527",
+      "name": "bk_ic_yd",
+      "font_class": "bk_ic_yd",
+      "unicode": "e615",
+      "unicode_decimal": 58901
+    },
+    {
+      "icon_id": "45718522",
+      "name": "bk_ic_date",
+      "font_class": "bk_ic_date",
+      "unicode": "e614",
+      "unicode_decimal": 58900
+    },
+    {
       "icon_id": "45688413",
       "name": "huobi",
       "font_class": "nav_US",

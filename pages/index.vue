@@ -185,7 +185,7 @@
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.featured_blogs_and_news') }}
         </h2>
-        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i
+        <van-button plain type="primary" class="shop-more" color="#535353" @click="navigateTo(localePath('/blog'))">{{ $t('home.more') }} <i
             class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
       <van-swipe :loop="false" :width="280" :show-indicators="false">
