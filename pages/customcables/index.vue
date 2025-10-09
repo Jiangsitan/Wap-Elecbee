@@ -56,7 +56,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                     <li>
                         <div>
                             <span>1</span>
-                            <p>Contact Elecbee And Send Your Request</p>
+                            <p>{{ $t('customcables.contact_elecbee_and_send_your_request') }}</p>
                         </div>
                         <div>
                             <i></i><i></i><i></i>
@@ -65,7 +65,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                     <li>
                         <div>
                             <span>2</span>
-                            <p>Get a quote and order</p>
+                            <p>{{ $t('customcables.get_a_quote_and_order') }}</p>
                         </div>
                         <div>
                             <i></i><i></i><i></i>
@@ -74,7 +74,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                     <li>
                         <div>
                             <span>3</span>
-                            <p>Make payment</p>
+                            <p>{{ $t('customcables.make_payment') }}</p>
                         </div>
                         <div>
                             <i></i><i></i><i></i>
@@ -83,7 +83,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                     <li>
                         <div>
                             <span>4</span>
-                            <p>Waiting for production</p>
+                            <p>{{ $t('customcables.waiting_for_production') }}</p>
                         </div>
                         <div>
                             <i></i><i></i><i></i>
@@ -92,14 +92,14 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                     <li>
                         <div>
                             <span>5</span>
-                            <p>Receive the products</p>
+                            <p>{{ $t('customcables.receive_the_products') }}</p>
                         </div>
                     </li>
                 </ul>
             </div>
             <div class="customcables_lastTxt" id="target-section">
                 <div>
-                    <h2>For more cable request,<br></br> please email us(<span>Sale@elecbee.com</span>) including:
+                    <h2>{{ $t('customcables.for_more_cable_request') }},<br></br> {{ $t('customcables.please_email_us') }}(<span>Sale@elecbee.com</span>) {{ $t('customcables.including') }}
                     </h2>
                     <ul>
                         <li>{{ $t("customcables.full_contact_information") }}</li>
@@ -119,7 +119,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                     </ul>
                 </div>
                 <div>
-                    <h2>Please Note:</h2>
+                    <h2>{{ $t('customcables.please_note') }}:</h2>
                     <ul>
                         <li>{{ $t("customcables.confidentiality_note") }}</li>
                         <li>{{ $t("customcables.no_returns_exchanges_cancels") }}</li>

@@ -133,7 +133,7 @@ const navigateToAbout = () => {
 
 // 导航到Contact Us
 const navigateToContact = () => {
-  router.push(localePath('/contact'))
+  router.push(localePath('/contact-us'))
   closeSidebar()
 }
 

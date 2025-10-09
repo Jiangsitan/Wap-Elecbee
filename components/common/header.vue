@@ -9,7 +9,7 @@
 
                 <div class="header-rg flex">
                     <i class="iconfont icon-nav_search" @click="searchShow"></i>
-                    <i class="iconfont icon-nav_US"></i>
+                    <i class="iconfont icon-nav_US" @click="currencyShow = true"></i>
                     <NuxtLink to="/cart">
                         <i class="iconfont icon-nav_gwc"></i>
                     </NuxtLink>
@@ -19,6 +19,30 @@
         </div>
         <CommonSide ref="sideRef" />
         <CommonSearch ref="searchRef" />
+        <van-popup v-model:show="currencyShow" round position="center" :style="{ minHeight: '50%', width: '60%' }">
+            <div class="currency-popup">
+                <div class="currency-popup__header">
+                    <span>货币</span>
+                    <van-icon name="cross" @click="currencyShow = false" />
+                </div>
+                <van-cell-group>
+                    <van-cell v-for="item in currencyList" :key="item.code" clickable @click="selectCurrency(item)">
+                        <template #title>
+                            <span class="currency-name flex items-center"><img src="@/assets/images/eluosi.png" alt="" class="mr-2"
+                                    v-if="item.name == 'RUB'" style="width: 14px; height: 14px;">
+                                <img src="@/assets/images/eur.png" alt="" class="mr-2" v-if="item.name == 'EUR'"
+                                    style="width: 14px; height: 14px;">
+                                <img src="@/assets/images/jps.png" alt="" class="mr-2" v-if="item.name == 'JPY'"
+                                    style="width: 14px; height: 14px;">
+                                <img src="@/assets/images/ko.png" alt="" class="mr-2" v-if="item.name == 'KRW'"
+                                    style="width: 14px; height: 14px;">
+                                <img src="@/assets/images/usd.png" alt="" class="mr-2" v-if="item.name == 'USD'"
+                                    style="width: 14px; height: 14px;">{{ item.name }} {{ item.code }}</span>
+                        </template>
+                    </van-cell>
+                </van-cell-group>
+            </div>
+        </van-popup>
     </div>
 </template>
 
@@ -30,16 +54,21 @@ import { showToast } from 'vant';
 const searchValue = ref('')
 const sideRef = ref()
 const searchRef = ref()
-const userStore = store()
-const searchRecommend = ref<any>({})
-const searchResult = ref<any>([])
-const searchFocus = ref<Boolean>(false)
 const searchSe = ref<Boolean>(false)
 const userShow = ref<Boolean>(false)
-const token = useCookie('access_token')
-const refreshToken = useCookie('refresh_token')
 const route = useRoute()
-const emptyFlag = ref<Boolean>(false)
+
+
+const currencyShow = ref<boolean>(false)
+const currencyList = ref<any[]>([])
+
+const selectCurrency = (item: { code: string; display: string }) => {
+    currencyShow.value = false
+    showToast({ message: `已切换到 ${item.code}`, duration: 1500 })
+}
+
+const { data: categoriesResponse, error: categoriesError } = await useApi('currency_list', {}, false, false);
+currencyList.value = (categoriesResponse?.data as any) || [];
 
 const showSideMenu = () => {
     sideRef.value.sideShow = true
@@ -226,5 +255,39 @@ export default {
 .icon-nav_cd {
     font-size: 36px;
     color: #fff;
+}
+
+:deep(.van-popup--center.van-popup--round) {
+    border-radius: 8px;
+}
+
+:currency-popup .currency-popup {
+    height: 100%;
+    overflow-y: auto;
+}
+
+:deep(.currency-popup__header) {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    border-bottom: 1px solid #e4e7ed;
+    font-size: 28px;
+    color: #333;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 2;
+
+    .van-icon-cross {
+        font-size: 28px;
+        color: #333;
+    }
+}
+
+.currency-name {
+    font-size: 24px;
 }
 </style>

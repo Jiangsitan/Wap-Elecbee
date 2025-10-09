@@ -288,15 +288,37 @@
   "home": {
     "more": "更多",
     "recommendation": "推荐",
-    "featured_blogs_and_news": "精选博客与新闻"
+    "featured_blogs_and_news": "精选博客与新闻",
+    "hot": "热销",
+    "new": "新品",
+    "categories": "类别",
+    "products": "产品",
+    "arrivals":"到货",
+    "us":"美国",
+    "local_stock":"本地库存",
+    "promotion":"促销",
+    "store":"商店",
+    "return_guarantee":"退货保证",
+    "warranty":"保修",
+    "year":"年",
+    "day":"天",
+    "full_line":"全系列"
   },
   "login": {
     "remember_me": "记住我",
-    "forgot_password": "忘记密码？",
+    "forgot_password": "忘记密码?",
     "login": "登录",
     "create_my_elecbee_account": "创建我的ELECBEE账户",
     "login_to_elecbee": "登录ELECBEE",
-    "all_data_will_be_encrypted": "所有数据将被加密"
+    "all_data_will_be_encrypted": "所有数据将被加密",
+    "email_or_username":"邮箱或用户名",
+    "please_enter_email_or_username":"请输入邮箱或用户名",
+    "please_enter_password":"请输入密码",
+    "password":"密码",
+    "subscribe_our_latest_news":"订阅我们的最新资讯",
+    "no_account":"没有账户?",
+    "register_now":"注册"
+
   },
   "register": {
     "username": "用户名",
@@ -707,7 +729,18 @@
     "faq": "常见问题",
     "custom_cables_submitted": "定制线缆已成功提交，我们的销售团队将在工作日12小时内跟进并回复。",
     "custom_cables_no": "定制线缆编号",
-    "add_a_new_cable": "添加新线缆"
+    "add_a_new_cable": "添加新线缆",
+    "contact_elecbee": "联系ELECBEE并提交需求",
+    "get_a_quote": "获取报价并下单",
+    "make_payment": "完成支付",
+    "waiting_for_production": "生产中",
+    "receive_the_products": "收货确认",
+    "please_email_us": "请联系我们",
+    "including": "包含：",
+    "for_more_cable_request": "更多线缆需求",
+    "contact_elecbee_and_send_your_request":"联系ELECBEE并提交需求",
+    "get_a_quote_and_order":"获取报价并下单",
+    "cable_process":"定制线缆流程"
   },
   "deals": {
     "explore_top_deals_today_with_reliable_quality": "探索今日优质特价商品",
@@ -736,7 +769,9 @@
     "ends_in": "剩余时间",
     "add": "添加",
     "price": "价格",
-    "search": "搜索"
+    "search": "搜索",
+    "apply": "应用",
+    "sorting": "排序"
   },
   "faqs": {
     "how_can_we_help": "我们能帮您什么？",

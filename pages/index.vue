@@ -28,31 +28,31 @@
           <img src="@/assets/images/wap-home/home.png" alt="home">
         </div>
         <span><span class="hot-text">100000+</span>
-          <div class="hot-text-sm">PRODUCTS</div>
+          <div class="hot-text-sm">{{ $t('home.products') }}</div>
         </span>
       </div>
       <div class="nav-item">
         <div class="nav-icon new">
           <img src="@/assets/images/wap-home/box.png" alt="box">
         </div>
-        <span><span class="hot-text">FULL-LINE</span>
-          <div class="hot-text-sm">STORE</div>
+        <span><span class="hot-text">{{ $t('home.full_line') }}</span>
+          <div class="hot-text-sm">{{ $t('home.store') }}</div>
         </span>
       </div>
       <div class="nav-item">
         <div class="nav-icon stock">
           <img src="@/assets/images/wap-home/cart.png" alt="cart">
         </div>
-        <span><span class="hot-text">30-DAY </span>
-          <div class="hot-text-sm">RETURN GUARANTEE</div>
+        <span><span class="hot-text">30-{{ $t('home.day') }} </span>
+          <div class="hot-text-sm">{{ $t('home.return_guarantee') }}</div>
         </span>
       </div>
       <div class="nav-item">
         <div class="nav-icon promotion">
           <img src="@/assets/images/wap-home/setting.png" alt="setting">
         </div>
-        <span><span class="hot-text">1-YEAR</span>
-          <div class="hot-text-sm">WARRANTY</div>
+        <span><span class="hot-text">1-{{ $t('home.year') }}</span>
+          <div class="hot-text-sm">{{ $t('home.warranty') }}</div>
         </span>
       </div>
     </div>
@@ -63,10 +63,10 @@
         <van-tab>
           <template #title>
             <div class="font-bold">
-              HOT
+              {{ $t('home.hot') }}
             </div>
             <div class="fz-18">
-              CATEGORIES
+              {{ $t('home.categories') }}
             </div>
           </template>
           <div class="tab-content">
@@ -84,10 +84,10 @@
 
           <template #title>
             <div class="font-bold">
-              NEW
+              {{ $t('home.new') }}
             </div>
             <div class="fz-18">
-              ARRIVALS
+              {{ $t('home.arrivals') }}
             </div>
           </template>
           <div class="tab-content">
@@ -105,10 +105,10 @@
 
           <template #title>
             <div class="font-bold">
-              US
+              {{ $t('home.us') }}
             </div>
             <div class="fz-18">
-              LOCAL STOCK
+              {{ $t('home.local_stock') }}
             </div>
           </template>
           <div class="tab-content">
@@ -126,10 +126,10 @@
 
           <template #title>
             <div class="font-bold">
-              PROMOTION
+              {{ $t('home.promotion') }}
             </div>
             <div class="fz-18">
-              PRODUCTS
+              {{ $t('home.products') }}
             </div>
           </template>
           <div class="tab-content">
@@ -159,13 +159,24 @@
       </div>
 
 
-      <van-swipe class="series-banner" :autoplay="6000" indicator-color="#ffc320" @change="onSeriesChange"
+      <van-swipe class="series-banner" :autoplay="seriesAutoplay" @change="onSeriesChange"
         ref="seriesBannerRef">
         <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product || []" :key="index">
           <div class="series-slide">
             <img :src="series.image" :alt="series.name || 'Product'" class="series-bg">
           </div>
         </van-swipe-item>
+        <template #indicator="{ active, total }">
+          <div class="series-progress">
+            <van-progress
+              :percentage="((active + 1) / total) * 100"
+              :stroke-width="6"
+              :show-pivot="false"
+              color="#f6c33f"
+              track-color="rgba(255,255,255,0.65)"
+            />
+          </div>
+        </template>
       </van-swipe>
 
 
@@ -215,6 +226,8 @@ const activeTab = ref('0')
 const activeSeriesIndex = ref(0)
 const productSwipeRef = ref()
 const seriesBannerRef = ref()
+const seriesAutoplay = 6000
+const seriesProgress = ref(0)
 const homeData = ref<HomeApiResponse | null>(null);
 
 const { data, error } = await useApi('single_home', {}, false)
@@ -245,6 +258,7 @@ const onSeriesChange = (index: number) => {
       productSwipeRef.value.swipeTo(index)
     }
   })
+  updateSeriesProgress(index)
 }
 
 // 添加到购物车
@@ -278,6 +292,30 @@ const onClear = () => {
   console.log('清除搜索')
   searchValue.value = ''
 }
+
+// 步进式进度：显示“已看数量 / 总数量”
+// 例：总数2，在第一个索引(0)时应为 50%，第二个索引(1)时为 100%
+const updateSeriesProgress = (index: number) => {
+  const total = homeStore.home.homeData?.recommend_product?.length || 0
+  if (total <= 0) {
+    seriesProgress.value = 0
+    return
+  }
+  const ratio = ((index + 1) / total) * 100
+  seriesProgress.value = Math.max(0, Math.min(100, ratio))
+}
+
+onMounted(() => {
+  updateSeriesProgress(activeSeriesIndex.value || 0)
+})
+
+watch(
+  () => homeStore.home.homeData?.recommend_product?.length,
+  () => {
+    updateSeriesProgress(activeSeriesIndex.value || 0)
+  },
+  { immediate: true }
+)
 </script>
 
 <style lang="scss" scoped>
@@ -623,7 +661,7 @@ const onClear = () => {
 // 系列轮播图样式
 .series-banner {
   margin: 0 20px 20px;
-  border-radius: 24px;
+  border-radius: 16px;
   overflow: hidden;
   height: 280px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
@@ -661,6 +699,20 @@ const onClear = () => {
 
   :deep(.van-swipe__indicators) {
     bottom: 24px;
+  }
+}
+
+// 系列轮播自定义进度条
+.series-progress {
+  width: 129px;
+  height: 4px;
+  position: absolute;
+  left: 40%;
+  bottom: 20px;
+  :deep(.van-progress) {
+    border-radius: 999px;
+    overflow: hidden;
+    height: 4px !important;
   }
 }
 
