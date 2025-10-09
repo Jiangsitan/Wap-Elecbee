@@ -63,7 +63,7 @@
         </van-form>
 
         <div class="login-link">
-          {{ $t('register.already_have_account') }} <nuxt-link to="/login">{{ $t('login.login') }}</nuxt-link>
+          {{ $t('register.already_have_account') }} <nuxt-link :to="localePath('/login')">{{ $t('login.login') }}</nuxt-link>
         </div>
 
         <van-divider>{{ $t('register.or') }}</van-divider>
@@ -92,6 +92,7 @@ definePageMeta({
   middleware: 'guest' // 使用guest中间件
 })
 const router = useRouter()
+const localePath = useLocalePath()
 const showPassword = ref(false)
 const showConfirmPassword = ref(false)
 const loading = ref(false)

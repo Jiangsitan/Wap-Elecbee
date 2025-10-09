@@ -68,7 +68,7 @@ const onSubmit = (async (value) => {
 <template>
     <div class="content_us">
         <div class="content_title">
-            <h2>Customer Service & Address</h2>
+            <h2>{{ $t("contact.customer_service_address") }}</h2>
         </div>
         <div class="contact-grid">
             <div>
@@ -104,45 +104,45 @@ const onSubmit = (async (value) => {
     </div>
     <div class="content_from">
         <van-form @submit="onSubmit" class="contact_sheet">
-            <h2>Query</h2>
+            <h2>{{ $t("contact.query") }}</h2>
             <van-cell-group inset class="contact_flex">
                 <div>
-                    <p><span>*</span>Full Name</p>
+                    <p><span>*</span>{{ $t("contact.full_name") }}</p>
                     <van-field class="contact_inp" v-model="contactFromData.full_Name" name="full_Name" type="text" />
                 </div>
                 <div>
-                    <p>Phone Number</p>
+                    <p>{{ $t("contact.phone_number") }}</p>
                     <van-field class="contact_inp" v-model="contactFromData.phone_Number" type="number"
                         name="phone_Number" />
                 </div>
                 <div>
-                    <p><span>*</span>Email Address</p>
+                    <p><span>*</span>{{ $t("contact.email_address") }}</p>
                     <van-field class="contact_inp" v-model="contactFromData.email_Address" name="email_Address"
                         type="text" />
                 </div>
                 <div>
-                    <p>Company</p>
+                    <p>{{ $t("contact.company") }}</p>
                     <van-field class="contact_inp" v-model="contactFromData.company" type="text" name="company" />
                 </div>
                 <div class="subject">
-                    <p><span>*</span>Subject</p>
+                    <p><span>*</span>{{ $t("contact.subject") }}</p>
                     <pull_down :readonly="true" v-model="contactFromData.subject" :options="subjectData"
                         :placeholder="placeholders" @change="listChange" />
                 </div>
                 <div class="country">
-                    <p>Country</p>
+                    <p>{{ $t("contact.country") }}</p>
                     <pull_down :readonly="true" v-model="contactFromData.country" :options="options"
                         :placeholder="placeholders" display-key="name" value-key="code" @change="handleChange" />
                 </div>
                 <div class="textarea_last">
-                    <p><span>*</span>Tell us how we can help you</p>
+                    <p><span>*</span>{{ $t("contact.tell_us_how_we_can_help_you") }}</p>
                     <van-field style="min-height: 120px;" class="contact_inp" v-model="contactFromData.textarea"
                         type="textarea" name="textarea" />
                 </div>
             </van-cell-group>
             <div class="btn">
                 <van-button class="conatct_btn" color="#FFC320" round block type="primary" native-type="submit"
-                    text="Submit" />
+                    :text="$t('contact.submit')" />
             </div>
         </van-form>
     </div>

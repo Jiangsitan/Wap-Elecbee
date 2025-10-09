@@ -1,6 +1,6 @@
 <template>
   <van-tabbar v-model="active" :fixed="true" :placeholder="true" :safe-area-inset-bottom="true">
-    <van-tabbar-item v-show="showSwitch == false" to="/products">
+    <van-tabbar-item v-show="showSwitch == false" :to="localePath('/products')">
       <template #icon>
         <img src="@/assets/images/wap-home/home-icon.png" alt="shop"
           :style="{ width: '22px', height: '22px' }" v-show="active != 0" />
@@ -9,7 +9,7 @@
       </template>
       {{ $t('common.category') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/myaccount/favourites" badge="5">
+    <van-tabbar-item :to="localePath('/myaccount/favourites')" badge="5">
       <template #icon>
         <img src="@/assets/images/wap-home/like.png" alt="wishlist" 
           :style="{ width: '22px', height: '22px' }" v-show="active != 1" />
@@ -18,7 +18,7 @@
       </template>
       {{ $t('common.wishlist_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/cart" :badge="number">
+    <van-tabbar-item :to="localePath('/cart')" :badge="number">
       <template #icon>
         <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart"
           :style="{ width: '24px', height: '24px'}" v-show="active != 2" />
@@ -27,7 +27,7 @@
       </template>
       {{ $t('common.cart_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item to="/myaccount/setting" v-show="showSwitch == false">
+    <van-tabbar-item :to="localePath('/myaccount/setting')" v-show="showSwitch == false">
       <template #icon>
         <img src="@/assets/images/wap-home/user.png" alt="account"
           :style="{ width: '22px', height: '22px' }" v-show="active != 3" />
@@ -53,12 +53,18 @@ import { useI18n } from 'vue-i18n'
 import store from '~/store'
 import { useCartStore } from '../../store/module/cart'
 const cartStores = useCartStore()
+const localePath = useLocalePath()
 
 const route = useRoute()
-console.log(route,"route")
 const active = ref<number>(-1)
+// 规范化路径，移除语言前缀（如 /en 或 /zh_cn），确保计算高亮一致
+const normalizePath = (path: string) => {
+  return path.replace(/^\/(en|zh_cn)(?=\/|$)/, '')
+}
+
 const showSwitch = computed(() => {
-  return route.matched[0].path === "/en/product-detail/:category()_:id()"
+  const p = normalizePath(route.path)
+  return p.startsWith('/product-detail')
 })
 const cartStore = store()
 const router = useRouter()
@@ -68,10 +74,6 @@ const Checkout = () => {
 }
 
 // 根据当前路由设置激活的标签（支持多语言前缀与子路径）
-const normalizePath = (path: string) => {
-  return path.replace(/^\/(en|zh)(?=\/|$)/, '')
-}
-
 const computeActiveIndex = (path: string) => {
   const p = normalizePath(path)
   if (p.startsWith('/products')) return 0

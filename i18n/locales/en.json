@@ -97,7 +97,8 @@
     "cart_empty_text":"Please use the",
     "to_add_items":"to add items",
     "log_in":"Log in",
-    "discounts":"Discounts"
+    "discounts":"Discounts",
+    "select_all":"Select All"
   },
   "category": {
     "results": "Results",
@@ -291,7 +292,21 @@
   "home": {
     "more": "More",
     "recommendation": "RECOMMENDATION",
-    "featured_blogs_and_news": "FEATURED BLOGS AND NEWS"
+    "featured_blogs_and_news": "FEATURED BLOGS AND NEWS",
+    "hot": "HOT",
+    "new": "NEW",
+    "categories": "CATEGORIES",
+    "products": "PRODUCTS",
+    "arrivals":"ARRIVALS",
+    "us":"US",
+    "local_stock":"LOCAL STOCK",
+    "promotion":"PROMOTION",
+    "store":"STORE",
+    "return_guarantee":"RETURN GUARANTEE",
+    "warranty":"WARRANTY",
+    "year":"YEAR",
+    "day":"DAY",
+    "full_line":"FULL-LINE"
   },
   "login": {
     "remember_me": "Remember me",
@@ -690,7 +705,7 @@
     "special_instructions_custom_pinout": "Special Instructions / Custom Pinout (ex. What two devices are you connecting?)",
     "quantity": "Quantity",
     "confirm_your_cable_plan": "Confirm your cable plan",
-    "for_more_cable_request_please_email_us": "For more cable request, please email us including:",
+    "for_more_cable_request": "For more cable request",
     "full_contact_information": "1. Full Contact Information with your name, company name, address, phone number",
     "attach_drawing": "2. Attach Drawing",
     "assembly_request": "* Assembly request",
@@ -721,7 +736,14 @@
     "faq": "FAQ",
     "custom_cables_submitted": "Custom Cables has been successfully submitted, and our sales team will follow up and respond within 12 hours during working days.",
     "custom_cables_no": "Custom Cables No.",
-    "add_a_new_cable": "Add A New Cable"
+    "add_a_new_cable": "Add A New Cable",
+    "contact_elecbee_and_send_your_request": "Contact Elecbee And Send Your Request",
+    "get_a_quote_and_order": "Get a quote and order",
+    "make_payment": "Make payment",
+    "waiting_for_production": "Waiting for production",
+    "receive_the_products": "Receive the products",
+    "please_email_us": "please email us",
+    "including": "including:"
   },
   "deals": {
     "explore_top_deals_today_with_reliable_quality": "Explore Top Deals Today with Reliable Quality",
@@ -750,11 +772,14 @@
     "ends_in": "Ends in",
     "add": "Add",
     "price": "Price",
-    "search": "search"
+    "search": "search",
+    "apply": "Apply",
+    "sorting": "SORTING"
   },
   "faqs": {
    "how_can_we_help": "How can we help?",
-   "categories": "Categories"
+   "categories": "Categories",
+   "search_help": "Search Help"
   },
   "account": {
     "order_details": "Order Details",

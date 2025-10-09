@@ -20,7 +20,7 @@
 
           <div class="form-options">
             <van-checkbox v-model="form.remember" shape="square" icon-size="12px">{{ $t('login.remember_me') }}</van-checkbox>
-            <van-button type="default" size="small" @click="navigateTo('/reset')">{{ $t('login.forgot_password') }}</van-button>
+            <van-button type="default" size="small" @click="navigateTo(localePath('/reset'))">{{ $t('login.forgot_password') }}</van-button>
           </div>
           <van-checkbox v-model="checked1" shape="square" icon-size="12px">{{ $t('login.subscribe_our_latest_news') }}</van-checkbox>
 
@@ -32,7 +32,7 @@
         </van-form>
 
         <div class="register-link">
-          {{ $t('login.no_account') }} <nuxt-link to="/register">{{ $t('login.register_now') }}</nuxt-link>
+          {{ $t('login.no_account') }} <nuxt-link :to="localePath('/register')">{{ $t('login.register_now') }}</nuxt-link>
         </div>
 
         <van-divider>or</van-divider>
@@ -45,7 +45,7 @@
               <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
                 class="google-icon" />
             </template>
-            <span class="text-[#606266] ml-2">Continue with Google</span>
+            <span class="text-[#606266] ml-2">{{ $t('common.continue_with_google') }}</span>
           </van-button>
         </nuxt-link>
 

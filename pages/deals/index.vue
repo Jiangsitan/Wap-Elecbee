@@ -18,7 +18,7 @@ const listData = ref<any[]>([])
 const totalCounter = ref(0)
 const input_value = ref("")
 const data_List = ref<(any[])>([])
-const search_within = ref("Search Within")
+const search_within = ref($t('deals.search_within'))
 const checked = ref(false)
 const squareHot = ref(false)
 const squareDiscount = ref(false)
@@ -371,12 +371,12 @@ const showBoole = () => {
                         {{ $t('deals.remove_all') }}
                     </div>
                     <div>
-                        <button type="button">Apply</button>
+                        <button type="button">{{ $t('deals.apply') }}</button>
                     </div>
                 </div>
             </div>
             <div class="bar_tit">
-                <div>SORTING</div>
+                <div>{{ $t('deals.sorting') }}</div>
                 <div>
                     {{ $t('deals.results') }}
                     <span>{{ totalCounter }}</span>

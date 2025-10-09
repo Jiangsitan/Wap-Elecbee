@@ -5,7 +5,7 @@
     <div class="faq-header">
       <img src="https://cdn.elecbee.com/catalog/files/help_bg.9091129.BBv624iF.jpg" alt="faq-banner">
       <div class="faq-title">{{ $t('faqs.how_can_we_help') }}</div>
-      <van-search v-model="state1" class="faq-search mt-2" placeholder="search help" @update:model-value="onSearchInput"
+      <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')" @update:model-value="onSearchInput"
         @focus="suggestFlag = true" @blur="searchBlur">
         <template #left-icon></template>
         <template #right-icon>
@@ -415,10 +415,18 @@ const searchBlur = () => {
 }
 
 :deep(.van-search) {
-  width: 419px !important;
-  min-width: 419px !important;
-  max-width: 419px !important;
-  margin: 0 auto;
+  background: #fff !important;
+  border-radius: 30px;
+  height: 42px;
+  font-size: 20px;
+  width: 419px;
+}
+:deep(.van-search__content){
+  background: #fff !important;
+  border-radius: 30px;
+  height: 42px;
+  font-size: 20px;
+  width: 419px;
 }
 
 .faq-suggest {
@@ -624,6 +632,7 @@ const searchBlur = () => {
   font-size: 20px;
   padding: 0 10px;
   width: 419px;
+  transform: translateX(-20px);
 
   .van-field__right-icon {
     font-size: 24px;
