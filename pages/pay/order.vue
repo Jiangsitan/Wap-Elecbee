@@ -1,13 +1,15 @@
 <script lang="ts" setup>
 import { ref, reactive, computed, createApp, nextTick, onMounted } from 'vue'
+import pull_down from "../../components/contact/pull_down.vue"
 const res: any = await useApi('pay_checkout', {}, false, false)
 const item_data: any = await useApi("account_address_zone", { id: 1 }, false)
+console.log(res, item_data, '00000123')
 let country_list = reactive<any>([])
 let source_list = reactive<any>([])
 let dataList = reactive<any>([])
-country_list = res.data.data.countries
-source_list = item_data.data.data.zones
-dataList = res.data.data.carts
+country_list = res?.data?.data?.countries
+source_list = item_data?.data?.data?.zones
+dataList = res?.data?.data?.carts
 const showDropdown = ref(false);
 const showSelect = ref(false);
 const checked_bol = ref(false)
@@ -48,8 +50,11 @@ const selectCountry = (item: any, num: number) => {
     }
 }
 const selectedShippingMethod = ref<string>('');
+const placeholders = ref("")
+const company = ref("")
 const shippingMethodList = ref<any>([])
-shippingMethodList.value = res.data?.data.shipping_methods
+const options = ref(["1", "2", "3", "4", "5"]);
+shippingMethodList.value = res?.data?.data?.shipping_methods
 const payment_form = reactive({
     cardNumber: "",
     expMonth: "",
@@ -58,6 +63,9 @@ const payment_form = reactive({
 })
 const payment_cheack = ref(true)
 const payment_Submit = () => {
+
+}
+const handleChange = () => {
 
 }
 </script>
@@ -214,7 +222,7 @@ const payment_Submit = () => {
         </div>
         <!--  -->
         <div class="data_list">
-            <div v-for="item in dataList.carts" :key="item.cart_id">
+            <div v-for="item in dataList?.carts" :key="item.cart_id">
                 <div class="left">
                     <div><img :src="item.image" alt=""></div>
                     <span>{{ item.quantity }}</span>
@@ -234,6 +242,16 @@ const payment_Submit = () => {
             <div class="btn"><button type="button">{{ $t("pay.apply") }}</button></div>
         </div>
         <!--  -->
+        <div class="order_container">
+            <h2>Discounts</h2>
+            <pull_down :readonly="true" v-model="company" :options="options" :placeholder="placeholders" display-key="name"
+                value-key="code" @change="handleChange" />
+            <div>
+                <span>product Total</span>
+                <span>$244.44</span>
+            </div>
+        </div>
+        <!--  -->
     </div>
 </template>
 
@@ -241,6 +259,7 @@ const payment_Submit = () => {
 .layout {
     padding: 30px 20px 30px 20px;
     background-color: #fff;
+    position: relative;
 
     .order_payment {
         margin-top: 40px;
