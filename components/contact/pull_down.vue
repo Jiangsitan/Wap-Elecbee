@@ -149,7 +149,7 @@ onUnmounted(() => {
 })
 </script>
 
-<style lang="scss">
+<style lang="scss" scoped>
 $border-color: #f0f0f0;
 $border-focus: #ffc107;
 $background: #fff;
