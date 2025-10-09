@@ -94,7 +94,8 @@
     "delete_text": "确定要删除此商品吗？",
     "cart_empty_text": "请使用",
     "to_add_items": "添加商品",
-    "log_in": "登录"
+    "log_in": "登录",
+    "select_all":"全选"
   },
   "category": {
     "results": "结果",
@@ -222,7 +223,9 @@
     "wishlist_tab":"心愿单",
     "cart_tab":"购物车",
     "my_account_tab":"我的账户",
-    "language_switched_successfully":"语言切换成功"
+    "language_switched_successfully":"语言切换成功",
+    "category":"分类",
+    "history_search":"历史搜索"
   },
   "contact": {
     "service_inquiries": "服务咨询",

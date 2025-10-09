@@ -54,8 +54,8 @@
                 <div class="cart-select-all flex items-center justify-between" v-if="cart.carts && cart.carts.length">
                     <div class="flex items-center">
                         <van-checkbox v-model="selectAll" shape="round" icon-size="14px" />
-                        <span class="ml-2 select-all-text">Select All</span>
-                        <span class="ml-4 select-all-count">{{ selectedCount }} Items Selected</span>
+                        <span class="ml-2 select-all-text">{{ $t('cart.select_all') }}</span>
+                        <span class="ml-4 select-all-count">{{ selectedCount }} {{ $t('cart.items_selected') }}</span>
                     </div>
                     <van-icon name="delete-o" color="#B3B3B3" size="18px" @click="deleteSelected" />
                 </div>
@@ -69,7 +69,7 @@
                             </div>
                         </div>
                         <div class="flex justify-between mt-3">
-                            <div>Ship To</div>
+                            <div>{{ $t('cart.ship_to') }}</div>
 
                             <div class="country-select-wrap custom-select" ref="countryRef">
                                 <div class="country-select" @click.stop="isCountryOpen = !isCountryOpen">
@@ -128,8 +128,8 @@
                                                         <div>{{ item.express_name_en ? item.express_name_en : '##' }}
                                                         </div>
 
-                                                        <div class="font-normal flex">${{ item.cost_origin ?
-                                                            item.cost_origin : '##' }}</div>
+                                                        <div class="font-normal flex">{{ item.cost_origin_format ?
+                                                            item.cost_origin_format : '##' }}</div>
                                                     </div>
                                                     <div class="date text-[#999]">{{ $t('cart.weight') }}: {{
                                                         item.weight }}

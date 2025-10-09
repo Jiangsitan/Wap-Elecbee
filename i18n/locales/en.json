@@ -97,7 +97,8 @@
     "cart_empty_text":"Please use the",
     "to_add_items":"to add items",
     "log_in":"Log in",
-    "discounts":"Discounts"
+    "discounts":"Discounts",
+    "select_all":"Select All"
   },
   "category": {
     "results": "Results",
