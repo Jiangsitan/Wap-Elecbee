@@ -217,6 +217,9 @@ defineExpose({
 }
 
 .tag {
+    min-width:70px;
+    display: flex;
+    justify-content: center;
     height: 44px;
     box-sizing: border-box;
     padding: 8px 16px;

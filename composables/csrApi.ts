@@ -23,7 +23,6 @@ async function refreshToken() {
       return true
     }
   } else {
-    
     navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
     useCookie('access_token').value = ''
     useCookie('refresh_token').value = ''
@@ -136,7 +135,9 @@ export async function useCSRApi<T = any>(
         }
       } else {
         const route = useRoute();
+        
         navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+
         return { data: null, error: new Error('Unauthorized') };
       }
     }
@@ -298,11 +299,12 @@ export async function useCSRUpload<T = any>(
           });
           return { data: retryResponse, error: null };
         } catch (retryError: any) {
-          showToast({ type: 'fail', message: retryError?.data?.message || retryError?.message || '上传失败' });
+          showToast.error(retryError?.data?.message || retryError?.message || '上传失败');
           return { data: null, error: retryError };
         }
       } else {
         const route = useRoute();
+        
         navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
         return { data: null, error: new Error('Unauthorized') };
       }

@@ -227,7 +227,8 @@
     "my_account_tab":"Account",
     "language_switched_successfully":"Language switched successfully",
     "history_search":"History Search",
-    "category":"Category"
+    "category":"Category",
+    "please_log_in_again":"Please log in again"
   },
   "contact": {
     "service_inquiries": "Service lnquiries",
