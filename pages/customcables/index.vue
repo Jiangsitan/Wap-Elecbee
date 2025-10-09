@@ -7,7 +7,7 @@ const breadcrumbItems = ref([
         path: '/'
     },
     {
-        title: 'Custome',
+        title: 'Customcables',
         path: ``
     }
 ])
@@ -145,7 +145,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
             margin-top: 32px;
 
             h2 {
-                font-weight: 500;
+                font-weight: 600;
                 font-size: 24px;
                 color: #232323;
                 text-align: left;

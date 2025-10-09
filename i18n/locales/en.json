@@ -807,8 +807,9 @@
     "robust_design_for_secure_connections": "ROBUST DESIGN FOR SECURE CONNECTIONS"
   },
   "pay":{
-    "express_checkout": "Express Checkout",
+    "express_checkout": "Express checkout",
     "contact": "Contact",
+    "contact_text":"Email me with news and offers",
     "log_in": "Log In",
     "shipping_method": "Shipping Method",
     "payment": "Payment",
