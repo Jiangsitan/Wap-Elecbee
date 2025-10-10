@@ -97,13 +97,31 @@ const pwdSubmit = async (values: any) => {
 
     if (res.data.code == 200) {
       showToast.success('Sign In successfully')
-      userStore.login.token = res.data.data.access_token
-      const userToken = useCookie('access_token')
-      const refreshToken = useCookie('refresh_token')
+      
+      // 先设置cookie（配置相同的选项）
+      const userToken = useCookie('access_token', {
+        maxAge: 60 * 60 * 24 * 7, // 7天
+        path: '/',
+        sameSite: 'lax'
+      })
+      const refreshTokenCookie = useCookie('refresh_token', {
+        maxAge: 60 * 60 * 24 * 30, // 30天
+        path: '/',
+        sameSite: 'lax'
+      })
+      
       userToken.value = res.data.data.access_token
-      refreshToken.value = res.data.data.refresh_token
+      refreshTokenCookie.value = res.data.data.refresh_token
+      
+      // 然后更新store
+      userStore.login.token = res.data.data.access_token
+      
+      // 等待下一个tick确保cookie已写入
       await nextTick()
 
+      // 再次验证cookie确实已设置
+      console.log('Login - New token set:', userToken.value)
+      
       if (userToken.value) {
         const user_data: any = await useApi('account_user_index', {}, false)
         userStore.login.userInfo = user_data.data.data.customer

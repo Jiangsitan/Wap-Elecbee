@@ -27,7 +27,7 @@
       </template>
       {{ $t('common.cart_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item :to="localePath('/myaccount/setting')" v-show="showSwitch == false">
+    <van-tabbar-item :to="localePath('/myaccount')" v-show="showSwitch == false">
       <template #icon>
         <img src="@/assets/images/wap-home/user.png" alt="account"
           :style="{ width: '22px', height: '22px' }" v-show="active != 3" />
@@ -79,7 +79,7 @@ const computeActiveIndex = (path: string) => {
   if (p.startsWith('/products')) return 0
   if (p.startsWith('/myaccount/favourites')) return 1
   if (p.startsWith('/cart')) return 2
-  if (p.startsWith('/myaccount/setting')) return 3
+  if (p.startsWith('/myaccount')) return 3
   if (p === '/' || p === '') return -1
   return -1
 }

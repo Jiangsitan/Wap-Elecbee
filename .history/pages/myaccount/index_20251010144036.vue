@@ -1,0 +1,410 @@
+<template>
+    <div class="myaccount-container">
+        <CommonBreadcrumb :items="breadcrumbItems" />
+        
+        <div class="account-content">
+            <!-- 用户信息区 -->
+            <div class="user-info-header">
+                <div class="user-greeting">
+                    <van-icon name="user-circle-o" size="24" color="#333" />
+                    <span class="greeting-text">{{ $t('account.hi') }},{{ username }}</span>
+                </div>
+                <van-icon name="setting-o" size="24" color="#666" @click="goToSettings" class="settings-icon" />
+            </div>
+
+            <!-- Order History 订单历史区块 -->
+            <div class="order-history-section">
+                <div class="section-header">
+                    <h3>{{ $t('account.order_history_title') }}</h3>
+                    <span class="view-all-link" @click="goToOrderHistory">
+                        {{ $t('account.view_all') }} 
+                        <van-icon name="arrow" />
+                    </span>
+                </div>
+                
+                <div class="order-status-grid">
+                    <div 
+                        class="order-status-item" 
+                        v-for="status in orderStatuses" 
+                        :key="status.key"
+                        @click="goToOrders(status.key)"
+                    >
+                        <div class="status-icon-wrapper">
+                            <van-icon :name="status.icon" size="32" />
+                            <van-badge v-if="status.count > 0" :content="status.count" class="status-badge" />
+                        </div>
+                        <span class="status-label">{{ $t(`account.${status.key}`) }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Services 服务菜单 -->
+            <div class="more-services-section">
+                <h3 class="section-title">{{ $t('account.more_services') }}</h3>
+                
+                <div class="services-list">
+                    <div 
+                        class="service-item" 
+                        v-for="service in services" 
+                        :key="service.key"
+                        @click="navigateTo(service.route)"
+                    >
+                        <div class="service-left">
+                            <van-icon :name="service.icon" size="20" color="#333" />
+                            <span class="service-label">{{ $t(`user.${service.key}`) }}</span>
+                            <van-badge v-if="service.badge" :content="service.badge" class="service-badge" />
+                        </div>
+                        <van-icon name="arrow" color="#999" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- 底部操作按钮 -->
+            <div class="bottom-actions">
+                <button class="action-button switch-button" @click="switchAccounts">
+                    {{ $t('account.switch_accounts') }}
+                </button>
+                <button class="action-button logout-button" @click="handleLogout">
+                    {{ $t('account.log_out') }}
+                </button>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { useLoginStore } from '~/store/module/login'
+import { showConfirmDialog } from 'vant'
+
+definePageMeta({
+    middleware: ['auth'],
+})
+
+const router = useRouter()
+const { t, locale } = useI18n()
+const loginStore = useLoginStore()
+const localePath = useLocalePath()
+
+// 面包屑导航
+const breadcrumbItems = ref([
+    { title: t('common.home'), text: t('common.home'), link: '/' },
+    { title: t('account.my_account'), text: t('account.my_account'), link: '' }
+])
+
+// 获取用户名
+const username = computed(() => {
+    return loginStore.userInfo?.username || loginStore.userInfo?.email || 'XXX'
+})
+
+// 订单状态数据（这里暂时使用模拟数据，后续可以接入真实API）
+const orderStatuses = ref([
+    { key: 'unpaid', icon: 'balance-list-o', count: 0 },
+    { key: 'paid', icon: 'paid', count: 0 },
+    { key: 'shipped', icon: 'logistics', count: 0 },
+    { key: 'completed', icon: 'completed', count: 0 },
+    { key: 'cancelled', icon: 'close', count: 0 }
+])
+
+// 服务菜单数据
+const services = ref([
+    { key: 'addresses', icon: 'location-o', route: '/myaccount/addresses', badge: null },
+    { key: 'coupons', icon: 'coupon-o', route: '/coupons', badge: 1 },
+    { key: 'freight_accounts', icon: 'logistics', route: '/myaccount/freight-accounts', badge: null },
+    { key: 'manage_tax_number', icon: 'records', route: '/myaccount/tax-number', badge: null },
+    { key: 'refunds', icon: 'refund-o', route: '/myaccount/refunds', badge: null },
+    { key: 'track_my_order', icon: 'orders-o', route: '/myaccount/track-order', badge: null },
+    { key: 'favourites', icon: 'like-o', route: localePath('/myaccount/favourites'), badge: null }
+])
+
+// 跳转到设置页面
+const goToSettings = () => {
+    router.push(localePath('/myaccount/settings'))
+}
+
+// 跳转到订单历史
+const goToOrderHistory = () => {
+    router.push(localePath('/myaccount/order-history'))
+}
+
+// 跳转到指定状态的订单
+const goToOrders = (status: string) => {
+    router.push(localePath(`/myaccount/order-history?status=${status}`))
+}
+
+// 导航到指定路由
+const navigateTo = (route: string) => {
+    router.push(route)
+}
+
+// 切换账户
+const switchAccounts = () => {
+    // 这里可以实现多账户切换功能
+    showToast.success(t('account.switch_accounts'))
+}
+
+// 退出登录
+const handleLogout = async () => {
+    try {
+        await showConfirmDialog({
+            title: t('account.logout_confirm'),
+            confirmButtonText: t('common.ok'),
+            cancelButtonText: t('common.cancel')
+        })
+        
+        // 调用登出方法
+        const result = await loginStore.logout()
+        
+        showToast.success(t('account.logout_success'))
+        
+        // 跳转到登录页
+        setTimeout(() => {
+            router.push(localePath('/login'))
+        }, 500)
+    } catch (error) {
+        // 用户取消登出
+        console.log('User cancelled logout')
+    }
+}
+
+// 加载订单统计数据（可选）
+const loadOrderStats = async () => {
+    try {
+        // 这里可以调用API获取真实的订单统计数据
+        // const { data } = await useApi('order_stats', {}, false, false)
+        // if (data) {
+        //   orderStatuses.value[0].count = data.unpaid_count
+        //   orderStatuses.value[1].count = data.paid_count
+        //   // ...
+        // }
+    } catch (error) {
+        console.error('Failed to load order stats:', error)
+    }
+}
+
+onMounted(() => {
+    loadOrderStats()
+})
+</script>
+
+<style scoped lang="scss">
+.myaccount-container {
+    min-height: 100vh;
+    background-color: #f5f5f5;
+    padding-bottom: 20px;
+}
+
+.account-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+// 用户信息头部
+.user-info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin: 16px 0;
+    padding: 20px 16px;
+    border-radius: 8px;
+
+    .user-greeting {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .greeting-text {
+            font-size: 32px;
+            font-weight: 600;
+            color: #333;
+        }
+    }
+
+    .settings-icon {
+        cursor: pointer;
+        transition: transform 0.2s;
+
+        &:hover {
+            transform: rotate(30deg);
+        }
+    }
+}
+
+// 订单历史区块
+.order-history-section {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .view-all-link {
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            
+            &:hover {
+                color: #333;
+            }
+        }
+    }
+
+    .order-status-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+
+        @media (max-width: 768px) {
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .order-status-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+
+            &:hover {
+                transform: translateY(-2px);
+            }
+
+            .status-icon-wrapper {
+                position: relative;
+                width: 48px;
+                height: 48px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background-color: #f7f8fa;
+                border-radius: 50%;
+
+                .status-badge {
+                    position: absolute;
+                    top: -4px;
+                    right: -4px;
+                }
+            }
+
+            .status-label {
+                font-size: 13px;
+                color: #666;
+                text-align: center;
+            }
+        }
+    }
+}
+
+// 更多服务区块
+.more-services-section {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        margin: 0 0 16px 0;
+    }
+
+    .services-list {
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            &:hover {
+                background-color: #fafafa;
+            }
+
+            .service-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                position: relative;
+
+                .service-label {
+                    font-size: 15px;
+                    color: #333;
+                }
+
+                .service-badge {
+                    margin-left: 8px;
+                }
+            }
+        }
+    }
+}
+
+// 底部操作按钮
+.bottom-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 16px;
+
+    .action-button {
+        width: 100%;
+        height: 48px;
+        border: none;
+        border-radius: 24px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+
+        &.switch-button {
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #ddd;
+
+            &:hover {
+                background-color: #f7f8fa;
+            }
+        }
+
+        &.logout-button {
+            background-color: #fff;
+            color: #333;
+            border: 1px solid #ddd;
+
+            &:hover {
+                background-color: #fef2f2;
+                border-color: #fee;
+                color: #ef4444;
+            }
+        }
+    }
+}
+</style>

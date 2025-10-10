@@ -47,8 +47,11 @@ import {
   SkeletonAvatar,
   SkeletonParagraph,
   Lazyload,
-  Search
-
+  Search,
+  Stepper,
+  Form,
+  Badge,
+  Dialog
 } from "vant";
 
 export default defineNuxtPlugin((nuxtApp) => {
@@ -84,9 +87,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     .use(Tab)
     .use(Tag)
     .use(Pagination)
-    .use(Tag)
     .use(BackTop)
-    .use(Tag)
     .use(Empty)
     .use(Divider)
     .use(ImagePreview)
@@ -94,13 +95,16 @@ export default defineNuxtPlugin((nuxtApp) => {
     .use(RadioGroup)
     .use(Checkbox)
     .use(CheckboxGroup)
-    .use(BackTop)
     .use(Skeleton)
     .use(SkeletonTitle)
     .use(SkeletonImage)
     .use(SkeletonAvatar)
     .use(SkeletonParagraph)
     .use(Search)
+    .use(Stepper)
+    .use(Form)
+    .use(Badge)
+    .use(Dialog)
     .use(Lazyload, {
       lazyComponent: true,
     });

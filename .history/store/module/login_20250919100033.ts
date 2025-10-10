@@ -1,0 +1,55 @@
+
+import { use } from 'h3'
+import { defineStore } from 'pinia'
+import { ref, reactive, watch, onMounted, toRefs } from 'vue'
+
+export const useLoginStore = defineStore(
+  'login',
+  () => {
+    const token = ref<any>('')
+    const userInfo = ref<any>({})
+    const accessToken = useCookie('access_token')
+    const refreshToken = useCookie('refresh_token')
+    //登出
+    const logout = async () => {
+      if(process.client){
+        const res = await useCSRApi('account_logout', {}, true,false)
+        if(res.data.code == 200){
+          if(res.data.data.status == 2){
+            token.value = ''
+            userInfo.value = {}
+            ElMessage({
+              message: 'logged out successfully!',
+              type: 'success',
+            })
+          }
+        } else{
+          if(res.data.code == 401){ 
+            token.value = ''
+            userInfo.value = {}
+            navigateTo('/login')
+            accessToken.value = ''
+            refreshToken.value = ''
+            ElMessage({
+              message: 'Login information is invalid, please log in again',
+              type: 'error',
+            })
+          }
+        }
+        
+        
+        
+        return res
+      }
+      
+    }
+    return { token, userInfo, logout }
+  },
+  {
+    persist: {
+      key: 'login',
+      storage: process.client ? localStorage : undefined,
+      pick: ['token', 'userInfo'],
+    },
+  },
+)

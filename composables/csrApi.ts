@@ -5,7 +5,11 @@ export const ssr = false; // 仅客户端渲染
 
 // 刷新token函数
 async function refreshToken() {
-  const refreshTokenCookie = useCookie('refresh_token')
+  const refreshTokenCookie = useCookie('refresh_token', {
+    maxAge: 60 * 60 * 24 * 30,
+    path: '/',
+    sameSite: 'lax'
+  })
   const route = useRoute();
   const userStore = store();
   const baseApi = process.env.VITE_NODE_ENV === 'production' 
@@ -19,13 +23,20 @@ async function refreshToken() {
   console.log('调式', res,res.code == 200);
   if (res.code == 200) {
     if (res?.data?.access_token) {
-      useCookie('access_token').value = res.data.access_token
+      const accessTokenCookie = useCookie('access_token', {
+        maxAge: 60 * 60 * 24 * 7,
+        path: '/',
+        sameSite: 'lax'
+      })
+      accessTokenCookie.value = res.data.access_token
       return true
     }
   } else {
     navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
-    useCookie('access_token').value = ''
-    useCookie('refresh_token').value = ''
+    const accessTokenCookie = useCookie('access_token', { path: '/' })
+    const refreshToken = useCookie('refresh_token', { path: '/' })
+    accessTokenCookie.value = null
+    refreshToken.value = null
     userStore.login.token = ''
     userStore.login.userInfo = {}
     return false
@@ -54,9 +65,13 @@ export async function useCSRApi<T = any>(
     let headers: Record<string, string> = {};
 
     // 添加token认证头
-    const token = useCookie('access_token');
+    const token = useCookie('access_token', {
+      maxAge: 60 * 60 * 24 * 7,
+      path: '/',
+      sameSite: 'lax'
+    });
     const Bksessionid = useCookie('Bksessionid');
-    console.log(token.value);
+    console.log('CSR API - Using token:', token.value);
     
     if (token.value) {
       headers['Authorization'] = `Bearer ${token.value}`;
@@ -114,7 +129,11 @@ export async function useCSRApi<T = any>(
       const success = await refreshToken();
       if (success) {
         try {
-          const token = useCookie('access_token');
+          const token = useCookie('access_token', {
+            maxAge: 60 * 60 * 24 * 7,
+            path: '/',
+            sameSite: 'lax'
+          });
           const Bksessionid = useCookie('Bksessionid');
           const retryHeaders: Record<string, string> = {};
           if (token.value) retryHeaders['Authorization'] = `Bearer ${token.value}`;
@@ -149,7 +168,11 @@ export async function useCSRApi<T = any>(
       if (success) {
         // 刷新成功，重新请求
         try {
-          const token = useCookie('access_token');
+          const token = useCookie('access_token', {
+            maxAge: 60 * 60 * 24 * 7,
+            path: '/',
+            sameSite: 'lax'
+          });
           const Bksessionid = useCookie('Bksessionid');
           
           let retryHeaders: Record<string, string> = {};

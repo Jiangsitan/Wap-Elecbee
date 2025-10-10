@@ -821,7 +821,22 @@
     "add_successful": "添加成功。",
     "please_add_order_list": "请将订单添加到订单列表。",
     "successfully_removed_to_collection": "已成功从收藏中移除。",
-    "please_add_osuccessfully_removed_to_collectionrder_list": "删除成功"
+    "please_add_osuccessfully_removed_to_collectionrder_list": "删除成功",
+    "my_account": "我的账户",
+    "hi": "您好",
+    "order_history_title": "订单历史",
+    "unpaid": "待付款",
+    "paid": "已付款",
+    "shipped": "已发货",
+    "completed": "已完成",
+    "cancelled": "已取消",
+    "view_all": "查看全部",
+    "more_services": "更多服务",
+    "switch_accounts": "切换账户",
+    "log_out": "退出登录",
+    "logout_confirm": "确定要退出登录吗？",
+    "logout_success": "退出登录成功！",
+    "logout_failed": "退出登录失败"
   },
   "newarrivals": {
     "new_in": "新品上市",
