@@ -365,7 +365,9 @@
     "address_list": "Address List",
     "cancel": "Cancel",
     "edit": "Edit",
-    "no_orders_found": "no orders found"
+    "no_orders_found": "no orders found",
+    "delivery_sava":"Save this information for next time",
+    "shipping_method":"Shipping method"
   },
   "product": {
     "contact_sales": "Contact Sales",
@@ -842,7 +844,10 @@
     "log_in": "Log In",
     "shipping_method": "Shipping Method",
     "payment": "Payment",
+    "paypal":"PayPal",
+    "all_encrypted":"All transaction are secure and encrypted",
     "credit_card": "Credit Card",
+    "use_shipping":"Use shipping address as billing",
     "security_code": "Security Code",
     "wire_transfer": "Wire Transfer",
     "payment_terms": "Payment Terms: 100% in advance.",

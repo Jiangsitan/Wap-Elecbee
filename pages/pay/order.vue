@@ -1,13 +1,19 @@
 <script lang="ts" setup>
 import { ref, reactive, computed, createApp, nextTick, onMounted } from 'vue'
+import pull_down from "../../components/contact/pull_down.vue"
 const res: any = await useApi('pay_checkout', {}, false, false)
 const item_data: any = await useApi("account_address_zone", { id: 1 }, false)
+console.log(res, item_data, '00000123')
 let country_list = reactive<any>([])
 let source_list = reactive<any>([])
-country_list = res.data.data.countries
-source_list = item_data.data.data.zones
+let dataList = reactive<any>([])
+country_list = res?.data?.data?.countries
+source_list = item_data?.data?.data?.zones
+dataList = res?.data?.data?.carts
 const showDropdown = ref(false);
 const showSelect = ref(false);
+const checked_bol = ref(false)
+const delivery_bol = ref(true)
 const contact_form = ref({
     value: "",
     cheack: true
@@ -33,6 +39,7 @@ const showDropdowns = (num: number) => {
     }
 
 }
+
 const selectCountry = (item: any, num: number) => {
     if (num == 0) {
         delivery_form.discount = item.name;
@@ -41,9 +48,26 @@ const selectCountry = (item: any, num: number) => {
         showSelect.value = false
         delivery_form.state = item.name
     }
+}
+const selectedShippingMethod = ref<string>('');
+const placeholders = ref("")
+const company = ref("")
+const shippingMethodList = ref<any>([])
+const options = ref(["1", "2", "3", "4", "5"]);
+shippingMethodList.value = res?.data?.data?.shipping_methods
+const payment_form = reactive({
+    cardNumber: "",
+    expMonth: "",
+    expYear: "",
+    securityCode: ""
+})
+const payment_cheack = ref(true)
+const payment_Submit = () => {
 
 }
+const handleChange = () => {
 
+}
 </script>
 <template>
     <div class="layout">
@@ -106,29 +130,280 @@ const selectCountry = (item: any, num: number) => {
                     <!-- 省份/州下拉 -->
                     <van-field class="item_city" v-model="delivery_form.city" name="city" placeholder="City" />
                     <div class="item_discount" @click="showDropdowns(1)">
-                        <input type="text" v-model="delivery_form.state" readonly>
-                        <ul class="discountValue">
+                        <input type="text" v-model="delivery_form.state" readonly placeholder="State">
+                        <ul class="discountValue" v-show="showSelect">
                             <li v-for="item in source_list" @click.stop="selectCountry(item, 1)">{{ item.name }}</li>
                         </ul>
                     </div>
                     <van-field class="item_code" v-model="delivery_form.code" name="code" placeholder="ZIP code" />
 
                 </van-cell-group>
-
-                <div style="margin: 16px;">
-                    <van-button round block type="primary" native-type="submit">
-                        提交
-                    </van-button>
-                </div>
             </van-form>
+            <div class="delivery_flex">
+                <van-checkbox v-model="delivery_bol" shape="square" icon-size="12"></van-checkbox>
+                <p>{{ $t('order.delivery_sava') }}</p>
+            </div>
+        </div>
+        <!--  -->
+        <div class="order_method">
+            <h2>{{ $t('order.shipping_method') }}</h2>
+            <div class="method_tab">
+                <van-radio-group class="method_item" v-model="selectedShippingMethod">
+                    <div v-for="(item, index) in shippingMethodList" :key="index">
+                        <div class="method_row" v-for="value, index in item.quotes">
+                            <div>
+                                <van-radio :name="value.code" icon-size="12"></van-radio>
+                                <p>{{ value.name }}</p>
+                            </div>
+                            <span class="money">${{ value.cost }}</span>
+                        </div>
+                    </div>
+                </van-radio-group>
+            </div>
+        </div>
+        <!--  -->
+        <div class="order_payment">
+            <div class="tit">
+                <h2>{{ $t('pay.payment') }}</h2>
+                <p>{{ $t('pay.all_encrypted') }}</p>
+            </div>
+            <div class="payment_box">
+                <van-radio-group class="payment_item" v-model="checked_bol">
+                    <div>
+                        <div class="pay_forms">
+                            <div>
+                                <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
+                                }}</span></div>
+                                <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
+                            </div>
+                            <div>
+                                <van-form @submit="payment_Submit">
+                                    <van-cell-group inset class="flex_row">
+                                        <van-field class="num" v-model="payment_form.cardNumber" name="number"
+                                            placeholder="Card number" />
+                                        <van-field class="mon" v-model="payment_form.expMonth" name="month"
+                                            placeholder="Expiration date (MM /YY)" />
+                                        <van-field class="yea" v-model="payment_form.expYear" name="year"
+                                            placeholder="Security code" />
+                                        <van-field class="ode" v-model="payment_form.securityCode" name="securityCode"
+                                            placeholder="Name on card" />
+                                    </van-cell-group>
+                                </van-form>
+                                <div class="paymentCheack">
+                                    <van-checkbox shape="square" icon-size="12" v-model="payment_cheack"></van-checkbox>
+                                    <span>{{ $t("pay.use_shipping") }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pay_paypal">
+                            <div>
+                                <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
+                                }}</span></div>
+                                <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
+                            </div>
+                            <div>
+                                <p>{{ $t("pay.after_clicking_purchase_securely") }}</p>
+                            </div>
+                        </div>
+                        <div class="pay_moneyOrder">
+                            <div>
+                                <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
+                                }}</span></div>
+
+                            </div>
+                            <div>
+                                <p>{{ $t("pay.payment_terms") }}</p>
+                                <p>{{ $t('pay.wire_transfer_instructions') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </van-radio-group>
+            </div>
+        </div>
+        <!--  -->
+        <div class="data_list">
+            <div v-for="item in dataList?.carts" :key="item.cart_id">
+                <div class="left">
+                    <div><img :src="item.image" alt=""></div>
+                    <span>{{ item.quantity }}</span>
+                </div>
+                <div class="right">
+                    <h2>{{ item.name }}</h2>
+                    <p v-for="(attrItem, attrIndex) in item.sku_detail.current_variants" :key="attrIndex">{{
+                        attrItem.name }} / {{ attrItem.value
+                        }}</p>
+                    <span>{{ item.price_format }}</span>
+                </div>
+            </div>
+        </div>
+        <!--  -->
+        <div class="order_apply">
+            <div class="inp"><input type="text" placeholder="Discojunt code"></div>
+            <div class="btn"><button type="button">{{ $t("pay.apply") }}</button></div>
+        </div>
+        <!--  -->
+        <div class="order_container">
+            <h2>Discounts</h2>
+            <pull_down :readonly="true" v-model="company" :options="options" :placeholder="placeholders" display-key="name"
+                value-key="code" @change="handleChange" />
+            <div>
+                <span>product Total</span>
+                <span>$244.44</span>
+            </div>
         </div>
         <!--  -->
     </div>
 </template>
+
 <style lang="scss" scoped>
 .layout {
     padding: 30px 20px 30px 20px;
     background-color: #fff;
+    position: relative;
+
+    .order_payment {
+        margin-top: 40px;
+
+        .tit {
+            h2 {
+                font-weight: 600;
+                font-size: 26px;
+                line-height: 1;
+                color: #3F3F3F;
+            }
+
+            p {
+                font-weight: 400;
+                font-size: 17px;
+                color: #B3B3B3;
+                line-height: 1;
+                margin: 12px 0px 25px;
+            }
+        }
+
+        .pay_forms {
+            :deep(.van-cell-group--inset) {
+                margin: 0;
+                overflow: visible;
+            }
+
+            .flex_row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+
+                .num,
+                .mon,
+                .yea,
+                .ode {
+                    border: 1px solid #B3B3B3;
+                    border-radius: 10px;
+                    padding: 17px 30px;
+                    width: 100%;
+                    margin-top: 16px;
+                }
+
+                .mon,
+                .yea {
+                    width: calc((100% - 20px) /2) !important;
+                }
+            }
+
+            .paymentCheack {
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+                margin-top: 15px;
+
+                span {
+                    display: inline-block;
+                    font-weight: 400;
+                    font-size: 17px;
+                    color: #3F3F3F;
+                    line-height: 1;
+                    margin-left: 15px;
+                }
+            }
+        }
+
+        .pay_paypal {
+            >div:nth-child(2) {
+                background-color: #EEEEEE;
+
+                p {
+                    color: #333;
+                    font-size: 22px;
+                    text-align: center;
+                    padding: 35px 20px;
+                }
+            }
+        }
+
+        .pay_moneyOrder {
+            >div:nth-child(2) {
+                background-color: #fff;
+                border-left: 1px solid #B3B3B3;
+                border-right: 1px solid #B3B3B3;
+                border-bottom: 1px solid #B3B3B3;
+
+                p {
+                    color: #333;
+                    font-size: 22px;
+                    text-align: center;
+                }
+            }
+        }
+
+        .pay_forms,
+        .pay_paypal,
+        .pay_moneyOrder {
+
+            margin-top: 12px;
+
+            >div:nth-child(1) {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border: 1px solid #B3B3B3;
+                border-radius: 10px;
+                padding: 17px 28px;
+
+                img {
+                    max-width: 108px;
+                    height: auto;
+                }
+
+                >div:nth-child(1) {
+                    display: flex;
+                    justify-content: flex-start;
+                    align-items: center;
+
+                    :deep(.van-icon-success:before) {
+                        content: "";
+                        display: block;
+                        width: 7px;
+                        height: 7px;
+                        border-radius: 50%;
+                        background-color: #fff;
+                        position: absolute;
+                        top: 50%;
+                        left: 50%;
+                        transform: translate(-50%, -50%);
+                    }
+
+                    span {
+                        font-weight: 400;
+                        font-size: 17px;
+                        color: #B3B3B3;
+                        line-height: 1;
+                        display: inline-block;
+                        margin-left: 15px;
+                    }
+                }
+            }
+        }
+    }
 
     .order_head {
         h2 {
@@ -189,9 +464,184 @@ const selectCountry = (item: any, num: number) => {
     }
 }
 
+.order_apply {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+
+    .inp {
+        flex: 1;
+        padding-right: 16px;
+
+        input {
+            border: 1px solid #B3B3B3;
+            line-height: 58px;
+            border-radius: 10px;
+            width: 100%;
+            padding: 0px 28px;
+            font-size: 25px;
+            display: inline-block;
+        }
+    }
+
+    .btn {
+        width: 50%;
+        width: 206px;
+        line-height: 58px;
+        text-align: center;
+        font-weight: 400;
+        border-radius: 10px;
+        background-color: #F5F5F5;
+        font-size: 18px;
+        color: #232323;
+    }
+}
+
+.data_list {
+    margin-top: 8px;
+
+    >div {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 35px;
+
+        .left {
+            position: relative;
+            width: 40%;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+
+            span {
+                width: 30px;
+                height: 30px;
+                background: #FFC320;
+                display: block;
+                position: absolute;
+                top: 0;
+                font-weight: 500;
+                line-height: 30px;
+                font-size: 19px;
+                color: #FFFFFF;
+                text-align: center;
+                border-radius: 50%;
+                right: 0;
+            }
+        }
+
+        .right {
+            flex: 1;
+            padding-left: 30px;
+
+            h2 {
+                font-weight: 600;
+                font-size: 18px;
+                color: #232323;
+                line-height: 1.2;
+                margin-bottom: 5px;
+            }
+
+            p {
+                font-weight: 400;
+                font-size: 18px;
+                color: #5B5B5B;
+                width: 100%;
+
+            }
+
+            span {
+                display: inline-block;
+                font-weight: 600;
+                padding-top: 9px;
+                font-size: 18px;
+                border-top: 1px solid #B3B3B3;
+                color: #000000;
+                width: 100%;
+                margin-top: 47px;
+            }
+        }
+    }
+}
+
+.order_method {
+    margin-top: 41px;
+
+    >h2 {
+        font-weight: 600;
+        font-size: 26px;
+        color: #3F3F3F;
+        line-height: 1;
+    }
+
+    .method_tab {
+        >.method_item {
+            margin-top: 16px;
+
+            .method_row {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                background-color: #F4F3F3;
+                margin-top: 20px;
+                border-radius: 10px;
+                padding: 15px;
+
+                .money {
+                    font-weight: 600;
+                    font-size: 22px;
+                    color: #3F3F3F;
+                }
+
+                :deep(.van-icon-success:before) {
+                    content: "";
+                    width: 7px;
+                    height: 7px;
+                    border-radius: 50%;
+                    background-color: #fff;
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                }
+
+                >div {
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+
+                    P {
+                        font-weight: 600;
+                        font-size: 22px;
+                        color: #3F3F3F;
+                        margin-left: 16px;
+                    }
+                }
+            }
+        }
+    }
+}
+
 .order_delivery {
     width: 100%;
     margin-top: 42px;
+
+    .delivery_flex {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        margin-top: 1.5vw;
+
+        p {
+            font-weight: 400;
+            font-size: 17px;
+            color: #3F3F3F;
+            margin-left: 13px;
+        }
+    }
 
     >h2 {
         font-weight: 600;
@@ -232,6 +682,7 @@ const selectCountry = (item: any, num: number) => {
             border-radius: 10px;
             padding: 16px 30px;
             margin-top: 16px;
+            font-size: 25px;
         }
 
         .discountValue {
@@ -246,9 +697,11 @@ const selectCountry = (item: any, num: number) => {
             box-shadow: 0px 0px 12px #0000001f;
             max-height: 300px;
             overflow: auto;
+            border: none;
 
             li {
                 font-size: 25px;
+                margin-top: 10px;
             }
         }
     }
@@ -379,7 +832,7 @@ const selectCountry = (item: any, num: number) => {
         display: flex;
         justify-content: flex-start;
         align-items: center;
-        margin-top: 20px;
+        margin-top: 1.5vw;
 
         P {
             font-weight: 400;
