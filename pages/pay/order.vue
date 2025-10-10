@@ -92,6 +92,10 @@ const validateEmail = async () => {
 <template>
     <div class="layout">
         <!--  -->
+<<<<<<< HEAD
+=======
+        <!-- <button @click="ceshg">456</button> -->
+>>>>>>> cffd6fbbbce30f9a820788484e1a01f540e4059a
         <div class="order_head">
             <h2>{{ $t('pay.express_checkout') }}</h2>
             <div id="paypal-button-container-top" class="had_btn"><img src="../../assets/images/order/jsy_ic_paypal.png"

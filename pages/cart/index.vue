@@ -111,7 +111,7 @@
                                         <div class="shipping-fee-icon">
                                             <div class="font-normal flex"> {{ shippingMethodActive.cost_origin_format ?
                                                 shippingMethodActive.cost_origin_format : '##'
-                                            }}</div>
+                                                }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
                                         </div>
@@ -158,7 +158,7 @@
                             <span class="text-[#B3B3B3]">{{ $t('cart.weight') }}：</span>
                             <span class=" text-[#232323]">{{ shippingMethodActive.weight }}</span>
                         </div>
-                        <van-button type="primary" class="secure-checkout-btn"><i
+                        <van-button type="primary" class="secure-checkout-btn" @click="checkoutBtn"><i
                                 class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
                         <div class="log-in-text mt-4">
                             <span class="text-[#B3B3B3]">{{ $t('cart.already_registered') }}</span>
@@ -247,6 +247,16 @@ const deleteItem = async (item: any) => {
     // addCart()
 }
 
+const checkoutBtn = () => {
+    const hasSelectedItems = cart.value.carts.some((item: any) => item.selected)
+
+    if (!hasSelectedItems) {
+        showToast.error('Please select the product you need')
+        return
+    }
+    navigateTo(localePath('/pay/order'))
+}
+
 const saveFavorite = async (item: any) => {
     try {
         const res = await useCSRApi('account_wish_add', { product_id: item.cart_id }, true, false);
@@ -325,7 +335,7 @@ const onItemSelectChange = () => {
 
 const deleteSelected = async () => {
     const { data, error } = await useCSRApi('pay_cart_destroy', {
-        cart_id: cart.value.carts.filter((item:any) => item.selected).map((item:any) => item.cart_id)
+        cart_id: cart.value.carts.filter((item: any) => item.selected).map((item: any) => item.cart_id)
     }, true, false)
     if (data?.code == 200) {
         cart.value = (data.data as any)
