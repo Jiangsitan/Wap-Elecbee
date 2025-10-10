@@ -1,4 +1,5 @@
-import { defineNuxtPlugin } from "#app";
+import { defineNuxtPlugin } from "nuxt/app";
+import type { NuxtApp } from 'nuxt/app';
 import "vant/lib/index.css";
 import {
   ImagePreview,
@@ -51,10 +52,21 @@ import {
   Stepper,
   Form,
   Badge,
-  Dialog
+  Dialog,
+  Calendar
 } from "vant";
+import { Locale } from 'vant';
+import enUS from 'vant/es/locale/lang/en-US';
+import zhCN from 'vant/es/locale/lang/zh-CN';
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin((nuxtApp: NuxtApp) => {
+  // Sync Vant internal locale with Nuxt i18n
+  const i18n: any = (nuxtApp as any).$i18n;
+  const code: string = i18n?.locale?.value || 'en';
+  // Register locale packs and switch by code
+  Locale.add({ 'en-US': enUS, 'zh-CN': zhCN });
+  Locale.use(code && code.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en-US');
+
   nuxtApp.vueApp
     .use(Progress)
     .use(Loading)
@@ -105,6 +117,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     .use(Form)
     .use(Badge)
     .use(Dialog)
+    .use(Calendar)
     .use(Lazyload, {
       lazyComponent: true,
     });
