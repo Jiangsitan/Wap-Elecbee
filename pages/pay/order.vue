@@ -50,7 +50,7 @@ const selectCountry = (item: any, num: number) => {
     }
 }
 const selectedShippingMethod = ref<string>('');
-const placeholders = ref("")
+const placeholders = ref("$20 off on merchandise over $200")
 const company = ref("")
 const shippingMethodList = ref<any>([])
 const options = ref(["1", "2", "3", "4", "5"]);
@@ -173,7 +173,7 @@ const handleChange = () => {
                         <div class="pay_forms">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div>
@@ -198,7 +198,7 @@ const handleChange = () => {
                         <div class="pay_paypal">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div>
@@ -208,7 +208,7 @@ const handleChange = () => {
                         <div class="pay_moneyOrder">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
 
                             </div>
                             <div>
@@ -244,12 +244,33 @@ const handleChange = () => {
         <!--  -->
         <div class="order_container">
             <h2>Discounts</h2>
-            <pull_down :readonly="true" v-model="company" :options="options" :placeholder="placeholders" display-key="name"
-                value-key="code" @change="handleChange" />
-            <div>
-                <span>product Total</span>
-                <span>$244.44</span>
+            <pull_down :readonly="true" v-model="company" :options="options" :placeholder="placeholders"
+                display-key="name" value-key="code" @change="handleChange" class="down" />
+            <div class="text">
+                <div>
+                    <span>product Total</span>
+                    <span>$244.44</span>
+                </div>
             </div>
+        </div>
+        <!--  -->
+        <div class="order_total">
+            <h2>{{ $t("user.order_total") }}</h2>
+            <textarea name="text" class="total_text" placeholder="Add special instructions (optional)"></textarea>
+            <div class="text">
+                <div>
+                    <span>product Total</span>
+                    <span>$244.44</span>
+                </div>
+            </div>
+        </div>
+        <!--  -->
+        <div class="order_footer">
+            <div class="footer_flex">
+                <span>{{ $t("user.order_total") }}</span>
+                <span>USD $42.40</span>
+            </div>
+            <button type="button" class="footer_btn">{{ $t('pay.pay_now') }}</button>
         </div>
         <!--  -->
     </div>
@@ -257,7 +278,7 @@ const handleChange = () => {
 
 <style lang="scss" scoped>
 .layout {
-    padding: 30px 20px 30px 20px;
+    padding: 30px 20px 220px 20px;
     background-color: #fff;
     position: relative;
 
@@ -460,6 +481,130 @@ const handleChange = () => {
                 padding: 0px 20px;
                 z-index: 99;
             }
+        }
+    }
+}
+
+.order_footer {
+    padding: 50px 20px 0px;
+    position: fixed;
+    bottom: 0;
+    background-color: #fff;
+    width: 100%;
+    left: 0;
+    box-shadow: 3px 4px 6px 0px rgba(180, 132, 0, 0.12), -3px -4px 6px 0px rgba(180, 132, 0, 0.12);
+
+    .footer_btn {
+        background: #FFC320;
+        box-shadow: 3px 4px 6px 0px rgba(180, 132, 0, 0.12), -3px -4px 6px 0px rgba(180, 132, 0, 0.12);
+        border-radius: 10px;
+        width: 100%;
+        line-height: 57px;
+        font-weight: 600;
+        font-size: 20px;
+        color: #3F3F3F;
+        margin-top: 39px;
+    }
+
+    .footer_flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        >span:nth-child(1) {
+            font-weight: bold;
+            font-size: 26px;
+            color: #3F3F3F;
+            line-height: 1;
+        }
+
+        >span:nth-child(2) {
+            font-weight: bold;
+            font-size: 26px;
+            color: #3F3F3F;
+        }
+    }
+}
+
+.order_total {
+    h2 {
+        font-weight: 600;
+        font-size: 30px;
+        color: #3F3F3F;
+        margin: 20px 0px 16px;
+        line-height: 1;
+    }
+
+    .total_text {
+        min-height: 202px;
+        font-size: 25px;
+        padding: 16px 31px;
+        width: 100%;
+        border: 1px solid #B3B3B3;
+        border-radius: 10px;
+    }
+
+    .text {
+        padding-bottom: 20px;
+        border-bottom: 2px solid #B3B3B3;
+
+        >div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        >div:nth-child(n+2) {
+            margin-top: 16px;
+        }
+
+        span {
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 1;
+            color: #B3B3B3;
+        }
+    }
+}
+
+.order_container {
+    margin-top: 30px;
+
+    h2 {
+        font-weight: 600;
+        font-size: 30px;
+        color: #3F3F3F;
+        line-height: 1;
+    }
+
+    .down {
+        font-size: 25px;
+        margin: 20px 0px 16px;
+
+        :deep(.custom-select__option) {
+            font-size: 22px;
+        }
+    }
+
+    .text {
+        padding-bottom: 20px;
+        border-bottom: 2px solid #B3B3B3;
+
+        >div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        >div:nth-child(n+2) {
+            margin-top: 16px;
+        }
+
+        span {
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 1;
+            color: #B3B3B3;
         }
     }
 }

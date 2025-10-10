@@ -841,6 +841,7 @@
     "shipping_method": "Shipping Method",
     "payment": "Payment",
     "paypal":"PayPal",
+    "pay_now":"Pay now",
     "all_encrypted":"All transaction are secure and encrypted",
     "credit_card": "Credit Card",
     "use_shipping":"Use shipping address as billing",
