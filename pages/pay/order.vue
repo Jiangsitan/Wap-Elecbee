@@ -1,22 +1,12 @@
 <script lang="ts" setup>
-import { ref, reactive, computed, createApp, nextTick, onMounted } from 'vue'
+import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import pull_down from "../../components/contact/pull_down.vue"
 const res: any = await useApi('pay_checkout', {}, false, false)
-const item_data: any = await useApi("account_address_zone", { id: 1 }, false)
-let country_list = reactive<any>([])
-let source_list = reactive<any>([])
-let dataList = reactive<any>([])
-country_list = res?.data?.data?.countries
-source_list = item_data?.data?.data?.zones
-dataList = res?.data?.data?.carts
-const showDropdown = ref(false);
-const showSelect = ref(false);
-const checked_bol = ref(false)
-const delivery_bol = ref(true)
-const contact_form = ref({
-    value: "",
-    cheack: true
-})
+const allCountries = ref<any[]>(res?.data?.data?.countries || [])
+const country_list = ref<any[]>([...allCountries.value])
+const dataList = reactive<any>(res?.data?.data?.carts || [])
+const source_list = ref<any>([])
+const shippingMethodList = ref<any>([])
 const delivery_form = reactive({
     discount: "",
     contact_name: "",
@@ -25,35 +15,23 @@ const delivery_form = reactive({
     apartment: "",
     city: "",
     state: "",
-    code: ""
+    code: "",
+    tax_etc: "",
+    countryIds: "",
+    zone_id: ""
 })
-const onSubmit = async () => {
+const apply_text = ref("")
 
-}
-const showDropdowns = (num: number) => {
-    if (num == 0) {
-        showDropdown.value = !showDropdown.value
-    } else {
-        showSelect.value = !showSelect.value
-    }
-
-}
-
-const selectCountry = (item: any, num: number) => {
-    if (num == 0) {
-        delivery_form.discount = item.name;
-        showDropdown.value = false;
-    } else {
-        showSelect.value = false
-        delivery_form.state = item.name
-    }
-}
-const selectedShippingMethod = ref<string>('');
+const showDropdown = ref(false)
+const showSelect = ref(false)
+const searchEvent = ref("")
+const checked_bol = ref(0)
+const delivery_bol = ref(true)
+const contact_form = ref({ value: "", cheack: true })
+const selectedShippingMethod = ref<string>('')
 const placeholders = ref("$20 off on merchandise over $200")
 const company = ref("")
-const shippingMethodList = ref<any>([])
-const options = ref(["1", "2", "3", "4", "5"]);
-shippingMethodList.value = res?.data?.data?.shipping_methods
+const options1 = ref(["1", "2", "3", "4", "5"])
 const payment_form = reactive({
     cardNumber: "",
     expMonth: "",
@@ -61,41 +39,190 @@ const payment_form = reactive({
     securityCode: ""
 })
 const payment_cheack = ref(true)
-const payment_Submit = () => {
 
-}
-const handleChange = () => {
+const search_event = () => {
+    const keyword = searchEvent.value.trim().toLowerCase()
 
+    if (!keyword) {
+        country_list.value = [...allCountries.value]
+    } else {
+        country_list.value = allCountries.value.filter(item =>
+            item.name.toLowerCase().includes(keyword)
+        )
+    }
 }
-// 
+const apply_data = ref({})
+const selectCountry = async (item: any, num: number) => {
+    if (num === 0) {
+        delivery_form.discount = item.name
+        showDropdown.value = false
+        delivery_form.countryIds = item.id
+        const res_data: any = await useApi("account_address_zone", { id: item.id }, false)
+        source_list.value = res_data.data?.data?.zones
+        const res_item: any = await useApi('country_ship', { country_id: item.id }, false, false)
+        shippingMethodList.value = res_item.data.data
+        const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code }, false, false)
+        apply_data.value = res3.data.data
+    } else {
+        showSelect.value = false
+        delivery_form.state = item.name
+        delivery_form.zone_id = item.id
+    }
+    searchEvent.value = ''
+    country_list.value = [...allCountries.value]
+}
+const showDropdowns = (num: number) => {
+    if (num === 0) {
+        showDropdown.value = !showDropdown.value
+    } else {
+        showSelect.value = !showSelect.value
+    }
+}
+
+const payment_Submit = () => { }
+const handleChange = () => { }
+
 const switchfocus = ref(false)
 const isValidEmail = (email: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    return emailRegex.test(email)
 }
+
 const switch_focus = (val: number) => {
-    if (val == 0) {
+    if (val === 0) {
         switchfocus.value = true
     } else {
         switchfocus.value = false
-        if (contact_form.value.value == "") {
-            showNotify({ type: 'danger', message: 'Please input email address' });
+        if (contact_form.value.value === "") {
+            showNotify({ type: 'danger', message: 'Please input email address' })
         } else if (!isValidEmail(contact_form.value.value)) {
-            showNotify({ type: 'danger', message: 'Please input a valid email address' });
+            showNotify({ type: 'danger', message: 'Please input a valid email address' })
         }
     }
 }
-const validateEmail = async () => {
+
+const validateEmail = async (val: string) => {
+    if (delivery_form.contact_name === "" && val === "Contact_Name") {
+        showNotify({ type: 'danger', message: 'Enter a contact name' })
+    }
+    if (delivery_form.phone === "" && val === 'phone') {
+        showNotify({ type: 'danger', message: 'Enter a telephone' })
+    }
+    if (delivery_form.address === "" && val === 'address') {
+        showNotify({ type: 'danger', message: 'Enter a address' })
+    }
+    if (delivery_form.city === "" && val === 'city') {
+        showNotify({ type: 'danger', message: 'Enter a city' })
+    }
+    if (delivery_form.code === "" && val === 'code') {
+        showNotify({ type: 'danger', message: 'Enter a verification code' })
+    }
+    if (delivery_form.tax_etc == "" && val == "tax_etc") {
+        showNotify({ type: 'danger', message: 'RUT, CPF Tax ID etc. is required' })
+    }
+}
+
+const onShippingMethodChange = async (e: any) => {
+    const datas = shippingMethodList.value.find((item: any) => item.id === e)
+    await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code }, false, false)
+}
+const onSubmit = (val: any) => {
 
 }
+const togglePayFormsDetails = async (val: number | string) => {
+    if (val == 1) {
+        if (delivery_form.discount == "" || delivery_form.contact_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
+            checked_bol.value = 12
+            return showNotify({ type: 'danger', message: 'Please fill in the address' })
+        } else if (contact_form.value.value == "") {
+            checked_bol.value = 12
+            return showNotify({ type: 'danger', message: 'Please input email address' })
+        } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
+            return showNotify({ type: 'danger', message: 'Please fill in the address' })
+        }
+        const dataForm = ref({
+            "address_1": delivery_form.address,
+            "address_2": delivery_form.apartment,
+            "city": delivery_form.city,
+            "company": '',
+            "country_id": delivery_form.countryIds,
+            "email": contact_form.value.value,
+            'merchantTaxId': '',
+            'name': delivery_form.contact_name,
+            "phone": delivery_form.phone,
+            "taxId": delivery_form.tax_etc,
+            "zipcode": delivery_form.code,
+            "zone_id": delivery_form.zone_id,
+        })
+        const data1: any = await useApi('pay_checkout_confirm', { guest_payment_address: dataForm.value, guest_shipping_address: dataForm.value, 'method_code': 'payoneer', 'method_name': 'Payoneer', })
+        const orderNumber = data1.data.data.number
+        const data2: any = await useApi('pay_payment_payoneer', { order_number: orderNumber })
+    }
+}
+const apply_btn = async () => {
+    const data_1: any = apply_data.value
+    if (delivery_form.discount == "") {
+        const res_data: any = await useCSRApi('account_coupon_use', {
+            coupon_code: apply_text.value,
+        }, true, false)
+        if (res_data.code == 200) {
+            showNotify({ type: 'danger', message: 'Apply successfully!' })
+            const orderData = await useApi('pay_checkout', {}, false, false)
+        } else if (res_data.code == 401) {
+            showNotify({ type: 'danger', message: res_data.msg })
+            navigateTo("/login")
+        } else {
+            showNotify({ type: 'danger', message: res_data.msg })
+        }
+    } else {
+        const res_data: any = await useCSRApi('account_coupon_use', {
+            cart_id: data_1.carts.carts[0].cart_id,
+            coupon_code: apply_text.value,
+        }, true, false)
+        if (res_data.code == 200) {
+            showNotify({ type: 'danger', message: 'Apply successfully!' })
+            const orderData = await useApi('pay_checkout', {}, false, false)
+        } else if (res_data.code == 401) {
+            showNotify({ type: 'danger', message: res_data.msg })
+            navigateTo("/login")
+        } else {
+            showNotify({ type: 'danger', message: res_data.msg })
+        }
+    }
+}
+onMounted(() => {
+    const handleOutside = (e: MouseEvent) => {
+        const target = e.target as HTMLElement
+        const selectEl1 = document.querySelector('.submit_select')
+        const selectEl2 = document.querySelector('.item_discount')
+        const wasDropdownOpen = showDropdown.value
+        const wasSelectOpen = showSelect.value
+        if (selectEl1 && !selectEl1.contains(target)) {
+            showDropdown.value = false
+        }
+        if (selectEl2 && !selectEl2.contains(target)) {
+            showSelect.value = false
+        }
+        if (wasDropdownOpen && !showDropdown.value && selectEl1 && !selectEl1.contains(target)) {
+            if (!delivery_form.discount) {
+                showNotify({ type: 'danger', message: 'Select a country' })
+            }
+        }
+        if (wasSelectOpen && !showSelect.value && selectEl2 && !selectEl2.contains(target)) {
+            if (!delivery_form.state) {
+                showNotify({ type: 'danger', message: 'Enter a state' })
+            }
+        }
+    }
+    document.addEventListener('mousedown', handleOutside)
+    onUnmounted(() => {
+        document.removeEventListener('mousedown', handleOutside)
+    })
+})
 </script>
 <template>
     <div class="layout">
         <!--  -->
-<<<<<<< HEAD
-=======
-        <!-- <button @click="ceshg">456</button> -->
->>>>>>> cffd6fbbbce30f9a820788484e1a01f540e4059a
         <div class="order_head">
             <h2>{{ $t('pay.express_checkout') }}</h2>
             <div id="paypal-button-container-top" class="had_btn"><img src="../../assets/images/order/jsy_ic_paypal.png"
@@ -129,8 +256,9 @@ const validateEmail = async () => {
                         <input type="text" v-model="delivery_form.discount" placeholder="Country/Region" readonly>
                         <ul v-show="showDropdown">
                             <li>
-                                <input type="text" placeholder="Search country..." @click.stop>
-                                <button class="btn" type="button"><svg data-v-8dad4617=""
+                                <input type="text" @input="search_event" v-model="searchEvent"
+                                    placeholder="Search country..." @click.stop>
+                                <button class="btn" type="button" @click.stop="search_event"><svg data-v-8dad4617=""
                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
                                         <path fill="currentColor"
                                             d="m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704">
@@ -146,42 +274,47 @@ const validateEmail = async () => {
                     </div>
                     <!-- 其他输入框 -->
                     <van-field class="item_name" v-model="delivery_form.contact_name" name="name"
-                        placeholder="Contact Name" @blur="validateEmail()"/>
-                    <van-field class="item_phone" v-model="delivery_form.phone" name="phone" placeholder="Phone" />
-                    <van-field class="item_address" v-model="delivery_form.address" name="address"
-                        placeholder="Address" />
+                        placeholder="Contact Name" @blur="validateEmail('Contact_Name')" />
+                    <van-field class="item_phone" v-model="delivery_form.phone" name="phone" placeholder="Phone"
+                        @blur="validateEmail('phone')" />
+                    <van-field class="item_address" v-model="delivery_form.address" name="address" placeholder="Address"
+                        @blur="validateEmail('address')" />
                     <van-field class="item_apartment" v-model="delivery_form.apartment" name="apartment"
                         placeholder="Apartment, suite, etc. (optional)" />
                     <!-- 省份/州下拉 -->
-                    <van-field class="item_city" v-model="delivery_form.city" name="city" placeholder="City" />
+                    <van-field class="item_city" @blur="validateEmail('city')" v-model="delivery_form.city" name="city"
+                        placeholder="City" />
                     <div class="item_discount" @click="showDropdowns(1)">
                         <input type="text" v-model="delivery_form.state" readonly placeholder="State">
                         <ul class="discountValue" v-show="showSelect">
                             <li v-for="item in source_list" @click.stop="selectCountry(item, 1)">{{ item.name }}</li>
                         </ul>
                     </div>
-                    <van-field class="item_code" v-model="delivery_form.code" name="code" placeholder="ZIP code" />
+                    <van-field class="item_code" @blur="validateEmail('code')" v-model="delivery_form.code" name="code"
+                        placeholder="ZIP code" />
+                    <van-field v-show="delivery_form.discount == 'China'" class="item_etc"
+                        @blur="validateEmail('tax_etc')" v-model="delivery_form.tax_etc" name="tax_etc"
+                        placeholder="RUT, CPF Tax ID etc" />
 
                 </van-cell-group>
             </van-form>
-            <div class="delivery_flex">
+            <!-- <div class="delivery_flex">
                 <van-checkbox v-model="delivery_bol" shape="square" icon-size="12"></van-checkbox>
                 <p>{{ $t('order.delivery_sava') }}</p>
-            </div>
+            </div> -->
         </div>
         <!--  -->
-        <div class="order_method">
+        <div class="order_method" v-show="shippingMethodList.length">
             <h2>{{ $t('order.shipping_method') }}</h2>
             <div class="method_tab">
-                <van-radio-group class="method_item" v-model="selectedShippingMethod">
-                    <div v-for="(item, index) in shippingMethodList" :key="index">
-                        <div class="method_row" v-for="value, index in item.quotes">
-                            <div>
-                                <van-radio :name="value.code" icon-size="12"></van-radio>
-                                <p>{{ value.name }}</p>
-                            </div>
-                            <span class="money">${{ value.cost }}</span>
+                <van-radio-group @change="onShippingMethodChange" class="method_item" v-model="selectedShippingMethod">
+                    <div class="method_row" v-for="(item, index) in shippingMethodList" :key="index"
+                        :class="{ active: selectedShippingMethod === item.id }">
+                        <div>
+                            <van-radio :name="item.id" icon-size="12"></van-radio>
+                            <p>{{ item.express_name_en }}</p>
                         </div>
+                        <span class="money">${{ item.cost_origin }}</span>
                     </div>
                 </van-radio-group>
             </div>
@@ -195,13 +328,21 @@ const validateEmail = async () => {
             <div class="payment_box">
                 <van-radio-group class="payment_item" v-model="checked_bol">
                     <div>
-                        <div class="pay_forms">
+                        <div class="pay_forms" @click="togglePayFormsDetails(1)">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
-                                <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
+                                }}</span></div>
+                                <div>
+                                    <ul>
+                                        <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
+                                        <li><img src="../../assets/images/order/jsy_ic_card2.png" alt=""></img></li>
+                                        <li><img src="../../assets/images/order/jsy_ic_card3.png" alt=""></img></li>
+                                        <li><img src="../../assets/images/order/jsy_ic_card4.png" alt=""></img></li>
+                                        <li><img src="../../assets/images/order/jsy_ic_card5.png" alt=""></img></li>
+                                    </ul>
+                                </div>
                             </div>
-                            <div>
+                            <div v-show="checked_bol == 1">
                                 <van-form @submit="payment_Submit">
                                     <van-cell-group inset class="flex_row">
                                         <van-field class="num" v-model="payment_form.cardNumber" name="number"
@@ -220,23 +361,23 @@ const validateEmail = async () => {
                                 </div>
                             </div>
                         </div>
-                        <div class="pay_paypal">
+                        <div class="pay_paypal" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
-                            <div>
+                            <div v-show="checked_bol == 2">
                                 <p>{{ $t("pay.after_clicking_purchase_securely") }}</p>
                             </div>
                         </div>
-                        <div class="pay_moneyOrder">
+                        <div class="pay_moneyOrder" @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
 
                             </div>
-                            <div>
+                            <div v-show="checked_bol == 3">
                                 <p>{{ $t("pay.payment_terms") }}</p>
                                 <p>{{ $t('pay.wire_transfer_instructions') }}</p>
                             </div>
@@ -263,13 +404,13 @@ const validateEmail = async () => {
         </div>
         <!--  -->
         <div class="order_apply">
-            <div class="inp"><input type="text" placeholder="Discojunt code"></div>
-            <div class="btn"><button type="button">{{ $t("pay.apply") }}</button></div>
+            <div class="inp"><input type="text" v-model="apply_text" placeholder="Discojunt code"></div>
+            <div class="btn" @click="apply_btn"><button type="button">{{ $t("pay.apply") }}</button></div>
         </div>
         <!--  -->
         <div class="order_container">
             <h2>Discounts</h2>
-            <pull_down :readonly="true" v-model="company" :options="options" :placeholder="placeholders"
+            <pull_down :readonly="true" v-model="company" :options="options1" :placeholder="placeholders"
                 display-key="name" value-key="code" @change="handleChange" class="down" />
             <div class="text">
                 <div>
@@ -333,6 +474,19 @@ const validateEmail = async () => {
                 overflow: visible;
             }
 
+            ul {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+
+                li {
+                    img {
+                        max-width: 76px !important;
+                        width: 100% !important;
+                    }
+                }
+            }
+
             .flex_row {
                 display: flex;
                 justify-content: space-between;
@@ -392,6 +546,7 @@ const validateEmail = async () => {
                 border-left: 1px solid #B3B3B3;
                 border-right: 1px solid #B3B3B3;
                 border-bottom: 1px solid #B3B3B3;
+                padding: 16px 32px;
 
                 p {
                     color: #333;
@@ -751,6 +906,11 @@ const validateEmail = async () => {
         >.method_item {
             margin-top: 16px;
 
+            .method_row.active {
+                background-color: #FCF0D2;
+                border: 1px solid #FFC320;
+            }
+
             .method_row {
                 display: flex;
                 align-items: center;
@@ -759,6 +919,7 @@ const validateEmail = async () => {
                 margin-top: 20px;
                 border-radius: 10px;
                 padding: 15px;
+                border: 1px solid #B3B3B3;
 
                 .money {
                     font-weight: 600;
@@ -833,6 +994,15 @@ const validateEmail = async () => {
         border-radius: 10px;
         padding: 16px 30px;
         margin-top: 16px;
+    }
+
+    .item_etc {
+        border: 1px solid #B3B3B3;
+        line-height: 56px;
+        border-radius: 10px;
+        padding: 16px 30px;
+        margin-top: 16px;
+        width: 100%;
     }
 
     .item_city,

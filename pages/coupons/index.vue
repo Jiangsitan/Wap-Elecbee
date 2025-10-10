@@ -15,11 +15,14 @@ const breadcrumbItems = ref([
 ])
 const coupons_data = ref<any>({})
 const localePath = useLocalePath()
+const titles = ref("")
 const loadingStates = ref<Record<number, boolean>>({})
 const token = useCookie('access_token')
 const coupons_list = async () => {
-    const res = await useApi('coupons', {}, false, false)
+    const res: any = await useApi('coupons', {}, false, false)
     coupons_data.value = res?.data?.data
+    titles.value = coupons_data.value.coupons[0].activity_type
+    console.log(res.data.data, 'ppppppp')
 }
 await coupons_list()
 const formatDate = (timestamp: number | string): string => {
@@ -68,24 +71,29 @@ const requests = async (coupon: any) => {
     <div class="layout">
         <div class="header_section">
             <h2 class="coupons_title">{{ $t('coupons.coupons_are_waiting_them_expire') }}</h2>
-            <!-- :to="localePath('/myaccount/coupons')" -->
             <NuxtLink class="view_coupons" :to="localePath('/myaccount')">
                 <span>{{ $t('coupons.view_my_coupons') }}</span>
                 <i class="iconfont icon-arrow-double-left ml-1"></i>
             </NuxtLink>
         </div>
+        <div class="section_title">
+            <h2>{{ titles }}</h2>
+        </div>
         <div class="item_data" v-for="value in coupons_data.coupons" :key="value.id">
-            <h2>{{ value.activity_type }}</h2>
             <ul>
                 <li>
-                    <div class="discount_format"><span>{{ value.discount_format }}</span> <span>{{ value.type == "p" ?
-                        '%' : 'OFF'
-                            }}</span></div>
+                    <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
+                        <span class="img" v-if="value.type == 'F'">$</span>
+                        <span class="discount">{{ value.discount }}</span>
+                        <span class="discount_p" v-if="value.type == 'P'">%</span>
+                        <span class="off">OFF</span>
+                    </div>
                     <div class="right">
                         <p class="tit">{{ value.activity_type }}</p>
                         <span class="name">{{ value.name }}</span>
                         <div class="link_flex">
-                            <button type="button" :loading="loadingStates[value.id]"
+                            <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
+                                :loading="loadingStates[value.id]"
                                 :disabled="value.has_get !== 0 || loadingStates[value.id]" @click="requests(value)">{{
                                     value.has_get === 0 ? 'Collect Coupon' :
                                         'Claimed' }}</button>
@@ -120,6 +128,30 @@ const requests = async (coupon: any) => {
     padding: 0px 20px;
 }
 
+.section_title {
+    margin-top: 28px;
+
+    >h2 {
+        position: relative;
+        font-weight: 600;
+        font-size: 24px;
+        color: #333333;
+        padding-left: 16px;
+        line-height: 1;
+    }
+
+    >h2::before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 100%;
+        background-color: #FFC320;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}
+
 .terms_tip {
     font-weight: 500;
     font-size: 12px;
@@ -146,7 +178,7 @@ const requests = async (coupon: any) => {
         counter-increment: term-counter;
         break-inside: avoid;
         margin-bottom: 6px;
-        font-size: 14px;
+        font-size: 18px;
         color: #595959;
         line-height: 2;
 
@@ -157,15 +189,16 @@ const requests = async (coupon: any) => {
             left: 0;
             top: 50%;
             transform: translateY(-50%);
-            width: 14px;
-            height: 14px;
+            width: 18px;
+            height: 18px;
             background: #222;
             color: #ffc700;
             border-radius: 50%;
+            line-height: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 10px;
+            font-size: 14px;
             font-weight: bold;
         }
     }
@@ -213,6 +246,7 @@ const requests = async (coupon: any) => {
         background-color: #fff;
         flex: 1;
         padding: 20px 40px;
+        position: relative;
 
         .tit {
             font-weight: 600;
@@ -245,6 +279,10 @@ const requests = async (coupon: any) => {
                 color: #FFFFFF;
             }
 
+            button.active {
+                background-color: #b3b3b3;
+            }
+
             span {
                 font-weight: 400;
                 font-size: 16px;
@@ -255,25 +293,6 @@ const requests = async (coupon: any) => {
         }
     }
 
-    >h2 {
-        position: relative;
-        font-weight: 600;
-        font-size: 24px;
-        color: #333333;
-        padding-left: 16px;
-        line-height: 1;
-    }
-
-    >h2::before {
-        content: "";
-        display: block;
-        width: 8px;
-        height: 100%;
-        background-color: #FFC320;
-        position: absolute;
-        top: 0;
-        left: 0;
-    }
 
     .discount_format {
         background-color: #FFC320;
@@ -282,19 +301,25 @@ const requests = async (coupon: any) => {
         align-items: center;
         justify-content: center;
 
-        >span:nth-child(1) {
+        .discount,
+        .img,
+        .discount_p {
             font-weight: 600;
             font-size: 44px;
             color: #FFFFFF;
         }
 
-        >span:nth-child(2) {
+        >.off {
             font-weight: 600;
             font-size: 18px;
             display: inline-block;
             transform: translateY(5px);
             color: #FFFFFF;
         }
+    }
+
+    .discount_format.active {
+        background-color: #b3b3b3;
     }
 }
 
