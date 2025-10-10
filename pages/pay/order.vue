@@ -18,8 +18,11 @@ const contact_form = ref({
     cheack: true
 })
 const ceshg = async ()=>{
-    await useApi('pay_checkout', {}, false, false)
+   const { data, error } =  await useApi('pay_checkout', {}, false, false)
+   console.log(data);
+   
 }
+ceshg()
 const delivery_form = reactive({
     discount: "",
     contact_name: "",
@@ -74,7 +77,7 @@ const handleChange = () => {
 <template>
     <div class="layout">
         <!--  -->
-        <button @click="ceshg">456</button>
+        <!-- <button @click="ceshg">456</button> -->
         <div class="order_head">
             <h2>{{ $t('pay.express_checkout') }}</h2>
             <div id="paypal-button-container-top" class="had_btn"><img src="../../assets/images/order/jsy_ic_paypal.png"
