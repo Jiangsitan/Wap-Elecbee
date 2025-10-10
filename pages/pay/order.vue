@@ -4,9 +4,13 @@ import pull_down from "../../components/contact/pull_down.vue"
 const res: any = await useApi('pay_checkout', {}, false, false)
 const allCountries = ref<any[]>(res?.data?.data?.countries || [])
 const country_list = ref<any[]>([...allCountries.value])
+const options1 = ref<any[]>(res?.data?.data?.payment_fee.coupons || [])
 const dataList = reactive<any>(res?.data?.data?.carts || [])
 const source_list = ref<any>([])
 const shippingMethodList = ref<any>([])
+const orderList_totals = ref<any[]>(res?.data?.data?.totals || [])
+const total = ref<number>(0)
+total.value = res?.data?.data?.totals[2].amount_format
 const delivery_form = reactive({
     discount: "",
     contact_name: "",
@@ -31,7 +35,7 @@ const contact_form = ref({ value: "", cheack: true })
 const selectedShippingMethod = ref<string>('')
 const placeholders = ref("$20 off on merchandise over $200")
 const company = ref("")
-const options1 = ref(["1", "2", "3", "4", "5"])
+
 const payment_form = reactive({
     cardNumber: "",
     expMonth: "",
@@ -39,7 +43,6 @@ const payment_form = reactive({
     securityCode: ""
 })
 const payment_cheack = ref(true)
-
 const search_event = () => {
     const keyword = searchEvent.value.trim().toLowerCase()
 
@@ -63,6 +66,8 @@ const selectCountry = async (item: any, num: number) => {
         shippingMethodList.value = res_item.data.data
         const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code }, false, false)
         apply_data.value = res3.data.data
+        orderList_totals.value = res3.data?.data?.totals
+        total.value = res3?.data?.data?.totals[2].amount_format
     } else {
         showSelect.value = false
         delivery_form.state = item.name
@@ -124,7 +129,9 @@ const validateEmail = async (val: string) => {
 
 const onShippingMethodChange = async (e: any) => {
     const datas = shippingMethodList.value.find((item: any) => item.id === e)
-    await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code }, false, false)
+    const num_res: any = await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code }, false, false)
+    orderList_totals.value = num_res.data?.data?.totals
+    total.value = num_res?.data?.data?.totals[2].amount_format
 }
 const onSubmit = (val: any) => {
 
@@ -331,7 +338,7 @@ onMounted(() => {
                         <div class="pay_forms" @click="togglePayFormsDetails(1)">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -364,7 +371,7 @@ onMounted(() => {
                         <div class="pay_paypal" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -374,7 +381,7 @@ onMounted(() => {
                         <div class="pay_moneyOrder" @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
 
                             </div>
                             <div v-show="checked_bol == 3">
@@ -413,9 +420,9 @@ onMounted(() => {
             <pull_down :readonly="true" v-model="company" :options="options1" :placeholder="placeholders"
                 display-key="name" value-key="code" @change="handleChange" class="down" />
             <div class="text">
-                <div>
-                    <span>product Total</span>
-                    <span>$244.44</span>
+                <div v-for="item, index in orderList_totals" :key="index">
+                    <span>{{ item.title }}</span>
+                    <span>{{ item.amount_format }}</span>
                 </div>
             </div>
         </div>
@@ -424,9 +431,9 @@ onMounted(() => {
             <h2>{{ $t("user.order_total") }}</h2>
             <textarea name="text" class="total_text" placeholder="Add special instructions (optional)"></textarea>
             <div class="text">
-                <div>
-                    <span>product Total</span>
-                    <span>$244.44</span>
+                <div v-for="item, index in orderList_totals" :key="index">
+                    <span>{{ item.title }}</span>
+                    <span>{{ item.amount_format }}</span>
                 </div>
             </div>
         </div>
@@ -434,7 +441,7 @@ onMounted(() => {
         <div class="order_footer">
             <div class="footer_flex">
                 <span>{{ $t("user.order_total") }}</span>
-                <span>USD $42.40</span>
+                <span>USD ${{ total }}</span>
             </div>
             <button type="button" class="footer_btn">{{ $t('pay.pay_now') }}</button>
         </div>
@@ -461,7 +468,7 @@ onMounted(() => {
 
             p {
                 font-weight: 400;
-                font-size: 17px;
+                font-size: 22px;
                 color: #B3B3B3;
                 line-height: 1;
                 margin: 12px 0px 25px;
@@ -595,7 +602,7 @@ onMounted(() => {
 
                     span {
                         font-weight: 400;
-                        font-size: 17px;
+                        font-size: 22px;
                         color: #B3B3B3;
                         line-height: 1;
                         display: inline-block;
@@ -621,7 +628,7 @@ onMounted(() => {
             width: 100%;
             position: relative;
             overflow: hidden;
-            margin: 16px 0px 32px;
+            margin: 16px 0px 22px;
 
             img {
                 width: 100px;
@@ -652,7 +659,7 @@ onMounted(() => {
 
             p {
                 font-weight: 400;
-                font-size: 17px;
+                font-size: 22px;
                 color: #B3B3B3;
                 line-height: 1;
                 position: relative;
@@ -666,7 +673,7 @@ onMounted(() => {
 }
 
 .order_footer {
-    padding: 50px 20px 0px;
+    padding: 50px 20px 20px;
     position: fixed;
     bottom: 0;
     background-color: #fff;
@@ -734,13 +741,17 @@ onMounted(() => {
             align-items: center;
         }
 
+        >div:last-child {
+            display: none;
+        }
+
         >div:nth-child(n+2) {
             margin-top: 16px;
         }
 
         span {
             font-weight: 500;
-            font-size: 18px;
+            font-size: 22px;
             line-height: 1;
             color: #B3B3B3;
         }
@@ -780,9 +791,13 @@ onMounted(() => {
             margin-top: 16px;
         }
 
+        >div:last-child {
+            display: none;
+        }
+
         span {
             font-weight: 500;
-            font-size: 18px;
+            font-size: 22px;
             line-height: 1;
             color: #B3B3B3;
         }
@@ -811,15 +826,15 @@ onMounted(() => {
     }
 
     .btn {
-        width: 50%;
         width: 206px;
         line-height: 58px;
         text-align: center;
         font-weight: 400;
         border-radius: 10px;
         background-color: #F5F5F5;
-        font-size: 18px;
+        font-size: 22px;
         color: #232323;
+        border: 1px solid #b3b3b3;
     }
 }
 
@@ -834,7 +849,12 @@ onMounted(() => {
 
         .left {
             position: relative;
-            width: 40%;
+            width: 30%;
+            >div{
+                border: 1px solid #b3b3b3;
+                border-radius: 10px;
+                overflow: hidden;
+            }
 
             img {
                 width: 100%;
@@ -847,14 +867,14 @@ onMounted(() => {
                 background: #FFC320;
                 display: block;
                 position: absolute;
-                top: 0;
+                top: -14px;
+                right: -14px;
                 font-weight: 500;
                 line-height: 30px;
                 font-size: 19px;
                 color: #FFFFFF;
                 text-align: center;
                 border-radius: 50%;
-                right: 0;
             }
         }
 
@@ -864,7 +884,7 @@ onMounted(() => {
 
             h2 {
                 font-weight: 600;
-                font-size: 18px;
+                font-size: 22px;
                 color: #232323;
                 line-height: 1.2;
                 margin-bottom: 5px;
@@ -872,7 +892,7 @@ onMounted(() => {
 
             p {
                 font-weight: 400;
-                font-size: 18px;
+                font-size: 20px;
                 color: #5B5B5B;
                 width: 100%;
 
@@ -1185,7 +1205,7 @@ onMounted(() => {
 
         P {
             font-weight: 400;
-            font-size: 17px;
+            font-size: 22px;
             margin-left: 13px;
             color: #3F3F3F;
         }
