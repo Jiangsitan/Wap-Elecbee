@@ -3,7 +3,6 @@ import { ref, reactive, computed, createApp, nextTick, onMounted } from 'vue'
 import pull_down from "../../components/contact/pull_down.vue"
 const res: any = await useApi('pay_checkout', {}, false, false)
 const item_data: any = await useApi("account_address_zone", { id: 1 }, false)
-console.log(res, item_data, '00000123')
 let country_list = reactive<any>([])
 let source_list = reactive<any>([])
 let dataList = reactive<any>([])
