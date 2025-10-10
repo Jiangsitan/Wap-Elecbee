@@ -5,6 +5,10 @@ export const useCommonStore = defineStore(
     'common',
     () => {
         const categories = ref<any[]>([])
+        const currencyData = reactive({
+            name:'',
+            code:''
+        })
 
         // 搜索历史（最多10条）
         const searchHistory = ref<string[]>([])
@@ -26,13 +30,13 @@ export const useCommonStore = defineStore(
             searchHistory.value = []
         }
 
-        return { categories, searchHistory, setSearchHistory, addSearchHistory, clearSearchHistory }
+        return { categories, searchHistory, setSearchHistory, addSearchHistory, clearSearchHistory,currencyData }
     },
     {
         persist: {
             key: 'common',
             storage: process.client ? localStorage : undefined,
-            pick: ['searchHistory'],
+            pick: ['searchHistory','currencyData'],
         },
     },
 )
