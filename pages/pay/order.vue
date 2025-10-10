@@ -17,9 +17,6 @@ const contact_form = ref({
     value: "",
     cheack: true
 })
-const ceshg = async ()=>{
-    await useApi('pay_checkout', {}, false, false)
-}
 const delivery_form = reactive({
     discount: "",
     contact_name: "",
@@ -70,11 +67,31 @@ const payment_Submit = () => {
 const handleChange = () => {
 
 }
+// 
+const switchfocus = ref(false)
+const isValidEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+}
+const switch_focus = (val: number) => {
+    if (val == 0) {
+        switchfocus.value = true
+    } else {
+        switchfocus.value = false
+        if (contact_form.value.value == "") {
+            showNotify({ type: 'danger', message: 'Please input email address' });
+        } else if (!isValidEmail(contact_form.value.value)) {
+            showNotify({ type: 'danger', message: 'Please input a valid email address' });
+        }
+    }
+}
+const validateEmail = async () => {
+
+}
 </script>
 <template>
     <div class="layout">
         <!--  -->
-        <button @click="ceshg">456</button>
         <div class="order_head">
             <h2>{{ $t('pay.express_checkout') }}</h2>
             <div id="paypal-button-container-top" class="had_btn"><img src="../../assets/images/order/jsy_ic_paypal.png"
@@ -87,9 +104,10 @@ const handleChange = () => {
         <div class="order_contact">
             <h2>{{ $t("pay.contact") }}</h2>
             <div>
-                <div class="int">
+                <div :class="['int', switchfocus == true ? 'active' : '']">
                     <van-cell-group inset>
-                        <van-field v-model="contact_form.value" placeholder="Email" />
+                        <van-field v-model="contact_form.value" placeholder="Email" @focus="switch_focus(0)"
+                            @blur="switch_focus(1)" />
                     </van-cell-group>
                 </div>
                 <div class="cheacks">
@@ -107,7 +125,7 @@ const handleChange = () => {
                         <input type="text" v-model="delivery_form.discount" placeholder="Country/Region" readonly>
                         <ul v-show="showDropdown">
                             <li>
-                                <input type="text" placeholder="Search country...">
+                                <input type="text" placeholder="Search country..." @click.stop>
                                 <button class="btn" type="button"><svg data-v-8dad4617=""
                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
                                         <path fill="currentColor"
@@ -124,7 +142,7 @@ const handleChange = () => {
                     </div>
                     <!-- 其他输入框 -->
                     <van-field class="item_name" v-model="delivery_form.contact_name" name="name"
-                        placeholder="Contact Name" />
+                        placeholder="Contact Name" @blur="validateEmail()"/>
                     <van-field class="item_phone" v-model="delivery_form.phone" name="phone" placeholder="Phone" />
                     <van-field class="item_address" v-model="delivery_form.address" name="address"
                         placeholder="Address" />
@@ -968,6 +986,15 @@ const handleChange = () => {
     }
 
     .int :deep(.van-cell) {
+        padding: 0;
+        border: 1px solid #b3b3b3;
+        padding: 17px 29px;
+        border-radius: 10px;
+        display: inline-block;
+        margin-top: 11px;
+    }
+
+    .int.active :deep(.van-cell) {
         padding: 0;
         border: 1px solid #FFC320;
         padding: 17px 29px;
