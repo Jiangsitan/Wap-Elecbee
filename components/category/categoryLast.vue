@@ -8,7 +8,7 @@
           <van-icon name="search" size="16" />
         </van-button>
       </div>
-      <div class="result-count">{{ $t('category.results') }} <span class="font-bold">{{
+      <div class="result-count">{{ $t('category.results') }} <span>{{
         productsStore.products.productsList.total }}</span></div>
     </div>
 
@@ -41,6 +41,8 @@
     </div>
 
     <div class="results-header">
+      <div class="result-count">{{ $t('category.results') }} <span>{{
+        productsStore.products.productsList.total }}</span></div>
       <div class="view-toggle">
         <i class="iconfont icon-fenlei1" @click="viewType = 'grid'" :style="{ color: viewType === 'grid' ? '#ffc320' : '#333' }"></i>
         <i class="iconfont icon-liebiaoshipailie" @click="viewType = 'list'" :style="{ color: viewType === 'list' ? '#ffc320' : '#333' }"></i>
@@ -286,7 +288,7 @@ watch(
 
 .result-count {
   color: #303030;
-  font-size: 28px;
+  font-size: 25px;
 }
 
 .facets-row {

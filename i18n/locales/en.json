@@ -229,7 +229,11 @@
     "language_switched_successfully":"Language switched successfully",
     "history_search":"History Search",
     "category":"Category",
-    "please_log_in_again":"Please log in again"
+    "please_log_in_again":"Please log in again",
+    "the_page_does_not_exist":"The page does not exist.",
+    "back_home":"Back to Home",
+    "error":"Error",
+    "curreny":"Currency"
   },
   "contact": {
     "service_inquiries": "Service lnquiries",

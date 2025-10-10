@@ -9,7 +9,8 @@
 
                 <div class="header-rg flex">
                     <i class="iconfont icon-nav_search" @click="searchShow"></i>
-                    <i class="iconfont icon-nav_US" @click="currencyShow = true"></i>
+                    <span @click="currencyShow = true" class="currency-code">{{ commonStore.common.currencyData.code
+                        }}</span>
                     <NuxtLink to="/cart">
                         <i class="iconfont icon-nav_gwc"></i>
                     </NuxtLink>
@@ -22,14 +23,14 @@
         <van-popup v-model:show="currencyShow" round position="center" :style="{ minHeight: '50%', width: '60%' }">
             <div class="currency-popup">
                 <div class="currency-popup__header">
-                    <span>货币</span>
+                    <span>{{ $t('common.curreny') }}</span>
                     <van-icon name="cross" @click="currencyShow = false" />
                 </div>
                 <van-cell-group>
                     <van-cell v-for="item in currencyList" :key="item.code" clickable @click="selectCurrency(item)">
                         <template #title>
-                            <span class="currency-name flex items-center"><img src="@/assets/images/eluosi.png" alt="" class="mr-2"
-                                    v-if="item.name == 'RUB'" style="width: 14px; height: 14px;">
+                            <span class="currency-name flex items-center"><img src="@/assets/images/eluosi.png" alt=""
+                                    class="mr-2" v-if="item.name == 'RUB'" style="width: 14px; height: 14px;">
                                 <img src="@/assets/images/eur.png" alt="" class="mr-2" v-if="item.name == 'EUR'"
                                     style="width: 14px; height: 14px;">
                                 <img src="@/assets/images/jps.png" alt="" class="mr-2" v-if="item.name == 'JPY'"
@@ -57,14 +58,20 @@ const searchRef = ref()
 const searchSe = ref<Boolean>(false)
 const userShow = ref<Boolean>(false)
 const route = useRoute()
+const commonStore = store()
 
 
 const currencyShow = ref<boolean>(false)
 const currencyList = ref<any[]>([])
 
-const selectCurrency = (item: { code: string; display: string }) => {
+const selectCurrency = async (val: any) => {
     currencyShow.value = false
-    showToast({ message: `已切换到 ${item.code}`, duration: 1500 })
+    const { data: categoriesResponse, error: categoriesError } = await useApi('currency_change', { code: val.name }, false, false);
+    if (categoriesResponse?.code == 200) {
+        commonStore.common.currencyData.code = val.code
+        commonStore.common.currencyData.name = val.name
+        window.location.reload()
+    }
 }
 
 const { data: categoriesResponse, error: categoriesError } = await useApi('currency_list', {}, false, false);
@@ -104,28 +111,12 @@ watch(
         }
     },
 )
-
-
-
-// const productSearch = _.debounce(async (newValue: string) => {
-//     const { data, error, pending } = await useApi('product_search_fast', { keyword: newValue }, false, true);
-//     console.log(data);
-//     if (data.data.length > 0) {
-//         searchResult.value = data?.data || []
-//         emptyFlag.value = false
-//     } else {
-//         searchResult.value = []
-//         emptyFlag.value = true
-//     }
-// }, 300)
-
-const searchInput = () => {
-    console.log(searchValue.value);
-    if (searchValue.value) {
-
-        navigateTo(`/search?keyword=${searchValue.value}`)
+onMounted(() => {
+    if(commonStore.common.currencyData.code == ''){
+        commonStore.common.currencyData.code = '$'
+        commonStore.common.currencyData.name = 'USD'
     }
-}
+})
 </script>
 
 <script lang="ts">
@@ -289,5 +280,15 @@ export default {
 
 .currency-name {
     font-size: 24px;
+}
+
+.currency-code {
+    font-size: 36px;
+    padding-top: 2px;
+    padding-left: 44px;
+    padding-right: 10px;
+
+    font-weight: 600;
+    color: #fff;
 }
 </style>
