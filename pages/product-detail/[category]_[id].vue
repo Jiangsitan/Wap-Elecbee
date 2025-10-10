@@ -112,6 +112,8 @@ const pwdSubmit = async () => {
 await pwdSubmit()
 const totals = ref(0)
 const priceFormat = ref(0)
+const currency = ref("")
+currency.value = productData.originSku.origin_price_format.match(/[^0-9.\s]/)?.[0] || ''
 priceFormat.value = productData.originSku.price_format
 totals.value = productData.originSku.price
 
@@ -399,11 +401,11 @@ const specificationLink = async () => {
                     </li>
                     <li>
                         <p>{{ $t("cart.ext_price") }}</p>
-                        <span>${{ totals }}</span>
+                        <span>{{ currency }}{{ totals }}</span>
                     </li>
                 </ul>
                 <div class="price">
-                    <span>$</span>
+                    <span>{{ currency }}</span>
                     <span>{{ totals }}</span>
                 </div>
                 <div class="addcart_table" v-if="productData.showTier_blo">
@@ -489,17 +491,32 @@ const specificationLink = async () => {
     <div class="peoduct_datasheet">
         <div class="layout">
             <div class="datasheet_flex">
-                <div v-for="(item, index) in tabData" @click="peoductDatasheet(index)"
-                    :class="{ active: tableDataactive === index }">{{ item.tit }}</div>
+                <!-- <div v-for="(item, index) in tabData" @click="peoductDatasheet(index)"
+                    :class="{ active: tableDataactive === index }">{{ item.tit }}</div> -->
+                <div v-if="productData.specificationData.length" @click="peoductDatasheet(0)"
+                    :class="{ active: tableDataactive === 0 }">
+                    Specification
+                </div>
+                <div v-if="productData.certificates.length" @click="peoductDatasheet(1)"
+                    :class="{ active: tableDataactive === 1 }">
+                    Description
+                </div>
+                <div @click="peoductDatasheet(2)" :class="{ active: tableDataactive === 2 }">
+                    Reviews
+                </div>
+                <div v-if="productData.recommend_product.length" @click="peoductDatasheet(3)"
+                    :class="{ active: tableDataactive === 3 }">
+                    Datasheet
+                </div>
             </div>
         </div>
         <div class="datasheet_content">
-            <div class="datasheet_specification" id="secetion1">
+            <div class="datasheet_specification" id="secetion1" v-if="productData.specificationData.length">
                 <div class="specification_title">
                     <h2>Products Specifications</h2>
                     <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
-                    }}<span v-if="checkboxNum">({{ checkboxNum
-                            }})</span> >></span>
+                        }}<span v-if="checkboxNum">({{ checkboxNum
+                        }})</span> >></span>
                 </div>
                 <div class="specification_table">
                     <table>
@@ -525,7 +542,7 @@ const specificationLink = async () => {
                             checkboxNum
                         }})</span> >></span>
             </div>
-            <div class="datasheet_resources" id="secetion2">
+            <div class="datasheet_resources" id="secetion2" v-if="productData.certificates.length">
                 <h2>Related Resources</h2>
                 <div>
                     <span>{{ $t("cart.datasheet") }}</span>
@@ -554,7 +571,7 @@ const specificationLink = async () => {
 
                 </div>
             </div>
-            <div class="datasheet_evaluate" id="secetion2">
+            <div class="datasheet_evaluate" id="secetion3">
                 <div class="evaluate_tit">{{ $t('product.all') }}<span>({{ productData.reviews.length }})</span></div>
                 <div class="evaluate_content">
                     <div class="left_tit">
@@ -598,7 +615,7 @@ const specificationLink = async () => {
                     </div>
                 </div>
             </div>
-            <div class="datasheet_recommended" id="secetion3">
+            <div class="datasheet_recommended" id="secetion4" v-if="productData.recommend_product.length">
                 <div class="recommended_title">{{ $t("product.recommended_for_you") }}</div>
                 <Swiper :slides-per-view="3" :space-between="10" :modules="modules" class="mySwiper">
                     <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
