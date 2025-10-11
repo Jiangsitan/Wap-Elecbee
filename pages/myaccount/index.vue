@@ -12,7 +12,7 @@
                 <i class="iconfont icon-ac_ic_sz--" @click="goToSettings"></i>
             </div>
 
-            <!-- Order History 订单历史区块 -->
+
             <div class="order-history-section">
                 <div class="section-header">
                     <h3>{{ $t('account.order_history_title') }}</h3>
@@ -35,7 +35,7 @@
             </div>
 
             <h3 class="section-title">{{ $t('account.more_services') }}</h3>
-            <!-- More Services 服务菜单 -->
+
             <div class="more-services-section">
 
 
@@ -58,7 +58,7 @@
                 </div>
             </div>
 
-            <!-- 底部操作按钮 -->
+
             <div class="bottom-actions">
                 <!-- <button class="action-button switch-button" @click="switchAccounts">
                     {{ $t('account.switch_accounts') }}
@@ -355,6 +355,8 @@ onMounted(() => {
             border-bottom: 1px solid #f0f0f0;
             cursor: pointer;
             transition: background-color 0.2s;
+            background-color: #fff;
+            background: #fff;
 
             &:last-child {
                 border-bottom: none;

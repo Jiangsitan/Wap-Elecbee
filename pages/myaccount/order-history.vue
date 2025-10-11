@@ -7,7 +7,7 @@
             <div class="search-filter-section">
 
                 <div class="search-item search-with-button">
-                    <van-field v-model="filterSearch.ebee" placeholder="Part #/ Keyword" />
+                    <van-field v-model="filterSearch.ebee" :placeholder="t('user.search_part_or_keyword_placeholder')" />
                     <van-button type="primary" class="search-icon-btn" @click="handleSearch">
                         <template #icon>
                             <i class="iconfont icon-nav_search"></i>
@@ -17,7 +17,7 @@
 
 
                 <div class="search-item">
-                    <van-field v-model="filterSearch.order_po" placeholder="Order #/ PO #" />
+                    <van-field v-model="filterSearch.order_po" :placeholder="t('user.search_order_or_po_placeholder')" />
                 </div>
 
 
@@ -58,7 +58,7 @@
                 <div v-for="order in orderList" :key="order.orderNo" class="order-card">
 
                     <div class="order-header">
-                        <span class="header-label">Order No:</span>
+                        <span class="header-label">{{ t('user.order_no_colon') }}</span>
                         <a href="#" class="order-no-link" @click.prevent="viewOrderDetail(order.orderNo)">{{
                             order.number }}</a>
                     </div>
@@ -73,17 +73,17 @@
 
                         <div class="order-info">
                             <div class="info-row">
-                                <span class="label">SKU:</span>
+                                <span class="label">{{ t('user.sku_colon') }}</span>
                                 <span class="value">{{ order.order_products[0].sku }}</span>
                             </div>
                             <div class="info-row value-row">
-                                <span class="label">Order Value:</span>
+                                <span class="label">{{ t('user.order_value_colon') }}</span>
                                 <span class="value price">{{ order.total_format }}</span>
                                 <span v-if="order.quantity" class="qty">x {{ order.quantity }}</span>
                             </div>
                             <div class="flex justify-between items-center">
-                                <button type="button" class="link view-all" @click="viewOrderDetail(order.orderNo)">
-                                    View All Items
+                                <button type="button" class="link view-all" @click="viewOrderDetail(order)">
+                                    {{ t('user.view_all_items') }}
                                     <van-icon name="arrow" />
                                 </button>
                                 <div style="font-size: 10px;color: rgba(0,0,0,0.4);">
@@ -93,7 +93,7 @@
 
                             <div class="flex justify-between items-center">
                                 <div class="order-meta">
-                                    <span class="meta-label">Order Status:</span>
+                                    <span class="meta-label">{{ t('user.order_status_colon') }}</span>
                                     <span class="meta-value">{{ order.created_at_fds }}</span>
                                 </div>
                                 <van-tag v-if="order.status == 'shipped'" type="primary">{{ order.status }}</van-tag>
@@ -113,11 +113,12 @@
 
 
                 <div v-if="orderList.length === 0" class="no-data">
-                    <van-empty description="No orders found" />
+                    <van-empty :description="$t('order.no_orders_found')" />
                 </div>
             </div>
 
-            <van-pagination v-model="currentPage" :total-items="total" :show-page-size="5" class="mt-4">
+            <van-pagination v-model="currentPage" :total-items="total" :show-page-size="5" class="mt-4"
+                @change="handlePageChange">
                 <template #prev-text>
                     <van-icon name="arrow-left" />
                 </template>
@@ -135,20 +136,22 @@
 
 <script lang="ts" setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter,useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import store from '@/store'
 
 definePageMeta({
     middleware: ['auth'],
 })
 
 const router = useRouter()
+const route = useRoute()
 const { t, locale } = useI18n()
-
+const orderStore = store()
 // 面包屑导航
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: t('common.home'),
         path: '/'
     },
     {
@@ -172,12 +175,12 @@ const searchForm = ref({
 
 // 订单状态选项
 const statusOptions = ref([
-    { text: 'Order Status', value: '' },
-    { text: 'Shipped', value: 'shipped' },
-    { text: 'Paid', value: 'paid' },
-    { text: 'Unpaid', value: 'unpaid' },
-    { text: 'Complete', value: 'completed' },
-    { text: 'Cancelled', value: 'cancelled' }
+    { text: t('user.order_status_filter'), value: '' },
+    { text: t('account.shipped'), value: 'shipped' },
+    { text: t('account.paid'), value: 'paid' },
+    { text: t('account.unpaid'), value: 'unpaid' },
+    { text: t('account.completed'), value: 'completed' },
+    { text: t('account.cancelled'), value: 'cancelled' }
 ])
 
 // 自定义下拉菜单（无遮罩层）
@@ -185,7 +188,7 @@ const isStatusOpen = ref(false)
 const statusDropdownRef = ref<HTMLElement | null>(null)
 const selectedStatusText = computed(() => {
     const found = statusOptions.value.find(o => o.value === filterSearch.status)
-    return found ? found.text : 'Order Status'
+    return found ? found.text : t('user.order_status_filter')
 })
 const toggleStatusDropdown = () => {
     isStatusOpen.value = !isStatusOpen.value
@@ -220,7 +223,51 @@ const filterSearch = reactive({
     dateRange: [] as string[], // 修正为数组类型
 })
 const getorder = async () => {
+    if(route.query.status){
+        filterSearch.status = route.query.status as string
+    }
     await nextTick()
+    const { data, error } = await useApi('account_order_list', {
+        page: currentPage.value,
+        per_page: pageSize.value,
+        status: filterSearch.status,
+    }, false, false);
+    const ordersData = data?.data as { orders?: any[]; count?: number } || {}
+    orderList.value = ordersData.orders || []
+    total.value = ordersData.count || 0
+}
+getorder()
+
+
+
+// 搜索处理
+const handleSearch = async () => {
+    let searchData = {
+        ebee: filterSearch.ebee,
+        mfr: filterSearch.mfr,
+        order_po: filterSearch.order_po,
+        status: filterSearch.status,
+        dateRange: searchForm.value.startDate + ',' + searchForm.value.endDate,
+    }
+    const { data, error } = await useCSRApi('account_order_list',
+        {
+            page: currentPage.value,
+            per_page: pageSize.value,
+            ebee: searchData.ebee,
+            mfr: searchData.mfr,
+            order_po: searchData.order_po,
+            status: searchData.status,
+            dateRange: searchData.dateRange,
+        }, true, false);
+
+    const ordersData = data?.data as { orders?: any[]; count?: number } || {}
+    orderList.value = ordersData.orders || []
+    total.value = ordersData.count || 0
+}
+
+// 分页切换
+const handlePageChange = async (page: number) => {
+    currentPage.value = page
     const { data, error } = await useApi('account_order_list', {
         page: currentPage.value,
         per_page: pageSize.value
@@ -229,65 +276,16 @@ const getorder = async () => {
     orderList.value = ordersData.orders || []
     total.value = ordersData.count || 0
 }
-getorder()
-
-// 可见的页码
-const visiblePages = computed(() => {
-    // const pages = []
-    // const start = Math.max(1, currentPage.value - 1)
-    // const end = Math.min(totalPages.value, start + 2)
-
-    // for (let i = start; i <= end; i++) {
-    //     pages.push(i)
-    // }
-    // return pages
-})
-
-// 搜索处理
-const handleSearch = () => {
-    console.log('Search with:', searchForm.value)
-    // 这里后续可以调用API进行搜索
-    // 重置到第一页
-    currentPage.value = 1
-}
-
-// 获取订单状态对应的van-tag类型
-const getStatusType = (status: string): 'primary' | 'success' | 'danger' | 'warning' | 'default' => {
-    const typeMap: Record<string, 'primary' | 'success' | 'danger' | 'warning' | 'default'> = {
-        'shipped': 'success',
-        'completed': 'primary',
-        'paid': 'primary',
-        'unpaid': 'danger',
-        'cancelled': 'default'
-    }
-    return typeMap[status] || 'default'
-}
 
 // 查看订单详情
-const viewOrderDetail = (orderNo: string) => {
-    router.push(`/myaccount/order-detail?orderNo=${orderNo}`)
+const viewOrderDetail = (item: any) => {
+    orderStore.order.orderDetail = item
+    router.push(`/myaccount/orderstatushistory`)
 }
 
 // 跳转物流
 const goTracking = (orderNo: string) => {
     router.push(`/myaccount/tracking?orderNo=${orderNo}`)
-}
-
-// 分页方法
-const prevPage = () => {
-    if (currentPage.value > 1) {
-        currentPage.value--
-    }
-}
-
-// const nextPage = () => {
-//     if (currentPage.value < totalPages.value) {
-//         currentPage.value++
-//     }
-// }
-
-const goToPage = (page: number) => {
-    currentPage.value = page
 }
 
 // 日历选择（范围）
@@ -359,7 +357,7 @@ const dateRangeDisplay = computed(() => {
             }
 
             .search-icon-btn {
-                height: 76px;
+                height: 73px;
                 width: 92px;
                 border-top-left-radius: 0;
                 border-bottom-left-radius: 0;

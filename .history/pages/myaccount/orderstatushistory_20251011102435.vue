@@ -1,0 +1,232 @@
+<template>
+    <div class="myaccount-container">
+        <CommonBreadcrumb :items="breadcrumbItems" />
+
+        <div class="product-list">
+            <div class="product-list-header">
+                <h3>In Stock Item</h3>
+            </div>
+            <van-divider />
+            <van-card num="2" price="2.00" desc="描述信息" thumb="https://fastly.jsdelivr.net/npm/@vant/assets/ipad.jpeg">
+                <template #title>
+                    <div class="product-title mb-1">
+                        <span style="color: rgba(0,0,0,0.6);">SKU:</span> 1234567890
+                    </div>
+                </template>
+                <template #desc>
+                    <div class="product-desc flex justify-between mb-1">
+                        <div style="color: rgba(0,0,0,0.6);">Order Qty:</div>
+                        <div style="color: rgba(0,0,0,0.4);">x1</div>
+
+                    </div>
+                </template>
+                <template #tags>
+                    <div class="product-desc flex justify-between mb-1">
+                        <div style="color: rgba(0,0,0,0.6);">Unit Price:</div>
+                        <div>$ 107.64</div>
+                    </div>
+                </template>
+                <template #price>
+                    <div class="product-desc flex justify-between  mb-1">
+                        <div style="color: rgba(0,0,0,0.6);">Ext.Price:</div>
+                    </div>
+                </template>
+                <template #num>
+                    <div class="product-desc flex justify-between mb-1">
+                        <div>$ 107.64</div>
+                    </div>
+                </template>
+            </van-card>
+            <van-cell title="Product Total:" value="$5,509.40" />
+            <van-cell title="Shipping Fee:" value="$5,509.40" />
+            <van-cell title="US Tax:" value="$5,509.40" />
+            <van-cell title="Order Total:" value="$5,509.40" class="order-total mt-2" />
+        </div>
+        <div class="info-card">
+            <div class="info-card-header">
+                <h3>Order Information</h3>
+                <a class="invoice-link" href="javascript:void(0)">Commercial Invoice<van-icon name="orders-o"
+                        class="ml-1" /></a>
+            </div>
+            <van-divider />
+            <van-cell title="Order No:" value="WM2025092544464" />
+            <van-cell title="Order Date:" value="1758790493" />
+            <van-cell title="Order Total:" value="22" />
+            <van-cell title="Order Status:" value="Shipped" />
+            <van-cell title="Paid Amount:" value="$7,181.22" />
+        </div>
+
+        <div class="info-card">
+            <h3>Billing Information</h3>
+            <van-divider />
+            <div class="section-subtitle">Billing Address</div>
+            <div class="address-block">
+                <div>Lucas</div>
+                <div>220 Paul Ave, 220 Paul Ave, San</div>
+                <div>Francisco, California</div>
+                <div>United States</div>
+                <div>+1 (415) 123-4567</div>
+            </div>
+            <div class="section-subtitle">Payment Method</div>
+            <div class="muted-text">Freight method</div>
+        </div>
+
+        <div class="info-card">
+            <h3>Shipping Information</h3>
+            <van-divider />
+            <div class="section-subtitle">Shipping Address</div>
+            <div class="address-block">
+                <div>Lucas</div>
+                <div>220 Paul Ave, 220 Paul Ave, San</div>
+                <div>Francisco, California</div>
+                <div>United States</div>
+                <div>+1 (415) 123-4567</div>
+            </div>
+            <div class="section-subtitle">Payment Method</div>
+            <div class="muted-text">Freight method</div>
+        </div>
+
+        <div class="download-pdf">
+            Download PDF
+        </div>
+
+    </div>
+</template>
+
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+
+const breadcrumbItems = ref([
+    { title: $t('common.home'), text: $t('common.home'), link: '/' },
+    { title: $t('common.account_title'), text: $t('common.account_title'), link: '/myaccount' },
+    { title: $t('user.order_status_history'), text: $t('user.order_status_history'), link: '/myaccount/order-status-history' }
+])
+</script>
+
+<style scoped lang="scss">
+.product-list {
+    background: #fff;
+    border-radius: 8px 8px 8px 8px;
+    margin: 20px;
+    padding: 32px;
+
+    .product-list-header {
+        h3 {
+            font-weight: 500;
+            font-size: 28px;
+            color: rgba(0, 0, 0, 0.8);
+        }
+
+    }
+
+    :deep(.van-divider) {
+        margin: 20px 0 40px 0;
+    }
+
+    :deep(.van-card) {
+        background: #fff;
+        border-radius: 8px 8px 8px 8px;
+        margin-bottom: 20px;
+        padding: 0px;
+    }
+
+    :deep(.van-card__price) {
+        font-weight: 400;
+    }
+
+    :deep(.van-card__content) {
+        justify-content: center;
+    }
+
+    :deep(.van-card__num) {
+        color: #272727;
+    }
+}
+
+// additional sections below product list
+.info-card {
+    background: #fff;
+    border-radius: 8px 8px 8px 8px;
+    margin: 20px;
+    padding: 32px;
+
+    :deep(.van-divider) {
+        margin: 20px 0 20px 0;
+    }
+
+    h3 {
+        font-weight: 500;
+        font-size: 28px;
+        color: rgba(0, 0, 0, 0.8);
+    }
+
+    .info-card-header {
+
+        .invoice-link {
+            font-size: 24px;
+            color: #FFC320;
+            text-decoration: none;
+        }
+    }
+
+    .section-subtitle {
+        margin: 8px 0 12px 0;
+        font-weight: 600;
+        font-size: 24px;
+        color: rgba(0, 0, 0, 0.8);
+    }
+
+    .address-block {
+        line-height: 1.6;
+        color: rgba(0, 0, 0, 0.6);
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .muted-text {
+        color: rgba(0, 0, 0, 0.4);
+        font-size: 22px;
+    }
+
+    :deep(.van-cell) {
+        .van-cell__title {
+            flex: none;
+            color: rgba(0, 0, 0, 0.6);
+        }
+
+        .van-cell__value {
+            flex: none;
+            margin-left: 10px;
+        }
+    }
+}
+
+:deep(.van-cell) {
+    padding: 0;
+}
+
+:deep(.van-cell:after) {
+    border-bottom: none;
+}
+
+:deep(.van-cell__title) {
+    font-weight: 500;
+    font-size: 24px;
+    color: rgba(0, 0, 0, 0.8);
+}
+
+:deep(.van-cell__value) {
+    font-weight: 500;
+    font-size: 24px;
+    color: rgba(0, 0, 0, 0.8);
+}
+
+:deep(.download-pdf) {
+    font-weight: 500;
+    font-size: 20px;
+    color: #FFC320;
+    text-align: left;
+    margin-top: 20px;
+}
+</style>
