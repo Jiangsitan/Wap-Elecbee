@@ -886,7 +886,7 @@ loadPayPalScript();
     background: #FFFFFF;
     box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.15);
     border-radius: 8px 8px 8px 8px;
-    padding: 24px;
+    padding: 24px 16px;
     margin-top: 30px;
 
     .select-all-text {
@@ -897,6 +897,7 @@ loadPayPalScript();
     .select-all-count {
         font-size: 24px;
         color: rgba(0, 0, 0, 0.3);
+        transform: translateY(2px);
     }
 
 }
