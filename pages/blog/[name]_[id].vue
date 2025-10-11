@@ -64,11 +64,11 @@ import { ref, reactive, toRefs, onMounted, toRaw, watch, computed } from 'vue'
 const route = useRoute();
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: $t('common.home'),
         path: '/'
     },
     {
-        title: 'Blog',
+        title: $t('common.blog'),
         path: '/blog'
     }
 ])

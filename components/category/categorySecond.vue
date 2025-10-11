@@ -7,7 +7,7 @@
           <van-col span="8">
             <div class="flex flex-col bg-white category-side">
               <div class="category-title">
-                Categories
+                {{ $t('faqs.categories') }}
               </div>
               <van-sidebar :model-value="-1">
                 <van-sidebar-item v-for="category in props.categoryList.children" :key="category.id" :title="category.name" @click="router.push(localePath(category.nuxt_url))"/>
@@ -65,11 +65,11 @@
   const router = useRouter()
   const breadcrumbItems = ref([
     {
-      title: 'Home',
+      title: $t('common.home'),
       path: '/'
     },
     {
-      title: 'All Products',
+      title: $t('common.all_products'),
       path: '/products'
     }
   ])

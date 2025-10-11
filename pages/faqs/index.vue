@@ -83,10 +83,10 @@ const state1 = ref('')
 const router = useRouter()
 const breadcrumbItems = ref([
   {
-    title: 'Home',
+    title: $t('common.home'),
     path: '/'
   },
-  { title: 'Support', path: '/faqs' }
+  { title: $t('common.support'), path: '/faqs' }
 ])
 
 const suggestions = ref<any[]>([])

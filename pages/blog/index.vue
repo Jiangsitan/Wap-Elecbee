@@ -106,11 +106,11 @@ const showCategoryPopup = ref(false)
 
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: $t('common.home'),
         path: '/'
     },
     {
-        title: 'Blog',
+        title: $t('common.blog'),
         path: '/blog'
     }
 ])

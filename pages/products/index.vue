@@ -7,7 +7,7 @@
         <van-col span="8">
           <div class="flex flex-col bg-white category-side">
             <div class="category-title">
-              Category
+              {{ $t('faqs.categories') }}
             </div>
             <van-sidebar v-model="activeCategory" @change="onCategoryChange">
               <van-sidebar-item v-for="category in categoryList" :key="category.id" :title="category.name" />
@@ -58,11 +58,11 @@ import { useApi } from '../../composables/useHttp'
 const router = useRouter()
 const breadcrumbItems = ref([
   {
-    title: 'Home',
+    title: $t('common.home'),
     path: '/'
   },
   {
-    title: 'All Products',
+    title: $t('common.all_products'),
     path: '/products'
   }
 ])

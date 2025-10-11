@@ -233,7 +233,9 @@
     "the_page_does_not_exist":"The page does not exist.",
     "back_home":"Back to Home",
     "error":"Error",
-    "curreny":"Currency"
+    "curreny":"Currency",
+    "added_to_cart":"Added to cart",
+    "please_select_items":"Please select items"
   },
   "contact": {
     "service_inquiries": "Service lnquiries",

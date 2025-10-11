@@ -1,24 +1,24 @@
 <template>
   <div>
-    <!-- 遮罩层 -->
+
     <van-overlay :show="sideShow" @click="closeSidebar" />
 
-    <!-- 侧边栏 -->
+
     <div class="sidebar" :class="{ active: sideShow }">
-      <!-- 头部区域 -->
+
       <div class="sidebar-header">
-        <!-- 关闭按钮 -->
+  
         <div class="close-btn" @click="closeSidebar">
           <van-icon name="cross" />
         </div>
 
-        <!-- Logo -->
+
         <div class="logo-container">
           <img src="@/assets/images/logo.png" alt="logo" class="sidebar-logo" @click="goHome">
         </div>
       </div>
 
-      <!-- 分类内容 -->
+
       <div class="sidebar-content">
         <div class="category-section">
           <div class="menu-item" @click="navigateToAllProducts">
@@ -41,16 +41,16 @@
             <span>{{ $t("common.support") }}</span>
           </div>
 
-          <!-- 分类列表 -->
+  
           <div class="category-list">
-            <template v-if="homeStore.home.homeData?.index_tab_list">
+            <template v-if="1">
               <div class="category-group">
                 <div class="category-title menu-item" @click="toggleCategory(0)">
                   <span>{{ $t("common.language") }}</span>
                   <van-icon :name="expandedCategories[0] ? 'arrow-up' : 'arrow-down'" class="arrow-icon" />
                 </div>
 
-                <!-- 子分类 -->
+      
                 <div class="subcategory-list" :class="{ expanded: expandedCategories[0] }">
                   <div class="subcategory-item" @click="switchLanguage('en')"
                     :class="{ active: currentLocale === 'en' }">
