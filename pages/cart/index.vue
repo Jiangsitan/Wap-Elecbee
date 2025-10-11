@@ -170,7 +170,7 @@
 
                 <div class="payment-method">
                     <div class="form-bm mt-6">
-                        <div class="ssl-encry flex items-center" style="width: 300px;">
+                        <div class="ssl-encry flex items-center">
                             <img src="@/assets/images/carts/ssl.png" alt="ssl"
                                 style="width: 40px;margin-right: 10px;" />
                             <div class="ssl-text text-center text-[#B3B3B3]">{{
@@ -928,4 +928,5 @@ loadPayPalScript();
     font-size: 33px;
     color: #FFC320;
 }
+
 </style>
