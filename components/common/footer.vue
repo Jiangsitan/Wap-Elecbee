@@ -28,25 +28,25 @@
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/about">{{ $t('common.about_us') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/about')">{{ $t('common.about_us') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink to="/faqs/privacy-policy_44.html">{{ $t('common.payment_method') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/faqs/privacy-policy_44.html')">{{ $t('common.payment_method') }}</NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/faqs/category_shipping-delivering_12.html">{{ $t('common.privacy_policy')
+                                <NuxtLink :to="localePath('/faqs/category_shipping-delivering_12.html')">{{ $t('common.privacy_policy')
                                 }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink to="/faqs/category_return-refund_15.html">{{ $t('common.return_refund') }}
+                                <NuxtLink :to="localePath('/faqs/category_return-refund_15.html')">{{ $t('common.return_refund') }}
                                 </NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/faqs/term-condition_45.html">{{ $t('common.terms_conditions') }}
+                                <NuxtLink :to="localePath('/faqs/term-condition_45.html')">{{ $t('common.terms_conditions') }}
                                 </NuxtLink>
                             </van-col>
                         </van-row>
@@ -57,16 +57,16 @@
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/myaccount">{{ $t('common.my_account') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/myaccount')">{{ $t('common.my_account') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink to="/myaccount/order-history">{{ $t('common.order_status_history') }}
+                                <NuxtLink :to="localePath('/myaccount/order-history')">{{ $t('common.order_status_history') }}
                                 </NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/coupons">{{ $t('common.coupon') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/coupons')">{{ $t('common.coupon') }}</NuxtLink>
                             </van-col>
                         </van-row>
                     </div>
@@ -76,23 +76,23 @@
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/contact-us">{{ $t('common.contact') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/contact-us')">{{ $t('common.contact') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink to="/companyprofile/feedback">{{ $t('common.track_my_order') }}</NuxtLink>
-                            </van-col>
-                        </van-row>
-                        <van-row>
-                            <van-col span="12">
-                                <NuxtLink to="/blog">{{ $t('common.sitemap') }}</NuxtLink>
-                            </van-col>
-                            <van-col span="12">
-                                <NuxtLink to="/companyprofile/feedback">{{ $t('common.faq') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/companyprofile/feedback')">{{ $t('common.track_my_order') }}</NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/blog">{{ $t('common.blog') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/blog')">{{ $t('common.sitemap') }}</NuxtLink>
+                            </van-col>
+                            <van-col span="12">
+                                <NuxtLink :to="localePath('/companyprofile/feedback')">{{ $t('common.faq') }}</NuxtLink>
+                            </van-col>
+                        </van-row>
+                        <van-row>
+                            <van-col span="12">
+                                <NuxtLink :to="localePath('/blog')">{{ $t('common.blog') }}</NuxtLink>
                             </van-col>
                         </van-row>
                     </div>
@@ -127,6 +127,7 @@ const email = ref('')
 const agreeTerms = ref(true)
 const subcribeTip = ref('')
 const successTip = ref(false)
+const localePath = useLocalePath()
 const subscribeEmail = async () => {
     if (email.value != '') {
         const data: any = await useCSRApi(
