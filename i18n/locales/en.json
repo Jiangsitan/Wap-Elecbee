@@ -598,7 +598,15 @@
     "tel_mobile":"Tel/Mobile",
     "state":"State",
     "country":"Country",
-    "address_line2":"Address Line2"
+    "address_line2":"Address Line2",
+    "order_status_history":"Order Details",
+    "search_part_or_keyword_placeholder": "Part # / Keyword",
+    "search_order_or_po_placeholder": "Order # / PO #",
+    "order_status_filter": "Order Status",
+    "order_no_colon": "Order No:",
+    "sku_colon": "SKU:",
+    "order_value_colon": "Order Value:",
+    "order_status_colon": "Order Status:"
   },
   "about": {
     "we_make_it_happen": "WE MAKE IT HAPPEN",
@@ -843,8 +851,8 @@
     "log_out": "Log out",
     "logout_confirm": "Are you sure you want to log out?",
     "logout_success": "Logged out successfully!",
-    "logout_failed": "Logout failed"
-
+    "logout_failed": "Logout failed",
+    "order_information": "Order Information"
   },
   "newarrivals":{
     "new_in": "NEW IN",
