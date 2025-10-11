@@ -1,16 +1,21 @@
 <script lang="ts" setup>
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import pull_down from "../../components/contact/pull_down.vue"
+import { useRouter, useRoute } from 'vue-router'
 const res: any = await useApi('pay_checkout', {}, false, false)
 const allCountries = ref<any[]>(res?.data?.data?.countries || [])
 const country_list = ref<any[]>([...allCountries.value])
-const options1 = ref<any[]>(res?.data?.data?.payment_fee.coupons || [])
+const options1 = ref<any[]>([])
 const dataList = reactive<any>(res?.data?.data?.carts || [])
 const source_list = ref<any>([])
+const token = useCookie('access_token')
+const route = useRoute()
+const Totaldata = ref<any>({})
+const localePath = useLocalePath()
 const shippingMethodList = ref<any>([])
 const orderList_totals = ref<any[]>(res?.data?.data?.totals || [])
 const total = ref<number>(0)
-total.value = res?.data?.data?.totals[2].amount_format
+total.value = res?.data?.data?.totals[res?.data?.data?.totals.length - 1].amount_format
 const delivery_form = reactive({
     discount: "",
     contact_name: "",
@@ -28,9 +33,10 @@ const apply_text = ref("")
 
 const showDropdown = ref(false)
 const showSelect = ref(false)
+const apply_data = ref({})
 const searchEvent = ref("")
 const checked_bol = ref(0)
-const delivery_bol = ref(true)
+
 const contact_form = ref({ value: "", cheack: true })
 const selectedShippingMethod = ref<string>('')
 const placeholders = ref("$20 off on merchandise over $200")
@@ -43,6 +49,7 @@ const payment_form = reactive({
     securityCode: ""
 })
 const payment_cheack = ref(true)
+Totaldata.value = res.data.data
 const search_event = () => {
     const keyword = searchEvent.value.trim().toLowerCase()
 
@@ -54,7 +61,7 @@ const search_event = () => {
         )
     }
 }
-const apply_data = ref({})
+
 const selectCountry = async (item: any, num: number) => {
     if (num === 0) {
         delivery_form.discount = item.name
@@ -67,7 +74,14 @@ const selectCountry = async (item: any, num: number) => {
         const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code }, false, false)
         apply_data.value = res3.data.data
         orderList_totals.value = res3.data?.data?.totals
-        total.value = res3?.data?.data?.totals[2].amount_format
+        Totaldata.value = res3.data.data
+        total.value = res3?.data?.data?.totals[res3?.data?.data?.totals.length - 1].amount_format
+        const youhuiArray: string[] = [];
+        res3.data.data.payment_fee.coupons.forEach((item: any) => {
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+            youhuiArray.push(youhui);
+        });
+        options1.value = youhuiArray
     } else {
         showSelect.value = false
         delivery_form.state = item.name
@@ -85,7 +99,25 @@ const showDropdowns = (num: number) => {
 }
 
 const payment_Submit = () => { }
-const handleChange = () => { }
+const handleChange = async (val: any) => {
+    const { data: res01 } = await useCSRApi('account_coupon_use', {
+        cart_id: Totaldata.value.carts.carts[0].id,
+        coupon_code: Totaldata.value.payment_fee.coupons[val.index].code,
+    }, true, false)
+    if (res01.code == 200) {
+        showNotify({ type: 'success', message: 'Apply successfully!' });
+        const T_data: any = await useApi('pay_checkout', {}, false, false)
+        Totaldata.value = T_data.data.data
+        const youhuiArray: string[] = [];
+        T_data.data.data.payment_fee.coupons.forEach((item: any) => {
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+            youhuiArray.push(youhui);
+        });
+        options1.value = youhuiArray
+    } else {
+        showNotify({ type: 'danger', message: res01.msg })
+    }
+}
 
 const switchfocus = ref(false)
 const isValidEmail = (email: string): boolean => {
@@ -131,12 +163,21 @@ const onShippingMethodChange = async (e: any) => {
     const datas = shippingMethodList.value.find((item: any) => item.id === e)
     const num_res: any = await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code }, false, false)
     orderList_totals.value = num_res.data?.data?.totals
-    total.value = num_res?.data?.data?.totals[2].amount_format
+    Totaldata.value = num_res.data.data
+    total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
+    const youhuiArray: string[] = [];
+    Totaldata.value.data.data.payment_fee.coupons.forEach((item: any) => {
+        let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+        youhuiArray.push(youhui);
+    });
+    options1.value = youhuiArray
 }
 const onSubmit = (val: any) => {
 
 }
+const pay_nowNumber = ref<string | number>(0)
 const togglePayFormsDetails = async (val: number | string) => {
+    pay_nowNumber.value = val
     if (val == 1) {
         if (delivery_form.discount == "" || delivery_form.contact_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
             checked_bol.value = 12
@@ -172,10 +213,17 @@ const apply_btn = async () => {
         const res_data: any = await useCSRApi('account_coupon_use', {
             coupon_code: apply_text.value,
         }, true, false)
-        if (res_data.code == 200) {
-            showNotify({ type: 'danger', message: 'Apply successfully!' })
-            const orderData = await useApi('pay_checkout', {}, false, false)
-        } else if (res_data.code == 401) {
+        if (res_data.data.code == 200) {
+            showNotify({ type: 'success', message: 'Apply successfully!' })
+            const orderData: any = await useApi('pay_checkout', {}, false, false)
+            const youhuiArray: string[] = [];
+            orderData.data.data.payment_fee.coupons.forEach((item: any) => {
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+                youhuiArray.push(youhui);
+            });
+            options1.value = youhuiArray
+            Totaldata.value = orderData.data.data
+        } else if (res_data.data.code == 401) {
             showNotify({ type: 'danger', message: res_data.msg })
             navigateTo("/login")
         } else {
@@ -186,10 +234,17 @@ const apply_btn = async () => {
             cart_id: data_1.carts.carts[0].cart_id,
             coupon_code: apply_text.value,
         }, true, false)
-        if (res_data.code == 200) {
-            showNotify({ type: 'danger', message: 'Apply successfully!' })
-            const orderData = await useApi('pay_checkout', {}, false, false)
-        } else if (res_data.code == 401) {
+        if (res_data.data.code == 200) {
+            showNotify({ type: 'success', message: 'Apply successfully!' })
+            const orderData: any = await useApi('pay_checkout', {}, false, false)
+            const youhuiArray: string[] = [];
+            orderData.data.data.payment_fee.coupons.forEach((item: any) => {
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+                youhuiArray.push(youhui);
+            });
+            Totaldata.value = orderData.data.data
+            options1.value = youhuiArray
+        } else if (res_data.data.code == 401) {
             showNotify({ type: 'danger', message: res_data.msg })
             navigateTo("/login")
         } else {
@@ -197,7 +252,34 @@ const apply_btn = async () => {
         }
     }
 }
-onMounted(() => {
+const pay_now = async (val: string | number) => {
+    if (delivery_form.discount == "" || delivery_form.contact_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
+
+        return showNotify({ type: 'danger', message: 'Please fill in the address' })
+    } else if (contact_form.value.value == "") {
+        return showNotify({ type: 'danger', message: 'Please input email address' })
+    } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
+        return showNotify({ type: 'danger', message: 'Please fill in the address' })
+    }
+    const dataForm = ref({
+        "address_1": delivery_form.address,
+        "address_2": delivery_form.apartment,
+        "city": delivery_form.city,
+        "company": '',
+        "country_id": Totaldata.value.addresses[0].country_id,
+        "email": contact_form.value.value,
+        'merchantTaxId': '',
+        'name': delivery_form.contact_name,
+        "phone": delivery_form.phone,
+        "taxId": delivery_form.tax_etc,
+        "zipcode": delivery_form.code,
+        "zone_id": delivery_form.zone_id,
+    })
+    const data1: any = await useApi('pay_checkout_confirm', { guest_payment_address: dataForm.value, guest_shipping_address: dataForm.value, 'method_code': val == 3 ? "bank_transfer" : "payoneer", 'method_name': val == 3 ? "Bank Transfer" : "Payoneer", })
+    const orderNumber = data1.data.data.number
+    const data2: any = await useApi('pay_payment_payoneer', { order_number: orderNumber })
+}
+onMounted(async () => {
     const handleOutside = (e: MouseEvent) => {
         const target = e.target as HTMLElement
         const selectEl1 = document.querySelector('.submit_select')
@@ -225,6 +307,27 @@ onMounted(() => {
     onUnmounted(() => {
         document.removeEventListener('mousedown', handleOutside)
     })
+    if (token) {
+        const youhuiArray: string[] = [];
+        Totaldata.value.payment_fee.coupons.forEach((item: any) => {
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+            youhuiArray.push(youhui);
+        });
+        options1.value = youhuiArray
+        delivery_form.discount = Totaldata.value.addresses[0].country
+        delivery_form.contact_name = Totaldata.value.addresses[0].name
+        delivery_form.phone = Totaldata.value.addresses[0].phone
+        delivery_form.address = Totaldata.value.addresses[0].address_1
+        delivery_form.apartment = Totaldata.value.addresses[0].address_2
+        delivery_form.city = Totaldata.value.addresses[0].city
+        delivery_form.code = Totaldata.value.addresses[0].zipcode
+        delivery_form.tax_etc = Totaldata.value.addresses[0]?.taxId
+        const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0].country_id }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": Totaldata.value.addresses[0].country_id }, false, false)
+        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0].shipping_method_code }, false, false)
+        source_list.value = res_zoome?.data?.data?.zones
+        Totaldata.value = res_meCode?.data?.data
+    }
 })
 </script>
 <template>
@@ -256,7 +359,14 @@ onMounted(() => {
         </div>
         <!--  -->
         <div class="order_delivery">
-            <h2>{{ $t('order.delivery') }}</h2>
+            <div>
+                <h2>{{ $t('order.delivery') }}</h2>
+                <NuxtLink :to="localePath('/login') + '?redirect=' + route.path" class="text-[#ffc320] underline"
+                    v-if="!token">
+                    {{ $t('pay.log_in') }}
+                </NuxtLink>
+                <button type="button" class="change_address" v-else>{{ $t("order.change_address") }}</button>
+            </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
                     <div class="submit_select" @click="showDropdowns(0)">
@@ -335,7 +445,7 @@ onMounted(() => {
             <div class="payment_box">
                 <van-radio-group class="payment_item" v-model="checked_bol">
                     <div>
-                        <div class="pay_forms" @click="togglePayFormsDetails(1)">
+                        <div :class="['pay_forms', { 'active': checked_bol == 1 }]" @click="togglePayFormsDetails(1)">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
                                         }}</span></div>
@@ -368,7 +478,7 @@ onMounted(() => {
                                 </div>
                             </div>
                         </div>
-                        <div class="pay_paypal" @click="togglePayFormsDetails(2)">
+                        <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
                                         }}</span></div>
@@ -378,7 +488,8 @@ onMounted(() => {
                                 <p>{{ $t("pay.after_clicking_purchase_securely") }}</p>
                             </div>
                         </div>
-                        <div class="pay_moneyOrder" @click="togglePayFormsDetails(3)">
+                        <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]"
+                            @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
                                         }}</span></div>
@@ -441,9 +552,13 @@ onMounted(() => {
         <div class="order_footer">
             <div class="footer_flex">
                 <span>{{ $t("user.order_total") }}</span>
-                <span>USD ${{ total }}</span>
+                <span>USD {{ total }}</span>
             </div>
-            <button type="button" class="footer_btn">{{ $t('pay.pay_now') }}</button>
+            <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
+                $t('pay.pay_now')
+                }}</button>
+            <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
+                $t("pay.save_and_continue") }}</button>
         </div>
         <!--  -->
     </div>
@@ -559,6 +674,19 @@ onMounted(() => {
                     color: #333;
                     font-size: 22px;
                     text-align: center;
+                }
+            }
+        }
+
+        .pay_forms.active,
+        .pay_paypal.active,
+        .pay_moneyOrder.active {
+            >div:nth-child(1) {
+                border: 1px solid rgba(255, 195, 32, 0.15);
+                background-color: rgba(255, 195, 32, 0.15);
+
+                span {
+                    color: #3F3F3F !important;
                 }
             }
         }
@@ -850,7 +978,8 @@ onMounted(() => {
         .left {
             position: relative;
             width: 30%;
-            >div{
+
+            >div {
                 border: 1px solid #b3b3b3;
                 border-radius: 10px;
                 overflow: hidden;
@@ -980,6 +1109,21 @@ onMounted(() => {
     width: 100%;
     margin-top: 42px;
 
+    >div:nth-child(1) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .change_address {
+            border-radius: 10px;
+            background-color: #FFC439;
+            color: #fff;
+            padding: 5px 10px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+    }
+
     .delivery_flex {
         display: flex;
         justify-content: flex-start;
@@ -994,7 +1138,7 @@ onMounted(() => {
         }
     }
 
-    >h2 {
+    h2 {
         font-weight: 600;
         font-size: 26px;
         color: #3F3F3F;

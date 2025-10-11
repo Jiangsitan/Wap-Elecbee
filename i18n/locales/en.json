@@ -860,6 +860,7 @@
     "payment": "Payment",
     "paypal":"PayPal",
     "pay_now":"Pay now",
+    "save_and_continue":"Save and Continue",
     "all_encrypted":"All transaction are secure and encrypted",
     "credit_card": "Credit Card",
     "use_shipping":"Use shipping address as billing",
