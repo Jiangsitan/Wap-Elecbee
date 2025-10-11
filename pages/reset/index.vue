@@ -169,7 +169,7 @@ const submitPwd = async () => {
     loadingPwd.value = true
     // 调用登录接口
     const res = await useApi(
-        'account_change_password_for_forgotten',
+        'account_change_password_forgotten',
         {
             new_password: form.password,
             new_password_confirm: form.confirmPassword,
