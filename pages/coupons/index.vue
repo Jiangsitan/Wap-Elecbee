@@ -22,7 +22,6 @@ const coupons_list = async () => {
     const res: any = await useApi('coupons', {}, false, false)
     coupons_data.value = res?.data?.data
     titles.value = coupons_data.value.coupons[0].activity_type
-    console.log(res.data.data, 'ppppppp')
 }
 await coupons_list()
 const formatDate = (timestamp: number | string): string => {
@@ -49,10 +48,14 @@ const requests = async (coupon: any) => {
                 throw claimError
             }
             if (claimData?.code === 200) {
-                await coupons_list()
-            } else {
-                console.log(claimData.msg);
+                showDialog({
+                    title: 'Coupon added!',
+                    message: 'Check it on this page or in "My Account" > "Coupons".',
+                }).then(() => {
+                    coupons_list()
+                })
 
+            } else {
                 throw new Error(claimData.msg)
             }
         } catch (err) {
@@ -79,25 +82,35 @@ const requests = async (coupon: any) => {
         <div class="section_title">
             <h2>{{ titles }}</h2>
         </div>
+        <div>
+        </div>
         <div class="item_data" v-for="value in coupons_data.coupons" :key="value.id">
             <ul>
                 <li>
-                    <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
-                        <span class="img" v-if="value.type == 'F'">$</span>
-                        <span class="discount">{{ value.discount }}</span>
-                        <span class="discount_p" v-if="value.type == 'P'">%</span>
-                        <span class="off">OFF</span>
+                    <div class="coupons_img">
+                        <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                        </div>
+                        <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
                     </div>
-                    <div class="right">
-                        <p class="tit">{{ value.activity_type }}</p>
-                        <span class="name">{{ value.name }}</span>
-                        <div class="link_flex">
-                            <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
-                                :loading="loadingStates[value.id]"
-                                :disabled="value.has_get !== 0 || loadingStates[value.id]" @click="requests(value)">{{
-                                    value.has_get === 0 ? 'Collect Coupon' :
-                                        'Claimed' }}</button>
-                            <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
+                    <div class="bottom">
+                        <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
+                            <span class="img" v-if="value.type == 'F'">$</span>
+                            <span class="discount">{{ value.discount }}</span>
+                            <span class="discount_p" v-if="value.type == 'P'">%</span>
+                            <span class="off">OFF</span>
+                        </div>
+                        <div class="right">
+                            <p class="tit">{{ value.activity_type }}</p>
+                            <span class="name">{{ value.name }}</span>
+                            <div class="link_flex">
+                                <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
+                                    :loading="loadingStates[value.id]"
+                                    :disabled="value.has_get !== 0 || loadingStates[value.id]"
+                                    @click="requests(value)">{{
+                                        value.has_get === 0 ? 'Collect Coupon' :
+                                            'Claimed' }}</button>
+                                <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
+                            </div>
                         </div>
                     </div>
                 </li>
@@ -177,18 +190,18 @@ const requests = async (coupon: any) => {
         list-style: none;
         counter-increment: term-counter;
         break-inside: avoid;
-        margin-bottom: 6px;
         font-size: 18px;
         color: #595959;
         line-height: 2;
+        margin-top: 10px;
 
 
         &::before {
             content: counter(term-counter);
             position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
+            left: -8px;
+            top: 6px;
+            // transform: translateY(-50%);
             width: 18px;
             height: 18px;
             background: #222;
@@ -229,21 +242,33 @@ const requests = async (coupon: any) => {
 .item_data {
     margin-top: 28px;
 
-    ul {
-        padding: 0px 25px;
-    }
-
     li {
         list-style: none;
-        box-shadow: 2px 2px 6px 0px rgba(37, 37, 36, 0.1);
-        display: flex;
-        justify-content: flex-start;
         width: 100%;
         margin-top: 20px;
+        position: relative;
+
+        .coupons_img {
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+        }
     }
 
     .right {
-        background-color: #fff;
         flex: 1;
         padding: 20px 40px;
         position: relative;
@@ -295,7 +320,6 @@ const requests = async (coupon: any) => {
 
 
     .discount_format {
-        background-color: #FFC320;
         display: flex;
         width: 200px;
         align-items: center;
@@ -316,10 +340,6 @@ const requests = async (coupon: any) => {
             transform: translateY(5px);
             color: #FFFFFF;
         }
-    }
-
-    .discount_format.active {
-        background-color: #b3b3b3;
     }
 }
 
