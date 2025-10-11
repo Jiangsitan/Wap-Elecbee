@@ -14,7 +14,7 @@
             <div class="fav-list" v-if="list.length">
                 <div class="fav-card" v-for="item in list" :key="item.id">
                     <div class="left">
-                        <van-checkbox :name="item.id" shape="round" icon-size="14px" />
+                        <van-checkbox :name="item.product_id" shape="round" icon-size="14px" />
                     </div>
                     <van-card :title="item.sku" currency="" :thumb="item.image" @click="goProduct(item)">
                         <template #price>
@@ -105,7 +105,7 @@ const handleBatchDelete = async () => {
     const { data, error } = await useCSRApi('account_wish_remove', { product_id: checkedIds.value }, true, false)
     if ((data as any)?.code === 200) {
         const removed = new Set(checkedIds.value)
-        list.value = list.value.filter((i) => !removed.has(i.id))
+        list.value = list.value.filter((i) => !removed.has(i.product_id))
         checkedIds.value = []
         showToast.success((data as any)?.msg || t('common.props_favourites_false'))
     } else {
