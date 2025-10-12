@@ -113,7 +113,7 @@ const orderStatuses = ref([
 const services = ref([
     { key: 'addresses', icon: 'ac_ic_dz', route: '/myaccount/addresses', badge: null },
     { key: 'coupons', icon: 'ac_ic_zkq', route: '/coupons', badge: 1 },
-    { key: 'freight_accounts', icon: 'ac_ic_fa', route: '/myaccount/freight-accounts', badge: null },
+    { key: 'freight_accounts', icon: 'ac_ic_fa', route: '/myaccount/freightAccounts', badge: null },
     { key: 'manage_tax_number', icon: 'ac_ic_mtn', route: '/myaccount/tax-number', badge: null },
     { key: 'refunds', icon: 'ac_ic_r', route: '/myaccount/refunds', badge: null },
     { key: 'track_my_order', icon: 'ac_ic_tmd', route: '/myaccount/track-order', badge: null },
