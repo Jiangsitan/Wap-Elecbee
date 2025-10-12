@@ -116,6 +116,7 @@ const freightAccount_click = (val: any) => {
                     <h2 class="tit">{{ $t("user.freight_account") }}</h2>
                     <div id="sele" @click="show_bol">
                         <input type="text" v-model="formData.freightAccount" placeholder="Please Select">
+                        <van-icon color="#747474" class="arrow_down" name="arrow-down" />
                         <ul v-show="show_bols">
                             <li v-for="item, index in freightOptions" @click="freightAccount_click(item)" :key="index"
                                 :value="item.value">{{ item.label }}
@@ -151,6 +152,12 @@ const freightAccount_click = (val: any) => {
             padding: 0px 0px 52px;
             border-radius: 10px;
 
+            >i {
+                display: block;
+                width: 100%;
+                border: 1px solid #b3b3b3;
+            }
+
             .btn {
                 display: flex;
                 justify-content: flex-end;
@@ -171,7 +178,7 @@ const freightAccount_click = (val: any) => {
                     font-weight: 400;
                     font-size: 24px;
                     color: #fff;
-                    padding: 8px 20px;
+                    padding: 10px 20px;
                     background: #FFC320;
                     border-radius: 10px;
                     margin-right: 30px;
@@ -183,6 +190,12 @@ const freightAccount_click = (val: any) => {
                 position: relative;
                 margin: 0 auto 0;
                 z-index: 2;
+
+                .arrow_down {
+                    position: absolute;
+                    top: 16px;
+                    right: 10px;
+                }
 
                 input {
                     width: 100%;
@@ -218,14 +231,17 @@ const freightAccount_click = (val: any) => {
             }
 
             .inp_text {
-                border: 1px solid #b3b3b3;
                 width: 92%;
                 display: block;
                 margin: 0 auto 0;
                 padding: 8px 20px;
                 border-radius: 10px;
                 margin-top: 16px;
-                font-size: 24px;
+                font-weight: 400;
+                font-size: 28px;
+                color: rgba(0, 0, 0, 0.8);
+                background: #FFFFFF;
+                border: 1px solid rgba(0, 0, 0, 0.1);
             }
 
             .tit {
@@ -261,11 +277,7 @@ const freightAccount_click = (val: any) => {
 
             }
 
-            i {
-                display: block;
-                width: 100%;
-                border: 1px solid #b3b3b3;
-            }
+
         }
     }
 
