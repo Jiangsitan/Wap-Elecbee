@@ -110,6 +110,7 @@
     "categories": "Categories"
   },
   "common": {
+    "track_order":"Track Order",
     "header_coupon_title": "Free shipping on orders over $99 (flat shipping)",
     "theme":"Theme",
     "coupon": "Coupon",
@@ -223,6 +224,7 @@
     "merchant_tax_iD":"Merchant Tax lD",
     "tax_iD":"Tax ID",
     "home":"Home",
+    "order_number":"Order Number",
     "coupons":"Coupons",
     "deals":"Deals",
     "product_suggestions":"Product Suggestions",
