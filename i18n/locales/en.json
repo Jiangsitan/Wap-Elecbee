@@ -828,6 +828,7 @@
     "address": "Address",
     "add_a_shipping_address": "Add a Shipping Address",
     "default": "Default",
+    "set_default":"Set as default",
     "edit": "Edit",
     "remove": "Remove",
     "add_a_billing_address": "Add a Billing Address",
