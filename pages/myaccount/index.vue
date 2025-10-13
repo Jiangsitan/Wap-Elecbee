@@ -112,13 +112,18 @@ const orderStatuses = ref([
 // 服务菜单数据
 const services = ref([
     { key: 'addresses', icon: 'ac_ic_dz', route: '/myaccount/addresses', badge: null },
-    { key: 'coupons', icon: 'ac_ic_zkq', route: '/coupons', badge: 1 },
+    { key: 'coupons', icon: 'ac_ic_zkq', route: '/coupons', badge: null },
     { key: 'freight_accounts', icon: 'ac_ic_fa', route: '/myaccount/freightAccounts', badge: null },
     { key: 'manage_tax_number', icon: 'ac_ic_mtn', route: '/myaccount/manageTaxNumber', badge: null },
     { key: 'refunds', icon: 'ac_ic_r', route: '/myaccount/refunds', badge: null },
     { key: 'track_my_order', icon: 'ac_ic_tmd', route: '/myaccount/track-order', badge: null },
     { key: 'favourites', icon: 'ac_ic_f', route: localePath('/myaccount/favourites'), badge: null }
 ])
+
+const { data, error } = await useApi('account_coupon_list', {}, false, false);
+services.value[1].badge = data?.data.length
+
+
 
 // 跳转到设置页面
 const goToSettings = () => {

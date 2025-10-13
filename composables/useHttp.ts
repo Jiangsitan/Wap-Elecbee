@@ -52,7 +52,7 @@ async function refreshToken() {
 }
 
 
-export async function useApi<T>(endpoint:any, payload: Record<string, any> = {}, isFileUpload = false, showLoading = false) {
+export async function useApi<T = any>(endpoint:any, payload: Record<string, any> = {}, isFileUpload = false, showLoading = false) {
   
   // 修改请求路径以匹配新的代理配置
   const url = `/api/${endpoint}`; // 这个路径会被代理到 https://api.ebee.com/ebee/{endpoint}
