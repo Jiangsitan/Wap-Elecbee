@@ -322,6 +322,9 @@ const showLi = ref(false)
 const showLis = (() => {
     showLi.value = !showLi.value
 })
+const productsNavlink = function (url) {
+    navigateTo(url)
+}
 const selectedItems = ref([])
 const attributeString = ref('')
 const checkboxNum = ref(0)
@@ -621,8 +624,9 @@ const specificationLink = async () => {
                     <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
                         <div><img :src="item.image" alt=""></div>
                         <div class="recommended_bottom">
-                            <span class="recommended_skuTit">{{ item.sku }}</span>
-                            <div class="product_tit">{{ item.ajax_name }}</div>
+                            <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">{{ item.sku
+                            }}</span>
+                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.ajax_name }}</div>
                             <div class="recommended_flex">
                                 <div>
                                     <span>{{ item.price_format }}</span>
