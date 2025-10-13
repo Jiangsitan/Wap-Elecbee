@@ -10,8 +10,8 @@ const order_form = ref({
     text01: "",
     text02: ""
 })
+const show = ref(false)
 const data_list = ref<any>({})
-// 邮箱格式校验函数
 const isValidEmail = (email: string): boolean => {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return emailRegex.test(email);
@@ -34,11 +34,12 @@ const onSubmit = async () => {
         });
     }
     const res: any = await useApi('ajax_track_my_order', {
-        "order_emai": order_form.value.text02,
+        "order_email": order_form.value.text02,
         "order_number": order_form.value.text01,
     }, false, false)
     if (res.data.code == 200) {
         data_list.value = res.data.data
+        show.value = true
         showNotify({
             type: 'success',
             message: res.data.msg
@@ -48,6 +49,21 @@ const onSubmit = async () => {
             type: 'warning',
             message: res.data.msg
         });
+    }
+};
+
+const fallbackCopyText = async (text: string) => {
+    if (navigator.clipboard && window.isSecureContext) {
+        try {
+            await navigator.clipboard.writeText(text);
+            showNotify({
+                type: 'success',
+                message: "Copy successful"
+            });
+            return;
+        } catch (err) {
+
+        }
     }
 };
 </script>
@@ -65,11 +81,138 @@ const onSubmit = async () => {
             </li>
             <button type="button" @click="onSubmit">{{ $t("common.track_order") }}</button>
         </div>
+        <div v-show="show" class="reque_html">
+            <div class="tit_img">
+                <div><img src="../../assets/images/myaccount/logistics_logo.png" alt=""></div>
+                <div>
+                    <span>{{ $t("common.yun_express") }}</span>
+                    <span class="order_row">{{ order_form.text01 }} <span
+                            @click="fallbackCopyText(order_form.text01)"><img
+                                src="../../assets/images/myaccount/ic_copy.png" alt=""></span></span>
+                </div>
+            </div>
+            <div class="bigHtml" v-html="data_list.html"></div>
+        </div>
     </div>
 </template>
-<style scoped lang="scss">
+<style lang="scss" scoped type="text/scss">
 .layout {
     padding: 0px 20px 0px;
+}
+
+.bigHtml :deep(.next-timeline) {
+    position: relative;
+    border-left: 1px solid #b3b3b3;
+    margin: 0px 0px 0px 40px;
+
+    .next-timeline-item-body {
+        position: relative;
+    }
+
+    li {
+        margin-top: 30px;
+    }
+
+    li:nth-child(1) {
+        .next-timeline-item-left-content .next-timeline-item-body::after {
+            background-color: #43A047;
+            border: none;
+        }
+    }
+
+    .next-timeline-item-left-content .next-timeline-item-body::after {
+        content: "";
+        display: block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid #b3b3b3;
+        background-color: #fff;
+        position: absolute;
+        top: 0px;
+        left: -3.6vw;
+    }
+}
+
+.bigHtml :deep(.next-timeline-item) {
+    display: flex;
+    justify-content: flex-start;
+    align-items: cenetr;
+    position: relative;
+    list-style: none;
+    font-weight: 500;
+    font-size: 24px;
+    color: rgba(0, 0, 0, 0.4);
+    width: 100%;
+    flex-wrap: wrap;
+
+    >div {
+        width: 50%;
+        padding: 0px 20px;
+    }
+
+    >div:nth-child(2) {
+        display: none;
+    }
+}
+
+.reque_html {
+    margin-top: 40px;
+    background-color: #fff;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 32px;
+    margin-bottom: 32px;
+
+    .tit_img {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+
+        >div:nth-child(2) {
+            flex: 1;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+
+            .order_row {
+                display: flex;
+                justify-content: flex-start;
+                align-items: center;
+
+                >span {
+                    display: inline-block;
+                    margin-left: 10px;
+                }
+            }
+
+            >span {
+                margin-left: 16px;
+            }
+        }
+
+        >div {
+            >img {
+                width: 124px;
+                height: auto;
+            }
+
+            >span {
+                font-weight: 500;
+                font-size: 28px;
+                color: rgba(0, 0, 0, 0.8);
+
+                >span {
+                    >img {
+                        width: 24px;
+                        height: auto;
+                    }
+                }
+
+
+            }
+        }
+    }
 }
 
 .myorder_form {

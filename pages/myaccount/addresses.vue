@@ -161,7 +161,6 @@ const onSubmit = async (val: any) => {
 }
 const handleChange = async () => {
     const address_zoomes: any = await useApi('account_address_zone', { "id": form_content.value.country }, false, false)
-    console.log(address_zoomes.data.data.zones, 'address_zoomes.data.data.zones')
     array_zoomes.value = address_zoomes.data.data.zones
 }
 const add_Form = async function () {
