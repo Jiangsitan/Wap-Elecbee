@@ -130,10 +130,6 @@ onMounted(() => {
   }, 500)
 })
 
-onUnmounted(() => {
-  // window.removeEventListener('cart-updated', handleCartUpdate)
-})
-
 </script>
 
 <style lang="scss" scoped>
