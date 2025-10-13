@@ -112,7 +112,7 @@ const orderStatuses = ref([
 // 服务菜单数据
 const services = ref([
     { key: 'addresses', icon: 'ac_ic_dz', route: '/myaccount/addresses', badge: null },
-    { key: 'coupons', icon: 'ac_ic_zkq', route: '/coupons', badge: null },
+    { key: 'coupons', icon: 'ac_ic_zkq', route: '/myaccount/coupons', badge: null },
     { key: 'freight_accounts', icon: 'ac_ic_fa', route: '/myaccount/freightAccounts', badge: null },
     { key: 'manage_tax_number', icon: 'ac_ic_mtn', route: '/myaccount/manageTaxNumber', badge: null },
     { key: 'refunds', icon: 'ac_ic_r', route: '/myaccount/refunds', badge: null },
