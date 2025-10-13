@@ -154,8 +154,6 @@ const switchAccounts = () => {
 // 退出登录
 const handleLogout = async () => {
     try {
-
-
         // 调用登出方法
         const result = await loginStore.logout()
 

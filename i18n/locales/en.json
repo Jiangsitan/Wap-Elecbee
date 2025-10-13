@@ -242,7 +242,8 @@
     "error":"Error",
     "curreny":"Currency",
     "added_to_cart":"Added to cart",
-    "please_select_items":"Please select items"
+    "please_select_items":"Please select items",
+    "view_text":"Views:"
   },
   "contact": {
     "service_inquiries": "Service lnquiries",

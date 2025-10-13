@@ -2,37 +2,37 @@
   <van-tabbar v-model="active" :fixed="true" :placeholder="true" :safe-area-inset-bottom="true">
     <van-tabbar-item v-show="showSwitch == false" :to="localePath('/products')">
       <template #icon>
-        <img src="@/assets/images/wap-home/home-icon.png" alt="shop"
-          :style="{ width: '22px', height: '22px' }" v-show="active != 0" />
-        <img src="@/assets/images/wap-home/category-active.png" alt="shop"
-          :style="{ width: '22px', height: '22px' }" v-show="active == 0" />
+        <img src="@/assets/images/wap-home/home-icon.png" alt="shop" :style="{ width: '22px', height: '22px' }"
+          v-show="active != 0" />
+        <img src="@/assets/images/wap-home/category-active.png" alt="shop" :style="{ width: '22px', height: '22px' }"
+          v-show="active == 0" />
       </template>
       {{ $t('common.category') }}
     </van-tabbar-item>
-    <van-tabbar-item :to="localePath('/myaccount/favourites')" badge="5">
+    <van-tabbar-item :to="localePath('/myaccount/favourites')" :badge="userStore.common.favoritesCount">
       <template #icon>
-        <img src="@/assets/images/wap-home/like.png" alt="wishlist" 
-          :style="{ width: '22px', height: '22px' }" v-show="active != 1" />
-        <img src="@/assets/images/wap-home/like-active.png" alt="wishlist"
-          :style="{ width: '22px', height: '22px' }" v-show="active == 1" />
+        <img src="@/assets/images/wap-home/like.png" alt="wishlist" :style="{ width: '22px', height: '22px' }"
+          v-show="active != 1" />
+        <img src="@/assets/images/wap-home/like-active.png" alt="wishlist" :style="{ width: '22px', height: '22px' }"
+          v-show="active == 1" />
       </template>
       {{ $t('common.wishlist_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item :to="localePath('/cart')" :badge="number">
+    <van-tabbar-item :to="localePath('/cart')" :badge="userStore.cart.cartCount">
       <template #icon>
-        <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart"
-          :style="{ width: '24px', height: '24px'}" v-show="active != 2" />
-        <img src="@/assets/images/wap-home/cart-active.png" alt="cart"
-          :style="{ width: '24px', height: '24px'}" v-show="active == 2" />
+        <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart" :style="{ width: '24px', height: '24px' }"
+          v-show="active != 2" />
+        <img src="@/assets/images/wap-home/cart-active.png" alt="cart" :style="{ width: '24px', height: '24px' }"
+          v-show="active == 2" />
       </template>
       {{ $t('common.cart_tab') }}
     </van-tabbar-item>
     <van-tabbar-item :to="localePath('/myaccount')" v-show="showSwitch == false">
       <template #icon>
-        <img src="@/assets/images/wap-home/user.png" alt="account"
-          :style="{ width: '22px', height: '22px' }" v-show="active != 3" />
-        <img src="@/assets/images/wap-home/user-active.png" alt="account"
-          :style="{ width: '22px', height: '22px' }" v-show="active == 3" />
+        <img src="@/assets/images/wap-home/user.png" alt="account" :style="{ width: '22px', height: '22px' }"
+          v-show="active != 3" />
+        <img src="@/assets/images/wap-home/user-active.png" alt="account" :style="{ width: '22px', height: '22px' }"
+          v-show="active == 3" />
       </template>
       {{ $t('common.my_account_tab') }}
     </van-tabbar-item>
@@ -54,9 +54,10 @@ import store from '~/store'
 import { useCartStore } from '../../store/module/cart'
 const cartStores = useCartStore()
 const localePath = useLocalePath()
-
+const userStore = store()
 const route = useRoute()
 const active = ref<number>(-1)
+const token = useCookie('access_token')
 // 规范化路径，移除语言前缀（如 /en 或 /zh_cn），确保计算高亮一致
 const normalizePath = (path: string) => {
   return path.replace(/^\/(en|zh_cn)(?=\/|$)/, '')
@@ -120,19 +121,15 @@ const Shopping_CartList = async () => {
 
 onMounted(() => {
   window.addEventListener('cart-updated', handleCartUpdate)
+  if (token.value && token.value != '') {
+    userStore.common.setFavoritesCount()
+  }
+  userStore.cart.getCartCount()
   setTimeout(() => {
     refreshCart()
   }, 500)
 })
 
-onUnmounted(() => {
-  // window.removeEventListener('cart-updated', handleCartUpdate)
-})
-
-// 显示真实数据
-const number = computed(() => {
-  return cartQuantity.value !== null ? cartQuantity.value : ''
-})
 </script>
 
 <style lang="scss" scoped>
