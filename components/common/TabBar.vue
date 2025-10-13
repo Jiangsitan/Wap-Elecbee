@@ -18,7 +18,7 @@
       </template>
       {{ $t('common.wishlist_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item :to="localePath('/cart')" :badge="number">
+    <van-tabbar-item :to="localePath('/cart')" :badge="userStore.cart.cartCount">
       <template #icon>
         <img src="@/assets/images/wap-home/shopping-cart2.png" alt="cart" :style="{ width: '24px', height: '24px' }"
           v-show="active != 2" />
@@ -134,10 +134,6 @@ onUnmounted(() => {
   // window.removeEventListener('cart-updated', handleCartUpdate)
 })
 
-// 显示真实数据
-const number = computed(() => {
-  return cartQuantity.value !== null ? cartQuantity.value : ''
-})
 </script>
 
 <style lang="scss" scoped>

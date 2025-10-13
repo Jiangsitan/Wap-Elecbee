@@ -154,6 +154,7 @@ const onSubmit = async () => {
         if (userToken.value) {
             const user_data: any = await useApi('account_user_index', {}, false)
             userStore.login.userInfo = user_data.data.data.customer
+            userStore.common.setFavoritesCount()
         }
         togglePwd.value = true
     } else {

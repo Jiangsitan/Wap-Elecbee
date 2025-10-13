@@ -126,6 +126,7 @@ const pwdSubmit = async (values: any) => {
         const user_data: any = await useApi('account_user_index', {}, false)
         userStore.login.userInfo = user_data.data.data.customer
         userStore.cart.getCartCount()
+        userStore.common.setFavoritesCount()
       }
       router.push(route.query.redirect as string || '/')
     } else {
