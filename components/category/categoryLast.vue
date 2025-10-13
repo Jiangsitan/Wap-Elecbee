@@ -43,7 +43,8 @@
     <div class="results-header">
       <div class="result-count">{{ $t('category.results') }} <span>{{
         productsStore.products.productsList.total }}</span></div>
-      <div class="view-toggle">
+      <div class="view-toggle flex items-center">
+        <span class="view-text">{{ $t('common.view_text') }}</span>
         <i class="iconfont icon-fenlei1" @click="viewType = 'grid'" :style="{ color: viewType === 'grid' ? '#ffc320' : '#333' }"></i>
         <i class="iconfont icon-liebiaoshipailie" @click="viewType = 'list'" :style="{ color: viewType === 'list' ? '#ffc320' : '#333' }"></i>
 
@@ -67,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import store from '~/store';
 import { useRoute } from 'vue-router';
 import debounce from 'lodash/debounce'
@@ -121,10 +122,6 @@ productsStore.products.productsList.filter_data.attr.forEach((category: any) => 
   )
 })
 
-const handleAttrSearch = (category: any) => {
-  console.log(category)
-}
-
 // 分页切换
 const handlePageChange = async (page: number) => {
   currentPage.value = page
@@ -172,10 +169,20 @@ const resetAllFilters = () => {
 }
 
 //删除某个选中的tag
-const handleTagClose = (tag: string) => {
-  //删除后走watch
-  tags.value = tags.value.filter(t => t !== tag)
-  console.log(tags.value);
+const handleTagClose = (tag: any) => {
+  // 同步复位对应分类下的勾选与禁用状态
+  const category = productsStore.products.productsList.filter_data.attr.find((c: any) => c.id === tag.parentId)
+  if (category) {
+    const opt = category.values.find((o: any) => o.id === tag.childId)
+    if (opt) {
+      opt.checked = false
+    }
+    category.values.forEach((item: any) => {
+      item.disabled = false
+    })
+  }
+  // 更新 tags，触发 watch 调用接口
+  tags.value = tags.value.filter((t: any) => !(t.parentId === tag.parentId && t.childId === tag.childId))
 }
 
 const handleTagChange = (option: any, category: any) => {
@@ -192,6 +199,11 @@ const handleTagChange = (option: any, category: any) => {
     category.values.forEach((item: any) => {
       item.disabled = false
     })
+    // 移除对应 tag，触发 watch 调用接口
+    const index = tags.value.findIndex((t: any) => t.parentId === category.id && t.childId === option.id)
+    if (index !== -1) {
+      tags.value.splice(index, 1)
+    }
   }
 }
 // 搜索
@@ -216,6 +228,7 @@ watch(
         (item: any) => `${item.parentId}:${item.childId}`,
       )
       const attr = formattedPairs.join('|')
+      currentPage.value = 1
       const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: currentPage.value, per_page: pageSize.value, search: searchText.value, attr: attr }, true);
       productsStore.products.productsList = data?.data
       initCategoryFilterData();
@@ -482,7 +495,9 @@ watch(
   font-size: 28px;
   font-weight: 600;
 }
-
+.view-text{
+  font-size: 24px;
+}
 .view-toggle button {
   border: 1px solid #ddd;
   background: #fff;

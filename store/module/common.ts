@@ -9,6 +9,12 @@ export const useCommonStore = defineStore(
             name:'',
             code:''
         })
+        const favoritesCount = ref<number>(0)
+
+        const setFavoritesCount = async() => {
+            const { data, error } = await useCSRApi('account_wish', {}, false, false)
+            favoritesCount.value = (data as any).data.wishlist.length
+        }
 
         // 搜索历史（最多10条）
         const searchHistory = ref<string[]>([])
@@ -26,11 +32,13 @@ export const useCommonStore = defineStore(
             ].slice(0, 10)
         }
 
+
+
         const clearSearchHistory = () => {
             searchHistory.value = []
         }
 
-        return { categories, searchHistory, setSearchHistory, addSearchHistory, clearSearchHistory,currencyData }
+        return { categories, searchHistory, setSearchHistory, addSearchHistory, clearSearchHistory,currencyData,favoritesCount,setFavoritesCount }
     },
     {
         persist: {

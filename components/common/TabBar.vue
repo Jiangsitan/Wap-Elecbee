@@ -9,7 +9,7 @@
       </template>
       {{ $t('common.category') }}
     </van-tabbar-item>
-    <van-tabbar-item :to="localePath('/myaccount/favourites')" badge="5">
+    <van-tabbar-item :to="localePath('/myaccount/favourites')" :badge="userStore.common.favoritesCount">
       <template #icon>
         <img src="@/assets/images/wap-home/like.png" alt="wishlist" 
           :style="{ width: '22px', height: '22px' }" v-show="active != 1" />
@@ -54,7 +54,7 @@ import store from '~/store'
 import { useCartStore } from '../../store/module/cart'
 const cartStores = useCartStore()
 const localePath = useLocalePath()
-
+const userStore = store()
 const route = useRoute()
 const active = ref<number>(-1)
 // 规范化路径，移除语言前缀（如 /en 或 /zh_cn），确保计算高亮一致
@@ -120,6 +120,8 @@ const Shopping_CartList = async () => {
 
 onMounted(() => {
   window.addEventListener('cart-updated', handleCartUpdate)
+  userStore.common.setFavoritesCount()
+  userStore.cart.getCartCount()
   setTimeout(() => {
     refreshCart()
   }, 500)

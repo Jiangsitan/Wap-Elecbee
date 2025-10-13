@@ -25,8 +25,8 @@
                                         SKU: {{ item.sku }} <span class="ml-2">{{ $t('cart.weight') }}: {{
                                             item.product_weight }}{{
                                                 item.product_weight_class }}</span>
-                                        <van-icon :name="item.favorites ? 'like' : 'like-o'" size="14"
-                                            :color="item.favorites ? '#ffc320' : '#B3B3B3'" class="ml-14"
+                                        <van-icon :name="item.addedToFavorites ? 'like' : 'like-o'" size="14"
+                                            :color="item.addedToFavorites ? '#ffc320' : '#B3B3B3'" class="ml-14"
                                             @click="saveFavorite(item)" />
                                     </div>
                                     <van-divider :style="{ borderColor: '#D8D8D8' }" />
@@ -111,7 +111,7 @@
                                         <div class="shipping-fee-icon">
                                             <div class="font-normal flex"> {{ shippingMethodActive.cost_origin_format ?
                                                 shippingMethodActive.cost_origin_format : '##'
-                                                }}</div>
+                                            }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
                                         </div>
@@ -223,7 +223,6 @@ console.log('data', data);
 cart.value = data?.data ?? { carts: [] }
 cart.value.carts.forEach((item: any) => {
     item.selected = Boolean(item.selected)
-    item.favorites = false
 })
 
 const res: any = await useApi('country_ship', {
@@ -259,12 +258,15 @@ const checkoutBtn = () => {
 
 const saveFavorite = async (item: any) => {
     try {
-        const res = await useCSRApi('account_wish_add', { product_id: item.cart_id }, true, false);
+        const res = await useCSRApi(item.addedToFavorites ? 'account_wish_remove' : 'account_wish_add', { product_id: item.cart_id }, true, false);
         if (res.data) {
-            item.favorites = true;
+            item.addedToFavorites = !item.addedToFavorites
+            userStore.common.setFavoritesCount()
             timer.value = setTimeout(() => {
                 showToast.success({ message: res.data.msg, forbidClick: true });
             }, 800);
+            console.log(res);
+
         }
     } catch (error) {
         console.error('Error adding to favorites:', error);
@@ -929,5 +931,4 @@ loadPayPalScript();
     font-size: 33px;
     color: #FFC320;
 }
-
 </style>
