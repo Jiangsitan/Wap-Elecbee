@@ -192,13 +192,13 @@ const add_Form = async function () {
     <CommonBreadcrumb :items="breadcrumbItems" />
     <div class="layout">
         <div class="data_list">
-            <div class="shipping_data" v-if="tableData.shipping">
+            <div class="shipping_data">
                 <div class="shipping_title">
                     <h2>{{ $t("account.shipping_address") }}</h2>
                     <span @click="add_Form"><img src="../../assets/images/myaccount/myaccount_addresses_plus_sign.png"
                             alt=""></span>
                 </div>
-                <div class="items">
+                <div class="items" v-if="tableData.shipping">
                     <div v-for="(item, index) in tableData.shipping" :key="index">
                         <div>
                             <span v-if="item.default">({{ $t('account.default') }})</span>

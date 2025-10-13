@@ -23,7 +23,7 @@ const request_list = ref<any[]>([])
 const dataList = async function () {
     const res: any = await useApi('account_coupon_list', {}, false, false)
     request_list.value = res.data.data
-    titles.value = res.data.data[0].activity_type
+    titles.value = res.data.data[0]?.activity_type
 }
 await dataList()
 // 搜索
@@ -31,7 +31,7 @@ const onSeach = async () => {
     const res: any = await useApi('account_coupon_receive', { 'code': value_inpt.value }, false, false)
     if (res.data.code == 200) {
         request_list.value = res.data.data
-        titles.value = res.data.data[0].activity_type
+        titles.value = res.data.data[0]?.activity_type
     } else {
         showNotify({ type: 'danger', message: res.data.msg });
     }
