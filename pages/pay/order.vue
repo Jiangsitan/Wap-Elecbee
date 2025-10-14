@@ -21,6 +21,8 @@ const localePath = useLocalePath()
 const shippingMethodList = ref<any>([])
 const orderList_totals = ref<any[]>(res?.data?.data?.totals || [])
 const total = ref<number>(0)
+const paypalButtons = ref<any>(null); // 存储 PayPal 按钮实例
+const isPayPalScriptLoaded = ref(false); // 标记脚本是否已加载
 total.value = res?.data?.data?.totals[res?.data?.data?.totals.length - 1].amount_format
 orderStore.order.brank_transfer = res?.data?.data?.brank_transfer
 orderStore.order.paypal_client_id = res?.data?.data?.paypal_client_id
@@ -60,6 +62,21 @@ const payment_form = reactive({
 })
 const payment_cheack = ref(true)
 Totaldata.value = res.data.data
+// 添加全局dataForm定义
+const dataForm = ref({
+  "address_1": "",
+  "address_2": "",
+  "city": "",
+  "company": "",
+  "country_id": "",
+  "email": "",
+  'merchantTaxId': "",
+  'name': "",
+  "phone": "",
+  "taxId": "",
+  "zipcode": "",
+  "zone_id": "",
+})
 const search_event = () => {
     const keyword = searchEvent.value.trim().toLowerCase()
 
@@ -75,6 +92,7 @@ const notUser = ref({
     name: "Do not use",
     code: "none"
 })
+
 const selectCountry = async (item: any, num: number) => {
     if (num === 0) {
         delivery_form.discount = item.name
@@ -201,21 +219,27 @@ const togglePayFormsDetails = async (val: number | string) => {
     } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
     }
+
+
+    dataForm.value = {
+        "address_1": delivery_form.address,
+        "address_2": delivery_form.apartment,
+        "city": delivery_form.city,
+        "company": '',
+        "country_id": delivery_form.countryIds,
+        "email": contact_form.value.value,
+        'merchantTaxId': '',
+        'name': delivery_form.contact_name,
+        "phone": delivery_form.phone,
+        "taxId": delivery_form.tax_etc,
+        "zipcode": delivery_form.code,
+        "zone_id": delivery_form.zone_id,
+    }
+    console.log('dataForm.value', dataForm.value)
+    if (val == 2) {
+        handlePayPalStandard()
+    }
     if (val == 3) {
-        const dataForm = ref({
-            "address_1": delivery_form.address,
-            "address_2": delivery_form.apartment,
-            "city": delivery_form.city,
-            "company": '',
-            "country_id": Totaldata.value.addresses[0].country_id,
-            "email": contact_form.value.value,
-            'merchantTaxId': '',
-            'name': delivery_form.contact_name,
-            "phone": delivery_form.phone,
-            "taxId": delivery_form.tax_etc,
-            "zipcode": delivery_form.code,
-            "zone_id": delivery_form.zone_id,
-        })
         if (orderNumber.value == '') {
             const data1: any = await useApi(
                 'pay_checkout_confirm',
@@ -397,6 +421,15 @@ const loadPayPalScript = () => {
     const paypal_client_id = orderStore.order.paypal_client_id
     const currency = orderStore.common.currencyData.name ?? 'USD'
     if (typeof document === 'undefined') return // 服务端不执行
+    // 检查脚本是否已加载，避免重复加载
+    if (isPayPalScriptLoaded.value) return;
+    // 检查页面中是否已有 PayPal SDK 脚本
+    const existingScript = document.querySelector(`script[src*="paypal.com/sdk/js"]`);
+    if (existingScript) {
+        isPayPalScriptLoaded.value = true;
+        return;
+    }
+
     const script = document.createElement('script');
     script.src = `https://www.paypal.com/sdk/js?client-id=${paypal_client_id}&disable-funding=credit,card&components=buttons&currency=${currency}`;
     script.addEventListener('load', () => {
@@ -456,13 +489,62 @@ const loadPayPalScript = () => {
                 }
             }
         });
-        // 同时渲染到两个容器
+        paypalButtons.value = buttons; // 存储按钮实例
         buttons.render('#paypal-button-container-top');
-        // buttons.render('#paypal-button-container-bottom');
-
     });
     document.body.appendChild(script);
 };
+
+const handlePayPalStandard = async () => {
+  const data1: any = await useApi(
+        'pay_checkout_confirm',
+        {
+            guest_payment_address: dataForm.value,
+            guest_shipping_address: dataForm.value,
+            'method_code': 'paypal standard',
+            'method_name': 'Paypal Standard',
+        }
+    )
+    console.log('data1', data1);
+    console.log('order_number', data1.data.data.number)
+
+    orderNumber.value = data1.data.data.number
+    orderStore.order.order = data1.data.data.order
+    orderStore.order.orderProduct = data1.data.data.order
+    
+    // 创建 PayPal Standard 订单
+    const res = await useApi(
+        'pay_payment_paypal_standard',
+        {
+            order_number: data1.data.data.number,
+        }
+    );
+
+    orderStore.order.orderProduct = res.data.data.data.order_products;
+    const formHtml = res.data.data.form_html
+    const container = document.createElement('div')
+    container.innerHTML = formHtml
+    // 先移除已存在的表单容器
+    const existing = document.getElementById('paypal-form-container')
+    if (existing) document.body.removeChild(existing)
+
+    // 设置唯一标识
+    container.id = 'paypal-form-container'
+    document.body.appendChild(container)
+
+    // 添加延迟执行确保DOM更新完成
+    setTimeout(() => {
+        const form = document.getElementById('paypal-form') as HTMLFormElement
+        if (form) {
+            form.submit()
+            // 提交后移除容器
+            setTimeout(() => document.body.removeChild(container), 1000)
+        } else {
+            console.log('PayPal form not found');
+        }
+    }, 100)
+};
+
 onMounted(async () => {
     loadPayPalScript()
     const handleOutside = (e: MouseEvent) => {
@@ -490,6 +572,10 @@ onMounted(async () => {
     }
     document.addEventListener('mousedown', handleOutside)
     onUnmounted(() => {
+        // 组件卸载时销毁 PayPal 按钮实例
+        if (paypalButtons.value) {
+            paypalButtons.value.close(); // 关闭按钮实例，清理 zoid 组件
+        }
         document.removeEventListener('mousedown', handleOutside)
     })
     if (token) {
@@ -506,7 +592,8 @@ onMounted(async () => {
         delivery_form.apartment = Totaldata.value.addresses[0]?.address_2
         delivery_form.city = Totaldata.value.addresses[0]?.city
         delivery_form.code = Totaldata.value.addresses[0]?.zipcode
-        delivery_form.tax_etc = Totaldata.value.addresses[0]?.taxId
+        delivery_form.tax_etc = Totaldata.value.addresses[0]?.taxId ?? ''
+        delivery_form.countryIds = Totaldata.value.addresses[0]?.country_id
         const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0]?.country_id }, false, false)
         const res_zoome: any = await useCSRApi('account_address_zone', { "id": Totaldata.value.addresses[0]?.country_id }, false, false)
         const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
@@ -691,7 +778,7 @@ onMounted(async () => {
                                 </div>
 
                             </div>
-                            <!-- 显示Payoneer -->
+                            <!-- Payoneer容器 -->
                             <div class="wire-transfer-content payoneer-payment-view" v-if="checked_bol == 3"
                                 ref="payoneerPaymentView">
                                 <div id="paymentNetworks" class="payment-networks-container"></div>
