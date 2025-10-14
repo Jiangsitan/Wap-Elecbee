@@ -78,6 +78,7 @@ const localePath = useLocalePath()
 const sideShow = ref(false)
 const languageList = ref([
     { code: 'en', name: 'English' },
+    // { code: 'zh_cn', name: '中文' },
     { code: 'ar', name: 'العربية' },
     { code: 'de', name: 'Deutsch(German)' },
     { code: 'es', name: 'Español(Spanish)' },
@@ -109,17 +110,31 @@ const toggleCategory = (index: number) => {
 // 语言切换
 const switchLanguage = async (lang: any) => {
   try {
+    console.log('Switching to language:', lang)
     // 根据目标语言显示相应的成功提示
     const { data, error } = await useApi('locale', { locale: lang }, false, false)
-    console.log(data);
+    console.log('API response:', data, 'Error:', error);
+    
+    if (error) {
+      console.error('API error:', error)
+      showToast.error('Language switch failed')
+      return
+    }
+    
     if (data?.code == 200) {
       const localePath = switchLocalePath(lang)
+      console.log('Switching to path:', localePath)
       router.push(localePath)
       showToast.success(data?.msg)
+      closeSidebar()
+    } else {
+      console.error('API returned error code:', data?.code, data?.msg)
+      showToast.error(data?.msg || 'Language switch failed')
     }
 
   } catch (error) {
     console.error('Language switch error:', error)
+    showToast.error('Language switch failed')
   }
 }
 // 导航到All Products

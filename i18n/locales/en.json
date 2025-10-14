@@ -105,7 +105,8 @@
     "related_themes": "Related Themes",
     "category": "Category",
     "items": "items",
-    "categories": "Categories"
+    "categories": "Categories",
+    "reset_all": "Reset All"
   },
   "common": {
     "customcables":"Customcables",
@@ -242,7 +243,8 @@
     "curreny":"Currency",
     "added_to_cart":"Added to cart",
     "please_select_items":"Please select items",
-    "view_text":"Views:"
+    "view_text":"Views:",
+    "pay_success":"Pay Success"
   },
   "contact": {
     "inquiry_items":"Inquiry for similar items",
@@ -944,7 +946,9 @@
     "success_payment": "SUCCESSFUL PAYMENT",
     "payment_method": "Payment Method",
     "back_home": "Back Home",
-    "kind_reminder": "Kind Reminder"
+    "kind_reminder": "Kind Reminder",
+    "payment_successful": "Payment Successful",
+    "thank_you_for_your_order": "Thank you for your order,We will ship to you within 24 hours."
   },
   "reset":{
     "reset_your_password": "Reset Your Password",

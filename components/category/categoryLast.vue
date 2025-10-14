@@ -3,7 +3,7 @@
     <h1 class="title">{{ productsStore.products.productsList.detail.name }}</h1>
     <div class="filters-header">
       <div class="search-within">
-        <van-field v-model="searchText" placeholder="Search Within" />
+        <van-field v-model="searchText" :placeholder="$t('deals.search_within')" />
         <van-button class="search-btn" size="small" plain type="primary" @click="handleSearch">
           <van-icon name="search" size="16" />
         </van-button>
@@ -17,7 +17,7 @@
         :key="category.key">
         <div class="facet-title">{{ category.name }}</div>
         <div class="facet-search">
-          <van-field v-model="category.search" placeholder="Search Within" />
+          <van-field v-model="category.search" :placeholder="$t('deals.search_within')" />
         </div>
         <div class="facet-options">
           <van-checkbox v-for="option in category.filteredValues" :key="option.name" :name="option.name"
@@ -37,7 +37,7 @@
         </van-tag>
       </div>
 
-      <van-button class="reset" size="small" plain type="primary" @click="resetAllFilters">Reset All</van-button>
+      <van-button class="reset" size="small" plain type="primary" @click="resetAllFilters">{{ $t('category.reset_all') }}</van-button>
     </div>
 
     <div class="results-header">
@@ -452,7 +452,7 @@ watch(
   padding: 20px 0;
 
   .chips-row-tags {
-    width: 520px;
+    // width: 520px;
   }
 
   :deep(.van-tag) {
@@ -470,7 +470,7 @@ watch(
 
 
 .reset {
-  width: 144px;
+  min-width: 144px;
   height: 40px;
   background: transparent;
   border: 1px solid #333;

@@ -2,6 +2,12 @@
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import pull_down from "../../components/contact/pull_down.vue"
 import { useRouter, useRoute } from 'vue-router'
+import store from '~/store';
+const orderStore = store()
+const orderSummary = ref<any>([])
+const productDetail = ref<any>([])
+const orderNumber = ref<string>('')
+const payoneerPaymentView = ref<HTMLElement | null>(null)
 const res: any = await useApi('pay_checkout', {}, false, false)
 const allCountries = ref<any[]>(res?.data?.data?.countries || [])
 const country_list = ref<any[]>([...allCountries.value])
@@ -16,6 +22,10 @@ const shippingMethodList = ref<any>([])
 const orderList_totals = ref<any[]>(res?.data?.data?.totals || [])
 const total = ref<number>(0)
 total.value = res?.data?.data?.totals[res?.data?.data?.totals.length - 1].amount_format
+orderStore.order.brank_transfer = res?.data?.data?.brank_transfer
+orderStore.order.paypal_client_id = res?.data?.data?.paypal_client_id
+orderSummary.value = res?.data?.data?.totals
+productDetail.value = res?.data?.data?.carts?.carts
 const delivery_form = reactive({
     discount: "",
     contact_name: "",
@@ -182,22 +192,22 @@ const onSubmit = (val: any) => {
 const pay_nowNumber = ref<string | number>(0)
 const togglePayFormsDetails = async (val: number | string) => {
     pay_nowNumber.value = val
-    if (val == 1) {
-        if (delivery_form.discount == "" || delivery_form.contact_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
-            checked_bol.value = 12
-            return showNotify({ type: 'danger', message: 'Please fill in the address' })
-        } else if (contact_form.value.value == "") {
-            checked_bol.value = 12
-            return showNotify({ type: 'danger', message: 'Please input email address' })
-        } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
-            return showNotify({ type: 'danger', message: 'Please fill in the address' })
-        }
+    if (delivery_form.discount == "" || delivery_form.contact_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
+        checked_bol.value = 12
+        return showNotify({ type: 'danger', message: 'Please fill in the address' })
+    } else if (contact_form.value.value == "") {
+        checked_bol.value = 12
+        return showNotify({ type: 'danger', message: 'Please input email address' })
+    } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
+        return showNotify({ type: 'danger', message: 'Please fill in the address' })
+    }
+    if (val == 3) {
         const dataForm = ref({
             "address_1": delivery_form.address,
             "address_2": delivery_form.apartment,
             "city": delivery_form.city,
             "company": '',
-            "country_id": delivery_form.countryIds,
+            "country_id": Totaldata.value.addresses[0].country_id,
             "email": contact_form.value.value,
             'merchantTaxId': '',
             'name': delivery_form.contact_name,
@@ -206,11 +216,110 @@ const togglePayFormsDetails = async (val: number | string) => {
             "zipcode": delivery_form.code,
             "zone_id": delivery_form.zone_id,
         })
-        const data1: any = await useApi('pay_checkout_confirm', { guest_payment_address: dataForm.value, guest_shipping_address: dataForm.value, 'method_code': 'payoneer', 'method_name': 'Payoneer', })
-        const orderNumber = data1.data.data.number
-        const data2: any = await useApi('pay_payment_payoneer', { order_number: orderNumber })
+        if (orderNumber.value == '') {
+          const data1: any = await useApi(
+            'pay_checkout_confirm',
+            {
+              guest_payment_address: dataForm.value,
+              guest_shipping_address: dataForm.value,
+              'method_code': 'payoneer',
+              'method_name': 'Payoneer',
+            }
+          )
+          console.log('data1', data1);
+          console.log('order_number', data1.data.data.number)
+
+          orderNumber.value = data1.data.data.number
+          orderStore.order.order = data1.data.data.order
+          orderStore.order.orderProduct = data1.data.data.order
+        }
+        const data2: any = await useApi(
+          'pay_payment_payoneer',
+          {
+            order_number: orderNumber.value
+          }
+        )
+        console.log('data2', data2);
+        console.log('list_url', data2.data.data.list_url);
+        
+        if (typeof $ !== 'undefined') {
+          if (payoneerPaymentView.value) {
+            const $paymentView = $(payoneerPaymentView.value);
+            // 清空paymentNetworks
+            $paymentView.find('#paymentNetworks').empty();
+            // 隐藏submitBtn
+            $paymentView.find('#submitBtn').hide();
+
+            initPaymentPage(data2.data.data.list_url);
+          } else {
+            loadPayoneer(data2.data.data.list_url);
+          }
+        } else {
+          loadPayoneer(data2.data.data.list_url);
+        }
+
     }
 }
+
+const loadPayoneer = (listUrl: string) => {
+  if (typeof document === 'undefined') return;
+
+  // 先加载jQuery
+  const jqueryScript = document.createElement('script');
+  jqueryScript.src = '/jquery/jquery-3.5.1.min.js';
+
+  jqueryScript.onload = () => {
+    // jQuery加载完成后加载样式
+    const link = document.createElement('link');
+    link.href = '/payoneer/op-payment-widget-v3-3.61.0.min.css';
+    // link.integrity = 'sha384-OeY/Y4k0SGA7JUtse5AVqfk8CczDF49b4bsVV6EKMwwFhenjnHeZ9pkb3KlZe6ZS';
+    link.rel = 'stylesheet';
+    document.head.appendChild(link);
+
+    // 最后加载Payoneer主脚本
+    const script = document.createElement('script');
+    script.src = '/payoneer/op-payment-widget-v3-3.61.0.min.js';
+    // script.integrity = 'sha384-TVKpUb9MnKNIMBtIRwo8QxQNxAwN73gwXBGBgc0qTvGu/fRyjf+EUsAYS91AKvSr';
+    script.onload = () => {
+      initPaymentPage(listUrl);
+    };
+    document.body.appendChild(script);
+  };
+
+  document.body.appendChild(jqueryScript);
+};
+
+async function initPaymentPage(listUrl: string) {
+  console.log('触发init');
+  console.log('listUrl', listUrl);
+  // 调用Payoneer checkoutList函数
+  if (typeof (window as any).checkoutList === 'function') {
+    (window as any).checkoutList('paymentNetworks', {
+      payButton: 'submitBtn',
+      payButtonContainer: 'submitBtnContainer',
+      listUrl: listUrl,
+      smartSwitch: true,
+      liveValidation: true,
+      cardView: false,
+      proceedFunction: async (resultData: any) => {
+        console.log("Result Data:", resultData);
+        if (resultData.interaction?.code === "PROCEED") {
+          const cartCountData: any = await useApi('pay_cart_mini', {
+            order_number: orderNumber.value
+          }, false, false)
+
+          navigateTo(`/pay/success`)
+        } else {
+          ElMessage.error(resultData.resultInfo || 'Payment processing failed');
+        }
+        return false;
+      }
+    });
+  } else {
+    ElMessage.error('Payment initialization failed');
+  }
+}
+
 const apply_btn = async () => {
     const data_1: any = apply_data.value
     if (delivery_form.discount == "") {
@@ -283,7 +392,79 @@ const pay_now = async (val: string | number) => {
     const orderNumber = data1.data.data.number
     const data2: any = await useApi('pay_payment_payoneer', { order_number: orderNumber })
 }
+// 添加 PayPal 脚本动态加载
+const loadPayPalScript = () => {
+    const paypal_client_id = orderStore.order.paypal_client_id
+    const currency = orderStore.common.currencyData.name ?? 'USD'
+    if (typeof document === 'undefined') return // 服务端不执行
+    const script = document.createElement('script');
+    script.src = `https://www.paypal.com/sdk/js?client-id=${paypal_client_id}&disable-funding=credit,card&components=buttons&currency=${currency}`;
+    script.addEventListener('load', () => {
+        const buttons = paypal.Buttons({
+            style: {
+                label: "paypal",
+                layout: "vertical",
+                color: "gold",
+                shape: "rect",
+                height: 40,
+                tagline: false,
+                borderRadius: 40,
+            },
+            createOrder: async function (data: any, actions: any) {
+                const items = productDetail.value.map((item: any) => ({
+                    name: item.name,
+                    sku: item.sku,
+                    quantity: item.quantity,
+                    price: item.price,
+                    image: item.image,
+                }))
+                try {
+                    const response = await useApi('pay_payment_paypal_create', { 
+                        currency: currency,
+                        amount: orderSummary.value, 
+                        items: items 
+                    }, false, true);
+                    console.log('paypal_create', response)
+                    if (response?.data?.code === 200) { 
+                        orderStore.order.localOrder = (response.data.data as any)?.local_order;
+                        return (response.data.data as any)?.paypal_order?.id;
+                    }else{
+                        showToast.error(response?.data?.msg)
+                    }
+                } catch (error) {
+                    console.log('Create order error:', error);
+                }
+            },
+            onApprove: async function (data: any, actions: any) {
+                try {
+                    const response = await useApi('pay_payment_paypal_capture', {
+                        paypal_order_id: data.orderID,
+                        localOrder: orderStore.order.localOrder,
+                        payment_method: 'paypal express checkout',
+                    }, false, true);
+                    console.log('pay_payment_paypal_capture', response);
+                    console.log('pay_payment_paypal_capture status', response.data.data.status);
+                    if ((response.data.data as any)?.status === 'COMPLETED') {
+                        orderStore.order.orderSuccess.order_number = (response.data.data as any)?.order_number
+                        orderStore.order.orderSuccess.total_format = (response.data.data as any)?.total_format
+                        orderStore.order.order = response.data.data.data
+                        orderStore.order.orderProduct = response.data.data.data
+                        navigateTo(`/pay/success`)
+                    }
+                } catch (error) {
+                    console.log('Capture error:', error);
+                }
+            }
+        });
+        // 同时渲染到两个容器
+        buttons.render('#paypal-button-container-top');
+        // buttons.render('#paypal-button-container-bottom');
+
+    });
+    document.body.appendChild(script);
+};
 onMounted(async () => {
+    loadPayPalScript()
     const handleOutside = (e: MouseEvent) => {
         const target = e.target as HTMLElement
         const selectEl1 = document.querySelector('.submit_select')
@@ -449,7 +630,7 @@ onMounted(async () => {
             <div class="payment_box">
                 <van-radio-group class="payment_item" v-model="checked_bol">
                     <div>
-                        <div :class="['pay_forms', { 'active': checked_bol == 1 }]" @click="togglePayFormsDetails(1)">
+                        <div :class="['pay_forms', { 'active': checked_bol == 1 }]" @click="togglePayFormsDetails(1)" v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
                                 }}</span></div>
@@ -496,12 +677,29 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
+<<<<<<< HEAD
                                 }}</span></div>
+=======
+                                        }}</span></div>
+                                <div>
+                                    <ul>
+                                        <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
+                                        <li><img src="../../assets/images/order/MASTERCARD.png" alt="MASTERCARD"></img></li>
+                                        <li><img src="../../assets/images/order/AMEX.png" alt="AMEX"></img></li>
+                                        <li><img src="../../assets/images/order/DISCOVER.png" alt="DISCOVER"></img></li>
+                                        <li><img src="../../assets/images/order/JCB.png" alt="JCB"></img></li>
+                                    </ul>
+                                </div>
+>>>>>>> b3f2603f0c64b48f3a7445219bac7fa3d9117db8
 
                             </div>
-                            <div v-show="checked_bol == 3">
-                                <p>{{ $t("pay.payment_terms") }}</p>
-                                <p>{{ $t('pay.wire_transfer_instructions') }}</p>
+                            <!-- 显示Payoneer -->
+                            <div class="wire-transfer-content payoneer-payment-view" v-if="checked_bol == 3"
+                                ref="payoneerPaymentView">
+                                <div id="paymentNetworks" class="payment-networks-container"></div>
+                                <div id="submitBtnContainer" class="submit-buttons-container">
+                                <button id="submitBtn" type="button" class="submit-button"></button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -679,6 +877,16 @@ onMounted(async () => {
                     font-size: 22px;
                     text-align: center;
                 }
+            }
+        }
+        :deep(ul) {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            
+            li img {
+            width: 50px !important;
+            height: 30px !important;
             }
         }
 

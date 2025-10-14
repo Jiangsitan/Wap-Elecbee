@@ -3,15 +3,7 @@
     <van-swipe class="banner" :autoplay="5000" indicator-color="#fff" ref="bannerSwipeRef">
       <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.video" :key="index">
         <div class="banner-content">
-          <video
-            :src="banner"
-            autoplay
-            loop
-            muted
-            playsinline
-            webkit-playsinline
-            x5-playsinline
-          ></video>
+          <video :src="banner" autoplay loop muted playsinline webkit-playsinline x5-playsinline></video>
           <!-- <img :src="banner.images_url" :alt="banner.name" class="banner-bg"> -->
         </div>
       </van-swipe-item>
@@ -159,22 +151,17 @@
       </div>
 
 
-      <van-swipe class="series-banner" :autoplay="seriesAutoplay" @change="onSeriesChange"
-        ref="seriesBannerRef">
-        <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product || []" :key="index">
+      <van-swipe class="series-banner" :autoplay="seriesAutoplay" @change="onSeriesChange" ref="seriesBannerRef">
+        <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product.slice(0, 1) || []"
+          :key="index">
           <div class="series-slide">
-            <img :src="series.image" :alt="series.name || 'Product'" class="series-bg">
+            <img src="@/assets/images/banner.jpg" :alt="series.name || 'Product'" class="series-bg">
           </div>
         </van-swipe-item>
         <template #indicator="{ active, total }">
           <div class="series-progress">
-            <van-progress
-              :percentage="((active + 1) / total) * 100"
-              :stroke-width="6"
-              :show-pivot="false"
-              color="#f6c33f"
-              track-color="rgba(255,255,255,0.65)"
-            />
+            <van-progress :percentage="((active + 1) / total) * 100" :stroke-width="6" :show-pivot="false"
+              color="#f6c33f" track-color="rgba(255,255,255,0.65)" />
           </div>
         </template>
       </van-swipe>
@@ -196,8 +183,8 @@
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.featured_blogs_and_news') }}
         </h2>
-        <van-button plain type="primary" class="shop-more" color="#535353" @click="navigateTo(localePath('/blog'))">{{ $t('home.more') }} <i
-            class="iconfont icon-arrow-double-left"></i></van-button>
+        <van-button plain type="primary" class="shop-more" color="#535353" @click="navigateTo(localePath('/blog'))">{{
+          $t('home.more') }} <i class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
       <van-swipe :loop="false" :width="280" :show-indicators="false">
         <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index">
@@ -663,8 +650,14 @@ watch(
   margin: 0 20px 20px;
   border-radius: 16px;
   overflow: hidden;
-  height: 280px;
+  height: 198px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  :deep(.van-swipe__track){
+    height: 198px;
+  }
+  :deep(.van-swipe-item) {
+    height: 198px;
+  }
 
   .series-slide {
     position: relative;
@@ -673,8 +666,6 @@ watch(
     .series-bg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     }
   }
 
@@ -709,6 +700,7 @@ watch(
   position: absolute;
   left: 40%;
   bottom: 20px;
+
   :deep(.van-progress) {
     border-radius: 999px;
     overflow: hidden;

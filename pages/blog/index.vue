@@ -7,7 +7,7 @@
                 <van-tab name="other" class="dropdown-tab">
                     <template #title>
                         <div class="dropdown-trigger" @click="toggleDropdown">
-                            blog.other<van-icon name="arrow-down" class="ml-1" :class="{ 'rotate-up': showCategoryPopup }"/>
+                            {{ $t('common.blog') }}.{{ $t('blog.others') }}<van-icon name="arrow-down" class="ml-1" :class="{ 'rotate-up': showCategoryPopup }"/>
                         </div>
                     </template>
                 </van-tab>
@@ -46,7 +46,7 @@
                             <div class="entry-footer">
                                 <time class="ct-meta-element-date" :datetime="cp.time">{{ cp.time }}</time>
                                 <NuxtLink :to="cp.nuxt_url" class="entry-button link">
-                                    Read More
+                                    {{ $t('blog.read_more') }}
                                     <i class="iconfont icon-arrow-double-left"></i>
                                 </NuxtLink>
                             </div>
@@ -57,7 +57,7 @@
             <div class="ct-sidebar">
 
                 <div class="widget_cool_tag_cloud">
-                    <h2 class="widget-title">Tags</h2>
+                    <h2 class="widget-title">{{ $t('blog.tags') }}</h2>
                     <div class="cool-tag-cloud">
                         <div class="tag-cloud-link" v-for="tag in blogData.tags" :key="tag.id">
                             <img src="@/assets/images/tage.png" alt="tag">
@@ -67,7 +67,7 @@
                 </div>
 
                 <div class="recent-posts-extended">
-                    <h2 class="widget-title">Recent Posts</h2>
+                    <h2 class="widget-title">{{ $t('blog.recent_posts') }}</h2>
                     <div class="rpwe-block">
                         <ul class="rpwe-ul">
                             <li class="rpwe-li rpwe-clearfix" v-for="rp in blogData.recent_posts" :key="rp.nuxt_url">

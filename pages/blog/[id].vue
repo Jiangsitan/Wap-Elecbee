@@ -8,7 +8,7 @@
                 <van-tab name="other" class="dropdown-tab">
                     <template #title>
                         <div class="dropdown-trigger" @click="toggleDropdown">
-                            blog.other<van-icon name="arrow-down" class="ml-1"
+                            {{ $t('common.blog') }}.{{ $t('blog.others') }}<van-icon name="arrow-down" class="ml-1"
                                 :class="{ 'rotate-up': showCategoryPopup }" />
                         </div>
                     </template>
@@ -44,7 +44,7 @@
                             <div class="entry-footer">
                                 <time class="ct-meta-element-date" :datetime="cp.time">{{ cp.time }}</time>
                                 <NuxtLink :to="cp.nuxt_url" class="entry-button link">
-                                    Read More
+                                    {{ $t('blog.read_more') }}
                                     <i class="iconfont icon-arrow-double-left"></i>
                                 </NuxtLink>
                             </div>

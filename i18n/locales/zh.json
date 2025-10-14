@@ -105,7 +105,8 @@
     "related_themes": "相关主题",
     "category": "类别",
     "items": "件",
-    "categories": "类别"
+    "categories": "类别",
+    "reset_all": "清空所有"
   },
   "common": {
     "header_coupon_title": "订单满$99免运费（固定运费）",
@@ -228,7 +229,8 @@
     "category":"分类",
     "history_search":"历史搜索",
     "added_to_cart":"已加入购物车",
-    "please_select_items":"请先选择商品"
+    "please_select_items":"请先选择商品",
+    "pay_success":"支付成功"
   },
   "contact": {
     "service_inquiries": "服务咨询",
@@ -300,12 +302,12 @@
     "us":"美国",
     "local_stock":"本地库存",
     "promotion":"促销",
-    "store":"商店",
+    "store":"商城",
     "return_guarantee":"退货保证",
     "warranty":"保修",
     "year":"年",
     "day":"天",
-    "full_line":"全系列"
+    "full_line":"全品类"
   },
   "login": {
     "remember_me": "记住我",
@@ -906,7 +908,9 @@
     "success_payment": "支付成功",
     "payment_method": "支付方式",
     "back_home": "返回首页",
-    "kind_reminder": "温馨提示"
+    "kind_reminder": "温馨提示",
+    "payment_successful": "支付成功",
+    "thank_you_for_your_order": "感谢您的订单，我们将在24小时内发货。"
   },
   "reset":{
     "reset_your_password": "重置密码",

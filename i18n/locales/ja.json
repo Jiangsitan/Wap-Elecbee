@@ -105,7 +105,8 @@
         "related_themes": "関連テーマ",
         "category": "カテゴリ",
         "items": "アイテム",
-        "categories": "カテゴリ"
+        "categories": "カテゴリ",
+        "reset_all": "すべてリセット"
     },
     "common": {
         "track_order": "注文の追跡",
@@ -227,7 +228,7 @@
         "deals": "セール",
         "product_suggestions": "おすすめ製品",
         "shop_tab": "ショッピング",
-        "wishlist_tab": "ウィッシュリスト",
+        "wishlist_tab": "願いリスト",
         "cart_tab": "カート",
         "my_account_tab": "アカウント",
         "language_switched_successfully": "言語の切り替えが成功しました",
@@ -240,7 +241,8 @@
         "curreny": "通貨",
         "added_to_cart": "カートに追加されました",
         "please_select_items": "アイテムを選択してください",
-        "view_text": "閲覧数："
+        "view_text": "閲覧数：",
+        "pay_success":"支払い成功"
     },
     "contact": {
         "service_inquiries": "サービスに関するお問い合わせ",
@@ -312,7 +314,7 @@
         "us": "米国",
         "local_stock": "現地在庫",
         "promotion": "プロモーション",
-        "store": "ストア",
+        "store": "ショップ",
         "return_guarantee": "返品保証",
         "warranty": "保証",
         "year": "年",
@@ -929,7 +931,9 @@
         "success_payment": "支払い成功",
         "payment_method": "支払い方法",
         "back_home": "ホームへ戻る",
-        "kind_reminder": "ご注意"
+        "kind_reminder": "ご注意",
+        "payment_successful": "支払い成功",
+        "thank_you_for_your_order": "ありがとうございます。24時間以内にお届けします。"
     },
     "reset": {
         "reset_your_password": "パスワードをリセット",

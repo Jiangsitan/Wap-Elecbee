@@ -105,7 +105,8 @@
         "related_themes": "Verwandte Themen",
         "category": "Kategorie",
         "items": "Artikel",
-        "categories": "Kategorien"
+        "categories": "Kategorien",
+        "reset_all": "Alle zurücksetzen"
     },
     "common": {
         "track_order": "Bestellung verfolgen",
@@ -227,7 +228,7 @@
         "deals": "Angebote",
         "product_suggestions": "Produktempfehlungen",
         "shop_tab": "Shop",
-        "wishlist_tab": "Wunschzettel",
+        "wishlist_tab": "Wünsche",
         "cart_tab": "Warenkorb",
         "my_account_tab": "Konto",
         "language_switched_successfully": "Sprache erfolgreich gewechselt",
@@ -240,7 +241,8 @@
         "curreny": "Währung",
         "added_to_cart": "Zum Warenkorb hinzugefügt",
         "please_select_items": "Bitte wählen Sie Artikel aus",
-        "view_text": "Ansichten:"
+        "view_text": "Ansichten:",
+        "pay_success":"Zahlung erfolgreich"
     },
     "contact": {
         "service_inquiries": "Serviceanfragen",
@@ -312,12 +314,12 @@
         "us": "USA",
         "local_stock": "LOKALER LAGERBESTAND",
         "promotion": "PROMOTION",
-        "store": "SHOP",
+        "store": "Laden",
         "return_guarantee": "RÜCKGABEGARANTIE",
         "warranty": "GARANTIE",
         "year": "JAHR",
         "day": "TAG",
-        "full_line": "VOLLSTÄNDIGES SORTIMENT"
+        "full_line": "Voll"
     },
     "login": {
         "remember_me": "Angemeldet bleiben",
@@ -928,7 +930,9 @@
         "success_payment": "ZAHLUNG ERFOLGREICH",
         "payment_method": "Zahlungsmethode",
         "back_home": "Zurück zur Startseite",
-        "kind_reminder": "Hinweis"
+        "kind_reminder": "Hinweis",
+        "payment_successful": "Zahlung erfolgreich",
+        "thank_you_for_your_order": "Vielen Dank für Ihre Bestellung, wir werden Ihnen innerhalb von 24 Stunden liefern."
     },
     "reset": {
         "reset_your_password": "Passwort zurücksetzen",

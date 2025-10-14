@@ -105,7 +105,8 @@
         "related_themes": "Temas Relacionados",
         "category": "Categoria",
         "items": "itens",
-        "categories": "Categorias"
+        "categories": "Categorias",
+        "reset_all": "Limpar Tudo"
     },
     "common": {
         "track_order": "Rastrear Pedido",
@@ -240,7 +241,8 @@
         "curreny": "Moeda",
         "added_to_cart": "Adicionado ao carrinho",
         "please_select_items": "Por favor, selecione os itens",
-        "view_text": "Visualizações:"
+        "view_text": "Visualizações:",
+        "pay_success":"Pagamento bem-sucedido"
     },
     "contact": {
         "service_inquiries": "Consultas de Serviço",
@@ -312,12 +314,12 @@
         "us": "EUA",
         "local_stock": "ESTOQUE LOCAL",
         "promotion": "PROMOÇÃO",
-        "store": "LOJA",
+        "store": "completa",
         "return_guarantee": "GARANTIA DE DEVOLUÇÃO",
         "warranty": "GARANTIA",
         "year": "ANO",
         "day": "DIA",
-        "full_line": "LINHA COMPLETA"
+        "full_line": "Loja"
     },
     "login": {
         "remember_me": "Lembrar de mim",
@@ -929,7 +931,9 @@
         "success_payment": "PAGAMENTO REALIZADO COM SUCESSO",
         "payment_method": "Método de Pagamento",
         "back_home": "Voltar à Página Inicial",
-        "kind_reminder": "Lembrete Amigável"
+        "kind_reminder": "Lembrete Amigável",
+        "payment_successful": "Pagamento realizado com sucesso",
+        "thank_you_for_your_order": "Obrigado por seu pedido, nós o enviaremos em 24 horas."
     },
     "reset": {
         "reset_your_password": "Redefinir Sua Senha",

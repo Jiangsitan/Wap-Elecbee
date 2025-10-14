@@ -105,7 +105,8 @@
         "related_themes": "مواضيع ذات صلة",
         "category": "الفئة",
         "items": "عناصر",
-        "categories": "الفئات"
+        "categories": "الفئات",
+        "reset_all": "إعادة تعيين الكل"
     },
     "common": {
         "track_order": "تتبع الطلب",
@@ -240,7 +241,8 @@
         "curreny": "العملة",
         "added_to_cart": "تمت الإضافة إلى السلة",
         "please_select_items": "يرجى تحديد العناصر",
-        "view_text": "المشاهدات:"
+        "view_text": "المشاهدات:",
+        "pay_success":"نجاح الدفع"
     },
     "contact": {
         "service_inquiries": "استفسارات الخدمة",
@@ -312,12 +314,12 @@
         "us": "الولايات المتحدة",
         "local_stock": "مخزون محلي",
         "promotion": "عرض ترويجي",
-        "store": "المتجر",
+        "store": "متجر",
         "return_guarantee": "ضمان الإرجاع",
         "warranty": "ضمان",
         "year": "سنة",
         "day": "يوم",
-        "full_line": "كامل الخط"
+        "full_line": "متجر"
     },
     "login": {
         "remember_me": "تذكرني",
@@ -931,7 +933,9 @@
         "success_payment": "دفع ناجح",
         "payment_method": "طريقة الدفع",
         "back_home": "العودة للصفحة الرئيسية",
-        "kind_reminder": "تذكير ودي"
+        "kind_reminder": "تذكير ودي",
+        "payment_successful": "دفع ناجح",
+        "thank_you_for_your_order": "شكرا لك على طلبك، سنقوم بشحنه لك في غضون 24 ساعة."
     },
     "reset": {
         "reset_your_password": "إعادة تعيين كلمة المرور",

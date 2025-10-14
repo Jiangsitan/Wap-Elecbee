@@ -202,6 +202,11 @@ const onSubmitPassword = async () => {
         showToast.error(res.data.msg)
     }
 }
+
+onMounted(() => {
+    formName.username = userStore.login.userInfo.name
+    formEmail.email = userStore.login.userInfo.email
+})
 </script>
 
 <style scoped lang="scss">
