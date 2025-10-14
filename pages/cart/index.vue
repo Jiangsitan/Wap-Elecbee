@@ -160,6 +160,10 @@
                         </div>
                         <van-button type="primary" class="secure-checkout-btn" @click="checkoutBtn"><i
                                 class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
+                        <div class="continue-button-cart">
+                            <div id="paypal-button-container-top" class="mt-4" :class="{ 'disabled-button': selectedCount === 0 }">
+                            </div>
+                        </div>
                         <div class="log-in-text mt-4" v-if="!token && token == ''">
                             <span class="text-[#B3B3B3]">{{ $t('cart.already_registered') }}</span>
                             <span class="text-[#ffc320] ml-1" @click="navigateTo(localePath('/login'))">{{
@@ -219,8 +223,13 @@ const countryList = ref<any>([])
 const shippingList = ref<any>([])
 const cart = ref<any>({})
 const shippingMethodActive = ref<any>([])
+const orderSummary = ref<any>([])
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
-console.log('data', data);
+console.log('pay_cart', data);
+orderStore.order.paypal_client_id = data?.data.paypal_client_id
+console.log('orderStore', orderStore)
+console.log('userStore', userStore)
+
 cart.value = data?.data ?? { carts: [] }
 cart.value.carts.forEach((item: any) => {
     item.selected = Boolean(item.selected)
@@ -313,6 +322,9 @@ const quantityChange = _.debounce(async (product: any) => {
     console.log(res);
 
     cart.value = res.data.data
+
+    fetchOrderSummary()
+
 }, 500);
 
 // 选择逻辑
@@ -320,6 +332,32 @@ const selectedCount = computed(() => {
     if (!cart.value || !Array.isArray(cart.value.carts)) return 0
     return cart.value.carts.filter((i: any) => i.selected).length
 })
+if (selectedCount.value > 0) {
+  const checkout_data = await useApi('pay_checkout', {})
+  console.log('pay_checkout_total', checkout_data.data.data.totals);
+  orderSummary.value = (checkout_data.data.data as any)?.totals || null
+} else {
+  orderSummary.value = null
+}
+
+//订单摘要获取函数
+const fetchOrderSummary = async () => {
+  console.log('fetchOrderSummary 被触发')
+  console.log('selectedCount', selectedCount)
+  console.log('orderStore', orderStore)
+  if (selectedCount.value === 0) return // 无选中商品时不请求
+  let shippingMethodCode = 'country_shipping.223.855'; // 默认值
+  if (orderStore.cart.country_ship_list && orderStore.cart.country_ship_list.length > 0) {
+    const firstShipMethod = orderStore.cart.country_ship_list[0];
+    if (firstShipMethod?.shipping_method_code) {
+      shippingMethodCode = firstShipMethod.shipping_method_code;
+    }
+  }
+  // const shippingMethodCode = cartStore.cart.country_ship_list[0].shipping_method_code
+  const checkout_data = await useApi('pay_checkout_update', {shipping_method_code: shippingMethodCode})
+  console.log('pay_checkout_total', checkout_data);
+  orderSummary.value = checkout_data?.data?.data?.totals || null;
+}
 
 const selectAll = computed({
     get() {
@@ -436,7 +474,6 @@ const amountData = computed(() => {
     const subtotal = Number(cart.value.amount || 0);
     const shippingFee = shippingMethodActive.value?.cost_origin || 0;
 
-
     return [
         {
             code: "sub_total",
@@ -465,9 +502,11 @@ const amountData = computed(() => {
 
 // 添加 PayPal 脚本动态加载
 const loadPayPalScript = () => {
+    const paypal_client_id = orderStore.order.paypal_client_id
+    const currency = userStore.common.currencyData.name ?? 'USD'
     if (typeof document === 'undefined') return // 服务端不执行
     const script = document.createElement('script');
-    script.src = `https://www.paypal.com/sdk/js?client-id=AafRp59y61qsUgS47ESrWIAUQqGQfb5ogd_3hA7_Rrs-mxbG3pg5L9SUR55LDHR2Ridb0wIM9ouXcCMH&disable-funding=credit,card&components=buttons`;
+    script.src = `https://www.paypal.com/sdk/js?client-id=${paypal_client_id}&disable-funding=credit,card&components=buttons&currency=${currency}`;
     script.addEventListener('load', () => {
         const buttons = paypal.Buttons({
             style: {
@@ -489,10 +528,18 @@ const loadPayPalScript = () => {
                     image: item.image,
                 }))
                 try {
-                    const response = await useApi('pay_payment_paypal_create', { amount: amountData.value, items: items }, false, true);
+                    const response = await useApi('pay_payment_paypal_create', { 
+                        currency: currency,
+                        amount: orderSummary.value, 
+                        items: items 
+                    }, false, true);
                     console.log('paypal_create', response)
-                    userStore.order.localOrder = response.data.data.local_order;
-                    return response.data.data.paypal_order.id;
+                    if (response?.data?.code === 200) { 
+                        userStore.order.localOrder = (response.data.data as any)?.local_order;
+                        return (response.data.data as any)?.paypal_order?.id;
+                    }else{
+                        showToast.error(response?.data?.msg)
+                    }
                 } catch (error) {
                     console.log('Create order error:', error);
                 }
@@ -502,14 +549,16 @@ const loadPayPalScript = () => {
                     const response = await useApi('pay_payment_paypal_capture', {
                         paypal_order_id: data.orderID,
                         localOrder: userStore.order.localOrder,
-                        payment_method: 'paypal'
+                        payment_method: 'paypal express checkout',
                     }, false, true);
-                    console.log('paypal_capture', response);
-                    if (response.data.data.status === 'COMPLETED') {
-                        orderStore.order.orderSuccess.order_number = response.data.data.order_number
-                        orderStore.order.orderSuccess.total_format = response.data.data.total_format
-                        orderStore.order.orderProduct = response.data.data.data;
-                        navigateTo('/pay/success')
+                    console.log('pay_payment_paypal_capture', response);
+                    console.log('pay_payment_paypal_capture status', response.data.data.status);
+                    if ((response.data.data as any)?.status === 'COMPLETED') {
+                        userStore.order.orderSuccess.order_number = (response.data.data as any)?.order_number
+                        userStore.order.orderSuccess.total_format = (response.data.data as any)?.total_format
+                        userStore.order.order = response.data.data.data
+                        userStore.order.orderProduct = response.data.data.data
+                        navigateTo(`/pay/success`)
                     }
                 } catch (error) {
                     console.log('Capture error:', error);
