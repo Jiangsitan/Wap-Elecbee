@@ -5,9 +5,9 @@ import { useApi } from '../../composables/useHttp'
 import pull_down from "../../components/contact/pull_down.vue"
 
 const contactLink = ref({
-    "mailto": "mailto:Sale@elecbee.com",
-    "Support": "Support@eiecbee.com",
-    "Service": "Service01@elecbee.com"
+    "mailto": "mailto:Sale@elecbee.cn",
+    "Support": "Support@eiecbee.cn",
+    "Service": "Service01@elecbee.cn"
 })
 const subjectData = reactive([`${$t("contact.get_bulk_discount")}`, `${$t("contact.ask_drawing")}`, `${$t("contact.get_warranty")}`, `${$t("contact.inquiry_items")}`])
 let options = [];

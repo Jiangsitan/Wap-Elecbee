@@ -358,7 +358,7 @@ const specificationLink = async () => {
                     class="main-swiper-container">
                     <van-swipe-item v-for="(image, index) in productData?.images" :key="index" class="swipe-item">
                         <van-image :src="image.popup" fit="cover" class="main-image" :alt="image.preview"
-                            :class="{ active: activeIndex === index }" />
+                          :class="{ active: activeIndex === index }" />
                     </van-swipe-item>
                 </van-swipe>
             </div>

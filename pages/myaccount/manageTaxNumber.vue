@@ -64,9 +64,13 @@ const confirm = function () {
 const close = function () {
     show.value = true
     change_show.value = 1
-    console.log(change_show.value)
+    form.merchant_tax_id = "",
+        form.rut_cpf_tax_id = ""
 }
 const cancel = async function () {
+    if (form.merchant_tax_id == "" || form.rut_cpf_tax_id == "") {
+        return
+    }
     if (change_show.value = 1) {
         const res: any = await useApi('account_address_tax', {
             id: '',
@@ -147,8 +151,8 @@ const closes = function () {
                         v-model="form.rut_cpf_tax_id"></input>
                 </div>
                 <div class="btn">
-                    <button type="button" @click="confirm">{{ $t('common.cancel') }}</button>
-                    <button type="button" @click="cancel">{{ $t('common.save') }}</button>
+                    <button type="button" @click="confirm">{{ $t('common.save') }}</button>
+                    <button type="button" @click="cancel">{{ $t('common.cancel') }}</button>
                 </div>
             </div>
         </van-overlay>
