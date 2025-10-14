@@ -5,14 +5,14 @@ import { useRoute } from 'vue-router';
 import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: $t('common.deals'),
+        title: `${$t('common.deals')}`,
         path: `/deals`
     }, {
-        title: "Servo Connectors",
+        title: `${$t('design.servo_connectors')}`,
         path: '/design/1'
     }
 ])
@@ -22,7 +22,7 @@ const allData = ref<(any)>({})
 const page_data = async () => {
     const res = await useApi('design_general', { name: route.params.name }, false, false);
     allData.value = res?.data?.data;
-    allData.value.general.product_item.forEach((item: any) => {
+    allData.value?.general?.product_item.forEach((item: any) => {
         item.products.forEach((product: any) => {
             if (!product.hasOwnProperty('count')) {
                 product.count = 1;
@@ -62,8 +62,8 @@ const navTourl = function (url: string) {
         <div class="design_title">
             <div>
                 <h2>{{ allData.name }}</h2>
-                <p class="tit">{{ allData.general.summary_title }}</p>
-                <p class="txt">{{ allData.general.summary }}</p>
+                <p class="tit">{{ allData.general?.summary_title }}</p>
+                <p class="txt">{{ allData.general?.summary }}</p>
             </div>
             <div class="swipers">
                 <van-swipe ref="swipeRef" class="design_swiper" :show-indicators="false" lazy-render :loop="true">
@@ -73,23 +73,28 @@ const navTourl = function (url: string) {
                 </van-swipe>
                 <!-- 切换 -->
                 <div class="swipe_buttons">
-                    <button @click="prev">上</button>
-                    <button @click="next">下</button>
+                    <button @click="prev"><img src="../../assets/images/desgin/ldy_ic_left.png" alt=""></button>
+                    <button @click="next"><img src="../../assets/images/desgin/ldy_ic_right.png" alt=""></button>
                 </div>
             </div>
             <div class="feture">
                 <h3>{{ $t('design.features') }}</h3>
                 <ul>
-                    <li v-for="feature in allData.general.fetures">
+                    <!-- <li v-for="feature in allData.general.fetures">
                         <van-checkbox v-model="checked" icon-size="14" shape="square"></van-checkbox>
                         <p>{{ feature }}</p>
-                    </li>
+                    </li> -->
+                    <li><img src="../../assets/images/desgin/Fetures-icon1.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon2.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon3.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon3.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon4.png" alt=""></li>
                 </ul>
             </div>
             <div class="typical_application">
                 <h3>{{ $t('design.typical_applications') }}</h3>
                 <ul>
-                    <li v-for="item in allData.general.typical_applications">
+                    <li v-for="item in allData?.general?.typical_applications">
                         <input type="checkbox" checked></input>
                         <p>{{ item }}</p>
                     </li>
@@ -98,7 +103,7 @@ const navTourl = function (url: string) {
         </div>
         <!-- data_list -->
         <div class="design_list">
-            <div v-for="item, index in allData.general.product_item" :key="index">
+            <div v-for="item, index in allData?.general?.product_item" :key="index">
                 <h2 class="tit">{{ item.title }}</h2>
                 <ul v-for="value in item.products">
                     <li class="flex_row">
@@ -119,7 +124,8 @@ const navTourl = function (url: string) {
                                 <div>
                                     <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
                                         button-size="18px" input-width="40px" />
-                                    <button type="button" @click="add_cart(value)">Add to Cart</button>
+                                    <button type="button" @click="add_cart(value)">{{ $t("add_cart_popup.add_to_cart")
+                                    }}</button>
                                 </div>
                             </div>
                         </div>
@@ -308,16 +314,20 @@ const navTourl = function (url: string) {
 
         ul {
             margin-top: 23px;
-
-            >li:nth-child(n+2) {
-                margin-top: 11px;
-            }
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
 
             li {
-                width: 100%;
-                display: flex;
-                justify-content: flex-start;
-                align-items: center;
+                width: calc(100% /5);
+                text-align: center;
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    display: inline-block;
+                    max-width: 75px;
+                }
             }
 
             p {
