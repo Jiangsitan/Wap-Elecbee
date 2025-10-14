@@ -78,7 +78,7 @@ const localePath = useLocalePath()
 const sideShow = ref(false)
 const languageList = ref([
     { code: 'en', name: 'English' },
-    { code: 'zh_cn', name: '中文' },
+    // { code: 'zh_cn', name: '中文' },
     { code: 'ar', name: 'العربية' },
     { code: 'de', name: 'Deutsch(German)' },
     { code: 'es', name: 'Español(Spanish)' },

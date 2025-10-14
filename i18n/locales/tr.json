@@ -241,7 +241,8 @@
         "curreny": "Para Birimi",
         "added_to_cart": "Sepete eklendi",
         "please_select_items": "Lütfen ürünleri seçin",
-        "view_text": "Görüntüleme:"
+        "view_text": "Görüntüleme:",
+        "pay_success":"Başarılı Ödeme"
     },
     "contact": {
         "service_inquiries": "Hizmet Sorguları",
@@ -929,7 +930,9 @@
         "success_payment": "BAŞARILI ÖDEME",
         "payment_method": "Ödeme Yöntemi",
         "back_home": "Anasayfaya Dön",
-        "kind_reminder": "Nazik Hatırlatma"
+        "kind_reminder": "Nazik Hatırlatma",
+        "payment_successful": "Başarılı Ödeme",
+        "thank_you_for_your_order": "Teşekkürler. 24 saat içinde gönderilecektir."
     },
     "reset": {
         "reset_your_password": "Şifrenizi Sıfırlayın",

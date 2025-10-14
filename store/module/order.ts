@@ -28,7 +28,9 @@ export const useOrderStore = defineStore(
       zone_id: '',
       email: ''
     })
-    const orderProduct = ref<any>({})
+    const orderProduct = ref<any>({
+      
+    })
     const selectCountry = ref<boolean>(false)
     const brank_transfer = ref<any>()
     const paypal_client_id = ref<string>('')

@@ -241,7 +241,8 @@
         "curreny": "Währung",
         "added_to_cart": "Zum Warenkorb hinzugefügt",
         "please_select_items": "Bitte wählen Sie Artikel aus",
-        "view_text": "Ansichten:"
+        "view_text": "Ansichten:",
+        "pay_success":"Zahlung erfolgreich"
     },
     "contact": {
         "service_inquiries": "Serviceanfragen",
@@ -929,7 +930,9 @@
         "success_payment": "ZAHLUNG ERFOLGREICH",
         "payment_method": "Zahlungsmethode",
         "back_home": "Zurück zur Startseite",
-        "kind_reminder": "Hinweis"
+        "kind_reminder": "Hinweis",
+        "payment_successful": "Zahlung erfolgreich",
+        "thank_you_for_your_order": "Vielen Dank für Ihre Bestellung, wir werden Ihnen innerhalb von 24 Stunden liefern."
     },
     "reset": {
         "reset_your_password": "Passwort zurücksetzen",

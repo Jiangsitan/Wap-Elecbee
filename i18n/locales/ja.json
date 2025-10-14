@@ -241,7 +241,8 @@
         "curreny": "通貨",
         "added_to_cart": "カートに追加されました",
         "please_select_items": "アイテムを選択してください",
-        "view_text": "閲覧数："
+        "view_text": "閲覧数：",
+        "pay_success":"支払い成功"
     },
     "contact": {
         "service_inquiries": "サービスに関するお問い合わせ",
@@ -929,7 +930,9 @@
         "success_payment": "支払い成功",
         "payment_method": "支払い方法",
         "back_home": "ホームへ戻る",
-        "kind_reminder": "ご注意"
+        "kind_reminder": "ご注意",
+        "payment_successful": "支払い成功",
+        "thank_you_for_your_order": "ありがとうございます。24時間以内にお届けします。"
     },
     "reset": {
         "reset_your_password": "パスワードをリセット",

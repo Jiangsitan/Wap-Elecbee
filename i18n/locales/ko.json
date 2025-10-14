@@ -241,7 +241,8 @@
         "curreny": "통화",
         "added_to_cart": "장바구니에 추가됨",
         "please_select_items": "항목을 선택하세요",
-        "view_text": "조회수:"
+        "view_text": "조회수:",
+        "pay_success":"결제 성공"
     },
     "contact": {
         "service_inquiries": "서비스 문의",
@@ -929,7 +930,9 @@
         "success_payment": "결제 성공",
         "payment_method": "결제 방법",
         "back_home": "홈으로 돌아가기",
-        "kind_reminder": "친절한 안내"
+        "kind_reminder": "친절한 안내",
+        "payment_successful": "결제 성공",
+        "thank_you_for_your_order": "감사합니다. 24시간 이내에 배송됩니다."
     },
     "reset": {
         "reset_your_password": "비밀번호 재설정",

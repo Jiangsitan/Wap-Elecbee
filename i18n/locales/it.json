@@ -241,7 +241,8 @@
     "curreny": "Valuta",
     "added_to_cart": "Aggiunto al carrello",
     "please_select_items": "Per favore seleziona gli articoli",
-    "view_text": "Visualizzazioni:"
+    "view_text": "Visualizzazioni:",
+    "pay_success":"Pagamento riuscito"
   },
   "contact": {
     "service_inquiries": "Richieste di Servizio",
@@ -929,7 +930,9 @@
     "success_payment": "PAGAMENTO RIUSCITO",
     "payment_method": "Metodo di pagamento",
     "back_home": "Torna alla home",
-    "kind_reminder": "Promemoria gentile"
+    "kind_reminder": "Promemoria gentile",
+    "payment_successful": "Pagamento riuscito",
+    "thank_you_for_your_order": "Grazie per il tuo ordine, ti invieremo in 24 ore."
   },
   "reset": {
     "reset_your_password": "Reimposta la tua password",

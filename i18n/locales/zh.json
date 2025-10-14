@@ -229,7 +229,8 @@
     "category":"分类",
     "history_search":"历史搜索",
     "added_to_cart":"已加入购物车",
-    "please_select_items":"请先选择商品"
+    "please_select_items":"请先选择商品",
+    "pay_success":"支付成功"
   },
   "contact": {
     "service_inquiries": "服务咨询",
@@ -906,7 +907,9 @@
     "success_payment": "支付成功",
     "payment_method": "支付方式",
     "back_home": "返回首页",
-    "kind_reminder": "温馨提示"
+    "kind_reminder": "温馨提示",
+    "payment_successful": "支付成功",
+    "thank_you_for_your_order": "感谢您的订单，我们将在24小时内发货。"
   },
   "reset":{
     "reset_your_password": "重置密码",

@@ -241,7 +241,8 @@
         "curreny": "Moeda",
         "added_to_cart": "Adicionado ao carrinho",
         "please_select_items": "Por favor, selecione os itens",
-        "view_text": "Visualizações:"
+        "view_text": "Visualizações:",
+        "pay_success":"Pagamento bem-sucedido"
     },
     "contact": {
         "service_inquiries": "Consultas de Serviço",
@@ -929,7 +930,9 @@
         "success_payment": "PAGAMENTO REALIZADO COM SUCESSO",
         "payment_method": "Método de Pagamento",
         "back_home": "Voltar à Página Inicial",
-        "kind_reminder": "Lembrete Amigável"
+        "kind_reminder": "Lembrete Amigável",
+        "payment_successful": "Pagamento realizado com sucesso",
+        "thank_you_for_your_order": "Obrigado por seu pedido, nós o enviaremos em 24 horas."
     },
     "reset": {
         "reset_your_password": "Redefinir Sua Senha",

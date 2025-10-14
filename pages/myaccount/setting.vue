@@ -205,6 +205,7 @@ const onSubmitPassword = async () => {
 
 onMounted(() => {
     formName.username = userStore.login.userInfo.name
+    formEmail.email = userStore.login.userInfo.email
 })
 </script>
 
