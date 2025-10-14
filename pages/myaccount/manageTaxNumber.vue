@@ -3,7 +3,7 @@ import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 const breadcrumbItems = ref([
     { title: `${$t("common.home")}`, path: '/' },
-    { title: `${$t("account.my_account")}`, path: '/myaccount/index' },
+    { title: `${$t("account.my_account")}`, path: '/myaccount' },
     { title: `${$t("user.manage_tax_number")}`, path: '' }
 ])
 const show = ref(false)

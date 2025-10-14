@@ -459,6 +459,7 @@
         "returning_desc": "İade, gönderim tarihinden itibaren 30 gün içinde tamamlandığında genellikle kabul edilir, lütfen iade yetkilendirmesi için müşteri hizmetleriyle iletişime geçin. Parçalar kullanılmamış ve orijinal ambalajında olmalıdır. Müşteri gönderim ücretinden sorumludur."
     },
     "user": {
+        "specification":"Özellikler",
         "order_details": "Sipariş Detayları",
         "order_no": "Sipariş No",
         "order_date": "Sipariş Tarihi:",

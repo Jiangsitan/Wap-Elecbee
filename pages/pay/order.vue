@@ -452,7 +452,7 @@ onMounted(async () => {
                         <div :class="['pay_forms', { 'active': checked_bol == 1 }]" @click="togglePayFormsDetails(1)">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -485,7 +485,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -496,7 +496,7 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
 
                             </div>
                             <div v-show="checked_bol == 3">
@@ -543,14 +543,14 @@ onMounted(async () => {
         </div>
         <!--  -->
         <div class="order_total">
-            <h2>{{ $t("user.order_total") }}</h2>
+            <h2>{{ $t("pay.order_note") }}</h2>
             <textarea name="text" class="total_text" placeholder="Add special instructions (optional)"></textarea>
-            <div class="text">
+            <!-- <div class="text">
                 <div v-for="item, index in orderList_totals" :key="index">
                     <span>{{ item.title }}</span>
                     <span>{{ item.amount_format }}</span>
                 </div>
-            </div>
+            </div> -->
         </div>
         <!--  -->
         <div class="order_footer">
@@ -560,7 +560,7 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-                }}</button>
+            }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>

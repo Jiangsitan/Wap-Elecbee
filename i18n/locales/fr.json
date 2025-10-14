@@ -460,6 +460,7 @@
     },
     
         "user": {
+          "specification":"Spécification",
           "order_details": "Détails de la commande",
           "order_no": "N° de commande",
           "order_date": "Date de commande :",
