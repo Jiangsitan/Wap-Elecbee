@@ -41,7 +41,7 @@
 
                 <div class="services-list">
                     <div class="service-item" v-for="service in services" :key="service.key"
-                        @click="navigateTo(service.route)">
+                        @click="navigateTo(localePath(service.route))">
                         <div class="service-left">
 
                             <van-badge v-if="service.badge" :content="service.badge" class="service-badge">
@@ -97,7 +97,7 @@ const breadcrumbItems = ref([
 
 // 获取用户名
 const username = computed(() => {
-    return loginStore.userInfo?.username || loginStore.userInfo?.email || 'XXX'
+    return loginStore.userInfo?.name || loginStore.userInfo?.email || 'XXX'
 })
 
 // 订单状态数据（这里暂时使用模拟数据，后续可以接入真实API）
@@ -117,7 +117,7 @@ const services = ref([
     { key: 'manage_tax_number', icon: 'ac_ic_mtn', route: '/myaccount/manageTaxNumber', badge: null },
     { key: 'refunds', icon: 'ac_ic_r', route: '/myaccount/refunds', badge: null },
     { key: 'track_my_order', icon: 'ac_ic_tmd', route: '/myaccount/track-order', badge: null },
-    { key: 'favourites', icon: 'ac_ic_f', route: localePath('/myaccount/favourites'), badge: null }
+    { key: 'favourites', icon: 'ac_ic_f', route: '/myaccount/favourites', badge: null }
 ])
 
 const { data, error } = await useApi('account_coupon_list', {}, false, false);
