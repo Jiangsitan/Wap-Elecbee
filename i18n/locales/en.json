@@ -109,6 +109,7 @@
   },
   "common": {
     "track_order":"Track Order",
+    "yun_express":"Yun Express : ",
     "header_coupon_title": "Free shipping on orders over $99 (flat shipping)",
     "theme":"Theme",
     "coupon": "Coupon",
@@ -460,6 +461,9 @@
   },
   "user": {
     "order_details": "Order Details",
+    "use_coupon":"Use Coupon",
+    "your_coupons_are_waiting":"Your Coupons Are Waiting!",
+    "input_the_coupon_code":"Input the coupon code",
     "order_no": "Order No",
     "order_date": "Order Date:",
     "order_total": "Order Total",

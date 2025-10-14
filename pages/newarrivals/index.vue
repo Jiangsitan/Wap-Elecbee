@@ -22,7 +22,6 @@ const navLink = (async (val: any) => {
     await navigateTo(`${val.nuxt_url}`)
 })
 resData.value = data?.data as any;
-console.log(resData.value, '0000000000000000----123')
 const handleChange = async function (val: any) {
     currentPage.value = 1
     if (val.index == 0) {
@@ -38,7 +37,6 @@ const handleChange = async function (val: any) {
     await nextTick()
     const res = await useApi('newarrivals', { page: currentPage.value, per_page: pageSize.value, keyword: globalSearch.value }, false)
     resData.value = res?.data?.data as any;
-    console.log(resData.value, '0000000000000000----999')
     show.value = false
 }
 const changeLayout = function () {

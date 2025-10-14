@@ -309,6 +309,13 @@ const onSubmit = async (values) => {
         showFrom.value = false
     }
 }
+const productsNavlink = function (url) {
+    console.log(url)
+    console.log(123)
+    return
+    if (!url) return
+    router.push(url)
+}
 const crossLink = (() => {
     username.value = ""
     email.value = ""
@@ -500,8 +507,8 @@ const specificationLink = async () => {
                 <div class="specification_title">
                     <h2>Products Specifications</h2>
                     <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
-                    }}<span v-if="checkboxNum">({{ checkboxNum
-                            }})</span> >></span>
+                        }}<span v-if="checkboxNum">({{ checkboxNum
+                        }})</span> >></span>
                 </div>
                 <div class="specification_table">
                     <table>
@@ -606,8 +613,12 @@ const specificationLink = async () => {
                     <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
                         <div><img :src="item.image" alt=""></div>
                         <div class="recommended_bottom">
-                            <span class="recommended_skuTit">{{ item.sku }}</span>
-                            <div class="product_tit">{{ item.ajax_name }}</div>
+                            <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">
+                                {{ item.sku }}
+                            </span>
+                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">
+                                {{ item.ajax_name }}
+                            </div>
                             <div class="recommended_flex">
                                 <div>
                                     <span>{{ item.price_format }}</span>

@@ -4,7 +4,7 @@ import { useRouter, useRoute } from 'vue-router'
 const breadcrumbItems = ref([
     { title: 'Home', path: '/' },
     { title: 'My Account', path: '/myaccount/index' },
-    { title: 'Address', path: '' }
+    { title: 'Addresses', path: '' }
 ])
 interface AddressData {
     shipping: any[]
@@ -161,7 +161,6 @@ const onSubmit = async (val: any) => {
 }
 const handleChange = async () => {
     const address_zoomes: any = await useApi('account_address_zone', { "id": form_content.value.country }, false, false)
-    console.log(address_zoomes.data.data.zones, 'address_zoomes.data.data.zones')
     array_zoomes.value = address_zoomes.data.data.zones
 }
 const add_Form = async function () {
@@ -193,13 +192,13 @@ const add_Form = async function () {
     <CommonBreadcrumb :items="breadcrumbItems" />
     <div class="layout">
         <div class="data_list">
-            <div class="shipping_data" v-if="tableData.shipping">
+            <div class="shipping_data">
                 <div class="shipping_title">
                     <h2>{{ $t("account.shipping_address") }}</h2>
                     <span @click="add_Form"><img src="../../assets/images/myaccount/myaccount_addresses_plus_sign.png"
                             alt=""></span>
                 </div>
-                <div class="items">
+                <div class="items" v-if="tableData.shipping">
                     <div v-for="(item, index) in tableData.shipping" :key="index">
                         <div>
                             <span v-if="item.default">({{ $t('account.default') }})</span>

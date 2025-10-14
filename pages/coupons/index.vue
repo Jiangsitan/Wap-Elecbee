@@ -21,7 +21,7 @@ const token = useCookie('access_token')
 const coupons_list = async () => {
     const res: any = await useApi('coupons', {}, false, false)
     coupons_data.value = res?.data?.data
-    titles.value = coupons_data.value.coupons[0].activity_type
+    titles.value = res.data.data.coupons[0]?.activity_type
 }
 await coupons_list()
 const formatDate = (timestamp: number | string): string => {

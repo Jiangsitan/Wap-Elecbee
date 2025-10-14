@@ -50,7 +50,6 @@ const emit_content = async function (val: any) {
     show.value = true
     change_show.value = 0
     react_id.value = val.id
-    console.log(val)
     form.merchant_tax_id = val.merchant_tax_id
     form.rut_cpf_tax_id = val.rut_cpf_tax_id
 }
@@ -65,9 +64,10 @@ const confirm = function () {
 const close = function () {
     show.value = true
     change_show.value = 1
+    console.log(change_show.value)
 }
 const cancel = async function () {
-    if (change_show.value = 0) {
+    if (change_show.value = 1) {
         const res: any = await useApi('account_address_tax', {
             id: '',
             merchant_tax_id: form.merchant_tax_id,
@@ -86,7 +86,7 @@ const cancel = async function () {
             id: react_id.value,
             merchant_tax_id: form.merchant_tax_id,
             rut_cpf_tax_id: form.rut_cpf_tax_id,
-            type: 'update'
+            type: 'update',
         }, false, false)
         if (res.data.code == 200) {
             showNotify({ type: 'success', message: res.data.msg });
