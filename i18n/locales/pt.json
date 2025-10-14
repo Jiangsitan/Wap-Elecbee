@@ -105,7 +105,8 @@
         "related_themes": "Temas Relacionados",
         "category": "Categoria",
         "items": "itens",
-        "categories": "Categorias"
+        "categories": "Categorias",
+        "reset_all": "Limpar Tudo"
     },
     "common": {
         "track_order": "Rastrear Pedido",

@@ -105,7 +105,8 @@
     "related_themes": "相关主题",
     "category": "类别",
     "items": "件",
-    "categories": "类别"
+    "categories": "类别",
+    "reset_all": "清空所有"
   },
   "common": {
     "header_coupon_title": "订单满$99免运费（固定运费）",

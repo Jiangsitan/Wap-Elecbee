@@ -105,7 +105,8 @@
         "related_themes": "관련 주제",
         "category": "카테고리",
         "items": "항목",
-        "categories": "카테고리"
+        "categories": "카테고리",
+        "reset_all": "모두 초기화"
     },
     "common": {
         "track_order": "주문 조회",

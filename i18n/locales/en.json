@@ -105,7 +105,8 @@
     "related_themes": "Related Themes",
     "category": "Category",
     "items": "items",
-    "categories": "Categories"
+    "categories": "Categories",
+    "reset_all": "Reset All"
   },
   "common": {
     "customcables":"Customcables",

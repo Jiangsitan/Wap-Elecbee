@@ -105,7 +105,8 @@
         "related_themes": "İlgili Temalar",
         "category": "Kategori",
         "items": "öğe",
-        "categories": "Kategoriler"
+        "categories": "Kategoriler",
+        "reset_all": "Tümünü Sıfırla"
     },
     "common": {
         "track_order": "Siparişi Takip Et",

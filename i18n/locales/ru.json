@@ -105,7 +105,8 @@
         "related_themes": "Связанные темы",
         "category": "Категория",
         "items": "товары",
-        "categories": "Категории"
+        "categories": "Категории",
+        "reset_all": "Очистить все"
     },
     "common": {
         "track_order": "Отследить заказ",
@@ -227,7 +228,7 @@
         "deals": "Сделки",
         "product_suggestions": "Предложения товаров",
         "shop_tab": "Магазин",
-        "wishlist_tab": "Список желаний",
+        "wishlist_tab": "Желания",
         "cart_tab": "Корзина",
         "my_account_tab": "Аккаунт",
         "language_switched_successfully": "Язык успешно изменен",

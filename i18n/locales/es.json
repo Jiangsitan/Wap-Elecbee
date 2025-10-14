@@ -105,7 +105,8 @@
         "related_themes": "Temas relacionados",
         "category": "Categoría",
         "items": "artículos",
-        "categories": "Categorías"
+        "categories": "Categorías",
+        "reset_all": "Restablecer todos"
     },
     "common": {
         "track_order": "Seguir pedido",

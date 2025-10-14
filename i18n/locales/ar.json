@@ -105,7 +105,8 @@
         "related_themes": "مواضيع ذات صلة",
         "category": "الفئة",
         "items": "عناصر",
-        "categories": "الفئات"
+        "categories": "الفئات",
+        "reset_all": "إعادة تعيين الكل"
     },
     "common": {
         "track_order": "تتبع الطلب",

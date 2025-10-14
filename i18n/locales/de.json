@@ -105,7 +105,8 @@
         "related_themes": "Verwandte Themen",
         "category": "Kategorie",
         "items": "Artikel",
-        "categories": "Kategorien"
+        "categories": "Kategorien",
+        "reset_all": "Alle zurücksetzen"
     },
     "common": {
         "track_order": "Bestellung verfolgen",
@@ -227,7 +228,7 @@
         "deals": "Angebote",
         "product_suggestions": "Produktempfehlungen",
         "shop_tab": "Shop",
-        "wishlist_tab": "Wunschzettel",
+        "wishlist_tab": "Wünsche",
         "cart_tab": "Warenkorb",
         "my_account_tab": "Konto",
         "language_switched_successfully": "Sprache erfolgreich gewechselt",
