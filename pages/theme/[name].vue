@@ -5,30 +5,44 @@ import { useRoute } from 'vue-router';
 import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: $t('common.deals'),
+        title: `${$t('common.deals')}`,
         path: `/deals`
     }, {
-        title: "Servo Connectors",
+        title: `${$t('design.servo_connectors')}`,
         path: '/design/1'
     }
 ])
 const route = useRoute();
-const checked = ref(true)
+const checked_1 = ref(true)
+const checked_2 = ref(true)
 const allData = ref<(any)>({})
+const parts = (route.params.name as string).split('_')
+const prefix = parts.slice(0, -1).join('_')
+const suffix = parts[parts.length - 1]
 const page_data = async () => {
-    const res = await useApi('design_general', { name: route.params.name }, false, false);
+    const res: any = await useApi('design_general', { name: prefix, id: suffix }, false, false);
     allData.value = res?.data?.data;
-    allData.value.general.product_item.forEach((item: any) => {
+    allData.value?.general?.product_item.forEach((item: any) => {
         item.products.forEach((product: any) => {
             if (!product.hasOwnProperty('count')) {
                 product.count = 1;
             }
         });
     });
+    if (allData.value?.general?.related_themes.length <= 0) {
+        checked_1.value = false
+    } else {
+        checked_1.value = true
+    }
+    if (allData.value?.general?.product_item.length <= 0) {
+        checked_2.value = false
+    } else {
+        checked_2.value = true
+    }
 };
 await page_data()
 const swipeRef = ref<SwipeInstance | null>(null);
@@ -49,7 +63,12 @@ const add_cart = async (item: any) => {
         quantity: item.cont,
         sku_id: item.sku_id,
     }
-    await useApi('pay_cart_add', form_data, false, false);
+    const res_num: any = await useApi('pay_cart_add', form_data, false, false);
+    if (res_num.data.code == 200) {
+        showNotify({ type: 'success', message: res_num.data.msg });
+    } else {
+        showNotify({ type: 'danger', message: res_num.data.msg });
+    }
 }
 const navTourl = function (url: string) {
     navigateTo(url)
@@ -62,34 +81,39 @@ const navTourl = function (url: string) {
         <div class="design_title">
             <div>
                 <h2>{{ allData.name }}</h2>
-                <p class="tit">{{ allData.general.summary_title }}</p>
-                <p class="txt">{{ allData.general.summary }}</p>
+                <p class="tit">{{ allData.general?.summary_title }}</p>
+                <p class="txt">{{ allData.general?.summary }}</p>
             </div>
             <div class="swipers">
                 <van-swipe ref="swipeRef" class="design_swiper" :show-indicators="false" lazy-render :loop="true">
-                    <van-swipe-item v-for="item, index in allData.general.images" :key="index">
+                    <van-swipe-item v-for="item, index in allData?.general?.images" :key="index">
                         <img :src="item" alt="">
                     </van-swipe-item>
                 </van-swipe>
                 <!-- 切换 -->
                 <div class="swipe_buttons">
-                    <button @click="prev">上</button>
-                    <button @click="next">下</button>
+                    <button @click="prev"><img src="../../assets/images/desgin/ldy_ic_left.png" alt=""></button>
+                    <button @click="next"><img src="../../assets/images/desgin/ldy_ic_right.png" alt=""></button>
                 </div>
             </div>
             <div class="feture">
                 <h3>{{ $t('design.features') }}</h3>
                 <ul>
-                    <li v-for="feature in allData.general.fetures">
+                    <!-- <li v-for="feature in allData.general.fetures">
                         <van-checkbox v-model="checked" icon-size="14" shape="square"></van-checkbox>
                         <p>{{ feature }}</p>
-                    </li>
+                    </li> -->
+                    <li><img src="../../assets/images/desgin/Fetures-icon1.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon2.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon3.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon3.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon4.png" alt=""></li>
                 </ul>
             </div>
             <div class="typical_application">
                 <h3>{{ $t('design.typical_applications') }}</h3>
                 <ul>
-                    <li v-for="item in allData.general.typical_applications">
+                    <li v-for="item in allData?.general?.typical_applications">
                         <input type="checkbox" checked></input>
                         <p>{{ item }}</p>
                     </li>
@@ -97,8 +121,8 @@ const navTourl = function (url: string) {
             </div>
         </div>
         <!-- data_list -->
-        <div class="design_list">
-            <div v-for="item, index in allData.general.product_item" :key="index">
+        <div class="design_list" v-if="checked_2">
+            <div v-for="item, index in allData?.general?.product_item" :key="index">
                 <h2 class="tit">{{ item.title }}</h2>
                 <ul v-for="value in item.products">
                     <li class="flex_row">
@@ -119,7 +143,8 @@ const navTourl = function (url: string) {
                                 <div>
                                     <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
                                         button-size="18px" input-width="40px" />
-                                    <button type="button" @click="add_cart(value)">Add to Cart</button>
+                                    <button type="button" @click="add_cart(value)">{{ $t("add_cart_popup.add_to_cart")
+                                    }}</button>
                                 </div>
                             </div>
                         </div>
@@ -128,11 +153,11 @@ const navTourl = function (url: string) {
             </div>
         </div>
         <!-- RELATED THEMES -->
-        <div class="design_themes">
+        <div class="design_themes" v-if="checked_1">
             <h2>{{ $t('design.related_themes') }}</h2>
             <div class="themes_swipe">
                 <van-swipe :loop="false" :width="300">
-                    <van-swipe-item class="swipe_slide" v-for="(item, index) in allData.general.related_themes"
+                    <van-swipe-item class="swipe_slide" v-for="(item, index) in allData?.general?.related_themes"
                         :key="item.id" @click="navTourl(item.url)">
                         <div class="themes_img"><img :src="item.image" :alt="item.name"></div>
                         <p class="themes_tit">{{ item.name }}</p>
@@ -308,16 +333,20 @@ const navTourl = function (url: string) {
 
         ul {
             margin-top: 23px;
-
-            >li:nth-child(n+2) {
-                margin-top: 11px;
-            }
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
 
             li {
-                width: 100%;
-                display: flex;
-                justify-content: flex-start;
-                align-items: center;
+                width: calc(100% /5);
+                text-align: center;
+
+                img {
+                    width: 100%;
+                    height: auto;
+                    display: inline-block;
+                    max-width: 75px;
+                }
             }
 
             p {
