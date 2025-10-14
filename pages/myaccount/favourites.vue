@@ -104,6 +104,7 @@ const handleBatchDelete = async () => {
     // 调用后端批量删除收藏接口，按要求传递 id 数组
     const { data, error } = await useCSRApi('account_wish_remove', { product_id: checkedIds.value }, true, false)
     if ((data as any)?.code === 200) {
+        commonStore.common.setFavoritesCount()
         const removed = new Set(checkedIds.value)
         list.value = list.value.filter((i) => !removed.has(i.product_id))
         checkedIds.value = []
