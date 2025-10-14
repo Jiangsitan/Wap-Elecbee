@@ -35,8 +35,6 @@
     "add_to_cart": "Add to Cart",
     "buy_now": "Buy Now"
   },
-
-
   "blog": {
     "read_more": "Read More",
     "others": "Others",
@@ -955,7 +953,8 @@
     "reset_your_password_failed":"Reset Your Password failed",
     "change_password_successfully":"Change Password Successfully!",
     "reset":"Reset",
-    "new_password":"New Password"
+    "new_password":"New Password",
+    "s":"s"
   }
 
 

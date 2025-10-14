@@ -130,7 +130,7 @@ const pwdSubmit = async (values: any) => {
       }
       router.push(route.query.redirect as string || '/')
     } else {
-      showToast.error('Login failed: ' + res.message)
+      showToast.error(res.data.msg)
     }
 
   } catch (error) {

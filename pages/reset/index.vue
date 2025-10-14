@@ -113,10 +113,7 @@ const onSendCode = async () => {
             false, true
         )
         if (res.data.code == 200) {
-            showSuccessToast({
-                message: 'Verification code has sent. Please input the code',
-                wordBreak: 'break-word',
-            })
+            showToast.success(res.data.msg)
             counting.value = 60
             const timer = setInterval(() => {
                 counting.value--

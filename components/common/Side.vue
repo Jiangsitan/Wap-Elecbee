@@ -52,13 +52,9 @@
 
       
                 <div class="subcategory-list" :class="{ expanded: expandedCategories[0] }">
-                  <div class="subcategory-item" @click="switchLanguage('en')"
-                    :class="{ active: currentLocale === 'en' }">
-                    <span class="subcategory-name">English</span>
-                  </div>
-                  <div class="subcategory-item" @click="switchLanguage('zh_cn')"
-                    :class="{ active: currentLocale === 'zh_cn' }">
-                    <span class="subcategory-name">中文</span>
+                  <div class="subcategory-item" @click="switchLanguage(item.code)" v-for="item in languageList" :key="item.code"
+                    :class="{ active: currentLocale === item.code }">
+                    <span class="subcategory-name">{{ item.name }}</span>
                   </div>
                 </div>
               </div>
@@ -80,6 +76,19 @@ const switchLocalePath = useSwitchLocalePath()
 const localePath = useLocalePath()
 // 侧边栏显示状态
 const sideShow = ref(false)
+const languageList = ref([
+    { code: 'en', name: 'English' },
+    { code: 'ar', name: 'العربية' },
+    { code: 'de', name: 'Deutsch(German)' },
+    { code: 'es', name: 'Español(Spanish)' },
+    { code: 'fr', name: 'Français (French)' },
+    { code: 'it', name: 'Italiano(Italian)' },
+    { code: 'ja', name: '日本語(Japanese)' },
+    { code: 'ko', name: '한국어(Korean)' },
+    { code: 'tr', name: 'Türkçe (Turkish)' },
+    { code: 'ru', name: 'Русский(Russian)' },
+    { code: 'pt', name: 'Português(Portuguese)' }
+])
 
 // 展开的分类状态
 const expandedCategories = reactive<{ [key: number]: boolean }>({})

@@ -928,6 +928,9 @@
     "email_is_required":"邮箱是必填的",
     "verification_code_has_been_sent_please_input_the_code":"安全码已发送。请输入安全码",
     "reset_your_password_failed":"重置密码失败",
-    "change_password_successfully":"密码重置成功！"
+    "change_password_successfully":"密码重置成功！",
+    "reset": "重置",
+    "new_password": "新密码",
+    "s": "s"
   }
 }

@@ -147,7 +147,17 @@ $primary-color: #ffc320;`,
     },
     locales: [
       { code: 'en', name: 'English', file: 'en.json' },
-      { code: 'zh_cn', name: '中文', file: 'zh.json' }
+      { code: 'zh_cn', name: '中文', file: 'zh.json' },
+      { code: 'ar', name:'Arabic', file:'ar.json'},
+      { code: 'de', name:'German', file:'de.json'},
+      { code: 'es', name:'Spanish', file:'es.json'},
+      { code: 'fr', name:'French', file:'fr.json'},
+      { code: 'it', name:'Italian', file:'it.json'},
+      { code: 'ja', name:'Japanese', file:'ja.json'},
+      { code: 'ko', name:'Korean', file:'ko.json'},
+      { code: 'tr', name:'Turkish', file:'tr.json'},
+      { code: 'ru', name: 'Русский(Russian)',file:'ru.json' },
+      { code: 'pt', name: 'Português(Portuguese)',file:'pt.json' }
     ]
   },
 

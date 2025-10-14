@@ -148,7 +148,7 @@ const onSubmit = async (values: any) => {
       }
       router.push('/')
     } else {
-      showToast.error(t('register.registration_failed_with_reason', { reason: res?.data?.message }))
+      showToast.error(t('register.registration_failed_with_reason', { reason: res?.data?.msg }))
     }
   } catch (error) {
     showToast.error(t('register.registration_failed'))
@@ -171,10 +171,7 @@ const onSendCode = async () => {
     )
 
     if (res.data.code === 200) {
-      showSuccessToast({
-        message: t('register.verification_code_sent'),
-        wordBreak: 'break-word',
-      })
+      showToast.success(res.data.msg)
       counting.value = 60
       const timer = setInterval(() => {
         counting.value--
