@@ -105,11 +105,11 @@ const searchKeyword = (async (val: number) => {
 })
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: 'New Arrivals',
+        title: `${$t("common.new_arrivals")}`,
         path: ``
     }
 ])
@@ -205,7 +205,7 @@ const payAdd = (async (val: any) => {
         </div>
     </div>
     <div class="show" v-show="show">
-        <van-loading size="24px" vertical>加载中...</van-loading>
+        <van-loading size="24px" vertical>{{ $t("newarrivals.loading") }}</van-loading>
     </div>
 </template>
 

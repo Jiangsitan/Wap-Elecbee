@@ -5,11 +5,11 @@ import { useApi } from '../../composables/useHttp'
 import pull_down from "../../components/contact/pull_down.vue"
 
 const contactLink = ref({
-    "mailto":"mailto:Sale@elecbee.com",
-    "Support":"Support@eiecbee.com",
-    "Service":"Service01@elecbee.com"
+    "mailto": "mailto:Sale@elecbee.com",
+    "Support": "Support@eiecbee.com",
+    "Service": "Service01@elecbee.com"
 })
-const subjectData = reactive(["Get bulk discount", "Ask for datesheet/drawing", "Get a warranty", "Inquiry for similar items"])
+const subjectData = reactive([`${$t("contact.get_bulk_discount")}`, `${$t("contact.ask_drawing")}`, `${$t("contact.get_warranty")}`, `${$t("contact.inquiry_items")}`])
 let options = [];
 const hdfg = async function () {
     try {
@@ -82,14 +82,14 @@ const onSubmit = (async (value) => {
                 <div><img src="https://h5.elecbee.com/_nuxt/product-inquiry.D-WHtccM.png" alt=""></div>
                 <div>{{ $t("contact.buld_purchase") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.Support">{{contactLink.Support}}</nuxt-link>
+                    <nuxt-link :to="contactLink.Support">{{ contactLink.Support }}</nuxt-link>
                 </div>
             </div>
             <div>
                 <div><img src="https://h5.elecbee.com/_nuxt/custom-cable.BW8riPDO.png" alt=""></div>
                 <div>{{ $t("contact.custom_cable") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.Support">{{contactLink.Support}}</nuxt-link>
+                    <nuxt-link :to="contactLink.Support">{{ contactLink.Support }}</nuxt-link>
                 </div>
             </div>
             <div>
@@ -252,7 +252,8 @@ const onSubmit = (async (value) => {
         align-items: flex-start;
         position: relative;
         padding: 0 20px;
-        >div:nth-child(n+3){
+
+        >div:nth-child(n+3) {
             margin-top: 20px;
         }
 

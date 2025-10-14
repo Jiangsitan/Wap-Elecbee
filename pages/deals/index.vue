@@ -6,11 +6,11 @@ import { useRoute } from 'vue-router';
 import type { Category } from '../../types/products'
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: $t('common.deals'),
+        title: `${$t("common.deals")}`,
         path: `/deals`
     }
 ])
@@ -434,14 +434,14 @@ const showBoole = () => {
                                     value.price_format
                                         }}</span></div>
                                 <div v-if="value.number >= 1 && value.number < 10"> <span>1 - 10 {{ $t('deals.price')
-                                }}</span> <span>{{
+                                        }}</span> <span>{{
                                             value.price_format }}</span></div>
                                 <div v-if="value.number >= 10 && value.number < 20"> <span>10 - 20 {{ $t('deals.price')
-                                }}</span>
+                                        }}</span>
                                     <span>{{ value.price_format }}</span>
                                 </div>
                                 <div v-if="value.number >= 20 && value.number < 100"> <span>20 - 99 {{ $t('deals.price')
-                                }}</span>
+                                        }}</span>
                                     <span>{{ value.price_format }}</span>
                                 </div>
                                 <div v-if="value.number >= 100"> <span>100+ {{ $t('deals.price') }}</span> <span>{{

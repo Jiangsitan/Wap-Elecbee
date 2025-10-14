@@ -3,11 +3,11 @@ import { ref, reactive, computed } from 'vue'
 import { useApi } from '../../composables/useHttp'
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: 'Theme',
+        title: `${$t("common.theme")}`,
         path: `/design`
     }
 ])
@@ -131,7 +131,7 @@ const goToPage = async (targetPage: number | string) => {
                 v-for="item, index in category_tabData.categories" :key="index">
                 <div class="tit">
                     <span>{{ item.name }}</span>
-                    <span @click="show(index)">ppp</span>
+                    <span @click="show(index)"><van-icon name="arrow-down" /></span>
                 </div>
                 <ul v-show="isOpen[index]">
                     <li v-for="val, i in item.children" :key="i">

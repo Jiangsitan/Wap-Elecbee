@@ -3,11 +3,11 @@ import { ref, reactive, computed } from 'vue'
 import { useApi } from '../../composables/useHttp'
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: 'Customcables',
+        title: `${$t("common.customcables")}`,
         path: ``
     }
 ])
@@ -39,7 +39,7 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
                     <p>{{ $t('customcables.design_custom_cable') }}</p>
                     <p>{{ $t('customcables.receive_quotation_and_order_online') }}</p>
                     <button type="button" @click="slideDemo('target-section')">{{ $t('customcables.design_now')
-                    }}</button>
+                        }}</button>
                 </div>
             </div>
             <div class="customcables_text">
@@ -99,7 +99,8 @@ const formattedMessage = $t('customcables.for_more_cable_request_please_email_us
             </div>
             <div class="customcables_lastTxt" id="target-section">
                 <div>
-                    <h2>{{ $t('customcables.for_more_cable_request') }},<br></br> {{ $t('customcables.please_email_us') }}(<span>Sale@elecbee.com</span>) {{ $t('customcables.including') }}
+                    <h2>{{ $t('customcables.for_more_cable_request') }},<br></br> {{ $t('customcables.please_email_us')
+                        }}(<span>Sale@elecbee.com</span>) {{ $t('customcables.including') }}
                     </h2>
                     <ul>
                         <li>{{ $t("customcables.full_contact_information") }}</li>

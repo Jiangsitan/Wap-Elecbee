@@ -2,9 +2,9 @@
 import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 const breadcrumbItems = ref([
-    { title: 'Home', path: '/' },
-    { title: 'My Account', path: '/myaccount/index' },
-    { title: 'Manage Tax Number', path: '' }
+    { title: `${$t("common.home")}`, path: '/' },
+    { title: `${$t("account.my_account")}`, path: '/myaccount/index' },
+    { title: `${$t("user.manage_tax_number")}`, path: '' }
 ])
 const show = ref(false)
 const react_id = ref("")
@@ -131,7 +131,7 @@ const closes = function () {
             <div class="wrapper">
                 <div class="flex_row">
                     <h2 class="titles">{{ change_show == 0 ? $t("common.change_number") : $t('common.add_accountNumber')
-                        }}</h2>
+                    }}</h2>
                     <span @click="closes"><img src="../../assets/images/myaccount/delece.png" alt=""></span>
                 </div>
                 <i></i>
