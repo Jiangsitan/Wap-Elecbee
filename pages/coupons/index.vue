@@ -3,13 +3,14 @@ import { ref, reactive, computed, createApp } from 'vue'
 import { Icon, Toast, Stepper, Button, Checkbox } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import store from '~/store'
+
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: `Coupons`,
+        title: `${$t("common.coupons")}`,
         path: `/coupons`
     }
 ])

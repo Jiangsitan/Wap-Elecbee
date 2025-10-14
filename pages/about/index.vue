@@ -24,27 +24,27 @@ import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
         <div class="item">
             <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-1.BYvWLNpr.png" alt=""></div>
             <div class="item_number">1,800,000 +</div>
-            <div class="item_text">Registered Users</div>
+            <div class="item_text">R{{ $t("about.registered_users") }}</div>
         </div>
         <div class="item">
             <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-2.BJ09xweI.png" alt=""></div>
             <div class="item_number">3,000 +</div>
-            <div class="item_text">Daily Orders</div>
+            <div class="item_text">{{ $t("about.daily_orders") }}</div>
         </div>
         <div class="item">
             <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-3.DBBOpH0p.png" alt=""></div>
             <div class="item_number">100,000 +</div>
-            <div class="item_text">Products</div>
+            <div class="item_text">{{ $t("about.products") }}</div>
         </div>
         <div class="item">
             <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-4.CfijboTE.png" alt=""></div>
             <div class="item_number">12,000 ㎡</div>
-            <div class="item_text">In-stock Warehouses</div>
+            <div class="item_text">{{ $t("about.in_stock_warehouses") }}</div>
         </div>
         <div class="item">
             <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-5.D7dk-MZH.png" alt=""></div>
             <div class="item_number">24 Hours</div>
-            <div class="item_text">Fast Shipping</div>
+            <div class="item_text">{{ $t("about.fast_shipping") }}</div>
         </div>
     </div>
     <!-- OurStrengths -->

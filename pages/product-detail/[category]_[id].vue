@@ -15,11 +15,11 @@ const cartStore = useCartStore()
 const modules = [Pagination, Navigation]
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: `Products`,
+        title: `${$t("nav.products")}`,
         path: ``
     }
 ])
@@ -431,8 +431,9 @@ const specificationLink = async () => {
                 </div>
                 <div v-else></div>
                 <div :class="['addcart_last', !productData.showTier_blo ? 'active' : '']">
-                    <p>Betler price for more quantity?</p>
-                    <van-button type="primary" class="lastBtn" @click="showFromLink()">Quote</van-button>
+                    <p>{{ $t("user.betler_price_more_quantity") }}</p>
+                    <van-button type="primary" class="lastBtn" @click="showFromLink()">{{ $t("user.quote")
+                    }}</van-button>
                 </div>
 
                 <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
@@ -498,25 +499,25 @@ const specificationLink = async () => {
                     :class="{ active: tableDataactive === index }">{{ item.tit }}</div> -->
                 <div v-if="productData.specificationData.length" @click="peoductDatasheet(0)"
                     :class="{ active: tableDataactive === 0 }">
-                    Specification
+                    {{ $t("user.specification") }}
                 </div>
                 <div v-if="productData.certificates.length" @click="peoductDatasheet(1)"
                     :class="{ active: tableDataactive === 1 }">
-                    Description
+                    {{ $t("cart.description") }}
                 </div>
                 <div @click="peoductDatasheet(2)" :class="{ active: tableDataactive === 2 }">
-                    Reviews
+                    {{ $t("product.reviews") }}
                 </div>
                 <div v-if="productData.recommend_product.length" @click="peoductDatasheet(3)"
                     :class="{ active: tableDataactive === 3 }">
-                    Datasheet
+                    {{ $t("cart.datasheet") }}
                 </div>
             </div>
         </div>
         <div class="datasheet_content">
             <div class="datasheet_specification" id="secetion1" v-if="productData.specificationData.length">
                 <div class="specification_title">
-                    <h2>Products Specifications</h2>
+                    <h2>{{ $t("product.products_specifications") }}</h2>
                     <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
                         }}<span v-if="checkboxNum">({{ checkboxNum
                         }})</span> >></span>
@@ -546,7 +547,7 @@ const specificationLink = async () => {
                         }})</span> >></span>
             </div>
             <div class="datasheet_resources" id="secetion2" v-if="productData.certificates.length">
-                <h2>Related Resources</h2>
+                <h2>{{ $t("product.related_resources") }}</h2>
                 <div>
                     <span>{{ $t("cart.datasheet") }}</span>
                     <div>
@@ -578,7 +579,7 @@ const specificationLink = async () => {
                 <div class="evaluate_tit">{{ $t('product.all') }}<span>({{ productData.reviews.length }})</span></div>
                 <div class="evaluate_content">
                     <div class="left_tit">
-                        <h2>EELCBEE</h2>
+                        <h2>{{ $t("product.eelcbee") }}</h2>
                         <div>
                             <van-rate :readonly="true" v-model="productData.average_rating" :size="19" color="#FFC320"
                                 void-icon="star" void-color="#eee" />

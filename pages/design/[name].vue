@@ -5,14 +5,14 @@ import { useRoute } from 'vue-router';
 import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
 const breadcrumbItems = ref([
     {
-        title: 'Home',
+        title: `${$t("common.home")}`,
         path: '/'
     },
     {
-        title: $t('common.deals'),
+        title: `${$t('common.deals')}`,
         path: `/deals`
     }, {
-        title: "Servo Connectors",
+        title: `${$t('design.servo_connectors')}`,
         path: '/design/1'
     }
 ])
@@ -124,7 +124,8 @@ const navTourl = function (url: string) {
                                 <div>
                                     <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
                                         button-size="18px" input-width="40px" />
-                                    <button type="button" @click="add_cart(value)">Add to Cart</button>
+                                    <button type="button" @click="add_cart(value)">{{ $t("add_cart_popup.add_to_cart")
+                                    }}</button>
                                 </div>
                             </div>
                         </div>

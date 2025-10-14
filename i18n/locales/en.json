@@ -108,6 +108,7 @@
     "categories": "Categories"
   },
   "common": {
+    "customcables":"Customcables",
     "track_order":"Track Order",
     "yun_express":"Yun Express : ",
     "header_coupon_title": "Free shipping on orders over $99 (flat shipping)",
@@ -244,6 +245,10 @@
     "view_text":"Views:"
   },
   "contact": {
+    "inquiry_items":"Inquiry for similar items",
+    "get_bulk_discount":"Get bulk discount",
+    "get_warranty":"Get a warranty",
+    "ask_drawing":"Ask for datesheet/drawing",
     "service_inquiries": "Service lnquiries",
     "submit": "Submit",
     "contact_options": "Contact Options",
@@ -378,6 +383,9 @@
     "shipping_method":"Shipping method"
   },
   "product": {
+    "eelcbee":"EELCBEE",
+    "related_resources":"Related Resources",
+    "products_specifications":"Products Specifications",
     "contact_sales": "Contact Sales",
     "submit": "SUBMIT",
     "specifications": "Specifications",
@@ -460,6 +468,9 @@
     "returning_desc":"Returns are normally accepted when completed within 30 days from date of shipment, please contact customer service for a return authorization. Parts should be unused and in original packaging. Customer has to take charge for the shipping"
   },
   "user": {
+    "specification":"Specification",
+    "quote":"Quote",
+    "betler_price_more_quantity":"Betler price for more quantity?",
     "order_details": "Order Details",
     "use_coupon":"Use Coupon",
     "your_coupons_are_waiting":"Your Coupons Are Waiting!",
@@ -870,6 +881,7 @@
     "order_information": "Order Information"
   },
   "newarrivals":{
+    "loading":"loading...",
     "new_in": "NEW IN",
     "ws_connectors": "WS CONNECTORS",
     "robust_design_for_secure_connections": "ROBUST DESIGN FOR SECURE CONNECTIONS"
