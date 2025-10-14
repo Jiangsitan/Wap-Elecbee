@@ -61,7 +61,10 @@ const search_event = () => {
         )
     }
 }
-
+const notUser = ref({
+    name: "Do not use",
+    code: "none"
+})
 const selectCountry = async (item: any, num: number) => {
     if (num === 0) {
         delivery_form.discount = item.name
@@ -81,7 +84,7 @@ const selectCountry = async (item: any, num: number) => {
             let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
             youhuiArray.push(youhui);
         });
-        options1.value = youhuiArray
+        options1.value = [notUser.value, ...youhuiArray]
     } else {
         showSelect.value = false
         delivery_form.state = item.name
@@ -101,8 +104,8 @@ const showDropdowns = (num: number) => {
 const payment_Submit = () => { }
 const handleChange = async (val: any) => {
     const { data: res01 } = await useCSRApi('account_coupon_use', {
-        cart_id: Totaldata.value.carts.carts[0].id,
-        coupon_code: Totaldata.value.payment_fee.coupons[val.index].code,
+        cart_id: val.value.code == "none" ? "" : Totaldata.value.carts.carts[0].id,
+        coupon_code: val.value.code == "none" ? val.value.code : Totaldata.value.payment_fee.coupons[val.index].code,
     }, true, false)
     if (res01.code == 200) {
         showNotify({ type: 'success', message: 'Apply successfully!' });
@@ -113,7 +116,8 @@ const handleChange = async (val: any) => {
             let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
             youhuiArray.push(youhui);
         });
-        options1.value = youhuiArray
+        // options1.value = youhuiArray
+        options1.value = [notUser.value, ...youhuiArray]
     } else {
         showNotify({ type: 'danger', message: res01.msg })
     }
@@ -170,7 +174,7 @@ const onShippingMethodChange = async (e: any) => {
         let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
         youhuiArray.push(youhui);
     });
-    options1.value = youhuiArray
+    options1.value = [notUser.value, ...youhuiArray]
 }
 const onSubmit = (val: any) => {
 
@@ -221,7 +225,7 @@ const apply_btn = async () => {
                 let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
                 youhuiArray.push(youhui);
             });
-            options1.value = youhuiArray
+            options1.value = [notUser.value, ...youhuiArray]
             Totaldata.value = orderData.data.data
         } else if (res_data.data.code == 401) {
             showNotify({ type: 'danger', message: res_data.msg })
@@ -243,7 +247,7 @@ const apply_btn = async () => {
                 youhuiArray.push(youhui);
             });
             Totaldata.value = orderData.data.data
-            options1.value = youhuiArray
+            options1.value = [notUser.value, ...youhuiArray]
         } else if (res_data.data.code == 401) {
             showNotify({ type: 'danger', message: res_data.msg })
             navigateTo("/login")
@@ -313,18 +317,18 @@ onMounted(async () => {
             let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
             youhuiArray.push(youhui);
         });
-        options1.value = youhuiArray
-        delivery_form.discount = Totaldata.value.addresses[0].country
-        delivery_form.contact_name = Totaldata.value.addresses[0].name
-        delivery_form.phone = Totaldata.value.addresses[0].phone
-        delivery_form.address = Totaldata.value.addresses[0].address_1
-        delivery_form.apartment = Totaldata.value.addresses[0].address_2
-        delivery_form.city = Totaldata.value.addresses[0].city
-        delivery_form.code = Totaldata.value.addresses[0].zipcode
+        options1.value = [notUser.value, ...youhuiArray]
+        delivery_form.discount = Totaldata.value.addresses[0]?.country
+        delivery_form.contact_name = Totaldata.value.addresses[0]?.name
+        delivery_form.phone = Totaldata.value.addresses[0]?.phone
+        delivery_form.address = Totaldata.value.addresses[0]?.address_1
+        delivery_form.apartment = Totaldata.value.addresses[0]?.address_2
+        delivery_form.city = Totaldata.value.addresses[0]?.city
+        delivery_form.code = Totaldata.value.addresses[0]?.zipcode
         delivery_form.tax_etc = Totaldata.value.addresses[0]?.taxId
-        const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0].country_id }, false, false)
-        const res_zoome: any = await useCSRApi('account_address_zone', { "id": Totaldata.value.addresses[0].country_id }, false, false)
-        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0].shipping_method_code }, false, false)
+        const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0]?.country_id }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": Totaldata.value.addresses[0]?.country_id }, false, false)
+        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data
     }
@@ -448,7 +452,7 @@ onMounted(async () => {
                         <div :class="['pay_forms', { 'active': checked_bol == 1 }]" @click="togglePayFormsDetails(1)">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -481,7 +485,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -492,7 +496,7 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
 
                             </div>
                             <div v-show="checked_bol == 3">
@@ -556,7 +560,7 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-            }}</button>
+                }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>
