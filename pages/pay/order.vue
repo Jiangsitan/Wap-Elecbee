@@ -217,107 +217,107 @@ const togglePayFormsDetails = async (val: number | string) => {
             "zone_id": delivery_form.zone_id,
         })
         if (orderNumber.value == '') {
-          const data1: any = await useApi(
-            'pay_checkout_confirm',
-            {
-              guest_payment_address: dataForm.value,
-              guest_shipping_address: dataForm.value,
-              'method_code': 'payoneer',
-              'method_name': 'Payoneer',
-            }
-          )
-          console.log('data1', data1);
-          console.log('order_number', data1.data.data.number)
+            const data1: any = await useApi(
+                'pay_checkout_confirm',
+                {
+                    guest_payment_address: dataForm.value,
+                    guest_shipping_address: dataForm.value,
+                    'method_code': 'payoneer',
+                    'method_name': 'Payoneer',
+                }
+            )
+            console.log('data1', data1);
+            console.log('order_number', data1.data.data.number)
 
-          orderNumber.value = data1.data.data.number
-          orderStore.order.order = data1.data.data.order
-          orderStore.order.orderProduct = data1.data.data.order
+            orderNumber.value = data1.data.data.number
+            orderStore.order.order = data1.data.data.order
+            orderStore.order.orderProduct = data1.data.data.order
         }
         const data2: any = await useApi(
-          'pay_payment_payoneer',
-          {
-            order_number: orderNumber.value
-          }
+            'pay_payment_payoneer',
+            {
+                order_number: orderNumber.value
+            }
         )
         console.log('data2', data2);
         console.log('list_url', data2.data.data.list_url);
-        
-        if (typeof $ !== 'undefined') {
-          if (payoneerPaymentView.value) {
-            const $paymentView = $(payoneerPaymentView.value);
-            // 清空paymentNetworks
-            $paymentView.find('#paymentNetworks').empty();
-            // 隐藏submitBtn
-            $paymentView.find('#submitBtn').hide();
 
-            initPaymentPage(data2.data.data.list_url);
-          } else {
-            loadPayoneer(data2.data.data.list_url);
-          }
+        if (typeof $ !== 'undefined') {
+            if (payoneerPaymentView.value) {
+                const $paymentView = $(payoneerPaymentView.value);
+                // 清空paymentNetworks
+                $paymentView.find('#paymentNetworks').empty();
+                // 隐藏submitBtn
+                $paymentView.find('#submitBtn').hide();
+
+                initPaymentPage(data2.data.data.list_url);
+            } else {
+                loadPayoneer(data2.data.data.list_url);
+            }
         } else {
-          loadPayoneer(data2.data.data.list_url);
+            loadPayoneer(data2.data.data.list_url);
         }
 
     }
 }
 
 const loadPayoneer = (listUrl: string) => {
-  if (typeof document === 'undefined') return;
+    if (typeof document === 'undefined') return;
 
-  // 先加载jQuery
-  const jqueryScript = document.createElement('script');
-  jqueryScript.src = '/jquery/jquery-3.5.1.min.js';
+    // 先加载jQuery
+    const jqueryScript = document.createElement('script');
+    jqueryScript.src = '/jquery/jquery-3.5.1.min.js';
 
-  jqueryScript.onload = () => {
-    // jQuery加载完成后加载样式
-    const link = document.createElement('link');
-    link.href = '/payoneer/op-payment-widget-v3-3.61.0.min.css';
-    // link.integrity = 'sha384-OeY/Y4k0SGA7JUtse5AVqfk8CczDF49b4bsVV6EKMwwFhenjnHeZ9pkb3KlZe6ZS';
-    link.rel = 'stylesheet';
-    document.head.appendChild(link);
+    jqueryScript.onload = () => {
+        // jQuery加载完成后加载样式
+        const link = document.createElement('link');
+        link.href = '/payoneer/op-payment-widget-v3-3.61.0.min.css';
+        // link.integrity = 'sha384-OeY/Y4k0SGA7JUtse5AVqfk8CczDF49b4bsVV6EKMwwFhenjnHeZ9pkb3KlZe6ZS';
+        link.rel = 'stylesheet';
+        document.head.appendChild(link);
 
-    // 最后加载Payoneer主脚本
-    const script = document.createElement('script');
-    script.src = '/payoneer/op-payment-widget-v3-3.61.0.min.js';
-    // script.integrity = 'sha384-TVKpUb9MnKNIMBtIRwo8QxQNxAwN73gwXBGBgc0qTvGu/fRyjf+EUsAYS91AKvSr';
-    script.onload = () => {
-      initPaymentPage(listUrl);
+        // 最后加载Payoneer主脚本
+        const script = document.createElement('script');
+        script.src = '/payoneer/op-payment-widget-v3-3.61.0.min.js';
+        // script.integrity = 'sha384-TVKpUb9MnKNIMBtIRwo8QxQNxAwN73gwXBGBgc0qTvGu/fRyjf+EUsAYS91AKvSr';
+        script.onload = () => {
+            initPaymentPage(listUrl);
+        };
+        document.body.appendChild(script);
     };
-    document.body.appendChild(script);
-  };
 
-  document.body.appendChild(jqueryScript);
+    document.body.appendChild(jqueryScript);
 };
 
 async function initPaymentPage(listUrl: string) {
-  console.log('触发init');
-  console.log('listUrl', listUrl);
-  // 调用Payoneer checkoutList函数
-  if (typeof (window as any).checkoutList === 'function') {
-    (window as any).checkoutList('paymentNetworks', {
-      payButton: 'submitBtn',
-      payButtonContainer: 'submitBtnContainer',
-      listUrl: listUrl,
-      smartSwitch: true,
-      liveValidation: true,
-      cardView: false,
-      proceedFunction: async (resultData: any) => {
-        console.log("Result Data:", resultData);
-        if (resultData.interaction?.code === "PROCEED") {
-          const cartCountData: any = await useApi('pay_cart_mini', {
-            order_number: orderNumber.value
-          }, false, false)
+    console.log('触发init');
+    console.log('listUrl', listUrl);
+    // 调用Payoneer checkoutList函数
+    if (typeof (window as any).checkoutList === 'function') {
+        (window as any).checkoutList('paymentNetworks', {
+            payButton: 'submitBtn',
+            payButtonContainer: 'submitBtnContainer',
+            listUrl: listUrl,
+            smartSwitch: true,
+            liveValidation: true,
+            cardView: false,
+            proceedFunction: async (resultData: any) => {
+                console.log("Result Data:", resultData);
+                if (resultData.interaction?.code === "PROCEED") {
+                    const cartCountData: any = await useApi('pay_cart_mini', {
+                        order_number: orderNumber.value
+                    }, false, false)
 
-          navigateTo(`/pay/success`)
-        } else {
-          ElMessage.error(resultData.resultInfo || 'Payment processing failed');
-        }
-        return false;
-      }
-    });
-  } else {
-    ElMessage.error('Payment initialization failed');
-  }
+                    navigateTo(`/pay/success`)
+                } else {
+                    ElMessage.error(resultData.resultInfo || 'Payment processing failed');
+                }
+                return false;
+            }
+        });
+    } else {
+        ElMessage.error('Payment initialization failed');
+    }
 }
 
 const apply_btn = async () => {
@@ -419,16 +419,16 @@ const loadPayPalScript = () => {
                     image: item.image,
                 }))
                 try {
-                    const response = await useApi('pay_payment_paypal_create', { 
+                    const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
-                        amount: orderSummary.value, 
-                        items: items 
+                        amount: orderSummary.value,
+                        items: items
                     }, false, true);
                     console.log('paypal_create', response)
-                    if (response?.data?.code === 200) { 
+                    if (response?.data?.code === 200) {
                         orderStore.order.localOrder = (response.data.data as any)?.local_order;
                         return (response.data.data as any)?.paypal_order?.id;
-                    }else{
+                    } else {
                         showToast.error(response?.data?.msg)
                     }
                 } catch (error) {
@@ -437,14 +437,14 @@ const loadPayPalScript = () => {
             },
             onApprove: async function (data: any, actions: any) {
                 try {
-                    const response = await useApi('pay_payment_paypal_capture', {
+                    const response: any = await useApi('pay_payment_paypal_capture', {
                         paypal_order_id: data.orderID,
                         localOrder: orderStore.order.localOrder,
                         payment_method: 'paypal express checkout',
                     }, false, true);
                     console.log('pay_payment_paypal_capture', response);
-                    console.log('pay_payment_paypal_capture status', response.data.data.status);
-                    if ((response.data.data as any)?.status === 'COMPLETED') {
+                    console.log('pay_payment_paypal_capture status', response?.data.data.status);
+                    if ((response?.data.data as any)?.status === 'COMPLETED') {
                         orderStore.order.orderSuccess.order_number = (response.data.data as any)?.order_number
                         orderStore.order.orderSuccess.total_format = (response.data.data as any)?.total_format
                         orderStore.order.order = response.data.data.data
@@ -630,10 +630,11 @@ onMounted(async () => {
             <div class="payment_box">
                 <van-radio-group class="payment_item" v-model="checked_bol">
                     <div>
-                        <div :class="['pay_forms', { 'active': checked_bol == 1 }]" @click="togglePayFormsDetails(1)" v-show="false">
+                        <div :class="['pay_forms', { 'active': checked_bol == 1 }]" @click="togglePayFormsDetails(1)"
+                            v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -666,7 +667,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -677,20 +678,17 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-<<<<<<< HEAD
                                 }}</span></div>
-=======
-                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
-                                        <li><img src="../../assets/images/order/MASTERCARD.png" alt="MASTERCARD"></img></li>
+                                        <li><img src="../../assets/images/order/MASTERCARD.png" alt="MASTERCARD"></img>
+                                        </li>
                                         <li><img src="../../assets/images/order/AMEX.png" alt="AMEX"></img></li>
                                         <li><img src="../../assets/images/order/DISCOVER.png" alt="DISCOVER"></img></li>
                                         <li><img src="../../assets/images/order/JCB.png" alt="JCB"></img></li>
                                     </ul>
                                 </div>
->>>>>>> b3f2603f0c64b48f3a7445219bac7fa3d9117db8
 
                             </div>
                             <!-- 显示Payoneer -->
@@ -698,7 +696,7 @@ onMounted(async () => {
                                 ref="payoneerPaymentView">
                                 <div id="paymentNetworks" class="payment-networks-container"></div>
                                 <div id="submitBtnContainer" class="submit-buttons-container">
-                                <button id="submitBtn" type="button" class="submit-button"></button>
+                                    <button id="submitBtn" type="button" class="submit-button"></button>
                                 </div>
                             </div>
                         </div>
@@ -758,7 +756,7 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-            }}</button>
+                }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>
@@ -879,14 +877,15 @@ onMounted(async () => {
                 }
             }
         }
+
         :deep(ul) {
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            
+
             li img {
-            width: 50px !important;
-            height: 30px !important;
+                width: 50px !important;
+                height: 30px !important;
             }
         }
 
