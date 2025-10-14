@@ -67,8 +67,8 @@ const isOpen = ref(category_tabData.value.categories.map(() => false));
 const show = async function (index: number) {
     isOpen.value[index] = !isOpen.value[index];
 }
-const redirect_page = (val: string) => {
-    navigateTo(val)
+const redirect_page = (val: any) => {
+    navigateTo(val.url)
 }
 // 分页逻辑
 const totalPages = computed(() => {
@@ -145,12 +145,12 @@ const goToPage = async (targetPage: number | string) => {
         <!-- datsList -->
         <div class="dataList">
             <div v-for="item, index in category_tabData.data" :key="item.id">
-                <h2 @click="redirect_page(item.url)">{{ item.name }}</h2>
+                <h2 @click="redirect_page(item)">{{ item.name }}</h2>
                 <p>{{ item.meta_description }}</p>
                 <div class="list_img"><img :src="item.image" alt=""></div>
                 <div class="time">
                     <span>Publish Date: {{ item.created_at.slice(0, 10) }}</span>
-                    <button type="button" @click="redirect_page(item.url)">{{ $t("design.view_all") }} »</button>
+                    <button type="button" @click="redirect_page(item)">{{ $t("design.view_all") }} »</button>
                 </div>
             </div>
         </div>

@@ -19,8 +19,12 @@ const breadcrumbItems = ref([
 const route = useRoute();
 const checked = ref(true)
 const allData = ref<(any)>({})
+console.log(route, "route_")
+const parts = (route.params.name as string).split('_')
+const prefix = parts.slice(0, -1).join('_')
+const suffix = parts[parts.length - 1]
 const page_data = async () => {
-    const res = await useApi('design_general', { name: route.params.name }, false, false);
+    const res = await useApi('design_general', { name: prefix, id: suffix }, false, false);
     allData.value = res?.data?.data;
     allData.value?.general?.product_item.forEach((item: any) => {
         item.products.forEach((product: any) => {
@@ -125,7 +129,7 @@ const navTourl = function (url: string) {
                                     <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
                                         button-size="18px" input-width="40px" />
                                     <button type="button" @click="add_cart(value)">{{ $t("add_cart_popup.add_to_cart")
-                                    }}</button>
+                                        }}</button>
                                 </div>
                             </div>
                         </div>
