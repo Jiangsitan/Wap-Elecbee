@@ -313,12 +313,12 @@
         "us": "USA",
         "local_stock": "LOKALER LAGERBESTAND",
         "promotion": "PROMOTION",
-        "store": "SHOP",
+        "store": "Laden",
         "return_guarantee": "RÜCKGABEGARANTIE",
         "warranty": "GARANTIE",
         "year": "JAHR",
         "day": "TAG",
-        "full_line": "VOLLSTÄNDIGES SORTIMENT"
+        "full_line": "Voll"
     },
     "login": {
         "remember_me": "Angemeldet bleiben",

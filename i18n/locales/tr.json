@@ -313,12 +313,12 @@
         "us": "ABD",
         "local_stock": "YEREL STOK",
         "promotion": "PROMOSYON",
-        "store": "MAĞAZA",
+        "store": "mağaza",
         "return_guarantee": "İADE GARANTİSİ",
         "warranty": "GARANTİ",
         "year": "YIL",
         "day": "GÜN",
-        "full_line": "TAM SERİ"
+        "full_line": "Tam dizi"
     },
     "login": {
         "remember_me": "Beni hatırla",

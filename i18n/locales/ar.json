@@ -313,12 +313,12 @@
         "us": "الولايات المتحدة",
         "local_stock": "مخزون محلي",
         "promotion": "عرض ترويجي",
-        "store": "المتجر",
+        "store": "متجر",
         "return_guarantee": "ضمان الإرجاع",
         "warranty": "ضمان",
         "year": "سنة",
         "day": "يوم",
-        "full_line": "كامل الخط"
+        "full_line": "متجر"
     },
     "login": {
         "remember_me": "تذكرني",

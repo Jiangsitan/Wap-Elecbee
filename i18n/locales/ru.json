@@ -313,12 +313,12 @@
         "us": "США",
         "local_stock": "МЕСТНЫЙ СКЛАД",
         "promotion": "АКЦИИ",
-        "store": "МАГАЗИН",
+        "store": "полный",
         "return_guarantee": "ГАРАНТИЯ ВОЗВРАТА",
         "warranty": "ГАРАНТИЯ",
         "year": "ГОД",
         "day": "ДЕНЬ",
-        "full_line": "ПОЛНЫЙ АССОРТИМЕНТ"
+        "full_line": "Магазин"
     },
     "login": {
         "remember_me": "Запомнить меня",
