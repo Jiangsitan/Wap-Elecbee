@@ -105,7 +105,8 @@
         "related_themes": "関連テーマ",
         "category": "カテゴリ",
         "items": "アイテム",
-        "categories": "カテゴリ"
+        "categories": "カテゴリ",
+        "reset_all": "すべてリセット"
     },
     "common": {
         "track_order": "注文の追跡",
@@ -227,7 +228,7 @@
         "deals": "セール",
         "product_suggestions": "おすすめ製品",
         "shop_tab": "ショッピング",
-        "wishlist_tab": "ウィッシュリスト",
+        "wishlist_tab": "願いリスト",
         "cart_tab": "カート",
         "my_account_tab": "アカウント",
         "language_switched_successfully": "言語の切り替えが成功しました",
@@ -312,7 +313,7 @@
         "us": "米国",
         "local_stock": "現地在庫",
         "promotion": "プロモーション",
-        "store": "ストア",
+        "store": "ショップ",
         "return_guarantee": "返品保証",
         "warranty": "保証",
         "year": "年",

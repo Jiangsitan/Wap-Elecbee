@@ -1,6 +1,6 @@
 <template>
     <div class="recent-posts-extended">
-        <h2 class="widget-title">Recent Posts</h2>
+        <h2 class="widget-title">{{ $t('blog.recent_posts') }}</h2>
         <div class="rpwe-block">
             <ul class="rpwe-ul">
                 <li class="rpwe-li rpwe-clearfix" v-for="rp in recentPosts" :key="rp.nuxt_url">

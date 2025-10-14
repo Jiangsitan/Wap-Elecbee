@@ -105,7 +105,8 @@
         "related_themes": "Temas Relacionados",
         "category": "Categoria",
         "items": "itens",
-        "categories": "Categorias"
+        "categories": "Categorias",
+        "reset_all": "Limpar Tudo"
     },
     "common": {
         "track_order": "Rastrear Pedido",
@@ -312,12 +313,12 @@
         "us": "EUA",
         "local_stock": "ESTOQUE LOCAL",
         "promotion": "PROMOÇÃO",
-        "store": "LOJA",
+        "store": "completa",
         "return_guarantee": "GARANTIA DE DEVOLUÇÃO",
         "warranty": "GARANTIA",
         "year": "ANO",
         "day": "DIA",
-        "full_line": "LINHA COMPLETA"
+        "full_line": "Loja"
     },
     "login": {
         "remember_me": "Lembrar de mim",

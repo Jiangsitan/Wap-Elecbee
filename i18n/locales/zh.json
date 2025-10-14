@@ -105,7 +105,8 @@
     "related_themes": "相关主题",
     "category": "类别",
     "items": "件",
-    "categories": "类别"
+    "categories": "类别",
+    "reset_all": "清空所有"
   },
   "common": {
     "header_coupon_title": "订单满$99免运费（固定运费）",
@@ -300,12 +301,12 @@
     "us":"美国",
     "local_stock":"本地库存",
     "promotion":"促销",
-    "store":"商店",
+    "store":"商城",
     "return_guarantee":"退货保证",
     "warranty":"保修",
     "year":"年",
     "day":"天",
-    "full_line":"全系列"
+    "full_line":"全品类"
   },
   "login": {
     "remember_me": "记住我",

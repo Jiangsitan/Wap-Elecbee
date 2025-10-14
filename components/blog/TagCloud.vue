@@ -1,6 +1,6 @@
 <template>
     <div class="widget_cool_tag_cloud" v-if="tags && tags.length > 0">
-        <h2 class="widget-title">Tags</h2>
+        <h2 class="widget-title">{{ $t('blog.tags') }}</h2>
         <div class="cool-tag-cloud">
             <div class="tag-cloud-link" v-for="tag in tags" :key="tag.id">
                 <img src="@/assets/images/tage.png" alt="tag">
@@ -71,7 +71,7 @@ defineProps<{
             width: 167px;
             height: 52px;
             color: #fff;
-            font-size: 24px;
+            font-size: 18px;
             font-weight: 600;
             display: flex;
             align-items: center;

@@ -17,14 +17,14 @@ const breadcrumbItems = ref([
     }
 ])
 const route = useRoute();
-const checked = ref(true)
+const checked_1 = ref(true)
+const checked_2 = ref(true)
 const allData = ref<(any)>({})
-console.log(route, "route_")
 const parts = (route.params.name as string).split('_')
 const prefix = parts.slice(0, -1).join('_')
 const suffix = parts[parts.length - 1]
 const page_data = async () => {
-    const res = await useApi('design_general', { name: prefix, id: suffix }, false, false);
+    const res: any = await useApi('design_general', { name: prefix, id: suffix }, false, false);
     allData.value = res?.data?.data;
     allData.value?.general?.product_item.forEach((item: any) => {
         item.products.forEach((product: any) => {
@@ -33,6 +33,16 @@ const page_data = async () => {
             }
         });
     });
+    if (allData.value?.general?.related_themes.length <= 0) {
+        checked_1.value = false
+    } else {
+        checked_1.value = true
+    }
+    if (allData.value?.general?.product_item.length <= 0) {
+        checked_2.value = false
+    } else {
+        checked_2.value = true
+    }
 };
 await page_data()
 const swipeRef = ref<SwipeInstance | null>(null);
@@ -53,7 +63,12 @@ const add_cart = async (item: any) => {
         quantity: item.cont,
         sku_id: item.sku_id,
     }
-    await useApi('pay_cart_add', form_data, false, false);
+    const res_num: any = await useApi('pay_cart_add', form_data, false, false);
+    if (res_num.data.code == 200) {
+        showNotify({ type: 'success', message: res_num.data.msg });
+    } else {
+        showNotify({ type: 'danger', message: res_num.data.msg });
+    }
 }
 const navTourl = function (url: string) {
     navigateTo(url)
@@ -71,7 +86,7 @@ const navTourl = function (url: string) {
             </div>
             <div class="swipers">
                 <van-swipe ref="swipeRef" class="design_swiper" :show-indicators="false" lazy-render :loop="true">
-                    <van-swipe-item v-for="item, index in allData.general.images" :key="index">
+                    <van-swipe-item v-for="item, index in allData?.general?.images" :key="index">
                         <img :src="item" alt="">
                     </van-swipe-item>
                 </van-swipe>
@@ -106,7 +121,7 @@ const navTourl = function (url: string) {
             </div>
         </div>
         <!-- data_list -->
-        <div class="design_list">
+        <div class="design_list" v-if="checked_2">
             <div v-for="item, index in allData?.general?.product_item" :key="index">
                 <h2 class="tit">{{ item.title }}</h2>
                 <ul v-for="value in item.products">
@@ -129,7 +144,7 @@ const navTourl = function (url: string) {
                                     <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
                                         button-size="18px" input-width="40px" />
                                     <button type="button" @click="add_cart(value)">{{ $t("add_cart_popup.add_to_cart")
-                                        }}</button>
+                                    }}</button>
                                 </div>
                             </div>
                         </div>
@@ -138,11 +153,11 @@ const navTourl = function (url: string) {
             </div>
         </div>
         <!-- RELATED THEMES -->
-        <div class="design_themes">
+        <div class="design_themes" v-if="checked_1">
             <h2>{{ $t('design.related_themes') }}</h2>
             <div class="themes_swipe">
                 <van-swipe :loop="false" :width="300">
-                    <van-swipe-item class="swipe_slide" v-for="(item, index) in allData.general.related_themes"
+                    <van-swipe-item class="swipe_slide" v-for="(item, index) in allData?.general?.related_themes"
                         :key="item.id" @click="navTourl(item.url)">
                         <div class="themes_img"><img :src="item.image" :alt="item.name"></div>
                         <p class="themes_tit">{{ item.name }}</p>

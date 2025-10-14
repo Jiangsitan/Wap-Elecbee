@@ -105,7 +105,8 @@
         "related_themes": "Temas relacionados",
         "category": "Categoría",
         "items": "artículos",
-        "categories": "Categorías"
+        "categories": "Categorías",
+        "reset_all": "Restablecer todos"
     },
     "common": {
         "track_order": "Seguir pedido",
@@ -312,12 +313,12 @@
         "us": "EE.UU.",
         "local_stock": "STOCK LOCAL",
         "promotion": "PROMOCIÓN",
-        "store": "TIENDA",
+        "store": "completa",
         "return_guarantee": "GARANTÍA DE DEVOLUCIÓN",
         "warranty": "GARANTÍA",
         "year": "AÑO",
         "day": "DÍA",
-        "full_line": "LÍNEA COMPLETA"
+        "full_line": "Tienda"
     },
     "login": {
         "remember_me": "Recordarme",
