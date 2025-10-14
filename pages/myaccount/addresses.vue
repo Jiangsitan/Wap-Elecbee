@@ -4,7 +4,7 @@ import { useRouter, useRoute } from 'vue-router'
 const breadcrumbItems = ref([
     { title: 'Home', path: '/' },
     { title: 'My Account', path: '/myaccount/index' },
-    { title: 'Address', path: '' }
+    { title: 'Addresses', path: '' }
 ])
 interface AddressData {
     shipping: any[]
