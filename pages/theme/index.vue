@@ -67,8 +67,15 @@ const isOpen = ref(category_tabData.value.categories.map(() => false));
 const show = async function (index: number) {
     isOpen.value[index] = !isOpen.value[index];
 }
-const redirect_page = (val: any) => {
-    navigateTo(val.url)
+const redirect_page = async (val: any) => {
+    const lastPart = val.url.split('/').filter(Boolean).pop()
+    const result = lastPart?.split('_')[0]
+    const res: any = await useApi('design_general', { name: result, id: String(val.id) }, false, false);
+    if (res.data.code == 200) {
+        navigateTo(val.url)
+    } else {
+        showNotify({ type: 'danger', message: res.data.msg });
+    }
 }
 // 分页逻辑
 const totalPages = computed(() => {
