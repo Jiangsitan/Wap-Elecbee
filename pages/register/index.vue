@@ -48,10 +48,14 @@
 
           <div class="form-options">
             <van-checkbox v-model="form.agreeTerms" shape="square" icon-size="12px">
-              {{ $t('register.agree_terms_text') }}
+              {{ $t('common.i_agree_to_elecbees') }} <span class="text-[#ffc320]"
+              @click.stop.prevent="navigateTo(localePath('/faqs/category_elecbee-information_309?page_id=2869'))">
+              {{ $t('common.terms_of_use') }}</span> {{ $t('common.and') }}
+            <span class="text-[#ffc320]" @click.stop.prevent="navigateTo(localePath('/faqs/category_elecbee-information_309?page_id=2871'))">{{ $t('common.privacy_policy') }}</span>
             </van-checkbox>
             <van-checkbox v-model="form.subscribe" shape="square" icon-size="12px">
-              {{ $t('register.subscribe_latest_news') }}
+              <span>{{ $t('register.subscribe_latest_news') }}</span>
+              
             </van-checkbox>
           </div>
 
