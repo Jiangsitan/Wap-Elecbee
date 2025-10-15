@@ -90,7 +90,7 @@ onUnmounted(() => {
 <style scoped lang="scss">
 .back-to-top-container {
     position: fixed;
-    bottom: 80px;
+    bottom: 140px;
     right: 0;
     display: inline-block;
     cursor: pointer;

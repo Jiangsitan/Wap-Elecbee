@@ -243,7 +243,7 @@ loginText.value = data?.data
 .login-form {
   background: #fff;
   border-radius: 32px;
-  padding: 48px 83px;
+  padding: 48px 83px 60px;
   box-shadow: 0 8px 48px #ff66001a;
   height: 1088px;
 

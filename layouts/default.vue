@@ -4,6 +4,7 @@
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
     <TabBar v-if="!route.path.includes('/pay/order')" />
+    <van-number-keyboard safe-area-inset-bottom />
     <CommonBackToTop />
   </div>
 </template>
