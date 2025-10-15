@@ -92,6 +92,8 @@
               </div>
             </div>
           </div>
+          <div class="learn-more" @click="navigateTo(localePath('/newarrivals'))">{{ $t('add_cart_popup.learn_more') }}<i class="iconfont icon-arrow-double-left"></i>
+          </div>
         </van-tab>
         <van-tab>
 
@@ -133,6 +135,8 @@
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
             </div>
+          </div>
+          <div class="learn-more" @click="navigateTo(localePath('/deals'))">{{ $t('add_cart_popup.learn_more') }}<i class="iconfont icon-arrow-double-left"></i>
           </div>
         </van-tab>
       </van-tabs>
@@ -652,9 +656,11 @@ watch(
   overflow: hidden;
   height: 198px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  :deep(.van-swipe__track){
+
+  :deep(.van-swipe__track) {
     height: 198px;
   }
+
   :deep(.van-swipe-item) {
     height: 198px;
   }
@@ -873,5 +879,19 @@ watch(
 .fz-18 {
   font-size: 18px;
   margin-top: 4px;
+}
+
+:deep(.learn-more) {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 20px;
+  color: #FDB91A;
+  transform: translateY(-10px);
+  cursor: pointer;
+  i{
+    transform:translateY(4px);
+  }
 }
 </style>
