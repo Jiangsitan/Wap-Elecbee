@@ -181,7 +181,6 @@ const onSubmit = async (val: any) => {
             type: addressType.value == '2' ? 2 : 1,
             zipcode: form_content.value.code,
             zone_id: name_t.id,
-            // zone: form_content.value.state
         };
         const account_address_edit: any = await useApi('account_address_edit', addressData, false, false)
         if (account_address_edit.data.code == 200) {

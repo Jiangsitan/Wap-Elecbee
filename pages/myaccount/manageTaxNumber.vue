@@ -151,8 +151,8 @@ const closes = function () {
                         v-model="form.rut_cpf_tax_id"></input>
                 </div>
                 <div class="btn">
-                    <button type="button" @click="confirm">{{ $t('common.save') }}</button>
-                    <button type="button" @click="cancel">{{ $t('common.cancel') }}</button>
+                    <button type="button" @click="confirm">{{ $t('common.cancel') }}</button>
+                    <button type="button" @click="cancel">{{ $t('common.save') }}</button>
                 </div>
             </div>
         </van-overlay>

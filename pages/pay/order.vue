@@ -64,18 +64,18 @@ const payment_cheack = ref(true)
 Totaldata.value = res.data.data
 // 添加全局dataForm定义
 const dataForm = ref({
-  "address_1": "",
-  "address_2": "",
-  "city": "",
-  "company": "",
-  "country_id": "",
-  "email": "",
-  'merchantTaxId': "",
-  'name': "",
-  "phone": "",
-  "taxId": "",
-  "zipcode": "",
-  "zone_id": "",
+    "address_1": "",
+    "address_2": "",
+    "city": "",
+    "company": "",
+    "country_id": "",
+    "email": "",
+    'merchantTaxId': "",
+    'name': "",
+    "phone": "",
+    "taxId": "",
+    "zipcode": "",
+    "zone_id": "",
 })
 const search_event = () => {
     const keyword = searchEvent.value.trim().toLowerCase()
@@ -496,7 +496,7 @@ const loadPayPalScript = () => {
 };
 
 const handlePayPalStandard = async () => {
-  const data1: any = await useApi(
+    const data1: any = await useApi(
         'pay_checkout_confirm',
         {
             guest_payment_address: dataForm.value,
@@ -511,9 +511,9 @@ const handlePayPalStandard = async () => {
     orderNumber.value = data1.data.data.number
     orderStore.order.order = data1.data.data.order
     orderStore.order.orderProduct = data1.data.data.order
-    
+
     // 创建 PayPal Standard 订单
-    const res = await useApi(
+    const res: any = await useApi(
         'pay_payment_paypal_standard',
         {
             order_number: data1.data.data.number,
@@ -544,6 +544,14 @@ const handlePayPalStandard = async () => {
         }
     }, 100)
 };
+const showPopup = ref(false)
+const changeAddress_data = ref<any[]>([])
+const changeAddress = async () => {
+    showPopup.value = true
+}
+const cross_addressList = async () => {
+    showPopup.value = false
+}
 
 onMounted(async () => {
     loadPayPalScript()
@@ -594,11 +602,18 @@ onMounted(async () => {
         delivery_form.code = Totaldata.value.addresses[0]?.zipcode
         delivery_form.tax_etc = Totaldata.value.addresses[0]?.taxId ?? ''
         delivery_form.countryIds = Totaldata.value.addresses[0]?.country_id
+        const name_addresses = country_list.value.find((v) => {
+            if (Totaldata.value.addresses[0].country == v.name) return v.id
+        })
         const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0]?.country_id }, false, false)
-        const res_zoome: any = await useCSRApi('account_address_zone', { "id": Totaldata.value.addresses[0]?.country_id }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": name_addresses.id }, false, false)
         const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data
+        console.log(country_list.value, '123')
+        console.log(res_meCode, '789')
+        changeAddress_data.value = res_meCode.data.data.addresses
+
     }
 })
 </script>
@@ -637,7 +652,8 @@ onMounted(async () => {
                     v-if="!token">
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
-                <button type="button" class="change_address" v-else>{{ $t("order.change_address") }}</button>
+                <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -721,7 +737,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -754,7 +770,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -765,7 +781,7 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -843,11 +859,34 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-                }}</button>
+            }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>
         <!--  -->
+        <!-- change_address -->
+        <div class="address_List">
+            <van-popup v-model:show="showPopup" class="show_popup">
+                <div class="addressList_data">
+                    <div class="tit">
+                        <h2>Change Address</h2>
+                        <div @click="cross_addressList"><van-icon size="4vw" color="#A6A6A6" name="cross" /></div>
+                    </div>
+                    <ul>
+                        <li v-for="item, index in changeAddress_data" :key="item.id">
+                            <van-radio :name="item.id"></van-radio>
+                            <p></p>
+                            <div><img src="../../assets/images/myaccount/ic_edit.png" alt=""></div>
+                        </li>
+                    </ul>
+                    <div class="buttons">
+                        <button type="button">Cancel</button>
+                        <button type="button">Save</button>
+                    </div>
+                </div>
+            </van-popup>
+        </div>
+
     </div>
 </template>
 
@@ -856,6 +895,58 @@ onMounted(async () => {
     padding: 30px 20px 220px 20px;
     background-color: #fff;
     position: relative;
+
+    .show_popup {
+        padding: 20px 0px 38px;
+        width: 95%;
+    }
+
+    .addressList_data {
+        .tit {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0px 30px 20px;
+            border-bottom: 1px solid #CACACA;
+
+            h2 {
+                font-weight: 600;
+                font-size: 28px;
+                color: #232323;
+            }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            align-items: ceter;
+            margin-top: 32px;
+
+            button:nth-child(1) {
+                display: block;
+                width: 116px;
+                line-height: 48px;
+                font-weight: 400;
+                font-size: 24px;
+                color: rgba(0, 0, 0, 0.6);
+                margin-right: 60px;
+                border-radius: 10px;
+                border: 2px solid rgba(0, 0, 0, 0.2);
+            }
+
+            button:nth-child(2) {
+                display: block;
+                width: 116px;
+                line-height: 48px;
+                background-color: #FFC320;
+                font-weight: 500;
+                margin-right: 30px;
+                font-size: 24px;
+                color: #FFFFFF;
+                border-radius: 10px;
+            }
+        }
+    }
 
     .order_payment {
         margin-top: 40px;
