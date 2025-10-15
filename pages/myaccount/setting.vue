@@ -148,7 +148,7 @@ const onSendCode = async () => {
     }
 }
 const onSubmitEmail = async () => {
-    const res: any = await useCSRApi('account_update_email', { email: formEmail.email, code: formEmail.code }, true, false)
+    const res: any = await useCSRApi('account_update_email', { email: formEmail.email, verification_code: formEmail.code }, true, false)
     if (res?.data?.code === 200) {
         showToast.success(t('user.update_successful'))
     }
