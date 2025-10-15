@@ -113,7 +113,7 @@ const onAddToCart = async (productItem: Product) => {
     .price {
       color: #333;
       font-weight: 600;
-      font-size: 28px;
+      font-size: 24px;
     }
 
     .product-desc {
