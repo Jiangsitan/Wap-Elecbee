@@ -1,12 +1,15 @@
-// composables/csrApi.ts
-import { showLoadingToast, closeToast, showToast } from 'vant';
+
 import store from '~/store';
 
 export const ssr = false; // 仅客户端渲染
 
 // 刷新token函数
 async function refreshToken() {
-  const refreshTokenCookie = useCookie('refresh_token')
+  const refreshTokenCookie = useCookie('refresh_token', {
+    maxAge: 60 * 60 * 24 * 30,
+    path: '/',
+    sameSite: 'lax'
+  })
   const route = useRoute();
   const userStore = store();
   const baseApi = process.env.VITE_NODE_ENV === 'production' 
@@ -20,14 +23,20 @@ async function refreshToken() {
   console.log('调式', res,res.code == 200);
   if (res.code == 200) {
     if (res?.data?.access_token) {
-      useCookie('access_token').value = res.data.access_token
+      const accessTokenCookie = useCookie('access_token', {
+        maxAge: 60 * 60 * 24 * 7,
+        path: '/',
+        sameSite: 'lax'
+      })
+      accessTokenCookie.value = res.data.access_token
       return true
     }
   } else {
-    
     navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
-    useCookie('access_token').value = ''
-    useCookie('refresh_token').value = ''
+    const accessTokenCookie = useCookie('access_token', { path: '/' })
+    const refreshToken = useCookie('refresh_token', { path: '/' })
+    accessTokenCookie.value = null
+    refreshToken.value = null
     userStore.login.token = ''
     userStore.login.userInfo = {}
     return false
@@ -56,9 +65,13 @@ export async function useCSRApi<T = any>(
     let headers: Record<string, string> = {};
 
     // 添加token认证头
-    const token = useCookie('access_token');
+    const token = useCookie('access_token', {
+      maxAge: 60 * 60 * 24 * 7,
+      path: '/',
+      sameSite: 'lax'
+    });
     const Bksessionid = useCookie('Bksessionid');
-    console.log(token.value);
+    console.log('CSR API - Using token:', token.value);
     
     if (token.value) {
       headers['Authorization'] = `Bearer ${token.value}`;
@@ -110,6 +123,43 @@ export async function useCSRApi<T = any>(
       headers,
       credentials: 'include', // 如果需要带 cookie
     });
+    // 成功返回但业务码为 401（例如接口返回 HTTP 200 且 code=401）
+    const respAny: any = response as any;
+    if (respAny && typeof respAny === 'object' && respAny.code === 401) {
+      const success = await refreshToken();
+      if (success) {
+        try {
+          const token = useCookie('access_token', {
+            maxAge: 60 * 60 * 24 * 7,
+            path: '/',
+            sameSite: 'lax'
+          });
+          const Bksessionid = useCookie('Bksessionid');
+          const retryHeaders: Record<string, string> = {};
+          if (token.value) retryHeaders['Authorization'] = `Bearer ${token.value}`;
+          if (Bksessionid.value) retryHeaders['Bksessionid'] = Bksessionid.value;
+          if (!isFileUpload) retryHeaders['Content-Type'] = 'application/json';
+
+          const retryBody = isFileUpload ? requestBody : payload;
+          const retryResponse = await $fetch<T>(`/api/${endpoint}` as any, {
+            method: 'POST',
+            body: retryBody,
+            headers: retryHeaders,
+            credentials: 'include',
+          });
+          return { data: retryResponse, error: null };
+        } catch (retryError: any) {
+          showToast({ type: 'fail', message: retryError?.data?.message || retryError?.message || '请求失败' });
+          return { data: null, error: retryError };
+        }
+      } else {
+        const route = useRoute();
+        
+        navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+
+        return { data: null, error: new Error('Unauthorized') };
+      }
+    }
     return { data: response, error: null };
   } catch (error: any) {
     // 处理401错误，尝试刷新token
@@ -118,7 +168,11 @@ export async function useCSRApi<T = any>(
       if (success) {
         // 刷新成功，重新请求
         try {
-          const token = useCookie('access_token');
+          const token = useCookie('access_token', {
+            maxAge: 60 * 60 * 24 * 7,
+            path: '/',
+            sameSite: 'lax'
+          });
           const Bksessionid = useCookie('Bksessionid');
           
           let retryHeaders: Record<string, string> = {};
@@ -165,7 +219,7 @@ export async function useCSRApi<T = any>(
           });
           return { data: retryResponse, error: null };
         } catch (retryError: any) {
-          showToast({ type: 'fail', message: retryError?.data?.message || retryError?.message || '请求失败' });
+          showToast.error(error?.data?.message || error?.message || '请求失败');
           return { data: null, error: retryError };
         }
       } else {
@@ -175,7 +229,7 @@ export async function useCSRApi<T = any>(
       }
     }
     
-    showToast({ type: 'fail', message: error?.data?.message || error?.message || '请求失败' });
+    showToast.error(error?.data?.message || error?.message || '请求失败');
     return { data: null, error };
   } finally {
     if (loadingToast) {
@@ -236,7 +290,49 @@ export async function useCSRUpload<T = any>(
       headers,
       credentials: 'include',
     });
-    
+    // 成功返回但业务码为 401（例如接口返回 HTTP 200 且 code=401）
+    const respAny: any = response as any;
+    if (respAny && typeof respAny === 'object' && respAny.code === 401) {
+      const success = await refreshToken();
+      if (success) {
+        try {
+          const token = useCookie('access_token');
+          const Bksessionid = useCookie('Bksessionid');
+          const retryHeaders: Record<string, string> = {};
+          if (token.value) retryHeaders['Authorization'] = `Bearer ${token.value}`;
+          if (Bksessionid.value) retryHeaders['Bksessionid'] = Bksessionid.value;
+
+          const retryFormData = new FormData();
+          if (Array.isArray(files)) {
+            files.forEach((file) => {
+              retryFormData.append('files', file);
+            });
+          } else {
+            retryFormData.append('file', files);
+          }
+          Object.keys(additionalData).forEach(key => {
+            retryFormData.append(key, additionalData[key]);
+          });
+
+          const retryResponse = await $fetch<T>(`/api/${endpoint}` as any, {
+            method: 'POST',
+            body: retryFormData,
+            headers: retryHeaders,
+            credentials: 'include',
+          });
+          return { data: retryResponse, error: null };
+        } catch (retryError: any) {
+          showToast.error(retryError?.data?.message || retryError?.message || '上传失败');
+          return { data: null, error: retryError };
+        }
+      } else {
+        const route = useRoute();
+        
+        navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+        return { data: null, error: new Error('Unauthorized') };
+      }
+    }
+
     return { data: response, error: null };
   } catch (error: any) {
     // 处理401错误，尝试刷新token

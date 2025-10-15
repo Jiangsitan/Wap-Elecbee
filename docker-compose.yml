@@ -1,0 +1,25 @@
+services:
+  nuxt-app:
+    #build: 
+    #  context: .
+    #  dockerfile: Dockerfile
+    #image: eb-h5-wap-test:1.0.0
+    image: ${IMAGE}
+    container_name: eb-h5-wap-test
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - nuxt-network
+
+networks:
+  nuxt-network:
+    driver: bridge

@@ -1,4 +1,5 @@
-import { defineNuxtPlugin } from "#app";
+import { defineNuxtPlugin } from "nuxt/app";
+import type { NuxtApp } from 'nuxt/app';
 import "vant/lib/index.css";
 import {
   ImagePreview,
@@ -39,16 +40,33 @@ import {
   Progress,
   RadioGroup,
   Radio,
+  Checkbox,
+  CheckboxGroup,
   Loading,
   SkeletonTitle,
   SkeletonImage,
   SkeletonAvatar,
   SkeletonParagraph,
-  Lazyload
-
+  Lazyload,
+  Search,
+  Stepper,
+  Form,
+  Badge,
+  Dialog,
+  Calendar
 } from "vant";
+import { Locale } from 'vant';
+import enUS from 'vant/es/locale/lang/en-US';
+import zhCN from 'vant/es/locale/lang/zh-CN';
 
-export default defineNuxtPlugin((nuxtApp) => {
+export default defineNuxtPlugin((nuxtApp: NuxtApp) => {
+  // Sync Vant internal locale with Nuxt i18n
+  const i18n: any = (nuxtApp as any).$i18n;
+  const code: string = i18n?.locale?.value || 'en';
+  // Register locale packs and switch by code
+  Locale.add({ 'en-US': enUS, 'zh-CN': zhCN });
+  Locale.use(code && code.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en-US');
+
   nuxtApp.vueApp
     .use(Progress)
     .use(Loading)
@@ -81,20 +99,25 @@ export default defineNuxtPlugin((nuxtApp) => {
     .use(Tab)
     .use(Tag)
     .use(Pagination)
-    .use(Tag)
     .use(BackTop)
-    .use(Tag)
     .use(Empty)
     .use(Divider)
     .use(ImagePreview)
     .use(Radio)
     .use(RadioGroup)
-    .use(BackTop)
+    .use(Checkbox)
+    .use(CheckboxGroup)
     .use(Skeleton)
     .use(SkeletonTitle)
     .use(SkeletonImage)
     .use(SkeletonAvatar)
     .use(SkeletonParagraph)
+    .use(Search)
+    .use(Stepper)
+    .use(Form)
+    .use(Badge)
+    .use(Dialog)
+    .use(Calendar)
     .use(Lazyload, {
       lazyComponent: true,
     });

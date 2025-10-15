@@ -47,7 +47,8 @@ export default defineNuxtRouteMiddleware((to, from) => {
     // 支持的语言列表，包括各种格式
     const validLanguages = [
       'en', 'zh', 'zh_cn', 'zh-cn', 'zh_tw', 'zh-tw',
-      'ja', 'ko', 'fr', 'de', 'es', 'it', 'pt', 'ru'
+      'ja', 'ko', 'fr', 'de', 'es', 'it', 'pt', 'ru',
+      'ar', 'tr'
     ]
     
     if (currentLangInPath && !validLanguages.includes(currentLangInPath)) {

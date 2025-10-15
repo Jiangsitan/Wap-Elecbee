@@ -1,94 +1,98 @@
 <template>
     <div>
         <footer class="footer">
-            <h3 class="title text-center fz-18">
+            <h3 class="title-exclusive text-center fz-36">
                 {{ $t('common.get_an_exclusive') }} <span class="text-[#ffc320]">{{ $t('common.10_off') }}</span>
             </h3>
-            <h3 class="title text-center fz-15 underline" style="font-size: 15px !important;">{{
-                $t('common.your_first_purchase') }}</h3>
-            <div class="newsletter mb-4">
+            <h3 class="title-purchase text-center fz-30 underline">{{
+                $t('common.off_your_first_purchase') }}</h3>
+            <div class="newsletter">
                 <div class="subscribe">
                     <input v-model="email" type="email" :placeholder="$t('common.enter_your_email_address')" />
+
                     <van-button type="primary" size="small" @click="subscribeEmail">{{ $t('common.subscribe_button')
-                        }}</van-button>
+                    }}</van-button>
+                </div>
+                <div class="subscirbe-tip" v-if="subcribeTip != ''" :style="{ color: successTip ? '#ffc320' : '#ff0000' }">
+                    {{ subcribeTip }}
                 </div>
                 <div class="terms-checkbox">
-                    <van-checkbox v-model="agreeTerms" checked-color="#ffc320" icon-size="14px" shape="square">
-                        <span class="checkbox-text">{{ $t('common.i_agree_to_the_terms_of') }}</span>
+                    <van-checkbox v-model="agreeTerms" checked-color="#ffc320" shape="square">
+                        <span class="checkbox-text">{{ $t('common.send_me_news_and_special_offers') }}</span>
                     </van-checkbox>
                 </div>
             </div>
             <van-divider />
             <van-collapse v-model="activeNames" :border="false">
-                <van-collapse-item :title="$t('common.elecbee_support')" name="1">
+                <van-collapse-item :title="$t('common.support_title')" name="1">
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/companyprofile/about">{{ $t('common.about_us') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/about')">{{ $t('common.about_us') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink to="/faqs/privacy-policy_44.html">{{ $t('common.payment_method') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/faqs/category_payment-and-invoice_303?page_id=2850')">{{ $t('common.payment_method') }}</NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/faqs/category_shipping-delivering_12.html">{{ $t('common.privacy_policy')
-                                    }}</NuxtLink>
+                                <NuxtLink :to="localePath('/faqs/category_elecbee-information_309?page_id=2871')">{{ $t('common.privacy_policy')
+                                }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink to="/faqs/category_return-refund_15.html">{{ $t('common.return_refund') }}
+                                <NuxtLink :to="localePath('/faqs/category_return-and-refund_305?page_id=2863')">{{ $t('common.return_refund') }}
                                 </NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/faqs/term-condition_45.html">{{ $t('common.terms_conditions') }}
+                                <NuxtLink :to="localePath('/faqs/category_elecbee-information_309?page_id=2869')">{{ $t('common.terms_conditions') }}
                                 </NuxtLink>
                             </van-col>
                         </van-row>
                     </div>
                 </van-collapse-item>
 
-                <van-collapse-item :title="$t('common.my_account')" name="2">
+                <van-collapse-item :title="$t('common.account_title')" name="2">
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/myaccount">{{ $t('common.my_account') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/myaccount')">{{ $t('common.my_account') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink to="/myaccount/order-history">{{ $t('common.order_status_history') }}
+                                <NuxtLink :to="localePath('/myaccount/order-history')">{{ $t('common.order_status_history') }}
                                 </NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/myaccount/rfq-history">{{ $t('common.coupon') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/coupons')">{{ $t('common.coupon') }}</NuxtLink>
                             </van-col>
                         </van-row>
                     </div>
                 </van-collapse-item>
 
-                <van-collapse-item :title="$t('common.customer_service')" name="4">
+                <van-collapse-item :title="$t('common.service_title')" name="4">
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/blog">{{ $t('common.contact') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/contact-us')">{{ $t('common.contact') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink to="/companyprofile/feedback">{{ $t('common.track_my_order') }}</NuxtLink>
-                            </van-col>
-                        </van-row>
-                        <van-row>
-                            <van-col span="12">
-                                <NuxtLink to="/blog">{{ $t('common.sitemap') }}</NuxtLink>
-                            </van-col>
-                            <van-col span="12">
-                                <NuxtLink to="/companyprofile/feedback">{{ $t('common.faq') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/myaccount/track-my-order')">{{ $t('common.track_my_order') }}</NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink to="/blog">{{ $t('common.blog') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/sitemap.xml')">{{ $t('common.sitemap') }}</NuxtLink>
+                            </van-col>
+                            <van-col span="12">
+                                <NuxtLink :to="localePath('/faqs')">{{ $t('common.faq') }}</NuxtLink>
+                            </van-col>
+                        </van-row>
+                        <van-row>
+                            <van-col span="12">
+                                <NuxtLink :to="localePath('/blog')">{{ $t('common.blog') }}</NuxtLink>
                             </van-col>
                         </van-row>
                     </div>
@@ -100,13 +104,15 @@
                 <NuxtLink to="https://www.facebook.com/Elecbee-104394517656361/"><i class="iconfont icon-Facebook
 "></i>
                 </NuxtLink>
-                <NuxtLink to="https://twitter.com/elecbee2021"><i class="iconfont icon-twitter"></i>
+                <NuxtLink to="https://x.com/elecbee"><i class="iconfont icon-tuite"></i>
                 </NuxtLink>
                 <NuxtLink to="https://www.linkedin.com/company/elecbee2021/"><i class="iconfont icon-linkedin"></i>
                 </NuxtLink>
                 <NuxtLink to="https://www.youtube.com/channel/UCWAzJGG0wVpQtI9FFnL7smQ"><i
                         class="iconfont icon-youtube"></i></NuxtLink>
                 <NuxtLink to="https://www.instagram.com/elecbee_ins/"><i class="iconfont icon-instagram"></i></NuxtLink>
+                <NuxtLink to="https://www.tiktok.com/@elecbeeconnectors"><i class="iconfont icon-icon_tictok"></i>
+                </NuxtLink>
             </div>
 
         </footer>
@@ -119,19 +125,23 @@ import { showToast } from 'vant';
 const activeNames = ref([''])
 const email = ref('')
 const agreeTerms = ref(true)
+const subcribeTip = ref('')
+const successTip = ref(false)
+const localePath = useLocalePath()
 const subscribeEmail = async () => {
     if (email.value != '') {
-        const data: any = await useApi(
+        const data: any = await useCSRApi(
             'form_subscribe',
-            { email: email.value },
-            false,
-            true
+            { email: email.value, is_push: agreeTerms.value },
+            true,
+            false
         )
-        email.value = ''
         if (data.data.code === 200) {
-            showToast('Subscribe Successfully!')
+            successTip.value = true
+            subcribeTip.value = $t('common.subscription_success')
         } else {
-            showToast(data.data.msg.email[0])
+            successTip.value = false
+            subcribeTip.value = $t('common.subscription_failed')
         }
     }
 }
@@ -142,27 +152,27 @@ const subscribeEmail = async () => {
     width: 100%;
     background: #333;
     color: #fff;
-    padding: 20px;
+    padding: 40px;
 
     .elecbee-logo {
-        width: 200px;
+        width: 400px;
         margin: 0 auto;
     }
 
     :deep(.van-collapse) {
         background: transparent;
-        margin: 0 -20px;
+        margin: 0 -40px;
 
         .van-collapse-item {
             &__title {
                 color: #fff;
-                font-size: 16px;
-                padding: 0 20px;
+                font-size: 32px;
+                padding: 0 40px;
             }
 
             &__content {
                 color: #fff;
-                padding: 10px 30px;
+                padding: 20px 60px;
                 margin: 0;
 
             }
@@ -172,7 +182,7 @@ const subscribeEmail = async () => {
     :deep(.van-cell) {
         background: #333;
         margin: 0;
-        padding: 10px 20px;
+        padding: 20px 40px;
         align-items: center;
 
         &::after {
@@ -185,7 +195,7 @@ const subscribeEmail = async () => {
     }
 
     :deep(.van-cell__title) {
-        font-size: 13px;
+        font-size: 26px;
 
     }
 
@@ -195,8 +205,8 @@ const subscribeEmail = async () => {
     }
 
     :deep(.van-collapse-item__title) {
-        height: 40px;
-        line-height: 40px;
+        height: 80px;
+        line-height: 80px;
 
         .van-icon {
             transition: all 0.5s ease;
@@ -206,14 +216,14 @@ const subscribeEmail = async () => {
     .collapse-content {
         display: flex;
         flex-direction: column;
-        gap: 10px;
+        gap: 20px;
 
         a,
         .nuxt-link {
             color: #fff;
             text-decoration: none;
             opacity: 0.8;
-            font-size: 12px;
+            font-size: 24px;
             font-weight: 400;
 
             &:hover {
@@ -223,58 +233,59 @@ const subscribeEmail = async () => {
     }
 
     .newsletter {
-        padding: 20px 0 10px;
+        padding: 40px 0 20px;
+        margin-bottom: 43px;
 
         .subscribe {
-            width: 300px;
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 20px;
+            margin-bottom: 40px;
             background: #fff;
-            border-radius: 25px;
+            border-radius: 50px;
             margin: 0 auto;
-            margin-bottom: 10px;
+            margin-bottom: 20px;
 
 
             input {
                 flex: 3;
-                padding: 8px 20px;
+                padding: 16px 40px;
                 border: none;
-                border-radius: 4px;
+                border-radius: 8px;
                 background: #fff;
-                border-radius: 25px 0 0 25px;
-                font-size: 12px;
+                border-radius: 50px 0 0 50px;
+                font-size: 24px;
                 color: #333;
             }
 
             :deep(.van-button) {
                 flex: 1;
-                height: 41px;
-                border-radius: 0 25px 25px 0;
-                font-size: 12px;
+                height: 82px;
+                border-radius: 0 50px 50px 0;
+                font-size: 24px;
             }
         }
 
         .social-links {
             display: flex;
-            gap: 15px;
+            gap: 30px;
             justify-content: center;
 
             img {
-                width: 224px;
+                width: 448px;
             }
         }
 
         .terms-checkbox {
+            width: 500px;
+            margin: 20px auto 0;
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-top: 20px;
 
             .checkbox-text {
-                font-size: 12px;
+                font-size: 24px;
                 color: #fff;
-                margin-left: 4px;
+                margin-left: 8px;
             }
 
             :deep(.van-checkbox) {
@@ -286,12 +297,17 @@ const subscribeEmail = async () => {
                 display: flex;
                 align-items: center;
                 justify-content: center;
+
+                :deep(.van-icon) {
+                    width: 24px;
+                    height: 24px;
+                }
             }
 
             :deep(.van-checkbox__label) {
                 color: #fff;
-                font-size: 12px;
-                line-height: 16px;
+                font-size: 24px;
+                line-height: 32px;
                 display: flex;
                 align-items: center;
             }
@@ -301,7 +317,7 @@ const subscribeEmail = async () => {
 
 .pay {
     img {
-        width: 236px;
+        width: 472px;
         margin: 0 auto;
     }
 }
@@ -310,39 +326,65 @@ const subscribeEmail = async () => {
     border-top: none !important;
 }
 
-h3 {
-    font-size: 18px !important;
+.title-exclusive {
+    font-size: 38px !important;
     font-weight: 600;
     color: #fff;
 }
 
+.title-purchase {
+    font-size: 30px !important;
+    font-weight: 400;
+    color: #fff;
+}
+
 .logo-elecbee {
-    width: 120px;
-    margin: 10px 0;
-    transform: translateX(-4px);
+    width: 240px;
+    margin: 20px 0;
+    transform: translateX(-8px);
 }
 
 .foreign-media {
     display: flex;
-    gap: 20px;
+    gap: 40px;
     align-items: center;
-    transform: translateX(-2px);
+    transform: translateX(-4px);
 
     i {
-        font-size: 18px;
+        font-size: 36px;
         color: #fff;
     }
 
     .icon-twitter {
-        font-size: 22px !important;
+        font-size: 44px !important;
     }
 
     .icon-linkedin {
-        font-size: 16px !important;
+        font-size: 32px !important;
     }
 
     .icon-instagram {
-        font-size: 21px !important;
+        font-size: 42px !important;
     }
+}
+
+:deep(.van-checkbox__icon .van-icon) {
+    width: 28px;
+    height: 28px;
+    font-size: 24px;
+}
+
+:deep(.icon-tuite) {
+    font-size: 52px !important;
+}
+
+:deep(.icon-linkedin) {
+    font-size: 36px !important;
+    transform: translateY(-2px);
+}
+
+:deep(.subscirbe-tip) {
+    font-size: 24px;
+    margin-left: 20px;
 }
 </style>

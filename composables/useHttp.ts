@@ -10,7 +10,11 @@ interface ApiResponse<T> {
 
 async function refreshToken() {
   const userStore = store();
-  const refreshTokenCookie = useCookie('refresh_token')
+  const refreshTokenCookie = useCookie('refresh_token', {
+    maxAge: 60 * 60 * 24 * 30,
+    path: '/',
+    sameSite: 'lax'
+  })
   console.log('refreshTokenCookie', refreshTokenCookie.value);
 
   const baseApi = process.env.VITE_NODE_ENV === 'production' 
@@ -24,14 +28,22 @@ async function refreshToken() {
   console.log('调式', res,res.code == 200);
   if (res.code == 200) {
     if (res?.data?.access_token) {
-      useCookie('access_token').value = res.data.access_token
+      const accessTokenCookie = useCookie('access_token', {
+        maxAge: 60 * 60 * 24 * 7,
+        path: '/',
+        sameSite: 'lax'
+      })
+      accessTokenCookie.value = res.data.access_token
       // userStore.login.token = res.data.access_token
       return true
     }
   } else {
-    navigateTo('/login')
-    useCookie('access_token').value = ''
-    useCookie('refresh_token').value = ''
+    const route = useRoute();
+    navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`)
+    const accessTokenCookie = useCookie('access_token', { path: '/' })
+    const refreshToken = useCookie('refresh_token', { path: '/' })
+    accessTokenCookie.value = null
+    refreshToken.value = null
     userStore.login.token = ''
     userStore.login.userInfo = {}
     return false
@@ -39,13 +51,18 @@ async function refreshToken() {
   return false
 }
 
-export async function useApi<T>(endpoint:any, payload: Record<string, any> = {}, isFileUpload = false, showLoading = false) {
+
+export async function useApi<T = any>(endpoint:any, payload: Record<string, any> = {}, isFileUpload = false, showLoading = false) {
   
   // 修改请求路径以匹配新的代理配置
   const url = `/api/${endpoint}`; // 这个路径会被代理到 https://api.ebee.com/ebee/{endpoint}
   console.log('Request URL:', url);
   
-  const token = useCookie('access_token');
+  const token = useCookie('access_token', {
+    maxAge: 60 * 60 * 24 * 7,
+    path: '/',
+    sameSite: 'lax'
+  });
   const Bksessionid = useCookie('Bksessionid');
    console.log('access_token',token.value);
 
@@ -107,13 +124,15 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
               window.location.reload()
             } else {
               // 刷新失败，跳转到登录页面
-              navigateTo('/login');
-              // showToast('Please log in again');
+              const route = useRoute();
+              navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+              showToast.error('Please log in again');
             }
           }).catch(() => {
             // 刷新请求失败，跳转到登录页面
-            navigateTo('/login');
-            // showToast('Please log in again');
+            const route = useRoute();
+            navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+            showToast.error('Please log in again');
           });
         }
         
@@ -130,12 +149,12 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
             } else {
               // 刷新失败，跳转到登录页面
               navigateTo('/login');
-              showToast('Please log in again');
+              showToast.error('Please log in again');
             }
           }).catch(() => {
             // 刷新请求失败，跳转到登录页面
             navigateTo('/login');
-            showToast('Please log in again');
+            showToast.error('Please log in again');
           });
         }
       },
@@ -152,10 +171,12 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
               console.log('Token refreshed successfully, refreshing page');
               window.location.reload()
             } else {
-              navigateTo('/login');
+              const route = useRoute();
+              navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
             }
           }).catch(() => {
-            navigateTo('/login');
+            const route = useRoute();
+            navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
           });
         }
       }
@@ -175,10 +196,12 @@ export async function useApi<T>(endpoint:any, payload: Record<string, any> = {},
           console.log('Token refreshed successfully, refreshing page');
           window.location.reload()
         } else {
-          navigateTo('/login');
+          const route = useRoute();
+          navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
         }
       }).catch(() => {
-        navigateTo('/login');
+        const route = useRoute();
+        navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
       });
     }
 

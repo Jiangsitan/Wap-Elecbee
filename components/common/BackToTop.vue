@@ -1,7 +1,7 @@
 <template>
     <div class="back-to-top-container" @click="scrollToTop">
         <div class="progress-ring">
-            <svg class="progress-svg" width="40" height="40">
+            <svg class="progress-svg" width="30" height="30" viewBox="0 0 40 40">
                 <!-- 背景方形边框 -->
                 <rect
                     x="2"
@@ -41,9 +41,9 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 
 const scrollProgress = ref(0)
-// 方形路径总长度：精确计算 (缩小版本)
-// M 20 2 L 38 2 L 38 38 L 2 38 L 2 2 L 20 2
-// 路径段：(38-20) + 36 + 36 + 36 + (20-2) = 18 + 36 + 36 + 36 + 18 = 144
+// 方形路径总长度：使用原始坐标长度；viewBox 缩放会等比作用于 dash
+// 原始坐标路径：M 20 2 L 38 2 L 38 38 L 2 38 L 2 2 L 20 2
+// 原始长度：144（保持不变，缩放由 SVG 负责）
 const pathLength = 144
 const pathDashoffset = computed(() => {
     if (scrollProgress.value <= 0.1) {
@@ -87,20 +87,24 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .back-to-top-container {
     position: fixed;
-    bottom: 40px;
+    bottom: 140px;
     right: 0;
     display: inline-block;
     cursor: pointer;
-    padding: 20px;
+    padding: 40px;
 }
 
 .progress-ring {
     position: relative;
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .progress-svg {
@@ -108,6 +112,7 @@ onUnmounted(() => {
     top: 0;
     left: 0;
     transform: rotate(-90deg); /* 从顶部开始进度 */
+    border-radius: 10px;
 }
 
 .progress-path {
@@ -115,32 +120,18 @@ onUnmounted(() => {
 }
 
 .back-to-top-button {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 34px;
-    height: 34px;
+    width: 51px;
+    height: 51px;
     background-color: #ffffff;
-    border: 1.5px solid #e0e0e0;
-    border-radius: 3px; /* 方形圆角 */
+    border-radius: 6px; /* 方形圆角 */
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.3s ease;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.back-to-top-button:hover {
-    background-color: #f5f5f5;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .arrow-icon {
     transition: transform 0.3s ease;
-}
-
-.back-to-top-container:hover .arrow-icon {
-    transform: translateY(-1px);
 }
 </style> 

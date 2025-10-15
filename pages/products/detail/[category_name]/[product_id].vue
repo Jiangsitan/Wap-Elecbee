@@ -1,0 +1,1634 @@
+<script setup>
+import { ref, reactive, computed, createApp, watch } from 'vue'
+import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox, showNotify } from 'vant'
+import { useApi } from '../../../../composables/useHttp'
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import store from '~/store'
+import { Pagination, Navigation } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
+import 'swiper/css/navigation'
+import { useRoute } from 'vue-router';
+import { useCartStore } from '../../../../store/module/cart'
+const stores = store()
+const route = useRoute();
+const cartStore = useCartStore()
+const modules = [Pagination, Navigation]
+const breadcrumbItems = ref([
+    {
+        title: 'Home',
+        path: '/'
+    },
+    {
+        title: `Products`,
+        path: ``
+    }
+])
+const productData = reactive({
+    images: [],
+    quantity: 0,
+    name_title: "",
+    originSku: {},
+    origin_TotalNumber: 0.00,
+    attributesArray: [],
+    sku_info: "",
+    specificationData: [],
+    showTier_table: [],
+    showTier_blo: null,
+    reviews: [],
+    stars: [],
+    average_rating: 0,
+    recommend_product: [],
+    inquiry: [],
+    feature_id: null,
+    categorys: [],
+    certificates: [],
+    parameter: {},
+    products_data: {}
+})
+const popupList = ref({
+    value3: 0,
+    msg: "",
+    fileList: [],
+    id: null,
+})
+const numData = ref(1)
+const activeIndex = ref(0)
+const thumbStartIndex = ref(0)
+const tableDataactive = ref(0)
+const pageSize = 4
+const mainSwipeRef = ref(null)
+const username = ref("")
+const email = ref("")
+const ceshiValue = ref(0);
+const ceshiText = ref('')
+const mesg = ref("")
+const show = ref(false);
+const showFrom = ref(false)
+const pwdSubmit = async () => {
+    try {
+        const res = await useApi('products', { id: route.params.product_id, name: route.params.category_name }, false)
+        productData.products_data = res.data.data.product
+        productData.images = res.data.data.product.images
+        productData.quantity = res.data.data.product.master_sku.quantity
+        productData.name_title = res.data.data.product.name
+        productData.certificates = res.data.data.product.certificates
+        productData.categorys = res.data.data.category
+        productData.originSku = res.data.data.product.master_sku
+        productData.origin_TotalNumber = res.data.data.product.master_sku.price
+        productData.attributesArray = res.data.data.product.attributes
+        productData.sku_info = res.data.data.product.master_sku.model
+        productData.specificationData = res.data.data.product.attributes
+        productData.parameter = res.data.data.product.parameter
+        productData.specificationData.forEach((item, index) => {
+            item["checked"] = false
+        })
+        productData.showTier_table = res.data.data.product.skus
+        popupList.value.id = res.data.data.product.feature.product_id
+        productData.stars = res.data.data.product.reviews_data.stars
+        productData.average_rating = res.data.data.product.reviews_data.average_rating
+        productData.recommend_product = res.data.data.recommend_product
+        productData.inquiry.push(res.data.data.inquiry)
+        productData.feature_id = res.data.data.product.feature.product_id
+        ceshiText.value = ''
+        if (productData.showTier_table[0].volume_prices.length > 0) {
+            productData.showTier_blo = true
+        } else {
+            productData.showTier_blo = false
+        }
+        productData.reviews = res.data.data.product.reviews
+        res.data.data.category.forEach((el, index) => {
+            breadcrumbItems.value.push({ title: el.name, path: el.nuxt_url })
+        });
+        if (productData.products_data && productData.products_data.skus && productData.products_data.skus[0]) {
+            breadcrumbItems.value.push({
+                title: productData.products_data.skus[0].sku,
+                path: productData.products_data.nuxt_url || '#'
+            })
+        }
+    } catch (error) {
+        console.error('获取产品数据失败:', error);
+    } finally { }
+}
+await pwdSubmit()
+const totals = ref(0)
+const priceFormat = ref(0)
+priceFormat.value = productData.originSku.price_format
+totals.value = productData.originSku.price
+
+const stepperChange = ((val) => {
+    let total = 0
+    let finalPrice = productData.originSku.price
+
+    if (val <= 1) {
+        numData.value = 1
+        finalPrice = productData.originSku.price
+    } else if (productData.originSku.volume_prices && productData.originSku.volume_prices.length > 0) {
+        const matchedPrice = [...productData.originSku.volume_prices]
+            .sort((a, b) => b.number - a.number)
+            .find(v => val >= v.number)
+
+        if (matchedPrice) {
+            finalPrice = Number(matchedPrice.price)
+            priceFormat.value = matchedPrice.price_format
+        } else {
+            finalPrice = productData.originSku.price
+            priceFormat.value = productData.originSku.price_format
+        }
+    } else {
+        finalPrice = productData.originSku.price
+        priceFormat.value = productData.originSku.price_format
+    }
+    cartStore.updateNumData(numData.value)
+
+    total = finalPrice * val
+    return totals.value = total.toFixed(2)
+})
+if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
+    const unshiftArray = {
+        id: productData.showTier_table[0].id,
+        number: 1,
+        price: productData.showTier_table[0].price,
+        price_format: productData.showTier_table[0].price_format,
+        product_id: productData.showTier_table[0].product_id,
+        sku_id: productData.showTier_table[0].id,
+        type: 1
+    }
+    if (productData.showTier_blo) {
+        productData.showTier_table[0].volume_prices.unshift(unshiftArray)
+    }
+
+}
+
+const copiedClick = async (text) => {
+    try {
+        await navigator.clipboard.writeText(text)
+        showNotify({ type: 'success', message: 'Copied!', duration: "1500" })
+    } catch (err) {
+        showNotify({ type: 'danger', message: 'Copy failed!', duration: "1500" })
+    }
+}
+const selectItem = (item, index) => {
+    ceshiValue.value = index
+    ceshiText.value = item
+    showLi.value = false
+}
+const tabData = ref([{ tit: "Specification" }, { tit: "Description" }, { tit: 'Reviews' }, { tit: "Datasheet" }])
+const popup = async () => {
+    if (popupList.value.value3 === 0) {
+        return showToast('Rating must be between 1-5');
+    }
+    if (!popupList.value.msg?.trim()) {
+        return showToast('Please write your review');
+    }
+    if (popupList.value.msg.length < 10) {
+        return showToast('Review must be between 10 and 4000 characters');
+    }
+    if (popupList.value.fileList.length > 5) {
+        return showToast('Only five images can be uploaded');
+    }
+    try {
+        const validFiles = popupList.value.fileList.filter(file => file.file instanceof File);
+        const formDatas = {
+            content: popupList.value.msg,
+            star: popupList.value.value3,
+            product_id: popupList.value.id
+        }
+        validFiles.forEach((fileObj, index) => {
+            formDatas[`images[${index}]`] = fileObj.file;
+        });
+
+        const res = await useApi('product_review_submit', formDatas, true, true);
+        if (res.data.code === 200) {
+            show.value = false
+            showToast(res.data.msg);
+            popupList.value.msg = '';
+            popupList.value.value3 = 0;
+            popupList.value.fileList = [];
+        } else {
+            showToast('Submission failed: ' + (res.msg || 'Unknown error'));
+        }
+    } catch (error) {
+        showToast('Network error, please try again');
+    }
+}
+const visibleThumbnails = computed(() => {
+    return productData?.images?.slice(thumbStartIndex.value, thumbStartIndex.value + pageSize)
+})
+const syncThumbView = () => {
+    if (activeIndex.value < thumbStartIndex.value) {
+        thumbStartIndex.value = activeIndex.value
+    } else if (activeIndex.value >= thumbStartIndex.value + pageSize) {
+        thumbStartIndex.value = activeIndex.value - pageSize + 1
+    }
+}
+const prevClick = function () {
+    if (activeIndex.value > 0) {
+        activeIndex.value -= 1
+        if (mainSwipeRef.value) {
+            mainSwipeRef.value.swipeTo(activeIndex.value)
+        }
+        syncThumbView()
+    }
+}
+const nextClick = function () {
+    if (activeIndex.value < productData?.images?.length - 1) {
+        activeIndex.value += 1
+        if (mainSwipeRef.value) {
+            mainSwipeRef.value.swipeTo(activeIndex.value)
+        }
+        syncThumbView()
+    }
+}
+
+const handleThumbClick = (index) => {
+    const targetIndex = thumbStartIndex.value + index
+    activeIndex.value = targetIndex
+    if (mainSwipeRef.value) {
+        mainSwipeRef.value.swipeTo(targetIndex)
+    }
+    syncThumbView()
+}
+const handleMainSwipeChange = (index) => {
+    activeIndex.value = index
+    syncThumbView()
+}
+const peoductDatasheet = (index) => {
+    tableDataactive.value = index;
+    const sectionId = `secetion${index + 1}`;
+    const element = document.getElementById(sectionId);
+    if (element) {
+        const elementPosition = element.offsetTop;
+        const offset = 60;
+
+        window.scrollTo({
+            top: elementPosition - offset,
+            behavior: 'smooth'
+        });
+    }
+};
+const showPopup = () => {
+    show.value = true;
+};
+const showFromLink = () => {
+    showFrom.value = true
+}
+const cartAdd = async (value) => {
+    const valData = await useApi('pay_cart_add', {
+        buy_now: "false",
+        quantity: 1,
+        sku_id: value.sku_id,
+    }, false)
+    if (valData.code == 200) {
+        await useApi('pay_cart_mini', {}, false)
+    }
+    window.dispatchEvent(new CustomEvent('cart-updated'))
+}
+const onSubmit = async (values) => {
+    const formData = {
+        ...values,
+        topic: ceshiValue.value
+    };
+    if (values.username == "" || values.email == "" || formData.topic < 1) {
+        return showNotify({ type: 'warning', message: 'Required' });
+    }
+    const valData = await useApi('rfq_submit', {
+        content: formData.textarea,
+        email: formData.email,
+        name: formData.username,
+        product_id: productData.feature_id,
+        topic: Number(formData.topic),
+    }, false)
+    showNotify({ type: 'success', message: 'success' });
+    if (valData.data.code === 200) {
+        username.value = ""
+        email.value = ""
+        mesg.value = ""
+        ceshiValue.value = 0
+        ceshiText.value = ''
+        showFrom.value = false
+    }
+}
+const productsNavlink = function (url) {
+    console.log(url)
+    console.log(123)
+    return
+    if (!url) return
+    router.push(url)
+}
+const crossLink = (() => {
+    username.value = ""
+    email.value = ""
+    mesg.value = ""
+    ceshiValue.value = 0
+    ceshiText.value = ''
+    showFrom.value = false
+})
+const showLi = ref(false)
+const showLis = (() => {
+    showLi.value = !showLi.value
+})
+const selectedItems = ref([])
+const attributeString = ref('')
+const checkboxNum = ref(0)
+
+const handleCheckboxChange = (async (value) => {
+    selectedItems.value = productData.specificationData.filter(item => item.checked)
+    attributeString.value = selectedItems.value
+        .flatMap(item => item.attributes)
+        .map(attr => `${attr.attribute_id}:${attr.attribute_value_id}`)
+        .join('|')
+    const res = await useApi('product_attribute_filter', {
+        attr: attributeString.value,
+    }, false)
+    checkboxNum.value = res.data.data.total
+})
+const specificationLink = async () => {
+    if (attributeString.value) {
+        return navigateTo('/search/attr_' + attributeString.value,)
+    }
+
+}
+</script>
+
+<template>
+    <CommonBreadcrumb :items="breadcrumbItems" />
+    <div class="product_banner">
+        <div class="layout">
+            <!-- 主轮播 -->
+            <div class="main-swiper">
+                <van-swipe ref="mainSwipeRef" :initial-swipe="activeIndex" :duration="600" :touchable="true"
+                    :show-indicators="false" @change="handleMainSwipeChange" :lazy-render="true" :loop="false"
+                    class="main-swiper-container">
+                    <van-swipe-item v-for="(image, index) in productData?.images" :key="index" class="swipe-item">
+                        <van-image :src="image.popup" fit="cover" class="main-image" :alt="image.preview"
+                            :class="{ active: activeIndex === index }" />
+                    </van-swipe-item>
+                </van-swipe>
+            </div>
+            <!-- 缩略图 -->
+            <div class="thumbnail-swiper">
+                <div class="swiper-prev" @click="prevClick" :class="{ disabled: activeIndex === 0 }">
+                    <img src="../../../../assets/images/Products/pic_06.png" alt="">
+                </div>
+                <div class="thumbnail-container">
+                    <div v-for="(image, index) in visibleThumbnails" :key="index" class="thumbnail-item"
+                        @click="handleThumbClick(index)" :class="{ active: activeIndex === thumbStartIndex + index }">
+                        <van-image :src="image.thumb" fit="cover" class="thumb-image" :alt="image.preview" />
+                    </div>
+                </div>
+                <div class="swiper-next" @click="nextClick"
+                    :class="{ disabled: activeIndex === productData?.images?.length - 1 }">
+                    <img src="../../../../assets/images/Products/pic_05.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="product_addcart">
+        <div class="layout">
+            <div class="addcart_title">
+                <div>
+                    <h2>{{ productData.name_title }}</h2>
+                </div>
+                <span>SKU:{{ productData.sku_info }}<img @click="copiedClick(`${productData.sku_info}`)"
+                        src="../../../../assets/images/Products/pic_07.png"></img></span>
+            </div>
+            <div class="addcart_content">
+                <h2>{{ $t("product.in_stock") }} {{ productData.quantity }}</h2>
+                <van-stepper style="padding: 5px 0;" v-model="numData" class="addcart_stepper" :integer="true"
+                    button-size="36px" :max="999" input-width="80px" @change="stepperChange" />
+                <ul class="addcart_row">
+                    <li>
+                        <p>{{ $t("product.qty") }}</p>
+                        <span>{{ numData }}</span>
+                    </li>
+                    <li>
+                        <p>{{ $t("pay.unit_price") }}</p>
+                        <span>{{ priceFormat }}</span>
+                    </li>
+                    <li>
+                        <p>{{ $t("cart.ext_price") }}</p>
+                        <span>${{ totals }}</span>
+                    </li>
+                </ul>
+                <div class="price">
+                    <span>$</span>
+                    <span>{{ totals }}</span>
+                </div>
+                <div class="addcart_table" v-if="productData.showTier_blo">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>{{ $t("product.qty") }}</th>
+                                <th>{{ $t("pay.unit_price") }}</th>
+                                <th>{{ $t("cart.ext_price") }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item, index) in productData.showTier_table[0].volume_prices" :key="index">
+                                <td>{{ item.number }}+</td>
+                                <td>${{ item.price }}</td>
+                                <td>${{ Math.ceil(item.number * item.price * 100) / 100 }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div v-else></div>
+                <div :class="['addcart_last', !productData.showTier_blo ? 'active' : '']">
+                    <p>Betler price for more quantity?</p>
+                    <van-button type="primary" class="lastBtn" @click="showFromLink()">Quote</van-button>
+                </div>
+
+                <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
+                    <van-form @submit="onSubmit">
+                        <van-cell-group inset class="addcartForm_cenc">
+                            <h2>{{ $t("product.contact_sales") }}</h2>
+                            <div class="cross" @click="crossLink()">
+                                <van-icon class="child_cross" name="cross" size="2vw" color="#fff" />
+                            </div>
+                            <div class="cell_groupFlex">
+                                <div style="width: 91px;height: 91px;"><img :src="productData?.images[0]?.popup"
+                                        alt="productData.images[0].popup"></div>
+                                <div style="flex: 1; padding-left: 19px;">
+                                    <p>{{ productData.name_title }}</p>
+                                    <span>SKU:{{ productData.sku_info }}</span>
+                                </div>
+                            </div>
+                            <div class="subscriber">
+                                <span class="tit">your Name<span style="color: red;">*</span></span>
+                                <van-field style="background-color: #F5F5F5;" placeholder="Your Name" v-model="username"
+                                    name="username" size="41px" />
+                            </div>
+                            <div class="postal_matter">
+                                <span class="tit">Your Email<span style="color: red;">*</span></span>
+                                <van-field style="background-color: #F5F5F5;" v-model="email" type="email" name="email"
+                                    placeholder="Your Email" />
+                            </div>
+                            <div class="Topic_secetion">
+                                <span class="tit">Topic<span style="color: red;">*</span></span>
+                                <div class="cell_select">
+                                    <input @click="showLis()" type="text" placeholder="Please Select" readonly
+                                        v-model="ceshiText">
+                                    <i class="select_icon"><img src="../../../../assets/images/Products/pic_09.png"
+                                            alt=""></i>
+                                    <ul v-show="showLi">
+                                        <li v-for="(item, index) in productData.inquiry[0]"
+                                            @click.stop="selectItem(item, index)" :key="index" :value="index">
+                                            {{ item }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="use_msg">
+                                <span class="tit">Message</span>
+                                <van-field name="textarea"
+                                    style="border: 1px solid #eee;min-height: 120px;background-color: #F5F5F5;"
+                                    v-model="mesg" type="textarea" placeholder="Message" />
+                            </div>
+                        </van-cell-group>
+                        <div class="formBtn">
+                            <van-button color="#FFD700" round block type="primary" native-type="submit"
+                                style="color: #000;">{{ $t("product.submit") }}</van-button>
+                        </div>
+                    </van-form>
+                </van-popup>
+
+            </div>
+        </div>
+    </div>
+    <div class="peoduct_datasheet">
+        <div class="layout">
+            <div class="datasheet_flex">
+                <div v-for="(item, index) in tabData" @click="peoductDatasheet(index)"
+                    :class="{ active: tableDataactive === index }">{{ item.tit }}</div>
+            </div>
+        </div>
+        <div class="datasheet_content">
+            <div class="datasheet_specification" id="secetion1">
+                <div class="specification_title">
+                    <h2>Products Specifications</h2>
+                    <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
+                        }}<span v-if="checkboxNum">({{ checkboxNum
+                        }})</span> >></span>
+                </div>
+                <div class="specification_table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>{{ $t("cart.type") }}</th>
+                                <th>{{ $t("product.description") }}</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(item, index) in productData.specificationData" :key="index">
+                                <td>{{ item.attribute_group_name }}</td>
+                                <td v-for="value in item.attributes" :key="index">{{ value.attribute_value }}</td>
+                                <td><van-checkbox shape="square" v-model="item.checked" @change="handleCheckboxChange"
+                                        checked-color="#FFC320"></van-checkbox></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <span class="specification_button" @click="specificationLink"> Show similar products <span
+                        v-if="checkboxNum">({{
+                            checkboxNum
+                        }})</span> >></span>
+            </div>
+            <div class="datasheet_resources" id="secetion2">
+                <h2>Related Resources</h2>
+                <div>
+                    <span>{{ $t("cart.datasheet") }}</span>
+                    <div>
+                        <img :src="productData.parameter.datasheet" alt="">
+                        <span>{{ productData.parameter.product_code }}</span>
+                    </div>
+                </div>
+                <div>
+                    <span>Certificates</span>
+                    <div v-for="(item, index) in productData.certificates" :key="index">
+                        <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper">
+                            <SwiperSlide class="swiper-slide" v-for="v, i in item.images" :key="i">
+                                <div>
+                                    <div><span>{{ item.name }}</span></div>
+                                    <div><img :src="v" alt=""></div>
+                                    <div class="pdf_img">
+                                        <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
+                                            <img :src="pdfImg" alt="">
+                                        </div>
+                                    </div>
+                                </div>
+                            </SwiperSlide>
+                        </Swiper>
+                    </div>
+
+                </div>
+            </div>
+            <div class="datasheet_evaluate" id="secetion2">
+                <div class="evaluate_tit">{{ $t('product.all') }}<span>({{ productData.reviews.length }})</span></div>
+                <div class="evaluate_content">
+                    <div class="left_tit">
+                        <h2>EELCBEE</h2>
+                        <div>
+                            <van-rate :readonly="true" v-model="productData.average_rating" :size="19" color="#FFC320"
+                                void-icon="star" void-color="#eee" />
+                        </div>
+                        <span>{{ $t("product.all_reviews_come_from_verified_purchasers") }}</span>
+                        <button type="button" @click="showPopup">{{ $t("product.write_a_review") }}</button>
+                        <van-popup v-model:show="show" :style="{ padding: '20px' }" class="evaluate">
+                            <span>{{ $t("product.write_a_review") }}</span>
+                            <van-rate v-model="popupList.value3" :size="19" color="#FFC320" void-icon="star"
+                                void-color="#eee" />
+                            <van-cell-group inset style="margin:10px 0 0;border: 1px solid #eee;">
+                                <van-field class="text_area" v-model="popupList.msg" rows="2" autosize label=""
+                                    type="textarea" maxlength="4000" placeholder="Please write your comments"
+                                    show-word-limit />
+                            </van-cell-group>
+                            <van-uploader style="margin-top: 10px;" v-model="popupList.fileList" multiple
+                                :max-count="5" />
+                            <button type="button" @click="popup()">{{ $t("product.submit") }}</button>
+                        </van-popup>
+                    </div>
+                    <div class="right">
+                        <div v-for="(item, index) in productData.stars" :key="index">
+                            <span>{{ index + 1 }} {{ $t("product.stars") }}</span>
+                            <span><van-progress :percentage="item.percent" :show-pivot="false" /></span>
+                            <span> {{ item.percent }}%</span>
+                        </div>
+                    </div>
+                    <div class="text" v-for="(item, index) in productData.reviews" :key="item.id">
+                        <div>
+                            <van-rate :readonly="true" v-model="item.star" :size="12" color="#FFC320" void-icon="star"
+                                void-color="#eee" />
+                        </div>
+                        <div>
+                            <span>{{ item.name }}</span>
+                            <p>{{ item.content }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="datasheet_recommended" id="secetion3">
+                <div class="recommended_title">{{ $t("product.recommended_for_you") }}</div>
+                <Swiper :slides-per-view="3" :space-between="10" :modules="modules" class="mySwiper">
+                    <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
+                        <div><img :src="item.image" alt=""></div>
+                        <div class="recommended_bottom">
+                            <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">
+                                {{ item.sku }}
+                            </span>
+                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">
+                                {{ item.ajax_name }}
+                            </div>
+                            <div class="recommended_flex">
+                                <div>
+                                    <span>{{ item.price_format }}</span>
+                                    <span>{{ item.skus[0].price_format }}</span>
+                                </div>
+                                <div @click="cartAdd(item)">
+                                    <img src="../../../../assets/images/Products/pic_08.png" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </SwiperSlide>
+                </Swiper>
+            </div>
+        </div>
+    </div>
+</template>
+
+<style scoped lang="scss">
+.recommended_bottom {
+    padding: 8px 15px;
+    background-color: #fff;
+}
+
+.cross {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #898989;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+
+    .child_cross {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.subscriber,
+.postal_matter,
+.Topic_secetion,
+.use_msg {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.recommended_skuTit {
+    font-weight: 500;
+    font-size: 24px;
+}
+
+.formBtn {
+    max-width: 283px;
+    font-weight: bold;
+    font-size: 20px;
+    color: #333333;
+    margin-top: 30px;
+    margin-left: 152px;
+}
+
+.cell_groupFlex {
+    background-color: #F5F5F5;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+
+.cell_select {
+    position: relative;
+    width: 100%;
+}
+
+.cell_select input {
+    display: block;
+    width: 100%;
+    background-color: #F5F5F5;
+    padding: 5px 10px;
+    min-height: 41px;
+    max-height: 41px;
+    position: relative;
+    z-index: 99;
+    font-size: 14px;
+    color: #232323;
+}
+
+.cell_select .select_icon {
+    font-size: 18px;
+    color: #999;
+    position: absolute;
+    top: 2.6vw;
+    right: 16px;
+    z-index: 999;
+    transform: rotate(-90deg);
+    display: block;
+    width: 14px;
+    height: 14px;
+}
+
+.cell_select input::placeholder {
+    color: #999;
+    font-style: 2.8vw;
+    opacity: 0.6;
+}
+
+.cell_select ul {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 15px;
+    overflow: auto;
+    max-height: 274px;
+    height: 274px;
+    background-color: #fff;
+    box-shadow: 0px 0px 12px #0000001f;
+}
+
+.cell_select ul li {
+    font-size: 15px;
+    color: #606266;
+    margin-top: 8px;
+    transition: all .3s linear;
+}
+
+.cell_select::after {
+    content: ">";
+    font-size: 18px;
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    right: 0%;
+    transform: translate(-50%, -50%);
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.addcartForm_cenc {
+    max-width: 710px;
+    width: 100%;
+    margin: 0;
+}
+
+.cell_groupFlex span {
+    font-weight: 400;
+    font-size: 18px;
+    color: #B3B3B3;
+}
+
+.cell_groupFlex p {
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-weight: 600;
+    font-size: 20px;
+    color: #232323;
+}
+
+.addcartForm_cenc .tit {
+    font-weight: 600;
+    font-size: 20px;
+    color: #232323;
+    display: inline-block;
+    width: calc(100% - 57.6vw);
+    text-align: right;
+    padding-right: 14px;
+}
+
+.addcartForm_cenc h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #232323;
+    border-bottom: 1px solid #B3B3B3;
+    padding-bottom: 20px;
+}
+
+.addcartForm {
+    padding: 30px 20px 50px 20px;
+    width: 100%;
+}
+
+.van-form {
+    width: 100%;
+}
+
+.evaluate>span {
+    text-align: left;
+    font-size: 1px;
+    font-weight: 600;
+    color: #232323;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.recommended_next,
+.recommended_prev {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #f5a623;
+    text-align: center;
+}
+
+.evaluate {
+    // min-width: 360px;
+    padding: 30px 20px 50px 20px;
+    width: 100%;
+
+    .text_area {
+        min-height: 100px;
+    }
+}
+
+.itemList:nth-child(n+2) {
+    margin-left: 8px;
+
+}
+
+.itemList {
+    box-shadow: 0px 0px 3px #eee;
+    padding: 12px;
+    margin-top: 16px;
+}
+
+/* 7 */
+.datasheet_recommended {
+    max-width: 100%;
+    margin: 0px auto 0;
+    background-color: #f6f6f6;
+    margin-top: 20px;
+    padding: 16px 12px;
+    position: relative;
+}
+
+.recommended_link {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.datasheet_recommended .product_tit {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: #535353;
+    margin: 8px 0 7px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.recommended_flex>div:nth-child(2) {
+    border-radius: 50%;
+    background-color: #FDD94D;
+    width: 30px;
+    position: relative;
+    height: 30px;
+
+    img {
+        display: inline-block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.recommended_flex>div:nth-child(2) img {
+    filter: brightness(0) invert(1);
+    width: 32px;
+    height: 32px;
+}
+
+.recommended_flex>div:nth-child(1) span:nth-child(1) {
+    color: #FFC320;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.recommended_flex>div:nth-child(1) span:nth-child(2) {
+    color: #B3B3B3;
+    font-size: 16px;
+    display: inline-block;
+    margin-left: 5px;
+    text-decoration: line-through
+}
+
+.recommended_flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.datasheet_recommended .txt {
+    font-size: 12px;
+    color: #5E5E5E;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.datasheet_recommended .recommended_title {
+    position: relative;
+    font-size: 22px;
+    color: #232323;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 22px;
+}
+
+.swiper-backface-hidden .swiper-slide {
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.recommended_products {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.recommended_products>div {
+    width: calc((100% - 20px) /3);
+    border: 1px solid #F9F9F9;
+    padding: 8px;
+}
+
+.recommended_products>div:nth-child(n+2) {
+    margin-left: 8px;
+}
+
+/* 6 */
+.datasheet_evaluate {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #fff;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 10px 10px 0px 0px;
+}
+
+.evaluate_content>.left_tit {
+    flex: 1;
+}
+
+.evaluate_content>.left_tit>div:nth-child(2) {
+    margin: 12px 0;
+}
+
+.evaluate_content>.right {
+    width: 50%;
+}
+
+.evaluate_content>.right>div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.evaluate_content>.right>div:nth-child(n+2) {
+    margin-top: 8px;
+}
+
+.evaluate_content>.right span {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.evaluate_content>.right span:nth-child(2),
+.evaluate_content>.right span:nth-child(3) {
+    width: 10%;
+}
+
+.evaluate_content>.right span:nth-child(2) {
+    display: inline-block;
+    width: 50%;
+    margin: 0 10px;
+}
+
+.evaluate_content>.text {
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.evaluate_content>.text span {
+    font-size: 14px;
+    margin-bottom: 4px;
+    display: inline-block;
+}
+
+.evaluate_content>.text p {
+    color: #535353;
+    font-size: 20px;
+}
+
+.evaluate_content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 32px 40px 54px;
+}
+
+.evaluate_tit {
+    background-color: #232323;
+    padding: 15px 12px 12px 40px;
+    color: #FFC300;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.evaluate_content .left_tit h2 {
+    font-size: 25px;
+    font-weight: 600;
+    color: #232323;
+}
+
+.evaluate_content .left_tit button {
+    display: block;
+    border-radius: 5px;
+    padding: 5px 5px;
+    background-color: #232323;
+    color: white;
+    cursor: pointer;
+    margin: 12px 0px 20px;
+    font-size: 16px;
+}
+
+.evaluate_content .left_tit span {
+    font-size: 20px;
+    color: #696969;
+    display: block;
+}
+
+/* 5 */
+.datasheet_resources {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 39px 16px 22px;
+    background-color: #fff;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
+    border-radius: 10px;
+    margin-top: 20px;
+
+    .my_Swiper {
+        margin-top: 21px;
+
+        .swiper-slide {
+            overflow: hidden;
+            border-radius: 4px 4px 4px 4px;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 16px 12px 16px 16px;
+
+            span {
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                font-weight: 500;
+                font-size: 18px;
+                color: #232323;
+            }
+
+            >div {
+                margin-top: 6;
+                padding: 0px 16px;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
+            }
+
+            .pdf_img {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+                margin-top: 6px;
+                width: 100%;
+
+                >div {
+                    margin-right: 4px;
+                    width: 34px;
+                    height: 34px;
+                }
+
+                >div:last-child {
+                    margin-right: 0;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
+
+                >img:nth-child(n+2) {
+                    margin-right: 4px;
+                }
+            }
+        }
+    }
+
+    >h2 {
+        position: relative;
+        font-size: 23px;
+        color: #232323;
+        font-weight: 600;
+        line-height: 1;
+    }
+
+    >div:nth-child(2) {
+        margin-top: 21px;
+
+        div {
+            padding: 28px 0 28px 39px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+
+            img {
+                width: 22px;
+                height: 22px;
+            }
+
+            span {
+                display: inline-block;
+                font-weight: 600;
+                font-size: 16px;
+                color: #FFC320;
+                text-align: left;
+                font-style: normal;
+                text-transform: none;
+                margin-left: 6px;
+            }
+        }
+    }
+
+    >div>span {
+        display: block;
+        font-weight: 500;
+        font-size: 22px;
+        color: #232323;
+        text-align: left;
+        font-style: normal;
+        text-transform: none;
+        line-height: 1;
+        background-color: #FFC320;
+        padding: 11px 8px 10px 40px;
+        border-radius: 12px 12px 0px 0px;
+    }
+}
+
+
+/* 4 */
+.datasheet_content {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #f6f6f6;
+}
+
+.datasheet_specification {
+    background-color: #fff;
+    box-shadow: 0px 0px 2px 0px rgba(209, 209, 209, 0.25);
+    padding: 30px 16px 24px;
+    margin-top: 29px;
+    border-radius: 10px;
+}
+
+.specification_title span {
+    color: #FFC320;
+    font-size: 19px;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.specification_button {
+    color: #FFC320;
+    font-size: 16px;
+    display: inline-block;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.specification_title h2 {
+    position: relative;
+    font-size: 26px;
+    color: #232323;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #B3B3B3;
+}
+
+.specification_table {
+    width: 100%;
+    border-radius: 10px 10px 0px 0px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.specification_table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.specification_table thead tr {
+    background-color: #FFC300;
+    color: white;
+}
+
+.specification_table tr:nth-child(even) {
+    background-color: #F4F4F4;
+}
+
+.specification_table th,
+.specification_table td {
+    padding: 8px;
+    text-align: left;
+    padding-left: 3vw;
+}
+
+.specification_table td {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.specification_table th {
+    color: #232323;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* 3 */
+.peoduct_datasheet {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 30px 12px;
+    background-color: #f6f6f6;
+}
+
+.datasheet_flex {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.datasheet_flex>div {
+    font-size: 26px;
+    font-weight: 600;
+    text-align: left;
+    position: relative;
+    color: #232323;
+}
+
+.datasheet_flex>div:nth-child(n+2) {
+    margin-left: 32px;
+}
+
+.datasheet_flex>div::before {
+    content: "";
+    display: block;
+    width: 100%;
+    background-color: #f5a623;
+    width: 0;
+    height: 5px;
+    position: absolute;
+    bottom: -1.4vw;
+    left: 0;
+    transition: all .3s linear;
+}
+
+.datasheet_flex>div.active::before {
+    width: 100%;
+}
+
+.datasheet_flex>div.active {
+    color: #f5a623;
+}
+
+/* 2 */
+.addcart_last p {
+    font-size: 20px;
+    color: #232323;
+    font-weight: 600;
+}
+
+.addcart_last {
+    padding-left: 46px;
+    margin-top: 12px;
+}
+
+.addcart_last.active {
+    padding-left: 0px;
+}
+
+.van-cell ::v-deep {
+    padding: 5px 10px !important;
+    font-size: 14px !important;
+    min-height: 41px;
+    max-height: 41px;
+}
+
+.addcart_content ::v-deep .lastBtn {
+    color: #232323;
+    border-radius: 20px;
+    margin-top: 10px;
+    height: 50px;
+    font-weight: 600;
+    font-size: 20px;
+    width: 212px;
+}
+
+.addcart_content .van-stepper {
+    border: 1px solid #FFC320;
+    border-radius: 4px;
+}
+
+.addcart_content .addcart_stepper {
+    margin: 12px 0;
+    border-radius: 14px;
+}
+
+.addcart_content .price span {
+    font-size: 46px;
+    font-weight: 700;
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.addcart_content ::v-deep .van-stepper__minus,
+.addcart_content ::v-deep .van-stepper__plus,
+.addcart_content ::v-deep .van-stepper__input {
+    background: transparent !important;
+    font-size: 36px;
+}
+
+.addcart_content .van-stepper__minus,
+.addcart_content .van-stepper__plus {
+    width: 36px;
+    height: 84px;
+    line-height: 24px;
+    text-align: center;
+    font-size: 16px;
+    color: #FFD257;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.addcart_content .van-stepper__input {
+    width: 32px;
+    height: 24px;
+    margin: 0 8px;
+    text-align: center;
+    font-size: 16px;
+    color: #232323;
+    background-color: transparent;
+    border: none;
+}
+
+.addcart_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.addcart_row li {
+    width: calc(100% /3);
+}
+
+.addcart_row li p {
+    font-size: 22px;
+    color: #232323;
+    font-weight: 700;
+}
+
+.addcart_row li span {
+    color: #B3B3B3;
+    font-size: 16px;
+    display: block;
+}
+
+.addcart_table {
+    margin-top: 16px;
+    border-top: 1px solid #f0f0f0;
+    overflow: hidden;
+}
+
+.addcart_table table {
+    width: 100%;
+    font-size: 14px;
+    border-radius: 10px 10px 0px 0px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.addcart_table th {
+    background-color: #f5a623;
+    color: #232323;
+    padding: 10px 8px;
+    font-weight: 600;
+    font-size: 22px;
+}
+
+.addcart_table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    color: #b3b3b3;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.addcart_table td:nth-child(1) {
+    color: red;
+    font-weight: 600;
+}
+
+.addcart_table tbody tr:nth-child(odd) {
+    background-color: #fff;
+}
+
+.addcart_table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.addcart_content>h2 {
+    position: relative;
+    font-size: 22px;
+    color: #232323;
+    font-weight: 700;
+    line-height: 1;
+    padding-left: 10px;
+    margin-top: 10px;
+}
+
+.addcart_content>h2::before {
+    content: "";
+    display: block;
+    width: 3px;
+    background-color: #FFD257;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.product_addcart {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 16px 12px;
+    background-color: #f6f6f6;
+}
+
+.product_addcart>.layout {
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    width: 100%;
+    padding: 15px;
+}
+
+.addcart_title span {
+    display: block;
+    font-size: 20px;
+    color: #B3B3B3;
+    position: relative;
+    margin-top: 10px;
+}
+
+.addcart_title span img {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    margin-left: 8px;
+}
+
+.addcart_title h2 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #232323;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.addcart_title>div {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #B3B3B3;
+    width: 100%;
+}
+
+.product_banner {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 16px 12px;
+    background-color: #f6f6f6;
+}
+
+.product_banner>.layout {
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    padding-bottom: 30px;
+    width: 100%;
+}
+
+.main-swiper {
+    margin-bottom: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    height: 710px;
+}
+
+.main-swiper:hover {
+    transform: translateY(-2px);
+}
+
+.main-swiper-container {
+    height: 710px;
+}
+
+.swipe-item {
+    height: 100%;
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+}
+
+.main-image.active {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* 缩略图样式 */
+.thumbnail-swiper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px 16px;
+    gap: 12px;
+}
+
+.thumbnail-container {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+    justify-content: center;
+}
+
+.thumbnail-item {
+    width: calc((100% - 60px) /4);
+    height: 132px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.thumbnail-item.active {
+    border: 1px solid #FFD257;
+}
+
+.thumb-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.swiper-prev img,
+.swiper-next img {
+    width: 30px;
+    height: 30px;
+}
+</style>

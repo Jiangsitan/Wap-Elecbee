@@ -1,13 +1,13 @@
 <template>
   <div class="products-page">
     <CommonBreadcrumb :items="breadcrumbItems" />
-    <!-- 侧边导航布局 -->
+
     <div class="sidebar-container">
       <van-row gutter="10">
         <van-col span="8">
           <div class="flex flex-col bg-white category-side">
             <div class="category-title">
-              Category
+              {{ $t('faqs.categories') }}
             </div>
             <van-sidebar v-model="activeCategory" @change="onCategoryChange">
               <van-sidebar-item v-for="category in categoryList" :key="category.id" :title="category.name" />
@@ -15,21 +15,20 @@
           </div>
         </van-col>
         <van-col span="16">
-          <!-- 右侧内容区域 -->
+
           <div class="content-area">
             <div v-if="selectedCategory" class="category-content">
-              <!-- 当前分类信息 -->
-               <img :src="selectedCategory.image" :alt="selectedCategory.name" class="category-image-main">
               <div class="category-header">
                 <h3 class="category-name">{{ selectedCategory.name }}</h3>
               </div>
 
-              <!-- 子分类列表 -->
+    
               <div v-if="selectedCategory.children && selectedCategory.children.length > 0" class="subcategories">
                 <div class="subcategories-grid">
                   <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item"
                    >
-                   <NuxtLink :to="child.nuxt_url" class="flex items-center">
+        
+                   <NuxtLink :to="`${child.nuxt_url}`" class="flex items-center">
                     <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />
                       <div class="subcategory-info">
                         <h5 class="subcategory-name ml-4">{{ child.name }}</h5>
@@ -59,11 +58,11 @@ import { useApi } from '../../composables/useHttp'
 const router = useRouter()
 const breadcrumbItems = ref([
   {
-    title: 'Home',
+    title: $t('common.home'),
     path: '/'
   },
   {
-    title: 'All Products',
+    title: $t('common.all_products'),
     path: '/products'
   }
 ])
@@ -96,56 +95,56 @@ const onCategoryChange = (index: number) => {
 }
 
 .sidebar-container {
-  padding: 0 10px 10px 10px;
+  padding: 0 20px 20px 20px;
   /* 减去导航栏高度 */
   .category-title {
-    font-size: 12px;
-    width: 120px;
-    height: 36px;
+    font-size: 24px;
+    width: 240px;
+    height: 72px;
     background: #3f3f3f;
-    border-radius: 8px 8px 0 0;
+    border-radius: 16px 16px 0 0;
     color: #fff;
     display: flex;
-    padding-left: 20px;
+    padding-left: 40px;
     align-items: center;
   }
 }
 
 .category-side {
   position: sticky;
-  top: 70px;
-  border-radius: 8px;
-  max-height: calc(100vh - 20px);
+  top: 140px;
+  border-radius: 16px;
+  max-height: calc(100vh - 40px);
   overflow-y: auto;
   overflow-x: hidden;
 }
 
 .van-sidebar {
-  width: 120px;
+  width: 240px;
   background-color: #fff;
 }
 
 .content-area {
   flex: 1;
-  padding: 0 10px;
+  padding: 0 20px;
 }
 
 .category-header {
-  border-bottom: 1px solid #eee;
+  border-bottom: 2px solid #eee;
 
 }
 
 .category-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 24px;
 }
 
 .category-image {
-  width: 60px;
-  height: 60px;
+  width: 120px;
+  height: 120px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 12px;
   background-color: #f5f5f5;
 }
 
@@ -154,41 +153,41 @@ const onCategoryChange = (index: number) => {
 }
 
 .category-name {
-  font-size: 14px;
+  font-size: 28px;
   font-weight: 600;
   color: #333;
-  margin: 12px 0;
+  margin-bottom: 24px;
 }
 
 .product-count {
-  font-size: 14px;
+  font-size: 28px;
   color: #666;
   margin: 0;
 }
 
 .subcategories {
-  padding-top: 10px;
+  padding-top: 20px;
 }
 
 .subcategories-title {
-  font-size: 16px;
+  font-size: 32px;
   font-weight: 600;
   color: #333;
-  margin: 0 0 12px 0;
+  margin: 0 0 24px 0;
 }
 
 .subcategories-grid {
   display: grid;
-  gap: 10px;
+  gap: 20px;
 }
 
 .subcategory-item {
   display: flex;
-  height:75px;
+  height: 150px;
   align-items: center;
-  gap: 10px;
-  padding: 10px;
-  border-radius: 6px;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
   background-color: #fff;
@@ -196,10 +195,10 @@ const onCategoryChange = (index: number) => {
 }
 
 .subcategory-image {
-  width: 50px;
-  height: 50px;
+  width: 100px;
+  height: 100px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 8px;
   background-color: #f5f5f5;
 }
 
@@ -208,54 +207,54 @@ const onCategoryChange = (index: number) => {
 }
 
 .subcategory-name {
-  font-size: 10px;
+  font-size: 20px;
   font-weight: 600;
   color: #333;
   line-height: 1.4;
 }
 
 .no-subcategories {
-  padding: 32px 16px;
+  padding: 64px 32px;
   text-align: center;
 }
 
 .view-products-btn {
-  width: 200px;
+  width: 400px;
 }
 
 .loading-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 200px;
+  height: 400px;
 }
 
 .empty-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 200px;
+  height: 400px;
 }
 
 /* Vant组件样式覆盖 */
 :deep(.van-sidebar-item) {
-  padding: 12px 8px;
+  padding: 24px 16px;
   background: #fff;
 }
 
 :deep(.van-sidebar-item__text) {
-  font-size: 10px;
+  font-size: 20px;
   line-height: 1.3;
   background: #fff;
 }
 
 :deep(.van-badge) {
-  font-size: 10px;
+  font-size: 20px;
 }
 :deep(.category-image-main){
   width: 100%;
-  height: 83px;
+  height: 166px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 16px;
 }
 </style>

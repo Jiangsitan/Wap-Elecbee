@@ -9,7 +9,7 @@ export default defineNuxtConfig({
       titleTemplate: 'Elecbee',
       meta: [
         { charset: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1,user-scalable=0, viewport-fit=cover' },
         { name: 'format-detection', content: 'telephone=no' }
       ],
       link: [
@@ -27,7 +27,7 @@ export default defineNuxtConfig({
     "@/assets/css/vant.css",
     '~/assets/css/global.css',
     '@/assets/css/font.scss',
-    '@/assets/iconfont/font_5008887_nn5z1los25h/iconfont.css'
+    '@/assets/iconfont/font_5008887_sn86hy8p6ao/iconfont.css'
   ],
 
   devtools: { enabled: false },
@@ -81,7 +81,7 @@ export default defineNuxtConfig({
       autoprefixer: {},
       "postcss-px-to-viewport": {
         unitToConvert: "px",
-        viewportWidth: 375,
+        viewportWidth: 750,
         unitPrecision: 5,
         propList: ["*"],
         viewportUnit: "vw",
@@ -90,7 +90,7 @@ export default defineNuxtConfig({
         minPixelValue: 1,
         mediaQuery: false,
         replace: true,
-        exclude: [],
+        exclude: [/node_modules\/vant/], // 这里排除对vant的转换
         landscape: false,
         landscapeUnit: "vw",
         landscapeWidth: 720, // 横屏时使用的视口宽度
@@ -99,14 +99,6 @@ export default defineNuxtConfig({
   },
   // Vite 配置
   vite: {
-    resolve: {
-      alias: {
-        minimatch: fileURLToPath(new URL('./shims/minimatch-compat.mjs', import.meta.url))
-      }
-    },
-    optimizeDeps: {
-      exclude: ['minimatch']
-    },
     css: {
       preprocessorOptions: {
         scss: {
@@ -155,7 +147,17 @@ $primary-color: #ffc320;`,
     },
     locales: [
       { code: 'en', name: 'English', file: 'en.json' },
-      { code: 'zh_cn', name: '中文', file: 'zh.json' }
+      { code: 'zh_cn', name: '中文', file: 'zh.json' },
+      { code: 'ar', name:'Arabic', file:'ar.json'},
+      { code: 'de', name:'German', file:'de.json'},
+      { code: 'es', name:'Spanish', file:'es.json'},
+      { code: 'fr', name:'French', file:'fr.json'},
+      { code: 'it', name:'Italian', file:'it.json'},
+      { code: 'ja', name:'Japanese', file:'ja.json'},
+      { code: 'ko', name:'Korean', file:'ko.json'},
+      { code: 'tr', name:'Turkish', file:'tr.json'},
+      { code: 'ru', name: 'Русский(Russian)',file:'ru.json' },
+      { code: 'pt', name: 'Português(Portuguese)',file:'pt.json' }
     ]
   },
 

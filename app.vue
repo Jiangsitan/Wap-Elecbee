@@ -9,9 +9,6 @@
 </template>
 <script lang="ts" setup>
 import { computed } from 'vue'
-import { useRoute, useNuxtApp } from '#app'
-import site from './site'
-const { name, logo, description, author, twitter } = site
 
 const nuxtApp = useNuxtApp()
 const route = useRoute()
