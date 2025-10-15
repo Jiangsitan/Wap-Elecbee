@@ -9,7 +9,7 @@
           <div class="price-cart-row" >
             <div class="price">{{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}</div>
             <button class="add-cart" @click.stop.prevent="onAddToCart(productItem)">
-              <van-icon name="shopping-cart-o" />
+              <i class="iconfont icon-nav_gwc"></i>
             </button>
           </div>
         </div>
@@ -129,8 +129,8 @@ const onAddToCart = async (productItem: Product) => {
     }
 
     .add-cart {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       padding: 0;
       background: $primary-color;
       border: none;
@@ -142,9 +142,9 @@ const onAddToCart = async (productItem: Product) => {
       transition: all 0.2s ease;
       cursor: pointer;
 
-      :deep(.van-icon) {
+      :deep(i) {
         color: #fff;
-        font-size: 24px;
+        font-size: 22px;
       }
     }
   }
