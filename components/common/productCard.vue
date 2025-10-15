@@ -229,11 +229,16 @@ const onAddToCart = async (productItem: Product) => {
   }
 }
 .list-layout .product-card{
-  height: 240px;
+  height: 200px !important;
   display: flex;
   align-items: center;
+  background: transparent !important;
+  box-shadow: none !important;
   .price-cart-row{
     margin-top: 20px;
+  }
+  .list-layout{
+    padding-top: 16px;
   }
 }
 

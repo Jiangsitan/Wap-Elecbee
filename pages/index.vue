@@ -891,7 +891,7 @@ watch(
   transform: translateY(-10px);
   cursor: pointer;
   i{
-    transform:translateY(4px);
+    transform:translateY(2px);
   }
 }
 </style>
