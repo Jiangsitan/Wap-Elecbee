@@ -130,8 +130,8 @@ const freightAccount_click = (val: any) => {
                         placeholder="Please enter account numb"></input>
                 </div>
                 <div class="btn">
-                    <button type="button" @click="cancel">{{ $t('common.save') }}</button>
-                    <button type="button" @click="confirm">{{ $t('common.cancel') }}</button>
+                    <button type="button" @click="cancel">{{ $t('common.cancel') }}</button>
+                    <button type="button" @click="confirm">{{ $t('common.save') }}</button>
                 </div>
             </div>
         </van-overlay>
