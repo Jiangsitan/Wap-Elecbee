@@ -461,6 +461,7 @@
         "returning_desc": "Normalmente se aceptan devoluciones cuando se completan dentro de los 30 días posteriores a la fecha de envío. Por favor, contacta con el servicio al cliente para obtener una autorización de devolución. Las piezas deben estar sin usar y en su embalaje original. El cliente deberá hacerse cargo del envío."
     },
     "user": {
+        "specification":"Especificación",
         "order_details": "Detalles del pedido",
         "order_no": "Número de pedido",
         "order_date": "Fecha del pedido:",

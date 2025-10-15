@@ -76,7 +76,7 @@
 import { ref, reactive } from 'vue'
 import { useRouter } from 'vue-router'
 import store from '~/store'
-
+import CryptoJS from 'crypto-js';
 definePageMeta({
     middleware: 'guest' // 使用guest中间件
 })
@@ -99,6 +99,27 @@ const togglePwd = ref<boolean>(false)
 const validateConfirmPassword = (val: string) => {
     return val === form.password
 }
+
+// AES 加密函数（可逆）
+const encryptPassword = (password: string) => {
+  // 确保密钥为32字节
+  const SECRET_KEY = 'elecbee'.padEnd(32, '0');
+  
+  const key = CryptoJS.enc.Utf8.parse(SECRET_KEY);
+  const iv = CryptoJS.lib.WordArray.random(16);
+  
+  const encrypted = CryptoJS.AES.encrypt(
+    CryptoJS.enc.Utf8.parse(password),
+    key,
+    {
+      iv: iv,
+      mode: CryptoJS.mode.CBC,
+      padding: CryptoJS.pad.Pkcs7
+    }
+  );
+  
+  return CryptoJS.enc.Base64.stringify(iv) + ':' + encrypted.toString();
+};
 
 const onSendCode = async () => {
     if (!form.email) {
@@ -169,8 +190,8 @@ const submitPwd = async () => {
     const res = await useApi(
         'account_change_password_forgotten',
         {
-            new_password: form.password,
-            new_password_confirm: form.confirmPassword,
+            new_password: encryptPassword(form.password),
+            new_password_confirm: encryptPassword(form.confirmPassword),
         },
         false, true
     )

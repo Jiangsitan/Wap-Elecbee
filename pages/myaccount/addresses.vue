@@ -3,7 +3,7 @@ import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 const breadcrumbItems = ref([
     { title: `${$t("common.home")}`, path: '/' },
-    { title: `${$t("common.account_title")}`, path: '/myaccount/index' },
+    { title: `${$t("common.account_title")}`, path: '/myaccount' },
     { title: `${$t("user.addresses")}`, path: '' }
 ])
 interface AddressData {
@@ -12,6 +12,8 @@ interface AddressData {
 }
 const form_show = ref(false)
 const distinguish = ref(0)
+const refBoole = ref(false)
+const refBoole2 = ref(false)
 const addressType = ref<number | string>(0)
 const form_content = ref({
     username: "",
@@ -62,12 +64,16 @@ const deletes = async function (val: any) {
 }
 // 修改 distinguish = 0 为编辑
 const addressdata = ref([])
-const edit_form = async function (params: any) {
+const country_ids = ref<string | number>(0)
+const edit_form = async function (params: any, nums: string | number) {
     distinguish.value = 0
+    numChange.value = nums
     form_content.value.id = params.id
+    console.log(params, '09')
     addressType.value = "2"
     const address_data: any = await useApi('account_address', { "id": params.country_id }, false, false)
     addressdata.value = address_data.data.data.countries
+    console.log(address_data.data.data, '00')
     const address_zoomes: any = await useApi('account_address_zone', { "id": params.country_id }, false, false)
     array_country.value = address_data.data.data.countries
     array_zoomes.value = address_zoomes.data.data.zones
@@ -75,40 +81,74 @@ const edit_form = async function (params: any) {
         form_content.value.mobile = params.phone,
         form_content.value.company_name = "",
         form_content.value.code = params.zipcode,
-        form_content.value.country = params.country_id,
-        form_content.value.state = params.zone_id,
+        form_content.value.country = params.country,
+        form_content.value.state = params.zone,
         form_content.value.city = params.city,
-        form_content.value.address1 = params.address1,
-        form_content.value.address2 = params.address2
+        form_content.value.address1 = params.address_1,
+        form_content.value.address2 = params.address_2
     form_show.value = true
 }
+const refBooles = (num: number) => {
+    if (num == 0) {
+        refBoole.value = !refBoole.value
+    } else {
+        refBoole2.value = !refBoole2.value
+    }
+}
+const refChild = async (val: any) => {
+    country_ids.value = val.id
+    form_content.value.country = val.name
+    const address_zoomes: any = await useApi('account_address_zone', { "id": val.id }, false, false)
+    array_zoomes.value = address_zoomes.data.data.zones
+    refBoole.value = false
+}
+const numChange = ref<string | number>(0)
 // 表单提交
 const onSubmit = async (val: any) => {
+    if (form_content.value.username == "") {
+        return showNotify({ type: 'danger', message: `${"user.enter_a_contact_name"}` });
+    }
+    if (form_content.value.mobile == "") {
+        return showNotify({ type: 'danger', message: `${"user.please_enter_the_phone_mobile_number"}` });
+    }
+    if (form_content.value.code == "") {
+        return showNotify({ type: 'danger', message: `${"user.enter_a_postal_code"}` });
+    }
+    if (form_content.value.country == "") {
+        return showNotify({ type: 'danger', message: `${"user.please_enter_your_country"}` });
+    }
+    if (form_content.value.state == "") {
+        return showNotify({ type: 'danger', message: `${"user.please_enter_your_state"}` });
+    }
+    if (form_content.value.city == "") {
+        return showNotify({ type: 'danger', message: `${"user.please_enter_your_city"}` });
+    }
+    if (form_content.value.address1 == "") {
+        return showNotify({ type: 'danger', message: `${"user.please_enter_address"}` });
+    }
+
     if (distinguish.value == 0) {
-        const names: any = addressdata.value.find((v: any) => {
-            if (v.id == form_content.value.country) return v.name
-        })
         const name_t: any = array_zoomes.value.find((v: any) => {
-            if (v.id == form_content.value.state) return v.name
+            if (v.name == form_content.value.state) return v.id
         })
         const address = {
             address_1: form_content.value.address1 || "",
             address_2: form_content.value.address2 || "",
             city: form_content.value.city,
             company: form_content.value.company_name,
-            country: names.name,
-            country_id: form_content.value.country,
+            country: val.name,
+            country_id: country_ids.value,
             default: form_content.value.defaultShipping ? 1 : 0,
             defaultBilling: form_content.value.defaultBilling,
             defaultShipping: form_content.value.defaultShipping,
             id: form_content.value.id,
             name: form_content.value.username,
             phone: form_content.value.mobile,
-            ttype: "shipping",
+            ttype: numChange.value == 0 ? "shipping" : "billing",
             type: addressType.value == '2' ? 2 : 1,
             zipcode: form_content.value.code,
-            zone: name_t.name,
-            zone_id: form_content.value.state
+            zone: form_content.value.state,
+            zone_id: name_t.id,
         };
         const account_address_edit: any = await useApi('account_address_edit', address, false, false)
         if (account_address_edit.data.code == 200) {
@@ -121,30 +161,27 @@ const onSubmit = async (val: any) => {
             showNotify({ type: 'danger', message: account_address_edit.data.msg });
         }
     } else {
-        const names: any = array_country.value.find((v: any) => {
-            if (v.id == form_content.value.country) return v.name
-        })
         const name_t: any = array_zoomes.value.find((v: any) => {
-            if (v.id == form_content.value.state) return v.name
+            if (v.name == form_content.value.state) return v.id
         })
         const addressData = {
             address_1: form_content.value.address1 || "",
             address_2: form_content.value.address2 || "",
             city: form_content.value.city,
             company: form_content.value.company_name,
-            country: names.name,
-            country_id: form_content.value.country,
+            country: '',
+            country_id: country_ids.value,
             default: form_content.value.defaultShipping ? 1 : 0,
             defaultBilling: form_content.value.defaultBilling,
             defaultShipping: form_content.value.defaultShipping,
-            id: 121,
+            id: 0,
             name: form_content.value.username,
             phone: form_content.value.mobile,
-            ttype: "shipping",
+            ttype: numChange.value == 0 ? "shipping" : "billing",
             type: addressType.value == '2' ? 2 : 1,
             zipcode: form_content.value.code,
-            zone: name_t.name,
-            zone_id: form_content.value.state
+            zone_id: name_t.id,
+            // zone: form_content.value.state
         };
         const account_address_edit: any = await useApi('account_address_edit', addressData, false, false)
         if (account_address_edit.data.code == 200) {
@@ -159,11 +196,17 @@ const onSubmit = async (val: any) => {
         form_show.value = false
     }
 }
-const handleChange = async () => {
-    const address_zoomes: any = await useApi('account_address_zone', { "id": form_content.value.country }, false, false)
-    array_zoomes.value = address_zoomes.data.data.zones
+const refChild2 = async (item: any) => {
+    refBoole2.value = false
+    console.log(item)
+    form_content.value.state = item.name
 }
-const add_Form = async function () {
+const shut_down = () => {
+    form_show.value = false
+}
+
+const add_Form = async function (num: string | number) {
+    numChange.value = num
     distinguish.value = 1
     form_show.value = true
     form_content.value = {
@@ -180,12 +223,13 @@ const add_Form = async function () {
         defaultShipping: false,
         defaultBilling: false,
         default: 0,
-        type: 0
+        type: 0,
     }
     const address_data: any = await useApi('account_address', {}, false, false)
     const address_zoomes: any = await useApi('account_address_zone', { "id": 1 }, false, false)
-    array_country.value = address_data.data.data.countries
+    console.log(address_data, address_zoomes)
     array_zoomes.value = address_zoomes.data.data.zones
+    array_country.value = address_data.data.data.countries
 }
 </script>
 <template>
@@ -195,10 +239,10 @@ const add_Form = async function () {
             <div class="shipping_data">
                 <div class="shipping_title">
                     <h2>{{ $t("account.shipping_address") }}</h2>
-                    <span @click="add_Form"><img src="../../assets/images/myaccount/myaccount_addresses_plus_sign.png"
-                            alt=""></span>
+                    <span @click="add_Form(0)"><img
+                            src="../../assets/images/myaccount/myaccount_addresses_plus_sign.png" alt=""></span>
                 </div>
-                <div class="items" v-if="tableData.shipping">
+                <div class="items">
                     <div v-for="(item, index) in tableData.shipping" :key="index">
                         <div>
                             <span v-if="item.default">({{ $t('account.default') }})</span>
@@ -220,7 +264,8 @@ const add_Form = async function () {
                             </div>
                             <div class="icons">
                                 <div><img src="../../assets/images/myaccount/copy.png" alt=""></div>
-                                <div @click="edit_form(item)"><img src="../../assets/images/myaccount/edit.png" alt="">
+                                <div @click="edit_form(item, 0)"><img src="../../assets/images/myaccount/edit.png"
+                                        alt="">
                                 </div>
                                 <div @click="deletes(item)"><img src="../../assets/images/myaccount/delete.png" alt="">
                                 </div>
@@ -231,10 +276,11 @@ const add_Form = async function () {
 
             </div>
             <!--  -->
-            <div class="bill_data" v-if="tableData.bill">
+            <div class="bill_data">
                 <div class="bill_title">
                     <h2>{{ $t("account.billing_address") }}</h2>
-                    <span><img src="../../assets/images/myaccount/myaccount_addresses_plus_sign.png" alt=""></span>
+                    <span @click="add_Form(1)"><img
+                            src="../../assets/images/myaccount/myaccount_addresses_plus_sign.png" alt=""></span>
                 </div>
                 <div class="items">
                     <div v-for="(item, index) in tableData.bill" :key="index">
@@ -258,7 +304,8 @@ const add_Form = async function () {
                             </div>
                             <div class="icons">
                                 <div><img src="../../assets/images/myaccount/copy.png" alt=""></div>
-                                <div @click="edit_form(item)"><img src="../../assets/images/myaccount/edit.png" alt="">
+                                <div @click="edit_form(item, 1)"><img src="../../assets/images/myaccount/edit.png"
+                                        alt="">
                                 </div>
                                 <div @click="deletes(item)"><img src="../../assets/images/myaccount/delete.png" alt="">
                                 </div>
@@ -271,6 +318,11 @@ const add_Form = async function () {
             <van-overlay class="overlay_form" :show="form_show">
                 <div class="wrapper_form">
                     <van-form @submit="onSubmit">
+                        <div class="flex">
+                            <span>{{ numChange == 1 ? $t("user.add_billing_address") : $t("user.add_shipping_address")
+                            }}</span>
+                            <div class="crossLink" @click="shut_down"><van-icon name="cross" /></div>
+                        </div>
                         <van-cell-group inset>
                             <li>
                                 <span>{{ $t("user.contact_name") }}</span>
@@ -288,24 +340,36 @@ const add_Form = async function () {
                                 <span>{{ $t("user.postal_code") }}</span>
                                 <van-field v-model="form_content.code" required name="code" />
                             </li>
-                            <li>
+                            <li class="not_selece">
                                 <span>{{ $t("user.country") }}</span>
-                                <!-- <van-field v-model="form_content.country" required name="country" /> -->
-                                <select :name="form_content.country" id="select_01" v-model="form_content.country"
-                                    @change="handleChange">
+                                <van-field v-model="form_content.country" required name="country"
+                                    @click="refBooles(0)" />
+                                <!-- <select :name="form_content.country" id="select_01" v-model="form_content.country"
+                                    >
                                     <option v-for="item in array_country" :key="item.id" :value="item.id">
                                         {{ item.name }}
                                     </option>
-                                </select>
+                                </select> -->
+                                <ul v-if="refBoole" @click.stop>
+                                    <li v-for="item in array_country" :key="item.id" :value="item.id">
+                                        <span @click="refChild(item)">{{ item.name }}</span>
+                                    </li>
+                                </ul>
                             </li>
-                            <li>
+                            <li class="not_selece2">
                                 <span>{{ $t("user.state") }}</span>
-                                <!-- <van-field v-model="form_content.state" required name="state" /> -->
-                                <select :name="form_content.state" id="select_01" v-model="form_content.state">
+                                <van-field :name="form_content.state" required v-model="form_content.state"
+                                    @click="refBooles(1)" />
+                                <ul v-if="refBoole2" @click.stop>
+                                    <li v-for="item in array_zoomes" :key="item.id" :value="item.id">
+                                        <span @click="refChild2(item)">{{ item.name }}</span>
+                                    </li>
+                                </ul>
+                                <!-- <select :name="form_content.state" id="select_01" v-model="form_content.state">
                                     <option v-for="item in array_zoomes" :key="item.id" :value="item.id">
                                         {{ item.name }}
                                     </option>
-                                </select>
+                                </select> -->
                             </li>
                             <li>
                                 <span>{{ $t("user.city") }}</span>
@@ -313,7 +377,7 @@ const add_Form = async function () {
                             </li>
                             <li>
                                 <span>{{ $t("user.address_line1") }}</span>
-                                <van-field v-model="form_content.address1" required name="address1" />
+                                <van-field v-model="form_content.address1" name="address1" />
                             </li>
                             <li>
                                 <span>{{ $t("user.address_line2") }}</span>
@@ -334,6 +398,24 @@ const add_Form = async function () {
 .layout {
     padding: 0 20px 40px;
 
+    .crossLink {
+        width: 45px;
+        height: 45px;
+        border: 1px solid #eee;
+        cursor: pointer;
+        margin-left: auto;
+        position: relative;
+        margin-right: 20px;
+        border-radius: 50%;
+
+        :deep(.van-badge__wrapper) {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
     #select_01 {
         width: 100%;
         border: 1px solid #b3b3b3;
@@ -341,6 +423,8 @@ const add_Form = async function () {
         border-radius: 10px;
         padding: 12px 8px;
         font-size: 22px;
+        max-height: 100px !important;
+        overflow: auto;
     }
 
     .wrapper_form {
@@ -355,17 +439,83 @@ const add_Form = async function () {
         background-color: #fff;
         border-radius: 10px;
 
+        .flex {
+            display: flex;
+            margin: 0 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #b3b3b3;
+
+            span {
+                font-weight: 600;
+            }
+        }
+
+        .not_selece {
+            position: relative;
+            z-index: 3;
+
+            ul {
+                position: absolute;
+                top: 108%;
+                left: 0;
+                width: 100%;
+                height: 200px;
+                overflow: auto;
+                background-color: #fff;
+                font-size: 22px;
+                padding: 12px;
+                border: 1px solid #b3b3b3;
+                border-radius: 10px;
+
+                li {
+                    span {
+                        font-size: 20px;
+                        font-weight: 500;
+                    }
+                }
+            }
+
+        }
+
+        .not_selece2 {
+            position: relative;
+            z-index: 2;
+
+            ul {
+                position: absolute;
+                top: 108%;
+                left: 0;
+                width: 100%;
+                height: 200px;
+                overflow: auto;
+                background-color: #fff;
+                font-size: 22px;
+                padding: 12px;
+                border: 1px solid #b3b3b3;
+                border-radius: 10px;
+
+                li {
+                    span {
+                        font-size: 20px;
+                        font-weight: 500;
+                    }
+                }
+            }
+
+        }
+
         .btn {
             margin: 20px auto 0px;
             text-align: center;
+            padding: 0px 20px;
 
             button {
                 background-color: #FFC320;
                 color: #fff;
                 font-weight: bold;
                 font-size: 28px;
-                width: auto;
-                padding: 0px 16px;
+                width: 100%;
+                padding: 12px 16px;
                 border-radius: 12px;
             }
         }

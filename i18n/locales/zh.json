@@ -449,6 +449,7 @@
     "returning_desc":"通常在发货日期30天内完成退货申请。请联系客服获得退货授权。商品须未使用且保持原包装。运费由客户承担。"
   },
   "user": {
+    "specification":"规格说明",
     "order_details": "订单详情",
     "order_no": "订单号",
     "order_date": "订单日期：",
