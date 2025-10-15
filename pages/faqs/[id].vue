@@ -77,7 +77,7 @@ const suggestFlag = ref(false);
 const activeCategory = ref(null);
 const faqData = ref<any>(null);
 const route = useRoute()
-const activeFaqs = ref<string[]>([])
+const activeFaqs = ref<(string | number)[]>([])
 
 const state1 = ref('')
 const router = useRouter()
@@ -119,8 +119,12 @@ if (route.params.id) {
   console.log(data);
   faqData.value = data?.data;
   activeCategory.value = faqData.value?.category_list?.filter((item: any) => item.id == faqData.value?.category_detail?.id)[0]?.id || null;
-  //右边默认展开第一个
-  activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
+  //右边展开对应内容
+  if(route.query.page_id){
+    activeFaqs.value = [Number(route.query.page_id)]
+  }else{
+    activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
+  }
   breadcrumbItems.value.push({ title: faqData.value?.category_detail?.title, path: faqData.value?.category_detail?.nuxt_url })
 } else {
   const { data, error } = await useApi('faqs', { category_id: 0 }, false, false);
@@ -128,7 +132,11 @@ if (route.params.id) {
   faqData.value = data?.data;
   activeCategory.value = faqData.value?.category_list?.filter((item: any) => item.id == faqData.value?.category_detail?.id)[0]?.id || null;
   //右边默认展开第一个
-  activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
+  if(route.query.page_id){
+    activeFaqs.value = [Number(route.query.page_id)]
+  }else{
+    activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
+  }
   breadcrumbItems.value.push({ title: faqData.value?.category_detail?.title, path: faqData.value?.category_detail?.nuxt_url })
 }
 
