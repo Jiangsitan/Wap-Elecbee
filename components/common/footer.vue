@@ -31,22 +31,22 @@
                                 <NuxtLink :to="localePath('/about')">{{ $t('common.about_us') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink :to="localePath('/faqs/privacy-policy_44.html')">{{ $t('common.payment_method') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/faqs/category_payment-and-invoice_303?page_id=2850')">{{ $t('common.payment_method') }}</NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink :to="localePath('/faqs/category_shipping-delivering_12.html')">{{ $t('common.privacy_policy')
+                                <NuxtLink :to="localePath('/faqs/category_elecbee-information_309?page_id=2871')">{{ $t('common.privacy_policy')
                                 }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink :to="localePath('/faqs/category_return-refund_15.html')">{{ $t('common.return_refund') }}
+                                <NuxtLink :to="localePath('/faqs/category_return-and-refund_305?page_id=2863')">{{ $t('common.return_refund') }}
                                 </NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink :to="localePath('/faqs/term-condition_45.html')">{{ $t('common.terms_conditions') }}
+                                <NuxtLink :to="localePath('/faqs/category_elecbee-information_309?page_id=2869')">{{ $t('common.terms_conditions') }}
                                 </NuxtLink>
                             </van-col>
                         </van-row>
@@ -79,15 +79,15 @@
                                 <NuxtLink :to="localePath('/contact-us')">{{ $t('common.contact') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink :to="localePath('/companyprofile/feedback')">{{ $t('common.track_my_order') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/myaccount/track-my-order')">{{ $t('common.track_my_order') }}</NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink :to="localePath('/blog')">{{ $t('common.sitemap') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/sitemap.xml')">{{ $t('common.sitemap') }}</NuxtLink>
                             </van-col>
                             <van-col span="12">
-                                <NuxtLink :to="localePath('/companyprofile/feedback')">{{ $t('common.faq') }}</NuxtLink>
+                                <NuxtLink :to="localePath('/faqs')">{{ $t('common.faq') }}</NuxtLink>
                             </van-col>
                         </van-row>
                         <van-row>

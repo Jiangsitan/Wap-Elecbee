@@ -12,7 +12,7 @@
 
                         <div class="cart-card-body p-2 pt-4 flex items-center">
                             <div class="checkbox-wrap mr-2 mt-2">
-                                <van-checkbox v-model="item.selected" shape="round" @change="onItemSelectChange"
+                                <van-checkbox v-model="item.selected" shape="round" @change="onItemSelectChange(item)"
                                     icon-size="14px" />
                             </div>
                             <div class="flex justify-between">
@@ -53,7 +53,7 @@
                 <!-- Select All Bar -->
                 <div class="cart-select-all flex items-center justify-between" v-if="cart.carts && cart.carts.length">
                     <div class="flex items-center">
-                        <van-checkbox v-model="selectAll" shape="round" icon-size="14px" />
+                        <van-checkbox v-model="selectAll" shape="round" icon-size="14px" @change="onSelectAllChange" />
                         <span class="ml-2 select-all-text">{{ $t('cart.select_all') }}</span>
                         <span class="ml-4 select-all-count">{{ selectedCount }} {{ $t('cart.items_selected') }}</span>
                     </div>
@@ -224,6 +224,7 @@ const shippingList = ref<any>([])
 const cart = ref<any>({})
 const shippingMethodActive = ref<any>([])
 const orderSummary = ref<any>([])
+const suppressSelectAllChange = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
@@ -334,8 +335,9 @@ const selectedCount = computed(() => {
 })
 if (selectedCount.value > 0) {
   const checkout_data = await useApi('pay_checkout', {})
-  console.log('pay_checkout_total', checkout_data.data.data.totals);
-  orderSummary.value = (checkout_data.data.data as any)?.totals || null
+  const totals = checkout_data?.data?.data?.totals
+  console.log('pay_checkout_total', totals);
+  orderSummary.value = totals || null
 } else {
   orderSummary.value = null
 }
@@ -370,8 +372,61 @@ const selectAll = computed({
     }
 })
 
-const onItemSelectChange = () => {
-    // 保持与 selectAll 的联动，由 computed 自动处理
+// 单条目选择状态变更：同步后端并刷新订单摘要
+const onItemSelectChange = async (item: any) => {
+    try {
+        // 标记此次变更来自“单选”，用于避免反向触发 onSelectAllChange 中的接口调用
+        suppressSelectAllChange.value = true
+        // 勾选→select；取消→unselect
+        const endpoint = item.selected ? 'pay_cart_select' : 'pay_cart_unselect'
+        // 通知后端更新当前条目的选中状态
+        const res: any = await useCSRApi(endpoint, { cart_ids: [item.cart_id] }, true, false)
+        if (res?.data?.code === 200) {
+            // 用后端返回的最新购物车数据覆盖本地
+            cart.value = (res.data.data as any)
+        } else {
+            showToast.error(res?.data?.msg || 'Update selection failed')
+        }
+        // 若还有任意商品被选中则刷新订单摘要，否则清空
+        const anySelected = (cart.value?.carts || []).some((i: any) => i.selected)
+        if (anySelected) {
+            await fetchOrderSummary()
+        } else {
+            orderSummary.value = null
+        }
+    } catch (e: any) {
+        showToast.error(e?.message || 'Update selection failed')
+    }
+}
+
+// 全选状态变更：批量同步后端并刷新订单摘要
+const onSelectAllChange = async (val: boolean) => {
+    if (suppressSelectAllChange.value) {
+        // 若是由“单选”导致的全选同步，不再重复调用接口
+        suppressSelectAllChange.value = false
+        return
+    }
+    try {
+        // 收集所有购物车项 id，批量更新选中/取消
+        const ids = (cart.value?.carts || []).map((i: any) => i.cart_id)
+        const endpoint = val ? 'pay_cart_select' : 'pay_cart_unselect'
+        const res: any = await useCSRApi(endpoint, { cart_ids: ids }, true, false)
+        if (res?.data?.code === 200) {
+            // 覆盖本地购物车为最新状态
+            cart.value = (res.data.data as any)
+        } else {
+            showToast.error(res?.data?.msg || 'Update selection failed')
+        }
+        // 是否仍有选中项，决定是否拉取订单摘要
+        const anySelected = (cart.value?.carts || []).some((i: any) => i.selected)
+        if (anySelected) {
+            await fetchOrderSummary()
+        } else {
+            orderSummary.value = null
+        }
+    } catch (e: any) {
+        showToast.error(e?.message || 'Update selection failed')
+    }
 }
 
 const deleteSelected = async () => {
