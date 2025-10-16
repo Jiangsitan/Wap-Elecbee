@@ -323,6 +323,7 @@ async function initPaymentPage(listUrl: string) {
         (window as any).checkoutList('paymentNetworks', {
             payButton: 'submitBtn',
             payButtonContainer: 'submitBtnContainer',
+            widgetCssUrl: './payoneer/payoneer_widget.css',
             listUrl: listUrl,
             smartSwitch: true,
             liveValidation: true,
