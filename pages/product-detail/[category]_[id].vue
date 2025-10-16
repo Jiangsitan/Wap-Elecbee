@@ -10,7 +10,16 @@ import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
 import { useCartStore } from '../../store/module/cart'
-const stores = store()
+const productsStore = store();
+useHead(() => {
+    return {
+        title: productsStore.products.productsList.detail.meta_title,
+        meta: [
+            { name: 'description', content: productsStore.products.productsList.detail.meta_description },
+            { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
+        ]
+    }
+})
 const route = useRoute();
 const { t, locale } = useI18n()
 const cartStore = useCartStore()
@@ -277,16 +286,14 @@ const showPopup = () => {
 const showFromLink = () => {
     showFrom.value = true
 }
-const cartAdd = async (value) => {
-    const valData = await useApi('pay_cart_add', {
-        buy_now: "false",
-        quantity: 1,
-        sku_id: value.sku_id,
-    }, false)
-    if (valData.code == 200) {
-        await useApi('pay_cart_mini', {}, false)
+const cartAdd = async (val) => {
+    const res = await productsStore.cart.addCart(val, 1, false)
+    if (res.data.code == 200) {
+        productsStore.cart.getCartCount()
+        return true
+    } else {
+        return false
     }
-    window.dispatchEvent(new CustomEvent('cart-updated'))
 }
 const onSubmit = async (values) => {
     const formData = {
