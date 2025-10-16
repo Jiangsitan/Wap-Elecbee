@@ -199,7 +199,7 @@ const onShippingMethodChange = async (e: any) => {
     Totaldata.value = num_res.data.data
     total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
     const youhuiArray: string[] = [];
-    Totaldata.value.data.data.payment_fee.coupons.forEach((item: any) => {
+    Totaldata.value?.data?.data?.payment_fee?.coupons.forEach((item: any) => {
         let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
         youhuiArray.push(youhui);
     });
@@ -654,7 +654,6 @@ const handin = async () => {
             const selectedAddress2 = res_meCode.data.data.addresses.find((v: any) => {
                 if (v.id == _check.value) return v
             })
-            console.log(selectedAddress2,'selectedAddress2')
             if (res_meCode.data.code == 200) {
                 delivery_form.discount = selectedAddress2.country
                 delivery_form.contact_name = selectedAddress2.name
@@ -785,16 +784,17 @@ onMounted(async () => {
         const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0]?.country_id }, false, false)
         const res_zoome: any = await useCSRApi('account_address_zone', { "id": name_addresses.id }, false, false)
         const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
+        console.log(res_ship, 'res_ship')
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data
-        shippingMethodList.value = res_ship.data.data
+        shippingMethodList.value = res_ship?.data?.data
         selectedShippingMethod.value = shippingMethodList.value[0].id
         const addChangeAddress_data = {
             id: "001",
             name: "Use a new address"
         }
         changeAddress_data.value = [
-            ...((res_meCode.data.data.addresses as any[]) || []),
+            ...((res_meCode?.data?.data.addresses as any[]) || []),
             addChangeAddress_data,
         ]
     }
@@ -892,7 +892,7 @@ onMounted(async () => {
             </div> -->
         </div>
         <!--  -->
-        <div class="order_method" v-show="shippingMethodList.length">
+        <div class="order_method" v-show="shippingMethodList?.length">
             <h2>{{ $t('order.shipping_method') }}</h2>
             <div class="method_tab">
                 <van-radio-group @change="onShippingMethodChange" class="method_item" v-model="selectedShippingMethod">
@@ -1068,7 +1068,7 @@ onMounted(async () => {
                                 <div>
                                     <span>
                                         <i v-show="item.default">({{ $t('account.default') }}),</i>{{ item.name
-                                        }},{{ item.company }},{{ item.phone
+                                        }},{{ item.phone
                                         }},{{
                                             item.address_1 }},
                                         {{ item.address_2 }},{{ item.city }},{{ item.zone }},{{ item.country }},{{
