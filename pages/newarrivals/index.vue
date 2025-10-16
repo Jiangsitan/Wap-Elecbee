@@ -221,6 +221,9 @@ const payAdd = (async (val: any) => {
     height: auto;
     padding: 20px 0;
 }
+:deep(.custom-select__arrow){
+    top: 40%;
+}
 
 .newarri_list {
     .newarri_pagination {
@@ -470,7 +473,7 @@ const payAdd = (async (val: any) => {
     >img {
         height: 100%;
         max-width: 100%;
-        min-height: 300px;
+        min-height: 270px;
     }
 
     >.newarriBanner_txt {
