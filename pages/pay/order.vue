@@ -323,7 +323,7 @@ async function initPaymentPage(listUrl: string) {
         (window as any).checkoutList('paymentNetworks', {
             payButton: 'submitBtn',
             payButtonContainer: 'submitBtnContainer',
-            widgetCssUrl: './payoneer/payoneer_widget.css',
+            widgetCssUrl: `${window.location.origin}/payoneer/payoneer_widget.css`,
             listUrl: listUrl,
             smartSwitch: true,
             liveValidation: true,
@@ -1393,6 +1393,15 @@ onMounted(async () => {
                     text-align: center;
                 }
             }
+        }
+
+        .wire-transfer-content.payoneer-payment-view {
+            position: sticky;
+            z-index: 100;
+        }
+
+        .imgLabelGrid{
+            display: flex;
         }
 
         :deep(ul) {
