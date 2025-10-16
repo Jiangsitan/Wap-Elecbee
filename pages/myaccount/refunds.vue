@@ -174,6 +174,11 @@ const dateRangeDisplay = computed(() => {
     const isZh = String(locale.value || '').toLowerCase().startsWith('zh')
     return `${formatDateForDisplay(start, isZh)} - ${formatDateForDisplay(end, isZh)}`
 })
+const clickTrackOrder = async (email: string, number: string) => {
+    orderStore.order.trackMyOrder.orderNumber = number
+    orderStore.order.trackMyOrder.email = email
+    return navigateTo('/myaccount/track-my-order')
+}
 </script>
 
 <template>
@@ -266,8 +271,9 @@ const dateRangeDisplay = computed(() => {
                             <div class="flex">
                                 <div class="order_reorder" @click="payCarts(order)">{{ $t('user.reorder') }}</div>
                                 <div class="flex justify-end" v-if="order.status == 'shipped'">
-                                    <div class="tracking-details">{{ t('user.tracking_details') }} <i
-                                            class="iconfont icon-arrow-double-left"></i></div>
+                                    <div class="tracking-details" @click="clickTrackOrder(order.email, order.number)">{{
+                                        t('user.tracking_details')
+                                        }} <i class="iconfont icon-arrow-double-left"></i></div>
                                 </div>
                             </div>
 

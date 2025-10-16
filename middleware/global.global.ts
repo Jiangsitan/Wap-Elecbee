@@ -1,15 +1,31 @@
 export default defineNuxtRouteMiddleware((to, from) => {
   
-    // 更智能的语言参数检测
+    // 跳过 Nuxt 内部与静态资源路由（避免被语言前缀改写导致 404）
+    if (
+      to.path.startsWith('/__nuxt_error') ||
+      to.path.startsWith('/_nuxt') ||
+      to.path.startsWith('/__nuxt') ||
+      to.path.startsWith('/favicon') ||
+      to.path.startsWith('/robots') ||
+      to.path.startsWith('/sitemap')
+    ) {
+      return
+    }
+
+    // 支持的语言列表，包括各种格式
+    const validLanguages = [
+      'en', 'zh', 'zh_cn', 'zh-cn', 'zh_tw', 'zh-tw',
+      'ja', 'ko', 'fr', 'de', 'es', 'it', 'pt', 'ru',
+      'ar', 'tr'
+    ]
+
+    // 更智能的语言参数检测：仅当首段在受支持语言列表中时才认为包含语言参数
     const hasLanguageParam = (path: string) => {
       if (!path.startsWith('/')) return false
       const segments = path.split('/').filter(Boolean)
       if (segments.length === 0) return false
-      
       const firstSegment = segments[0]
-      // 支持2-3个字符的语言代码，以及带下划线或连字符的语言代码
-      return firstSegment.match(/^[a-z]{2,3}(_[a-z]{2})?$/) || 
-             firstSegment.match(/^[a-z]{2}-[a-z]{2}$/)
+      return validLanguages.includes(firstSegment)
     }
     
     // 获取当前语言（从cookie或localStorage，如果没有则默认为'en'）
@@ -44,12 +60,6 @@ export default defineNuxtRouteMiddleware((to, from) => {
     }
     
     const currentLangInPath = extractLanguageFromPath(to.path)
-    // 支持的语言列表，包括各种格式
-    const validLanguages = [
-      'en', 'zh', 'zh_cn', 'zh-cn', 'zh_tw', 'zh-tw',
-      'ja', 'ko', 'fr', 'de', 'es', 'it', 'pt', 'ru',
-      'ar', 'tr'
-    ]
     
     if (currentLangInPath && !validLanguages.includes(currentLangInPath)) {
       const pathWithoutLang = to.path.replace(`/${currentLangInPath}`, '')

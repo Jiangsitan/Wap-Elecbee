@@ -36,7 +36,8 @@
                                             @click="deleteItem(item)" /> -->
                                         <div class="product-price flex items-center">
                                             <div class="price">
-                                                {{ $t('cart.total') }}：{{ item.subtotal_format }}
+                                                {{ $t('cart.total') }}：<span :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.subtotal_format }}</span> 
+                                                <span class="text-[#D8D8D8]" style="font-size: 10px;text-decoration: line-through;margin-left: 4px;" v-if="item.sku_detail?.is_special == 1">{{ item.sku_detail?.price_symbols }} {{ ((item.sku_detail?.origin_price ?? 0) *  item.quantity).toFixed(2)}}</span>
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />
@@ -160,7 +161,7 @@
                         </div>
                         <van-button type="primary" class="secure-checkout-btn" @click="checkoutBtn"><i
                                 class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
-                        <div class="continue-button-cart">
+                        <div class="continue-button-cart" style="position: sticky;">
                             <div id="paypal-button-container-top" class="mt-4" :class="{ 'disabled-button': selectedCount === 0 }">
                             </div>
                         </div>

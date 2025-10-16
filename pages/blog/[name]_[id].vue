@@ -81,6 +81,16 @@ console.log('data', data);
 blogDetail.value = data?.data;
 console.log('blogDetail', blogDetail.value);
 
+useHead(() => {
+    return {
+        title: blogDetail.value.meta_title,
+        meta: [
+            { name: 'description', content: blogDetail.value.page_detail.meta_description },
+            { name: 'keywords', content: blogDetail.value.page_detail.meta_keywords }
+        ]
+    }
+})
+
 </script>
 <style scoped lang="scss">
 .blog-container {

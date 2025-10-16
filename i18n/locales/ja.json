@@ -109,7 +109,9 @@
         "reset_all": "すべてリセット"
     },
     "common": {
-        "track_order": "注文の追跡",
+        "customcables":"カスタムケーブル",
+    "track_order":"注文を追跡",
+    "yun_express":"ユンエクスプレス : ",
         "header_coupon_title": "$99以上のご注文で送料無料（定額送料）",
         "theme": "テーマ",
         "coupon": "クーポン",
@@ -245,6 +247,10 @@
         "pay_success":"支払い成功"
     },
     "contact": {
+        "inquiry_items": "類似品についてのお問い合わせ",
+    "get_bulk_discount": "まとめ買い割引の確認",
+    "get_warranty": "保証を取得",
+    "ask_drawing": "データシート/図面を請求",
         "service_inquiries": "サービスに関するお問い合わせ",
         "submit": "送信",
         "contact_options": "お問い合わせ方法",
@@ -379,6 +385,9 @@
         "shipping_method": "配送方法"
     },
     "product": {
+        "eelcbee": "EELCBEE",
+    "related_resources": "関連リソース",
+    "products_specifications": "製品仕様",
         "contact_sales": "営業担当に連絡",
         "submit": "送信",
         "specifications": "仕様",
@@ -461,6 +470,11 @@
         "returning_desc": "通常、出荷日から30日以内に返品を受け付けています。返品承認を得るためにカスタマーサービスまでご連絡ください。部品は未使用で、元の包装のままにしてください。送料はお客様負担となります。"
     },
     "user": {
+        "quote": "見積もり",
+    "use_coupon": "クーポン利用",
+    "betler_price_more_quantity": "数量が多いほどお得？",
+    "your_coupons_are_waiting": "クーポンがお待ちしています！",
+    "input_the_coupon_code": "クーポンコードを入力",
         "specification":"仕様",
         "order_details": "注文詳細",
         "order_no": "注文番号",

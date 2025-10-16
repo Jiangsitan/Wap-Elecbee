@@ -52,6 +52,7 @@ const emit_content = async function (val: any) {
     react_id.value = val.id
     form.merchant_tax_id = val.merchant_tax_id
     form.rut_cpf_tax_id = val.rut_cpf_tax_id
+    console.log(change_show.value, "000")
 }
 const show_bol = () => {
     show.value = true
@@ -66,12 +67,13 @@ const close = function () {
     change_show.value = 1
     form.merchant_tax_id = "",
         form.rut_cpf_tax_id = ""
+    console.log(change_show.value, "000")
 }
 const cancel = async function () {
     if (form.merchant_tax_id == "" || form.rut_cpf_tax_id == "") {
         return
     }
-    if (change_show.value = 1) {
+    if (change_show.value == 1) {
         const res: any = await useApi('account_address_tax', {
             id: '',
             merchant_tax_id: form.merchant_tax_id,

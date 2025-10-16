@@ -1,15 +1,31 @@
 <script lang="ts" setup>
 import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import store from '@/store'
 const breadcrumbItems = ref([
     { title: `${$t("common.home")}`, path: '/' },
     { title: `${$t("account.my_account")}`, path: '/myaccount' },
     { title: `${$t("user.track_my_order")}`, path: '' }
 ])
+const { t, locale } = useI18n()
 const order_form = ref({
     text01: "",
     text02: ""
 })
+const orderStore = store()
+
+if (orderStore.order.trackMyOrder.orderNumber !== "") {
+    order_form.value.text01 = orderStore.order.trackMyOrder.orderNumber
+} else {
+    order_form.value.text01 = ""
+}
+if (orderStore.order.trackMyOrder.email !== "") {
+    order_form.value.text02 = orderStore.order.trackMyOrder.email
+} else {
+    order_form.value.text02 = ""
+}
+
 const show = ref(false)
 const data_list = ref<any>({})
 const isValidEmail = (email: string): boolean => {

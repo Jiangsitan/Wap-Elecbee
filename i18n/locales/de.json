@@ -109,6 +109,9 @@
         "reset_all": "Alle zurücksetzen"
     },
     "common": {
+        "customcables":"Individuelle Kabel",
+        "track_order":"Bestellung verfolgen",
+        "yun_express":"Yun Express : ",
         "track_order": "Bestellung verfolgen",
         "header_coupon_title": "Kostenloser Versand bei Bestellungen über 99 $ (Pauschalversand)",
         "theme": "Thema",
@@ -245,6 +248,10 @@
         "pay_success":"Zahlung erfolgreich"
     },
     "contact": {
+        "inquiry_items": "Anfrage für ähnliche Artikel",
+    "get_bulk_discount": "Mengenrabatt erhalten",
+    "get_warranty": "Garantie erhalten",
+    "ask_drawing": "Datenblatt/Zeichnung anfordern",
         "service_inquiries": "Serviceanfragen",
         "submit": "Absenden",
         "contact_options": "Kontaktoptionen",
@@ -379,6 +386,9 @@
         "shipping_method": "Versandart"
     },
     "product": {
+        "eelcbee": "EELCBEE",
+    "related_resources": "Zugehörige Ressourcen",
+    "products_specifications": "Produktspezifikationen",
         "contact_sales": "Vertrieb kontaktieren",
         "submit": "SENDEN",
         "specifications": "Technische Daten",
@@ -461,6 +471,11 @@
         "returning_desc": "Rückgaben werden normalerweise akzeptiert, wenn sie innerhalb von 30 Tagen nach Versanddatum abgeschlossen werden. Bitte wenden Sie sich an den Kundendienst, um eine Rückgabegenehmigung zu erhalten. Die Teile sollten unbenutzt und in der Originalverpackung sein. Der Kunde trägt die Kosten für den Versand."
     },
     "user": {
+        "betler_price_more_quantity": "Besserer Preis bei größerer Menge?",
+        "quote": "Angebot",
+    "use_coupon": "Gutschein verwenden",
+    "your_coupons_are_waiting": "Ihre Gutscheine warten!",
+    "input_the_coupon_code": "Gutscheincode eingeben",
         "order_details": "Bestelldetails",
         "order_no": "Bestellnummer",
         "order_date": "Bestelldatum:",

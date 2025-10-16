@@ -18,6 +18,16 @@ categoryList.value = data?.data;
 console.log(data);
 productsStore.products.productsList = data?.data
 
+useHead(() => {
+    return {
+        title: productsStore.products.productsList.detail.meta_title,
+        meta: [
+            { name: 'description', content: productsStore.products.productsList.detail.meta_description },
+            { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
+        ]
+    }
+})
+
 </script>
 
 

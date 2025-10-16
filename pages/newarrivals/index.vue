@@ -4,6 +4,7 @@ import { showToast, Button } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import pull_down from "../../components/contact/pull_down.vue"
 import { Loading } from 'vant';
+import store from '@/store'
 const newarri_Tab = ref(["10/Page", "20/Page", "50/Page", "100/Page"])
 const newarritab = ref({
     country: newarri_Tab.value[1],
@@ -113,16 +114,16 @@ const breadcrumbItems = ref([
         path: ``
     }
 ])
-
+const commonStore = store()
 const payAdd = (async (val: any) => {
     const quantity = ref(1)
-    const obj = {
-        buy_now: false,
-        quantity: quantity.value,
-        sku_id: val.sku_id
+    const res: any = await commonStore.cart.addCart(val, 1, false)
+    if (res.data.code == 200) {
+        commonStore.cart.getCartCount()
+        return true
+    } else {
+        return false
     }
-    await useApi('pay_cart_add', obj, false)
-    window.dispatchEvent(new CustomEvent('cart-updated'))
 })
 
 </script>

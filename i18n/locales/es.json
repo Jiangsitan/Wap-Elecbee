@@ -109,6 +109,9 @@
         "reset_all": "Restablecer todos"
     },
     "common": {
+        "customcables":"Cables personalizados",
+        "track_order":"Rastrear pedido",
+        "yun_express":"Yun Express : ",
         "track_order": "Seguir pedido",
         "header_coupon_title": "Envío gratis en pedidos superiores a $99 (envío fijo)",
         "theme": "Tema",
@@ -245,6 +248,10 @@
         "pay_success":"Pago exitoso"
     },
     "contact": {
+        "inquiry_items": "Consulta por artículos similares",
+    "get_bulk_discount": "Obtener descuento por volumen",
+    "get_warranty": "Obtener garantía",
+    "ask_drawing": "Solicitar hoja de datos/dibujo",
         "service_inquiries": "Consultas de servicio",
         "submit": "Enviar",
         "contact_options": "Opciones de contacto",
@@ -379,6 +386,9 @@
         "shipping_method": "Método de envío"
     },
     "product": {
+        "eelcbee": "EELCBEE",
+    "related_resources": "Recursos relacionados",
+    "products_specifications": "Especificaciones del producto",
         "contact_sales": "Contactar con ventas",
         "submit": "ENVIAR",
         "specifications": "Especificaciones",
@@ -461,6 +471,11 @@
         "returning_desc": "Normalmente se aceptan devoluciones cuando se completan dentro de los 30 días posteriores a la fecha de envío. Por favor, contacta con el servicio al cliente para obtener una autorización de devolución. Las piezas deben estar sin usar y en su embalaje original. El cliente deberá hacerse cargo del envío."
     },
     "user": {
+        "quote": "Cotización",
+        "betler_price_more_quantity": "¿Mejor precio por mayor cantidad?",
+    "use_coupon": "Usar cupón",
+    "your_coupons_are_waiting": "¡Tus cupones te esperan!",
+    "input_the_coupon_code": "Ingresa el código del cupón",
         "specification":"Especificación",
         "order_details": "Detalles del pedido",
         "order_no": "Número de pedido",
