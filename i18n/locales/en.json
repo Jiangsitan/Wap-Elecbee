@@ -470,6 +470,7 @@
     "returning_desc":"Returns are normally accepted when completed within 30 days from date of shipment, please contact customer service for a return authorization. Parts should be unused and in original packaging. Customer has to take charge for the shipping"
   },
   "user": {
+    "Apply_tover":"Apply to orders over",
     "specification":"Specification",
     "quote":"Quote",
     "betler_price_more_quantity":"Betler price for more quantity?",
