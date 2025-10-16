@@ -17,9 +17,10 @@ async function refreshToken() {
   })
   console.log('refreshTokenCookie', refreshTokenCookie.value);
 
-  const baseApi = process.env.VITE_NODE_ENV === 'production' 
-  ? 'https://data.elecbee.com'
-  : 'https://elebee.biz'
+  const config = useRuntimeConfig()
+  const baseApi = config.public.nodeEnv === 'production'
+    ? 'https://data.elecbee.com'
+    : 'https://elebee.biz'
 
   const res: any = await $fetch(baseApi + `/api/account_refresh_access_token`, {
     method: 'POST',
