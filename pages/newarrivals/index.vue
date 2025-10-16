@@ -124,13 +124,6 @@ const payAdd = (async (val: any) => {
     } else {
         return false
     }
-    // const obj = {
-    //     buy_now: false,
-    //     quantity: quantity.value,
-    //     sku_id: val.sku_id
-    // }
-    // await useApi('pay_cart_add', obj, false)
-    // window.dispatchEvent(new CustomEvent('cart-updated'))
 })
 
 </script>
