@@ -125,30 +125,29 @@ const totals = ref(0)
 const priceFormat = ref(0)
 const currency = ref("")
 currency.value = productData.originSku.origin_price_format.match(/[^0-9.\s]/)?.[0] || ''
-priceFormat.value = productData.originSku.price_format
-totals.value = productData.originSku.price
+priceFormat.value = productData.originSku.price_currency
+totals.value = productData.originSku.price_currency
 
 const stepperChange = ((val) => {
     let total = 0
-    let finalPrice = productData.originSku.price
-
+    let finalPrice = Number(productData.originSku.price_currency)
     if (val <= 1) {
         numData.value = 1
-        finalPrice = productData.originSku.price
+        finalPrice = productData.originSku.price_currency
     } else if (productData.originSku.volume_prices && productData.originSku.volume_prices.length > 0) {
         const matchedPrice = [...productData.originSku.volume_prices]
             .sort((a, b) => b.number - a.number)
             .find(v => val >= v.number)
-
+        console.log(matchedPrice, '009')
         if (matchedPrice) {
-            finalPrice = Number(matchedPrice.price)
+            finalPrice = Number(matchedPrice.price_currency)
             priceFormat.value = matchedPrice.price_format
         } else {
             finalPrice = productData.originSku.price
             priceFormat.value = productData.originSku.price_format
         }
     } else {
-        finalPrice = productData.originSku.price
+        finalPrice = productData.originSku.price_currency
         priceFormat.value = productData.originSku.price_format
     }
     cartStore.updateNumData(numData.value)
@@ -156,20 +155,22 @@ const stepperChange = ((val) => {
     total = finalPrice * val
     return totals.value = total.toFixed(2)
 })
+
 if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
     const unshiftArray = {
         id: productData.showTier_table[0].id,
         number: 1,
         price: productData.showTier_table[0].price,
+        price_currency: productData.showTier_table[0].price_currency,
         price_format: productData.showTier_table[0].price_format,
         product_id: productData.showTier_table[0].product_id,
         sku_id: productData.showTier_table[0].id,
         type: 1
     }
+    console.log(productData.showTier_table[0].price_format, 'productData.showTier_table[0].price_format,')
     if (productData.showTier_blo) {
         productData.showTier_table[0].volume_prices.unshift(unshiftArray)
     }
-
 
 }
 
@@ -355,6 +356,7 @@ const specificationLink = async () => {
         return navigateTo('/search/attr_' + attributeString.value,)
     }
 }
+console.log(productData.showTier_table[0].volume_prices, 'productData.showTier_table[0].volume_prices')
 
 
 </script>
@@ -435,8 +437,9 @@ const specificationLink = async () => {
                         <tbody>
                             <tr v-for="(item, index) in productData.showTier_table[0].volume_prices" :key="index">
                                 <td>{{ item.number }}+</td>
-                                <td>{{ currency }}{{ item.price }}</td>
-                                <td>{{ currency }}{{ Math.ceil(item.number * item.price * 100) / 100 }}</td>
+                                <td>{{ item.price_format }}</td>
+                                <td>{{ currency }}{{ Math.ceil(item.number * Number(item.price_currency) * 100) / 100 }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>

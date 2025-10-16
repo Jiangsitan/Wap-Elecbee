@@ -1231,7 +1231,7 @@ const showBoole = () => {
 
             P {
                 font-weight: 400;
-                font-size: 16px;
+                font-size: 14px;
                 color: #333333;
                 display: block;
                 padding-left: 9px;
