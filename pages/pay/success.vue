@@ -1,132 +1,155 @@
 <template>
     <div class="myaccount-container">
         <CommonBreadcrumb :items="breadcrumbItems" />
-        <div class="pay-success-container mb-4">
-            <div class="pay-success-content">
-                <h2 class="flex justify-center items-center">
-                    <van-icon name="checked" size="24" color="#FFC320" />
-                    <div class="ml-2 pay-text">{{ $t('pay.payment_successful') }} !</div>
-                </h2>
-                <div class="success-tip">
-                    {{ $t('pay.thank_you_for_your_order') }}
+        <div v-if="hasOrderData">
+            <div class="pay-success-container mb-4">
+                <div class="pay-success-content">
+                    <h2 class="flex justify-center items-center">
+                        <van-icon name="checked" size="24" color="#FFC320" />
+                        <div class="ml-2 pay-text">{{ $t('pay.payment_successful') }} !</div>
+                    </h2>
+                    <div class="success-tip">
+                        {{ $t('pay.thank_you_for_your_order') }}
+                    </div>
+                    <van-button type="primary" class="continue-shopping" @click="$router.push('/')">{{
+                        $t('pay.continue_shopping') }}
+                    </van-button>
+
                 </div>
-                <van-button type="primary" class="continue-shopping" @click="$router.push('/')">{{
-                    $t('pay.continue_shopping') }}
-                </van-button>
-
             </div>
-        </div>
-        <div class="product-list">
-            <div class="product-list-header">
-                <h3>{{ $t('account.in_stock_item') }} ({{ orderStore.order.orderProduct.order_products.length }})</h3>
-            </div>
-            <van-divider />
-            <van-card v-for="(productItem, productIndex) in orderStore.order.orderProduct.order_products"
-                :key="productIndex" :thumb="productItem.image">
-                <template #title>
-                    <div class="product-title mb-1">
-                        <span style="color: rgba(0,0,0,0.6);">SKU:</span> {{ productItem.sku }}
-                    </div>
-                </template>
-                <template #desc>
-                    <div class="product-desc flex justify-between mb-1">
-                        <div style="color: rgba(0,0,0,0.6);">{{ $t('account.order_qty_colon') }}</div>
-                        <div style="color: rgba(0,0,0,0.4);">x{{ productItem.quantity }}</div>
-
-                    </div>
-                </template>
-                <template #tags>
-                    <div class="product-desc flex justify-between mb-1">
-                        <div style="color: rgba(0,0,0,0.6);">{{ $t('account.unit_price_colon') }}</div>
-                        <div>{{ productItem.price }}</div>
-                    </div>
-                </template>
-                <template #price>
-                    <div class="product-desc flex justify-between  mb-1">
-                        <div style="color: rgba(0,0,0,0.6);">{{ $t('account.ext_price_colon') }}</div>
-                    </div>
-                </template>
-                <template #num>
-                    <div class="product-desc flex justify-between mb-1">
-                        <div>{{ productItem.total_format }}</div>
-                    </div>
-                </template>
-            </van-card>
-            <div class="product-list-total">
-                <van-cell v-for="(priceItem, priceIndex) in orderStore.order.orderProduct.order_totals"
-                    :key="priceIndex" :title="priceItem.title" :value="priceItem.value_format" />
-            </div>
-
-        </div>
-        <div class="info-card ">
-            <div class="info-card-header">
-                <h3>{{ $t('account.order_information') }}</h3>
-            </div>
-            <van-divider />
-            <div class="flex">
-                <van-cell :title="$t('account.order_no_colon') + ':'">
-                    <template #value>
-                        <div class="flex">
-                            <div>{{ orderStore.order.orderProduct }}</div>
-                            <i class="iconfont icon-ic_fz" @click="copyOrderNumber"></i>
+            <div class="product-list">
+                <div class="product-list-header">
+                    <h3>{{ $t('account.in_stock_item') }} ({{ orderStore.order.orderProduct.order_products.length }})
+                    </h3>
+                </div>
+                <van-divider />
+                <van-card v-for="(productItem, productIndex) in orderStore.order.orderProduct.order_products"
+                    :key="productIndex" :thumb="productItem.detail.image">
+                    <template #title>
+                        <div class="product-title mb-1">
+                            <span style="color: rgba(0,0,0,0.6);">SKU:</span> {{ productItem.detail.master_sku.sku }}
                         </div>
-
                     </template>
-                </van-cell>
+                    <template #desc>
+                        <div class="product-desc flex justify-between mb-1">
+                            <div style="color: rgba(0,0,0,0.6);">{{ $t('account.order_qty_colon') }}</div>
+                            <div style="color: rgba(0,0,0,0.4);">x{{ productItem.quantity }}</div>
+
+                        </div>
+                    </template>
+                    <template #tags>
+                        <div class="product-desc flex justify-between mb-1">
+                            <div style="color: rgba(0,0,0,0.6);">{{ $t('account.unit_price_colon') }}</div>
+                            <div>{{ productItem.price }}</div>
+                        </div>
+                    </template>
+                    <template #price>
+                        <div class="product-desc flex justify-between  mb-1">
+                            <div style="color: rgba(0,0,0,0.6);">{{ $t('account.ext_price_colon') }}</div>
+                        </div>
+                    </template>
+                    <template #num>
+                        <div class="product-desc flex justify-between mb-1">
+                            <div>{{ productItem.total_format }}</div>
+                        </div>
+                    </template>
+                </van-card>
+                <div class="product-list-total">
+                    <van-cell v-for="(priceItem, priceIndex) in orderStore.order.orderProduct.order_totals"
+                        :key="priceIndex" :title="priceItem.title" :value="priceItem.value_format" />
+                </div>
+
+            </div>
+            <div class="info-card ">
+                <div class="info-card-header">
+                    <h3>{{ $t('account.order_information') }}</h3>
+                </div>
+                <van-divider />
+                <div class="flex">
+                    <van-cell :title="$t('account.order_no_colon') + ':'">
+                        <template #value>
+                            <div class="flex">
+                                <div>{{ orderStore.order.orderProduct.number }}</div>
+                                <i class="iconfont icon-ic_fz" @click="copyOrderNumber"></i>
+                            </div>
+
+                        </template>
+                    </van-cell>
+                </div>
+
+                <van-cell :title="$t('account.order_date_colon') + ':'"
+                    :value="orderStore.order.orderProduct.created_at" />
+                <van-cell :title="$t('account.order_total_colon') + ':'"
+                    :value="orderStore.order.orderProduct.total_format" />
+                <van-cell :title="$t('account.order_status_colon') + ':'"
+                    :value="orderStore.order.orderProduct.status" />
+                <van-cell :title="$t('account.paid_amount_colon') + ':'"
+                    :value="orderStore.order.orderProduct.total_format" />
             </div>
 
-            <van-cell :title="$t('account.order_date_colon') + ':'"
-                :value="orderStore.order.orderProduct.created_at" />
-            <van-cell :title="$t('account.order_total_colon') + ':'"
-                :value="orderStore.order.orderProduct.total_format" />
-            <van-cell :title="$t('account.order_status_colon') + ':'" :value="orderStore.order.orderProduct.status" />
-            <van-cell :title="$t('account.paid_amount_colon') + ':'"
-                :value="orderStore.order.orderProduct.total_format" />
+            <div class="info-card">
+                <h3>{{ $t('account.billing_information') }}</h3>
+                <van-divider />
+                <div class="section-subtitle">{{ $t('account.billing_address') }}</div>
+                <div class="address-block">
+                    <div>{{ orderStore.order.orderProduct.shipping_customer_name }}</div>
+                    <div v-if="orderStore.order.orderProduct.shipping_address_2 != ''">{{
+                        orderStore.order.orderProduct.shipping_address_2 }}</div>
+                    <div>{{ orderStore.order.orderProduct.shipping_address_1 }}</div>
+                    <div>{{ orderStore.order.orderProduct.shipping_city }}</div>
+                    <div>{{ orderStore.order.orderProduct.shipping_zone }}</div>
+                    <div>{{ orderStore.order.orderProduct.shipping_telephone }}</div>
+                </div>
+                <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
+                <div class="muted-text">{{ orderStore.order.orderProduct.shipping_method_name }}</div>
+            </div>
+
+            <div class="info-card">
+                <h3>{{ $t('account.shipping_information') }}</h3>
+                <van-divider />
+                <div class="section-subtitle">{{ $t('account.shipping_address') }}</div>
+                <div class="address-block">
+                    <div>{{ orderStore.order.orderProduct.shipping_customer_name }}</div>
+                    <div v-if="orderStore.order.orderProduct.shipping_address_2 != ''">{{
+                        orderStore.order.orderProduct.shipping_address_2 }}</div>
+                    <div>{{ orderStore.order.orderProduct.shipping_address_1 }}</div>
+                    <div>{{ orderStore.order.orderProduct.shipping_city }}</div>
+                    <div>{{ orderStore.order.orderProduct.shipping_zone }}</div>
+                    <div>{{ orderStore.order.orderProduct.shipping_telephone }}</div>
+                </div>
+                <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
+                <div class="muted-text">{{ orderStore.order.orderProduct.shipping_method_name }}</div>
+            </div>
+        </div>
+        <div v-else>
+            <van-empty image="https://fastly.jsdelivr.net/npm/@vant/assets/custom-empty-image.png" image-size="80"
+                :description="$t('pay.no_order_data')" />
         </div>
 
-        <div class="info-card">
-            <h3>{{ $t('account.billing_information') }}</h3>
-            <van-divider />
-            <div class="section-subtitle">{{ $t('account.billing_address') }}</div>
-            <div class="address-block">
-                <div>{{ orderStore.order.orderProduct.shipping_customer_name }}</div>
-                <div v-if="orderStore.order.orderProduct.shipping_address_2 != ''">{{ orderStore.order.orderProduct.shipping_address_2 }}</div>
-                <div>{{ orderStore.order.orderProduct.shipping_address_1 }}</div>
-                <div>{{ orderStore.order.orderProduct.shipping_city }}</div>
-                <div>{{ orderStore.order.orderProduct.shipping_zone }}</div>
-                <div>{{ orderStore.order.orderProduct.shipping_telephone }}</div>
-            </div>
-            <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
-            <div class="muted-text">{{ orderStore.order.orderProduct.shipping_method_name }}</div>
-        </div>
-
-        <div class="info-card">
-            <h3>{{ $t('account.shipping_information') }}</h3>
-            <van-divider />
-            <div class="section-subtitle">{{ $t('account.shipping_address') }}</div>
-            <div class="address-block">
-                <div>{{ orderStore.order.orderProduct.shipping_customer_name }}</div>
-                <div v-if="orderStore.order.orderProduct.shipping_address_2 != ''">{{ orderStore.order.orderProduct.shipping_address_2 }}</div>
-                <div>{{ orderStore.order.orderProduct.shipping_address_1 }}</div>
-                <div>{{ orderStore.order.orderProduct.shipping_city }}</div>
-                <div>{{ orderStore.order.orderProduct.shipping_zone }}</div>
-                <div>{{ orderStore.order.orderProduct.shipping_telephone }}</div>
-            </div>
-            <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
-            <div class="muted-text">{{ orderStore.order.orderProduct.shipping_method_name }}</div>
-        </div>
     </div>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import store from '@/store'
 import showToast from '~/composables/showToast'
 const orderStore = store()
+const localePath = useLocalePath()
 const breadcrumbItems = ref([
     { title: $t('common.home'), text: $t('common.home'), link: '/' },
     { title: $t('common.pay_success'), text: $t('common.pay_success'), link: '/' }
 ])
+
+// 是否存在有效的订单数据
+const hasOrderData = computed(() => {
+    const orderProduct: any = orderStore.order?.orderProduct
+    return !!(
+        orderProduct &&
+        orderProduct.number &&
+        Array.isArray(orderProduct.order_products) &&
+        orderProduct.order_products.length > 0
+    )
+})
 
 const copyOrderNumber = async () => {
     try {
@@ -153,39 +176,40 @@ const copyOrderNumber = async () => {
 
 // 检查订单信息是否为空，如果为空则跳转到个人中心
 const checkOrderAndRedirect = () => {
-    if (!orderStore.order.orderProduct || !orderStore.order.orderProduct) {
-        navigateTo('/myaccount/order-history')
-    } else {
-        const productList: any[] = []
-        orderStore.order.orderProduct.order_products.forEach((item: any, index: any) => {
-            productList.push({
-                product_id: item.product_sku,
-                sku: item.product_sku,
-                name: item.name,
-                price: item.price,
-                quantity: item.quantity,
-            })
-        })
-
-        console.log({
-            checkout_id: orderStore.order.orderProduct,
-            order_id: orderStore.order.orderProduct,
-            total: orderStore.order.orderProduct.order_totals[orderStore.order.orderProduct.order_totals.length - 1].value,
-            shipping: orderStore.order.orderProduct.order_totals[1].value,
-            tax: orderStore.order.orderProduct.order_totals[2].value,
-            discount: '',
-            coupon: '',
-            currency: orderStore.order.orderProduct.currency_code,
-            products: productList,
-        });
-
+    if (!hasOrderData.value) {
+        navigateTo(localePath('/myaccount/order-history'), { replace: true })
+        return
     }
+
+    const productList: any[] = []
+    orderStore.order.orderProduct.order_products.forEach((item: any) => {
+        productList.push({
+            product_id: item.product_sku,
+            sku: item.product_sku,
+            name: item.name,
+            price: item.price,
+            quantity: item.quantity,
+        })
+    })
+
+    console.log({
+        checkout_id: orderStore.order.orderProduct,
+        order_id: orderStore.order.orderProduct,
+        total: orderStore.order.orderProduct.order_totals[orderStore.order.orderProduct.order_totals.length - 1].value,
+        shipping: orderStore.order.orderProduct.order_totals[1].value,
+        tax: orderStore.order.orderProduct.order_totals[2].value,
+        discount: '',
+        coupon: '',
+        currency: orderStore.order.orderProduct.currency_code,
+        products: productList,
+    })
 }
 
-// 页面挂载时检查订单信息
-onMounted(async () => {
+
+onMounted(() => {
     checkOrderAndRedirect()
 })
+
 
 // 页面离开时清空订单信息
 onBeforeUnmount(() => {

@@ -346,6 +346,8 @@ const specificationLink = async () => {
         return navigateTo('/search/attr_' + attributeString.value,)
     }
 }
+
+
 </script>
 
 <template>
