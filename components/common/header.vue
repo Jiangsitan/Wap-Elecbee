@@ -26,18 +26,11 @@
                     <span>{{ $t('common.curreny') }}</span>
                     <van-icon name="cross" @click="currencyShow = false" />
                 </div>
-                <van-cell-group>
+                <van-cell-group class="currency-scroll">
                     <van-cell v-for="item in currencyList" :key="item.code" clickable @click="selectCurrency(item)">
                         <template #title>
-                            <span class="currency-name flex items-center"><img src="@/assets/images/eluosi.png" alt=""
-                                    class="mr-2" v-if="item.name == 'RUB'" style="width: 14px; height: 14px;">
-                                <img src="@/assets/images/eur.png" alt="" class="mr-2" v-if="item.name == 'EUR'"
-                                    style="width: 14px; height: 14px;">
-                                <img src="@/assets/images/jps.png" alt="" class="mr-2" v-if="item.name == 'JPY'"
-                                    style="width: 14px; height: 14px;">
-                                <img src="@/assets/images/ko.png" alt="" class="mr-2" v-if="item.name == 'KRW'"
-                                    style="width: 14px; height: 14px;">
-                                <img src="@/assets/images/usd.png" alt="" class="mr-2" v-if="item.name == 'USD'"
+                            <span class="currency-name flex items-center">
+                                <img :src="item.icon" alt="" class="mr-2"
                                     style="width: 14px; height: 14px;">{{ item.name }} {{ item.code }}</span>
                         </template>
                     </van-cell>
@@ -290,5 +283,10 @@ export default {
 
     font-weight: 600;
     color: #fff;
+}
+
+.currency-scroll {
+  max-height: 600px; /* 按需调整 */
+  overflow-y: auto;
 }
 </style>
