@@ -109,6 +109,9 @@
     "reset_all": "Tout réinitialiser"
   },
   "common": {
+    "customcables":"Câbles personnalisés",
+    "track_order":"Suivi de commande",
+    "yun_express":"Yun Express : ",
     "track_order": "Suivre la commande",
     "header_coupon_title": "Livraison gratuite pour les commandes de plus de 99 $ (frais fixes)",
     "theme": "Thème",
@@ -245,6 +248,10 @@
     "pay_success":"Paiement réussi"
   },
   "contact": {
+    "inquiry_items": "Demande pour articles similaires",
+    "get_bulk_discount": "Obtenir une remise pour volume",
+    "get_warranty": "Obtenir une garantie",
+    "ask_drawing": "Demander la fiche technique/dessin",
     "service_inquiries": "Demandes de service",
     "submit": "Soumettre",
     "contact_options": "Options de contact",
@@ -379,6 +386,9 @@
     "shipping_method": "Mode d'expédition"
   },
   "product": {
+    "eelcbee": "EELCBEE",
+    "related_resources": "Ressources associées",
+    "products_specifications": "Spécifications des produits",
     "contact_sales": "Contacter les ventes",
     "submit": "SOUMETTRE",
     "specifications": "Spécifications",
@@ -461,6 +471,11 @@
     "returning_desc": "Les retours sont généralement acceptés dans les 30 jours suivant l'expédition, veuillez contacter le service client pour obtenir une autorisation de retour. Les pièces doivent être neuves et dans leur emballage d'origine. Le client doit prendre en charge les frais d'expédition."
   },
   "user": {
+    "quote": "Devis",
+    "betler_price_more_quantity": "Meilleur prix pour plus de quantité ?",
+    "use_coupon": "Utiliser le coupon",
+    "your_coupons_are_waiting": "Vos coupons vous attendent !",
+    "input_the_coupon_code": "Saisir le code promo",
     "order_details": "Détails de la commande",
     "order_no": "N° de commande",
     "order_date": "Date de commande :",

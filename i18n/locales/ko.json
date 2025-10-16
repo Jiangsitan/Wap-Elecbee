@@ -109,6 +109,9 @@
         "reset_all": "모두 초기화"
     },
     "common": {
+         "customcables":"맞춤 케이블",
+         "track_order":"주문 추적",
+         "yun_express":"윤 익스프레스 : ",
         "track_order": "주문 조회",
         "header_coupon_title": "$99 이상 구매 시 무료 배송 (고정 배송비)",
         "theme": "테마",
@@ -245,6 +248,10 @@
         "pay_success":"결제 성공"
     },
     "contact": {
+        "inquiry_items": "유사 제품 문의",
+    "get_bulk_discount": "대량 구매 할인 받기",
+    "get_warranty": "보증 받기",
+    "ask_drawing": "데이터시트/도면 요청",
         "service_inquiries": "서비스 문의",
         "submit": "제출",
         "contact_options": "연락처",
@@ -379,6 +386,9 @@
         "shipping_method": "배송 방법"
     },
     "product": {
+        "eelcbee": "EELCBEE",
+    "related_resources": "관련 자료",
+    "products_specifications": "제품 사양",
         "contact_sales": "영업팀 문의",
         "submit": "제출",
         "specifications": "사양",
@@ -461,6 +471,11 @@
         "returning_desc": "배송일로부터 30일 이내에 반품을 완료하는 경우 일반적으로 반품이 승인됩니다. 반품 승인을 위해 고객 서비스에 문의하세요. 제품은 미사용 상태이며 원래 포장 상태여야 합니다. 고객은 반품 배송비를 부담해야 합니다."
     },
     "user": {
+        "quote": "견적",
+    "use_coupon": "쿠폰 사용",
+    "betler_price_more_quantity": "수량이 많을수록 더 좋은 가격?",
+    "your_coupons_are_waiting": "쿠폰이 기다리고 있습니다!",
+    "input_the_coupon_code": "쿠폰 코드 입력",
         "specification":"명세",
         "order_details": "주문 세부 정보",
         "order_no": "주문 번호",

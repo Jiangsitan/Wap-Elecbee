@@ -109,6 +109,9 @@
     "reset_all": "Azzera Tutto"
   },
   "common": {
+    "customcables":"Cavi personalizzati",
+    "track_order":"Traccia ordine",
+    "yun_express":"Yun Express : ",
     "track_order": "Traccia Ordine",
     "header_coupon_title": "Spedizione gratuita per ordini superiori a $99 (spedizione forfettaria)",
     "theme": "Tema",
@@ -245,6 +248,10 @@
     "pay_success":"Pagamento riuscito"
   },
   "contact": {
+    "inquiry_items": "Richiesta per articoli simili",
+    "get_bulk_discount": "Ottieni sconto quantità",
+    "get_warranty": "Ottieni garanzia",
+    "ask_drawing": "Richiedi scheda tecnica/disegno",
     "service_inquiries": "Richieste di Servizio",
     "submit": "Invia",
     "contact_options": "Opzioni di Contatto",
@@ -379,6 +386,9 @@
     "shipping_method": "Metodo di Spedizione"
   },
   "product": {
+    "eelcbee": "EELCBEE",
+    "related_resources": "Risorse correlate",
+    "products_specifications": "Specifiche del prodotto",
     "contact_sales": "Contatta le Vendite",
     "submit": "INVIA",
     "specifications": "Specifiche",
@@ -461,6 +471,11 @@
     "returning_desc": "I resi sono normalmente accettati se completati entro 30 giorni dalla data di spedizione, si prega di contattare il servizio clienti per ottenere un'autorizzazione al reso. Gli articoli devono essere inutilizzati e nella confezione originale. Il cliente deve sostenere i costi di spedizione."
   },
   "user": {
+    "quote": "Preventivo",
+    "use_coupon": "Usa coupon",
+    "betler_price_more_quantity": "Prezzo migliore per quantità maggiori?",
+    "your_coupons_are_waiting": "I tuoi coupon ti stanno aspettando!",
+    "input_the_coupon_code": "Inserisci il codice coupon",
     "order_details": "Dettagli dell'ordine",
     "order_no": "Numero ordine",
     "order_date": "Data ordine:",

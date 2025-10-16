@@ -109,6 +109,9 @@
         "reset_all": "Limpar Tudo"
     },
     "common": {
+        "customcables":"Cabos personalizados",
+        "track_order":"Rastrear pedido",
+        "yun_express":"Yun Express : ",
         "track_order": "Rastrear Pedido",
         "header_coupon_title": "Frete grátis em pedidos acima de $99 (frete fixo)",
         "theme": "Tema",
@@ -245,6 +248,10 @@
         "pay_success":"Pagamento bem-sucedido"
     },
     "contact": {
+        "inquiry_items": "Consulta por itens similares",
+    "get_bulk_discount": "Obter desconto por atacado",
+    "get_warranty": "Obter garantia",
+    "ask_drawing": "Solicitar folha de dados/desenho",
         "service_inquiries": "Consultas de Serviço",
         "submit": "Enviar",
         "contact_options": "Opções de Contato",
@@ -379,6 +386,10 @@
         "shipping_method": "Método de Envio"
     },
     "product": {
+        "eelcbee": "EELCBEE",
+    "related_resources": "Recursos relacionados",
+    "betler_price_more_quantity": "Melhor preço para maior quantidade?",
+    "products_specifications": "Especificações do produto",
         "contact_sales": "Contate as Vendas",
         "submit": "ENVIAR",
         "specifications": "Especificações",

@@ -109,6 +109,9 @@
         "reset_all": "إعادة تعيين الكل"
     },
     "common": {
+        "customcables":"كابلات مخصصة",
+        "track_order":"تتبع الطلب",
+        "yun_express":"يون اكسبرس : ",
         "track_order": "تتبع الطلب",
         "header_coupon_title": "شحن مجاني للطلبات التي تزيد عن 99$ (شحن ثابت)",
         "theme": "السمة",
@@ -245,6 +248,10 @@
         "pay_success":"نجاح الدفع"
     },
     "contact": {
+        "inquiry_items": "استفسار عن عناصر مشابهة",
+    "get_bulk_discount": "احصل على خصم كمي",
+    "get_warranty": "احصل على ضمان",
+    "ask_drawing": "اطلب ورقة البيانات / الرسم",
         "service_inquiries": "استفسارات الخدمة",
         "submit": "إرسال",
         "contact_options": "خيارات الاتصال",
@@ -379,6 +386,9 @@
         "shipping_method": "طريقة الشحن"
     },
     "product": {
+        "eelcbee": "EELCBEE",
+    "related_resources": "الموارد ذات الصلة",
+    "products_specifications": "مواصفات المنتجات",
         "contact_sales": "تواصل مع المبيعات",
         "submit": "إرسال",
         "specifications": "المواصفات",
@@ -461,6 +471,11 @@
         "returning_desc": "تُقبل المرتجعات عادةً عند إكمالها خلال 30 يومًا من تاريخ الشحن، يرجى الاتصال بخدمة العملاء للحصول على تفويض إرجاع. يجب أن تكون الأجزاء غير مستخدمة وفي العبوة الأصلية. يتحمل العميل رسوم الشحن"
     },
     "user": {
+        "betler_price_more_quantity": "سعر أفضل لكمية أكبر؟",
+        "quote": "عرض سعر",
+    "use_coupon": "استخدام القسيمة",
+    "your_coupons_are_waiting": "قسائمك في انتظارك!",
+    "input_the_coupon_code": "أدخل رمز القسيمة",
         "specification":"مواصفات",
         "quote":"اقتباس",
         "betler_price_more_quantity":"سعر أفضل لكمية أكبر؟?",

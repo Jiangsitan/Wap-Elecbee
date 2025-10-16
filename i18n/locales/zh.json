@@ -109,6 +109,9 @@
     "reset_all": "清空所有"
   },
   "common": {
+    "customcables":"定制线缆",
+    "track_order":"订单跟踪",
+    "yun_express":"云快递 : ",
     "header_coupon_title": "订单满$99免运费（固定运费）",
     "theme": "主题",
     "coupon": "优惠券",
@@ -233,6 +236,10 @@
     "pay_success":"支付成功"
   },
   "contact": {
+    "inquiry_items": "咨询类似产品",
+    "get_bulk_discount": "获取批量折扣",
+    "get_warranty": "获取保修服务",
+    "ask_drawing": "索取数据表/图纸",
     "service_inquiries": "服务咨询",
     "submit": "提交",
     "contact_options": "联系方式",
@@ -366,6 +373,9 @@
     "no_orders_found": "未找到订单"
   },
   "product": {
+    "eelcbee": "EELCBEE",
+    "related_resources": "相关资源",
+    "products_specifications": "产品规格",
     "contact_sales": "联系销售",
     "submit": "提交",
     "specifications": "规格",
@@ -449,6 +459,11 @@
     "returning_desc":"通常在发货日期30天内完成退货申请。请联系客服获得退货授权。商品须未使用且保持原包装。运费由客户承担。"
   },
   "user": {
+    "quote": "获取报价",
+    "use_coupon": "使用优惠券",
+    "betler_price_more_quantity": "数量越多，价格越优？",
+    "your_coupons_are_waiting": "您的优惠券已就绪！",
+    "input_the_coupon_code": "请输入优惠券代码",
     "specification":"规格说明",
     "order_details": "订单详情",
     "order_no": "订单号",
