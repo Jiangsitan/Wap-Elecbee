@@ -129,8 +129,9 @@ const currency = ref("")
 currency.value = productData.originSku.origin_price_format.match(/[^0-9.\s]/)?.[0] || ''
 priceFormat.value = productData.originSku.price_currency
 totals.value = productData.originSku.price_currency
-
+const shownum = ref(0)
 const stepperChange = ((val) => {
+    shownum.value = 1
     let total = 0
     let finalPrice = Number(productData.originSku.price_currency)
     if (val <= 1) {
@@ -140,7 +141,6 @@ const stepperChange = ((val) => {
         const matchedPrice = [...productData.originSku.volume_prices]
             .sort((a, b) => b.number - a.number)
             .find(v => val >= v.number)
-        console.log(matchedPrice, '009')
         if (matchedPrice) {
             finalPrice = Number(matchedPrice.price_currency)
             priceFormat.value = matchedPrice.price_format
@@ -157,6 +157,7 @@ const stepperChange = ((val) => {
     total = finalPrice * val
     return totals.value = total.toFixed(2)
 })
+console.log(totals.value, '009')
 
 if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
     const unshiftArray = {
@@ -420,11 +421,11 @@ console.log(productData.showTier_table[0].volume_prices, 'productData.showTier_t
                     </li>
                     <li>
                         <p>{{ $t("cart.ext_price") }}</p>
-                        <span>{{ currency }}{{ totals }}</span>
+                        <span><span v-show="shownum > 0">{{ currency }}</span>{{ totals }}</span>
                     </li>
                 </ul>
                 <div class="price">
-                    <span>{{ currency }}</span>
+                    <span v-show="shownum > 0">{{ currency }}</span>
                     <span>{{ totals }}</span>
                 </div>
                 <div class="addcart_table" v-if="productData.showTier_blo && is_special == 1">
@@ -1439,6 +1440,12 @@ console.log(productData.showTier_table[0].volume_prices, 'productData.showTier_t
 
 .addcart_row li {
     width: calc(100% /3);
+}
+
+.addcart_row li:last-child>span {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
 }
 
 .addcart_row li p {
