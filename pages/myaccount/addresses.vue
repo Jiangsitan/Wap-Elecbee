@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 const breadcrumbItems = ref([
     { title: `${$t("common.home")}`, path: '/' },
     { title: `${$t("common.account_title")}`, path: '/myaccount' },
@@ -10,6 +11,7 @@ interface AddressData {
     shipping: any[]
     bill: any[]
 }
+const { t, locale } = useI18n()
 const form_show = ref(false)
 const distinguish = ref(0)
 const refBoole = ref(false)
@@ -106,25 +108,25 @@ const numChange = ref<string | number>(0)
 // 表单提交
 const onSubmit = async (val: any) => {
     if (form_content.value.username == "") {
-        return showNotify({ type: 'danger', message: `${"user.enter_a_contact_name"}` });
+        return showNotify({ type: 'danger', message: t("user.enter_a_contact_name") });
     }
     if (form_content.value.mobile == "") {
-        return showNotify({ type: 'danger', message: `${"user.please_enter_the_phone_mobile_number"}` });
+        return showNotify({ type: 'danger', message: t("user.please_enter_the_phone_mobile_number") });
     }
     if (form_content.value.code == "") {
-        return showNotify({ type: 'danger', message: `${"user.enter_a_postal_code"}` });
+        return showNotify({ type: 'danger', message: t("user.enter_a_postal_code") });
     }
     if (form_content.value.country == "") {
-        return showNotify({ type: 'danger', message: `${"user.please_enter_your_country"}` });
+        return showNotify({ type: 'danger', message: t("user.please_enter_your_country") });
     }
     if (form_content.value.state == "") {
-        return showNotify({ type: 'danger', message: `${"user.please_enter_your_state"}` });
+        return showNotify({ type: 'danger', message: t("user.please_enter_your_state") });
     }
     if (form_content.value.city == "") {
-        return showNotify({ type: 'danger', message: `${"user.please_enter_your_city"}` });
+        return showNotify({ type: 'danger', message: t("user.please_enter_your_city") });
     }
     if (form_content.value.address1 == "") {
-        return showNotify({ type: 'danger', message: `${"user.please_enter_address"}` });
+        return showNotify({ type: 'danger', message: t("user.please_enter_address") });
     }
 
     if (distinguish.value == 0) {
