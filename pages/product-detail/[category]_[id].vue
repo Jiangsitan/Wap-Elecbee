@@ -286,16 +286,14 @@ const showPopup = () => {
 const showFromLink = () => {
     showFrom.value = true
 }
-const cartAdd = async (value) => {
-    const valData = await useApi('pay_cart_add', {
-        buy_now: "false",
-        quantity: 1,
-        sku_id: value.sku_id,
-    }, false)
-    if (valData.code == 200) {
-        await useApi('pay_cart_mini', {}, false)
+const cartAdd = async (val) => {
+    const res = await productsStore.cart.addCart(val, 1, false)
+    if (res.data.code == 200) {
+        productsStore.cart.getCartCount()
+        return true
+    } else {
+        return false
     }
-    window.dispatchEvent(new CustomEvent('cart-updated'))
 }
 const onSubmit = async (values) => {
     const formData = {
