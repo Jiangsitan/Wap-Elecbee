@@ -109,6 +109,9 @@
         "reset_all": "Tümünü Sıfırla"
     },
     "common": {
+        "customcables":"Özel Kablolar",
+        "track_order":"Siparişi Takip Et",
+        "yun_express":"Yun Express :",
         "track_order": "Siparişi Takip Et",
         "header_coupon_title": "$99 üzeri siparişlerde ücretsiz kargo (sabit kargo ücreti)",
         "theme": "Tema",
@@ -245,6 +248,10 @@
         "pay_success":"Başarılı Ödeme"
     },
     "contact": {
+        "inquiry_items": "Benzer ürünler için sorgulama",
+    "get_bulk_discount": "Toplu indirim alın",
+    "get_warranty": "Garanti alın",
+    "ask_drawing": "Veri sayfası/çizim isteyin",
         "service_inquiries": "Hizmet Sorguları",
         "submit": "Gönder",
         "contact_options": "İletişim Seçenekleri",
@@ -379,6 +386,9 @@
         "shipping_method": "Kargo yöntemi"
     },
     "product": {
+        "eelcbee": "EELCBEE",
+    "related_resources": "İlgili Kaynaklar",
+    "products_specifications": "Ürün Özellikleri",
         "contact_sales": "Satışla İletişime Geçin",
         "submit": "GÖNDER",
         "specifications": "Özellikler",
@@ -461,6 +471,11 @@
         "returning_desc": "İade, gönderim tarihinden itibaren 30 gün içinde tamamlandığında genellikle kabul edilir, lütfen iade yetkilendirmesi için müşteri hizmetleriyle iletişime geçin. Parçalar kullanılmamış ve orijinal ambalajında olmalıdır. Müşteri gönderim ücretinden sorumludur."
     },
     "user": {
+        "quote": "Teklif",
+        "betler_price_more_quantity": "Daha fazla miktar için daha iyi fiyat?",
+    "use_coupon": "Kupon Kullan",
+    "your_coupons_are_waiting": "Kuponlarınız Bekliyor!",
+    "input_the_coupon_code": "Kupon kodunu girin",
         "specification":"Özellikler",
         "order_details": "Sipariş Detayları",
         "order_no": "Sipariş No",

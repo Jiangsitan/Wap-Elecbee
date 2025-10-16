@@ -160,7 +160,7 @@
                         </div>
                         <van-button type="primary" class="secure-checkout-btn" @click="checkoutBtn"><i
                                 class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
-                        <div class="continue-button-cart">
+                        <div class="continue-button-cart" style="position: sticky;">
                             <div id="paypal-button-container-top" class="mt-4" :class="{ 'disabled-button': selectedCount === 0 }">
                             </div>
                         </div>
