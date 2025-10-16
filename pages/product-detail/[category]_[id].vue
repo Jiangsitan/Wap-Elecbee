@@ -11,15 +11,15 @@ import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
 import { useCartStore } from '../../store/module/cart'
 const productsStore = store();
-useHead(() => {
-    return {
-        title: productsStore.products.productsList.detail.meta_title,
-        meta: [
-            { name: 'description', content: productsStore.products.productsList.detail.meta_description },
-            { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
-        ]
-    }
-})
+// useHead(() => {
+//     return {
+//         title: productsStore.products.productsList.detail.meta_title,
+//         meta: [
+//             { name: 'description', content: productsStore.products.productsList.detail.meta_description },
+//             { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
+//         ]
+//     }
+// })
 const route = useRoute();
 const { t, locale } = useI18n()
 const cartStore = useCartStore()
@@ -75,9 +75,11 @@ const ceshiText = ref('')
 const mesg = ref("")
 const show = ref(false);
 const showFrom = ref(false)
+const is_special = ref(0)
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', { id: route.params.id, name: route.params.category }, false)
+        is_special.value = res.data.data.product.master_sku.is_special
         productData.products_data = res.data.data.product
         productData.images = res.data.data.product.images
         productData.quantity = res.data.data.product.master_sku.quantity
@@ -425,7 +427,7 @@ console.log(productData.showTier_table[0].volume_prices, 'productData.showTier_t
                     <span>{{ currency }}</span>
                     <span>{{ totals }}</span>
                 </div>
-                <div class="addcart_table" v-if="productData.showTier_blo">
+                <div class="addcart_table" v-if="productData.showTier_blo && is_special == 1">
                     <table>
                         <thead>
                             <tr>

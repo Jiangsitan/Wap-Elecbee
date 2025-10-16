@@ -654,9 +654,10 @@ const handin = async () => {
             const selectedAddress2 = res_meCode.data.data.addresses.find((v: any) => {
                 if (v.id == _check.value) return v
             })
+            console.log(selectedAddress2,'selectedAddress2')
             if (res_meCode.data.code == 200) {
                 delivery_form.discount = selectedAddress2.country
-                delivery_form.contact_name = selectedAddress2.company
+                delivery_form.contact_name = selectedAddress2.name
                 delivery_form.phone = selectedAddress2.phone
                 delivery_form.address = selectedAddress2.address_1
                 delivery_form.apartment = selectedAddress2.address_2
@@ -835,7 +836,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                    }}</button>
+                }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -901,7 +902,7 @@ onMounted(async () => {
                             <van-radio :name="item.id" icon-size="12"></van-radio>
                             <p>{{ item.express_name_en }}</p>
                         </div>
-                        <span class="money">${{ item.cost_origin }}</span>
+                        <span class="money">{{ item.cost_origin_format }}</span>
                     </div>
                 </van-radio-group>
             </div>
@@ -919,7 +920,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -952,7 +953,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -963,7 +964,7 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1045,7 +1046,7 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-            }}</button>
+                }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>
@@ -1066,7 +1067,8 @@ onMounted(async () => {
                                 <van-radio icon-size="14px" :name="item.id"></van-radio>
                                 <div>
                                     <span>
-                                        ({{ $t('account.default') }}),{{ item.name }},{{ item.company }},{{ item.phone
+                                        <i v-show="item.default">({{ $t('account.default') }}),</i>{{ item.name
+                                        }},{{ item.company }},{{ item.phone
                                         }},{{
                                             item.address_1 }},
                                         {{ item.address_2 }},{{ item.city }},{{ item.zone }},{{ item.country }},{{
