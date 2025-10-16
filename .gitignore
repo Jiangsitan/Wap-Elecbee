@@ -12,9 +12,6 @@ dist
 node_modules
 
 # Environment files
-.env.development
-.env.production
-.env.test
 
 # Logs
 logs
