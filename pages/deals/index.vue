@@ -3,25 +3,30 @@ import { ref, reactive, computed, createApp } from 'vue'
 import { showToast, Button, showNotify, Field } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import { useRoute } from 'vue-router';
+import store from '@/store'
+import { useI18n } from 'vue-i18n'
 import type { Category } from '../../types/products'
+const { t, locale } = useI18n()
 const breadcrumbItems = ref([
     {
-        title: `${$t("common.home")}`,
+        title: t("common.home"),
         path: '/'
     },
     {
-        title: `${$t("common.deals")}`,
+        title: t("common.deals"),
         path: `/deals`
     }
 ])
+const commonStore = store()
 const listData = ref<any[]>([])
 const totalCounter = ref(0)
+const num = ref(1)
 const input_value = ref("")
 const data_List = ref<(any[])>([])
 const search_within = ref($t('deals.search_within'))
 const checked = ref(false)
 const squareHot = ref(false)
-const squareDiscount = ref(false)
+const squareDiscount = ref(true)
 const discount_Range = reactive({
     hundred: "",
     percent: "",
@@ -44,13 +49,17 @@ const deail_listData = ref({
     price_range_start: '',
     price_range_end: '',
     page: 1,
-    per_page: 1,
+    per_page: 20,
 })
 
 const first_Load = (async () => {
     const res: any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
+    data_List.value.forEach(item => {
+        item['number'] = 1
+        item['totalNumber'] = item.price_format
+    })
 })
 const first_api = async function () {
     const { data, error } = await useApi<{ categories: Category[] }>('categories_top', {}, false, false)
@@ -63,21 +72,29 @@ const onSearch = async function () {
     const res: any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
+    data_List.value.forEach(item => {
+        item['number'] = 1
+        item['totalNumber'] = item.price_format
+    })
 }
 const square_link = (async (id: string) => {
     deail_listData.value.category_id = id
     const res: any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
+    data_List.value.forEach(item => {
+        item['number'] = 1
+        item['totalNumber'] = item.price_format
+    })
 })
-const pay_add = async (item: any) => {
-    const inputValue = item.volume_prices[0].number;
-    const quantity = Number(inputValue);
-    await useApi('pay_cart_add', {
-        buy_now: false,
-        quantity: quantity,
-        sku_id: item.sku_id
-    }, false, false);
+const pay_add = async (item: any, num: any) => {
+    const res: any = await commonStore.cart.addCart(item, num, false)
+    if (res.data.code == 200) {
+        commonStore.cart.getCartCount()
+        return true
+    } else {
+        return false
+    }
 }
 const discountComplete = async (Fist: string, Last: string) => {
     if (Fist == "0" && Last == "100") {
@@ -129,6 +146,11 @@ const handleInputComplete = async () => {
     const res: any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
+    data_List.value.forEach(item => {
+        item['number'] = 1
+        item['totalNumber'] = item.price_format
+    })
+
 }
 const priceComplete = async () => {
     deail_listData.value.price_range_start = discount_Range.price
@@ -136,19 +158,35 @@ const priceComplete = async () => {
     const res: any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
+    data_List.value.forEach(item => {
+        item['number'] = 1
+        item['totalNumber'] = item.price_format
+    })
+
 }
 const handleHotSellingChange = async () => {
     deail_listData.value.hot = squareHot.value
     const res: any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
-    // data_List.value = Array.isArray(res.data.data.data) ? res.data.data.data : []
     data_List.value = res.data.data.data
+    data_List.value.forEach(item => {
+        item['number'] = 1
+        item['totalNumber'] = item.price_format
+    })
+
 }
 const handleDiscountFilterChange = async () => {
     deail_listData.value.discount = squareDiscount.value
     const res: any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
+    data_List.value.forEach(item => {
+        item['number'] = 1
+        item['totalNumber'] = item.price_format
+    })
+}
+if (squareDiscount.value) {
+    handleDiscountFilterChange()
 }
 const remove_all = async () => {
     deail_listData.value.keyword = "";
@@ -169,6 +207,10 @@ const remove_all = async () => {
     const res: any = await useApi('product_promotion', deail_listData.value, false, false);
     totalCounter.value = res?.data.data.total
     data_List.value = res.data.data.data
+    data_List.value.forEach(item => {
+        item['number'] = 1
+        item['totalNumber'] = item.price_format
+    })
 }
 const activeTab = async (val: string) => {
     if (val == "best-match") {
@@ -178,6 +220,10 @@ const activeTab = async (val: string) => {
         const res: any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
+        data_List.value.forEach(item => {
+            item['number'] = 1
+            item['totalNumber'] = item.price_format
+        })
     }
     if (val == "best-selling") {
         deail_listData.value.order_best_match = "0"
@@ -186,6 +232,10 @@ const activeTab = async (val: string) => {
         const res: any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
+        data_List.value.forEach(item => {
+            item['number'] = 1
+            item['totalNumber'] = item.price_format
+        })
     }
     if (val == "discount") {
         deail_listData.value.order_discount = "1"
@@ -194,9 +244,14 @@ const activeTab = async (val: string) => {
         const res: any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
+        data_List.value.forEach(item => {
+            item['number'] = 1
+            item['totalNumber'] = item.price_format
+        })
     }
     contentActive.value = val
 }
+
 // 测试数据
 const time = ref(30 * 60 * 60 * 1000);
 
@@ -239,6 +294,10 @@ const navtoPage = async (num: number) => {
         const res: any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
+        data_List.value.forEach(item => {
+            item['number'] = 1
+            item['totalNumber'] = item.price_format
+        })
     }
     if (num == 20) {
         number_Items.value = "10-20"
@@ -246,6 +305,10 @@ const navtoPage = async (num: number) => {
         const res: any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
+        data_List.value.forEach(item => {
+            item['number'] = 1
+            item['totalNumber'] = item.price_format
+        })
     }
     if (num == 50) {
         number_Items.value = "20-50"
@@ -253,6 +316,10 @@ const navtoPage = async (num: number) => {
         const res: any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
+        data_List.value.forEach(item => {
+            item['number'] = 1
+            item['totalNumber'] = item.price_format
+        })
     }
     if (num == 100) {
         number_Items.value = "50-100"
@@ -260,8 +327,18 @@ const navtoPage = async (num: number) => {
         const res: any = await useApi('product_promotion', deail_listData.value, false, false);
         totalCounter.value = res?.data.data.total
         data_List.value = res.data.data.data
+        data_List.value.forEach(item => {
+            item['number'] = 1
+            item['totalNumber'] = item.price_format
+        })
     }
     number_Boole.value = false
+}
+const calculate_price = (num: any, prices: any, items: any) => {
+    const numberStr = prices.replace(/[^0-9.]/g, '');
+    const price = parseFloat(numberStr);
+    const total = Number(num) * Number(price)
+    items.totalNumber = items.price_symbols + total.toFixed(2)
 }
 const showBoole = () => {
     number_Boole.value = !number_Boole.value
@@ -279,7 +356,7 @@ const showBoole = () => {
     </div>
 
     <div class="deail_swiper">
-        <van-swipe :loop="false" :width="380" :show-indicators="false">
+        <van-swipe :loop="false" :width="350" :show-indicators="false">
             <van-swipe-item class="swiper-sli">
                 <div class="tit">{{ $t('deals.category') }}</div>
                 <div class="itemList">
@@ -353,12 +430,12 @@ const showBoole = () => {
         <div class="action_bar">
             <div class="bar_link">
                 <div>
-                    <div>
+                    <!-- <div>
                         <van-checkbox @change="handleHotSellingChange" checked-color="#FFC320" v-model="squareHot"
                             shape="square" icon-size="15">
                             {{ $t('deals.hot_selling') }}
                         </van-checkbox>
-                    </div>
+                    </div> -->
                     <div>
                         <van-checkbox @change="handleDiscountFilterChange" checked-color="#FFC320"
                             v-model="squareDiscount" shape="square" icon-size="15">
@@ -370,9 +447,9 @@ const showBoole = () => {
                     <div @click="remove_all">
                         {{ $t('deals.remove_all') }}
                     </div>
-                    <div>
-                        <button type="button">{{ $t('deals.apply') }}</button>
-                    </div>
+                    <!-- <div> -->
+                    <button type="button">{{ $t('deals.apply') }}</button>
+                    <!-- </div> -->
                 </div>
             </div>
             <div class="bar_tit">
@@ -418,12 +495,13 @@ const showBoole = () => {
                     <div class="left">
                         <span>{{ item.sku }}</span>
                         <div>
-                            <input type="text" v-model="item.volume_prices[0].number">
-                            <button type="button" @click="pay_add(item)">Add</button>
+                            <input type="text" v-model="item.number"
+                                @input="calculate_price(item.number, item.price_format, item)">
+                            <button type="button" @click="pay_add(item, item.number)">Add</button>
                         </div>
                         <div>
                             <span>{{ $t('deals.price') }}:</span>
-                            <span>{{ item.price_format }}</span>
+                            <span>{{ item.totalNumber }}</span>
                             <span>{{ item.origin_price_format }}</span>
                         </div>
                     </div>
@@ -518,7 +596,7 @@ const showBoole = () => {
     padding: 0px 20px;
 
     .left {
-        width: 224px;
+        width: 35vw;
         display: flex;
         justify-content: flex-start;
         align-items: center;
@@ -596,6 +674,7 @@ const showBoole = () => {
             font-weight: 400;
             font-size: 19px;
             color: #232323;
+            text-align: center;
             margin: 0px 8px;
             background: #FFFFFF;
             box-shadow: 1px 1px 5px 0px rgba(209, 209, 209, 0.55);
@@ -622,7 +701,7 @@ const showBoole = () => {
         justify-content: space-between;
         align-items: center;
         background: #FFFFFF;
-        padding: 22px 48px 22px 0px;
+        padding: 22px 20px 22px 0px;
         box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25);
         border-radius: 10px;
 
@@ -633,13 +712,18 @@ const showBoole = () => {
         }
 
         .data_left {
+            width: 20%;
+
             img {
-                width: 184px;
-                height: 193px;
+                width: 100%;
+                height: auto;
             }
         }
 
         .data_right {
+            flex: 1;
+            padding-left: 20px;
+
             >h2 {
                 font-weight: 600;
                 font-size: 18px;
@@ -834,10 +918,10 @@ const showBoole = () => {
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            width: 50%;
+            width: 55%;
 
             >div {
-                font-weight: 500;
+                font-weight: 600;
                 font-size: 24px;
                 color: #303030;
             }
@@ -854,22 +938,21 @@ const showBoole = () => {
             flex: 1;
 
             >div:nth-child(1) {
-                font-weight: 400;
+                font-weight: 600;
                 font-size: 19px;
                 color: #303030;
                 margin-right: 24px;
+                line-height: 1;
             }
 
-            >div {
-                button {
-                    width: 131px;
-                    height: 34px;
-                    background-color: #FFC320;
-                    font-weight: 500;
-                    font-size: 19px;
-                    color: #303030;
-                    border-radius: 8px;
-                }
+            button {
+                width: 131px;
+                height: 34px;
+                background-color: #FFC320;
+                font-weight: 600;
+                font-size: 19px;
+                color: #303030;
+                border-radius: 8px;
             }
         }
     }
@@ -878,7 +961,7 @@ const showBoole = () => {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-top: 8px;
+        margin-top: 18px;
 
         >div:nth-child(1) {
             font-weight: 600;
@@ -928,8 +1011,9 @@ const showBoole = () => {
         >div {
             width: calc((100% - 42px) /3);
             border: 1px solid #3F3F3F;
-            font-weight: 500;
+            font-weight: 600;
             font-size: 19px;
+            padding: 4px 0;
             color: #3F3F3F;
             text-align: center;
             border-radius: 6px;
@@ -985,8 +1069,7 @@ const showBoole = () => {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                padding: 0px 20px;
-                padding-top: 21px;
+                padding: 31px 20px 31px;
 
                 >span {
                     display: inline-block;
@@ -1056,11 +1139,11 @@ const showBoole = () => {
 
             .sale_input {
                 display: flex;
-                padding: 0px 20px;
                 justify-content: space-between;
                 align-items: center;
                 padding-top: 21px;
                 background-color: #fff;
+                padding: 31px 20px 31px;
 
                 >span {
                     display: inline-block;
