@@ -209,7 +209,9 @@
 <script setup lang="ts">
 import { ref, nextTick, onMounted, watch, type ComponentPublicInstance } from 'vue'
 import type { HomeApiResponse } from '@/types/home';
+import { useEcommerce } from '@/composables/useEcommerce'
 import store from '@/store'
+const { trackProductAdd } = useEcommerce()
 const homeStore = store()
 const searchValue = ref('')
 const localePath = useLocalePath()

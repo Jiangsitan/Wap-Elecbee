@@ -205,6 +205,8 @@ import { ref, watch, onUnmounted, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import _ from 'lodash';
 import store from '~/store';
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackCartViewed, productRemoved } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -515,6 +517,7 @@ onMounted(() => {
             position: index + 1,
         })
     })
+    trackCartViewed(productList)
 });
 
 onUnmounted(() => {

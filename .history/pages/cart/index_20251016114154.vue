@@ -40,7 +40,6 @@
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />
-
                                         </div>
                                     </div>
                                 </div>

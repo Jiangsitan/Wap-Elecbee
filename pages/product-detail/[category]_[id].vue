@@ -10,7 +10,9 @@ import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
 import { useCartStore } from '../../store/module/cart'
+import { useEcommerce } from '@/composables/useEcommerce'
 const productsStore = store();
+const { trackProductViewed, trackProductWishlist } = useEcommerce()
 // useHead(() => {
 //     return {
 //         title: productsStore.products.productsList.detail.meta_title,
@@ -76,9 +78,11 @@ const mesg = ref("")
 const show = ref(false);
 const showFrom = ref(false)
 const is_special = ref(0)
+const TotalData = ref()
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', { id: route.params.id, name: route.params.category }, false)
+        TotalData.value = res.data.data.product
         is_special.value = res.data.data.product.master_sku.is_special
         productData.products_data = res.data.data.product
         productData.images = res.data.data.product.images
@@ -157,7 +161,6 @@ const stepperChange = ((val) => {
     total = finalPrice * val
     return totals.value = total.toFixed(2)
 })
-console.log(totals.value, '009')
 
 if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
     const unshiftArray = {
@@ -170,7 +173,6 @@ if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 
         sku_id: productData.showTier_table[0].id,
         type: 1
     }
-    console.log(productData.showTier_table[0].price_format, 'productData.showTier_table[0].price_format,')
     if (productData.showTier_blo) {
         productData.showTier_table[0].volume_prices.unshift(unshiftArray)
     }
@@ -359,7 +361,20 @@ const specificationLink = async () => {
         return navigateTo('/search/attr_' + attributeString.value,)
     }
 }
-console.log(productData.showTier_table[0].volume_prices, 'productData.showTier_table[0].volume_prices')
+onMounted(() => {
+    if (TotalData.value) {
+        const product = TotalData.value
+        trackProductViewed({
+            product_id: product.id.toString(),
+            sku: product.skus[0]?.sku || '',
+            category: product.category?.[0]?.name || '',
+            name: product.name || '',
+            brand: product.brand_name || '',
+            price: Number(product.skus[0]?.price_currency || 0),
+            currency: product.price_symbols || 'USD'
+        })
+    }
+})
 
 
 </script>

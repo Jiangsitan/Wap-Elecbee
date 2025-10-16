@@ -1,14 +1,16 @@
 <template>
   <div v-if="containerType === 'grid'" :class="['product-grid', { 'list-layout': layout === 'list' }]">
-    <NuxtLink class="product-card" :to="localePath(productItem.nuxt_url)" v-for="(productItem, index) in products" :key="index">
-      <div  :class="{ 'list-layout': layout === 'list' }">
+    <!-- :to="localePath(productItem.nuxt_url)" -->
+    <NuxtLink class="product-card" v-for="(productItem, index) in products" :key="index">
+      <div :class="{ 'list-layout': layout === 'list' }">
         <img :src="productItem.image" :alt="productItem.name || 'Product'">
         <div class="product-info">
           <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
           <div class="product-desc">{{ productItem.meta_description || productItem.description || '' }}</div>
-          <div class="price-cart-row" >
-            <div class="price">{{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}</div>
-            <button class="add-cart" @click.stop.prevent="onAddToCart(productItem)">
+          <div class="price-cart-row">
+            <div class="price">{{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}
+            </div>
+            <button class="add-cart" @click.stop.prevent="onAddToCart(productItem, index)">
               <i class="iconfont icon-nav_gwc"></i>
             </button>
           </div>
@@ -16,11 +18,13 @@
       </div>
     </NuxtLink>
   </div>
- 
+
 </template>
 
 <script setup lang="ts">
 import store from '~/store'
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackProductClick } = useEcommerce()
 interface Product {
   image?: string
   name?: string
@@ -56,17 +60,25 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>()
 const localePath = useLocalePath()
 const commonStore = store()
-const onAddToCart = async (productItem: Product) => {
+const onAddToCart = async (productItem: Product, index: any) => {
   const res: any = await commonStore.cart.addCart(productItem, 1, false)
-    console.log(res);
-    if (res.data.code == 200) {
-        commonStore.cart.getCartCount()
-        showToast.success('Add to cart successfully')
-        return true
-    } else {
-      showToast.error(res.data.msg)
-        return false
-    }
+  if (res.data.code == 200) {
+    commonStore.cart.getCartCount()
+    showToast.success('Add to cart successfully')
+    trackProductClick({
+      product_id: productItem.id.toString(),
+      sku: productItem.master_sku?.sku || '',
+      category: productItem.category?.[0]?.name || '',
+      name: productItem.name || '',
+      brand: productItem.brand_name || '',
+      price: productItem.master_sku?.price_format || '',
+      position: index + 1
+    })
+    return true
+  } else {
+    showToast.error(res.data.msg)
+    return false
+  }
 }
 </script>
 
@@ -75,7 +87,7 @@ const onAddToCart = async (productItem: Product) => {
   width: 100%;
   background: #fff;
   border-radius: 16px;
-  box-shadow: 1px 1px 5px 0px rgba(209,209,209,0.25);
+  box-shadow: 1px 1px 5px 0px rgba(209, 209, 209, 0.25);
   transition: all 0.3s ease;
   height: 360px;
   cursor: pointer;
@@ -228,16 +240,19 @@ const onAddToCart = async (productItem: Product) => {
     }
   }
 }
-.list-layout .product-card{
+
+.list-layout .product-card {
   height: 200px !important;
   display: flex;
   align-items: center;
   background: transparent !important;
   box-shadow: none !important;
-  .price-cart-row{
+
+  .price-cart-row {
     margin-top: 20px;
   }
-  .list-layout{
+
+  .list-layout {
     padding-top: 16px;
   }
 }
@@ -263,7 +278,8 @@ const onAddToCart = async (productItem: Product) => {
 :deep(.van-tag) {
   font-size: 20px;
 }
-:deep(.list-layout){
+
+:deep(.list-layout) {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -272,10 +288,10 @@ const onAddToCart = async (productItem: Product) => {
   padding: 0 20px 0px;
   background: #fff;
   border-radius: 16px;
-  box-shadow: 1px 1px 5px 0px rgba(209,209,209,0.25);
+  box-shadow: 1px 1px 5px 0px rgba(209, 209, 209, 0.25);
   transition: all 0.3s ease;
   cursor: pointer;
-  
-  
+
+
 }
 </style>

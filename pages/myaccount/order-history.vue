@@ -7,7 +7,8 @@
             <div class="search-filter-section">
 
                 <div class="search-item search-with-button">
-                    <van-field v-model="filterSearch.ebee" :placeholder="t('user.search_part_or_keyword_placeholder')" />
+                    <van-field v-model="filterSearch.ebee"
+                        :placeholder="t('user.search_part_or_keyword_placeholder')" />
                     <van-button type="primary" class="search-icon-btn" @click="handleSearch">
                         <template #icon>
                             <i class="iconfont icon-nav_search"></i>
@@ -17,7 +18,8 @@
 
 
                 <div class="search-item">
-                    <van-field v-model="filterSearch.order_po" :placeholder="t('user.search_order_or_po_placeholder')" />
+                    <van-field v-model="filterSearch.order_po"
+                        :placeholder="t('user.search_order_or_po_placeholder')" />
                 </div>
 
 
@@ -136,10 +138,11 @@
 
 <script lang="ts" setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { useRouter,useRoute } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import store from '@/store'
-
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackProductAdd } = useEcommerce()
 definePageMeta({
     middleware: ['auth'],
 })
@@ -223,7 +226,7 @@ const filterSearch = reactive({
     dateRange: [] as string[], // 修正为数组类型
 })
 const getorder = async () => {
-    if(route.query.status){
+    if (route.query.status) {
         filterSearch.status = route.query.status as string
     }
     await nextTick()
@@ -280,6 +283,7 @@ const handlePageChange = async (page: number) => {
 // 查看订单详情
 const viewOrderDetail = (item: any) => {
     orderStore.order.orderDetail = item
+    return console.log(item, '998')
     router.push(`/myaccount/orderstatushistory`)
 }
 

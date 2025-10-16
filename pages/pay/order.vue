@@ -3,8 +3,10 @@ import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import pull_down from "../../components/contact/pull_down.vue"
 import { useRouter, useRoute } from 'vue-router'
 import store from '~/store';
+import { useEcommerce } from '@/composables/useEcommerce'
 const orderStore = store()
 const orderSummary = ref<any>([])
+const { trackCheckoutStarted, addPaymentInfo } = useEcommerce()
 const productDetail = ref<any>([])
 const orderNumber = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
@@ -203,6 +205,11 @@ const onShippingMethodChange = async (e: any) => {
         let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
         youhuiArray.push(youhui);
     });
+    addPaymentInfo({
+        total: Totaldata.value.totals?.[Totaldata.value.totals.length - 1]?.value?.toString() || '0',
+        currency: 'USD',
+        payment_type: 'shipping_method'
+    })
     options1.value = [notUser.value, ...youhuiArray]
 }
 const onSubmit = (val: any) => {
@@ -754,6 +761,19 @@ onMounted(async () => {
             }
         }
     }
+    const productList1: any = []
+
+    dataList?.carts.forEach((item: any, index: any) => {
+        productList1.push({
+            sku: item.sku,
+            name: item.name,
+            brand: item.brand_name,
+            price: item.price,
+            position: index + 1,
+            quantity: item.quantity
+        })
+    })
+    trackCheckoutStarted(productList1)
     document.addEventListener('mousedown', handleOutside)
     onUnmounted(() => {
         // 组件卸载时销毁 PayPal 按钮实例
@@ -788,7 +808,7 @@ onMounted(async () => {
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data
         shippingMethodList.value = res_ship?.data?.data
-        selectedShippingMethod.value = shippingMethodList.value[0].id
+        selectedShippingMethod.value = shippingMethodList.value[0]?.id
         const addChangeAddress_data = {
             id: "001",
             name: "Use a new address"

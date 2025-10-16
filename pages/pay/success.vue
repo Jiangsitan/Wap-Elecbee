@@ -133,13 +133,14 @@
 import { ref, computed, onMounted } from 'vue'
 import store from '@/store'
 import showToast from '~/composables/showToast'
+import { useEcommerce } from '@/composables/useEcommerce'
 const orderStore = store()
 const localePath = useLocalePath()
 const breadcrumbItems = ref([
     { title: $t('common.home'), text: $t('common.home'), link: '/' },
     { title: $t('common.pay_success'), text: $t('common.pay_success'), link: '/' }
 ])
-
+const { trackOrderCompleted } = useEcommerce()
 // 是否存在有效的订单数据
 const hasOrderData = computed(() => {
     const orderProduct: any = orderStore.order?.orderProduct
@@ -191,6 +192,17 @@ const checkOrderAndRedirect = () => {
             quantity: item.quantity,
         })
     })
+    trackOrderCompleted({
+        checkout_id: orderStore.order.orderProduct.number,
+        order_id: orderStore.order.orderProduct.number,
+        total: orderStore.order.orderProduct.order_totals[orderStore.order.orderProduct.order_totals.length - 1].value,
+        shipping: orderStore.order.orderProduct.order_totals[1].value,
+        tax: orderStore.order.orderProduct.order_totals[2].value,
+        discount: '',
+        coupon: '',
+        currency: orderStore.order.orderProduct.currency_code,
+        products: productList,
+    });
 
     console.log({
         checkout_id: orderStore.order.orderProduct,

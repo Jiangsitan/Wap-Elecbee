@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { ref, reactive, computed, createApp, nextTick, onMounted } from 'vue'
-import { showToast, Button } from 'vant'
+// import { showToast, Button } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import pull_down from "../../components/contact/pull_down.vue"
-import { Loading } from 'vant';
+// import { Loading } from 'vant';
 import store from '@/store'
 const newarri_Tab = ref(["10/Page", "20/Page", "50/Page", "100/Page"])
 const newarritab = ref({
@@ -221,7 +221,8 @@ const payAdd = (async (val: any) => {
     height: auto;
     padding: 20px 0;
 }
-:deep(.custom-select__arrow){
+
+:deep(.custom-select__arrow) {
     top: 40%;
 }
 
