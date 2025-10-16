@@ -134,8 +134,8 @@ const showDropdowns = (num: number) => {
 const payment_Submit = () => { }
 const handleChange = async (val: any) => {
     const { data: res01 } = await useCSRApi('account_coupon_use', {
-        cart_id: val.value.code == "none" ? "" : Totaldata.value.carts.carts[0].id,
-        coupon_code: val.value.code == "none" ? val.value.code : Totaldata.value.payment_fee.coupons[val.index].code,
+        // cart_id: val.value == "" ? "" : Totaldata.value.carts.carts[0]?.sku_id,
+        coupon_code: val.displayText == "Do not use" ? "none" : Totaldata.value.payment_fee.coupons[val.index - 1].code,
     }, true, false)
     if (res01.code == 200) {
         showNotify({ type: 'success', message: 'Apply successfully!' });
@@ -146,7 +146,6 @@ const handleChange = async (val: any) => {
             let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
             youhuiArray.push(youhui);
         });
-        // options1.value = youhuiArray
         options1.value = [notUser.value, ...youhuiArray]
     } else {
         showNotify({ type: 'danger', message: res01.msg })
@@ -418,6 +417,9 @@ const pay_now = async (val: string | number) => {
     const data1: any = await useApi('pay_checkout_confirm', { guest_payment_address: dataForm.value, guest_shipping_address: dataForm.value, 'method_code': val == 3 ? "bank_transfer" : "payoneer", 'method_name': val == 3 ? "Bank Transfer" : "Payoneer", })
     const orderNumber = data1.data.data.number
     const data2: any = await useApi('pay_payment_payoneer', { order_number: orderNumber })
+    if (data2.data.code == 200) {
+        navigateTo(data2.data.data.list_url)
+    }
 }
 // 添加 PayPal 脚本动态加载
 const loadPayPalScript = () => {
@@ -833,7 +835,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                }}</button>
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -917,7 +919,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -950,7 +952,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -961,7 +963,7 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1043,7 +1045,7 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-                }}</button>
+            }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>
@@ -1400,7 +1402,7 @@ onMounted(async () => {
             z-index: 100;
         }
 
-        .imgLabelGrid{
+        .imgLabelGrid {
             display: flex;
         }
 
