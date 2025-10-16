@@ -3,6 +3,11 @@ import { ref, reactive, computed } from 'vue'
 import { useApi } from '../../composables/useHttp'
 import { useRoute } from 'vue-router';
 import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
+
+const route = useRoute();
+const parts1 = route.fullPath.split('/');
+const lastPart = parts1[parts1.length - 1];
+const result = lastPart.replace(/_\d+$/, '');
 const breadcrumbItems = ref([
     {
         title: `${$t("common.home")}`,
@@ -12,11 +17,10 @@ const breadcrumbItems = ref([
         title: `${$t('common.deals')}`,
         path: `/deals`
     }, {
-        title: `${$t('design.servo_connectors')}`,
+        title: `${result}`,
         path: '/design/1'
     }
 ])
-const route = useRoute();
 const checked_1 = ref(true)
 const checked_2 = ref(true)
 const allData = ref<(any)>({})
