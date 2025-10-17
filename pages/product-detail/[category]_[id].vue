@@ -615,7 +615,7 @@ const pdfs = (img) => {
                 </div>
             </div>
             <!-- pdf显示照片 -->
-            <van-overlay :show="show_pdf" style="padding: 15px;" @click="show_pdf = false">
+            <van-overlay :show="show_pdf" style="padding: 15px; z-index: 9999999;" @click="show_pdf = false">
                 <div class="wrapper_pdf" style="height: 100%; padding: 15px 0;">
                     <iframe style="width: 100%;height: 100%;" frameborder="0" :src="show_pdfImg" alt=""></iframe>
                 </div>
