@@ -7,7 +7,7 @@
     <div class="sidebar" :class="{ active: sideShow }">
 
       <div class="sidebar-header">
-  
+
         <div class="close-btn" @click="closeSidebar">
           <van-icon name="cross" />
         </div>
@@ -40,8 +40,11 @@
           <div class="menu-item" @click="navigateToSupport">
             <span>{{ $t("common.support") }}</span>
           </div>
+          <div class="menu-item" @click="navigateToMyaccount">
+            <span>{{ $t("common.myaccount") }}</span>
+          </div>
 
-  
+
           <div class="category-list">
             <template v-if="1">
               <div class="category-group">
@@ -50,10 +53,10 @@
                   <van-icon :name="expandedCategories[0] ? 'arrow-up' : 'arrow-down'" class="arrow-icon" />
                 </div>
 
-      
+
                 <div class="subcategory-list" :class="{ expanded: expandedCategories[0] }">
-                  <div class="subcategory-item" @click="switchLanguage(item.code)" v-for="item in languageList" :key="item.code"
-                    :class="{ active: currentLocale === item.code }">
+                  <div class="subcategory-item" @click="switchLanguage(item.code)" v-for="item in languageList"
+                    :key="item.code" :class="{ active: currentLocale === item.code }">
                     <span class="subcategory-name">{{ item.name }}</span>
                   </div>
                 </div>
@@ -77,18 +80,18 @@ const localePath = useLocalePath()
 // 侧边栏显示状态
 const sideShow = ref(false)
 const languageList = ref([
-    { code: 'en', name: 'English' },
-    // { code: 'zh_cn', name: '中文' },
-    { code: 'ar', name: 'العربية' },
-    { code: 'de', name: 'Deutsch(German)' },
-    { code: 'es', name: 'Español(Spanish)' },
-    { code: 'fr', name: 'Français (French)' },
-    { code: 'it', name: 'Italiano(Italian)' },
-    { code: 'ja', name: '日本語(Japanese)' },
-    { code: 'ko', name: '한국어(Korean)' },
-    { code: 'tr', name: 'Türkçe (Turkish)' },
-    { code: 'ru', name: 'Русский(Russian)' },
-    { code: 'pt', name: 'Português(Portuguese)' }
+  { code: 'en', name: 'English' },
+  // { code: 'zh_cn', name: '中文' },
+  { code: 'ar', name: 'العربية' },
+  { code: 'de', name: 'Deutsch(German)' },
+  { code: 'es', name: 'Español(Spanish)' },
+  { code: 'fr', name: 'Français (French)' },
+  { code: 'it', name: 'Italiano(Italian)' },
+  { code: 'ja', name: '日本語(Japanese)' },
+  { code: 'ko', name: '한국어(Korean)' },
+  { code: 'tr', name: 'Türkçe (Turkish)' },
+  { code: 'ru', name: 'Русский(Russian)' },
+  { code: 'pt', name: 'Português(Portuguese)' }
 ])
 
 // 展开的分类状态
@@ -114,13 +117,13 @@ const switchLanguage = async (lang: any) => {
     // 根据目标语言显示相应的成功提示
     const { data, error } = await useApi('locale', { locale: lang }, false, false)
     console.log('API response:', data, 'Error:', error);
-    
+
     if (error) {
       console.error('API error:', error)
       showToast.error('Language switch failed')
       return
     }
-    
+
     if (data?.code == 200) {
       const localePath = switchLocalePath(lang)
       console.log('Switching to path:', localePath)
@@ -166,7 +169,10 @@ const navigateToSupport = () => {
   router.push(localePath('/faqs'))
   closeSidebar()
 }
-
+const navigateToMyaccount = () => {
+  router.push(localePath('/myaccount'))
+  closeSidebar()
+}
 const navigateToCustom = () => {
   router.push(localePath('/customcables'))
   closeSidebar()

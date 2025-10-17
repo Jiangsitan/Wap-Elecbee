@@ -743,7 +743,7 @@ const showBoole = () => {
                 >div:nth-child(2) {
                     display: flex;
                     justify-content: flex-start;
-                    margin-top: 16px;
+                    margin-top: 7px;
 
                     input {
                         display: inline-block;
@@ -808,6 +808,7 @@ const showBoole = () => {
                     font-size: 12px;
                     color: #EB4526;
                     margin-left: 5px;
+                    line-height: 1;
                 }
 
                 >div:nth-child(1) {
@@ -844,16 +845,21 @@ const showBoole = () => {
                             font-weight: 400;
                             font-size: 12px;
                             color: #232323;
+                            line-height: 1;
+                            display: inline-block;
+                            margin-top: 7px;
                         }
 
                         span:nth-child(2) {
                             font-weight: 400;
+                            line-height: 1;
                             font-size: 12px;
                             color: #EB4526;
                         }
 
                         span:nth-child(3) {
                             display: flex;
+                            line-height: 1;
                             justify-content: flex-start;
                             align-items: center;
                         }

@@ -6,8 +6,8 @@ import pull_down from "../../components/contact/pull_down.vue"
 
 const contactLink = ref({
     "mailto": "mailto:Sale@elecbee.cn",
-    "Support": "Support@eiecbee.cn",
-    "Service": "Service01@elecbee.cn"
+    "Support": "mailto:Support@eiecbee.cn",
+    "Service": "mailto:Service01@elecbee.cn"
 })
 const subjectData = reactive([`${$t("contact.get_bulk_discount")}`, `${$t("contact.ask_drawing")}`, `${$t("contact.get_warranty")}`, `${$t("contact.inquiry_items")}`])
 let options = [];
@@ -73,30 +73,30 @@ const onSubmit = (async (value) => {
         <div class="contact-grid">
             <div>
                 <div><img src="https://h5.elecbee.com/_nuxt/order-related.KauVOLIM.png" alt=""></div>
-                <div>{{ $t("contact.product_inquiry") }}</div>
+                <div>{{ $t("contact.order_checking") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.mailto">{{ contactLink.mailto }}</nuxt-link>
+                    <nuxt-link :to="contactLink.mailto">Service01@elecbee.cn</nuxt-link>
                 </div>
             </div>
             <div>
                 <div><img src="https://h5.elecbee.com/_nuxt/product-inquiry.D-WHtccM.png" alt=""></div>
-                <div>{{ $t("contact.buld_purchase") }}</div>
+                <div>{{ $t("contact.product_inquiry") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.Support">{{ contactLink.Support }}</nuxt-link>
+                    <nuxt-link :to="contactLink.Support">Support@elecbee.cn</nuxt-link>
                 </div>
             </div>
             <div>
                 <div><img src="https://h5.elecbee.com/_nuxt/custom-cable.BW8riPDO.png" alt=""></div>
-                <div>{{ $t("contact.custom_cable") }}</div>
+                <div>{{ $t("contact.customized_products") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.Support">{{ contactLink.Support }}</nuxt-link>
+                    <nuxt-link :to="contactLink.Support">Sale@elecbee.cn</nuxt-link>
                 </div>
             </div>
             <div>
                 <div><img src="https://h5.elecbee.com/_nuxt/bulk-purchase.H-8t6CBO.png" alt=""></div>
-                <div>{{ $t("contact.enterprise_cooperation") }}</div>
+                <div>{{ $t("contact.buld_purchase") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.Service">{{ contactLink.Service }}</nuxt-link>
+                    <nuxt-link :to="contactLink.Service">Sale@elecbee.cn</nuxt-link>
                 </div>
             </div>
 
