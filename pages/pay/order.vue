@@ -140,8 +140,10 @@ const handleChange = async (val: any) => {
         coupon_code: val.displayText == "Do not use" ? "none" : Totaldata.value.payment_fee.coupons[val.index - 1].code,
     }, true, false)
     if (res01.code == 200) {
-        showNotify({ type: 'success', message: 'Apply successfully!' });
+        // showNotify({ type: 'success', message: 'Apply successfully!' });
+        showToast.success('Add to cart successfully')
         const T_data: any = await useApi('pay_checkout', {}, false, false)
+        orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
         const youhuiArray: string[] = [];
         T_data.data.data.payment_fee.coupons.forEach((item: any) => {
@@ -243,7 +245,6 @@ const togglePayFormsDetails = async (val: number | string) => {
         "zipcode": delivery_form.code,
         "zone_id": delivery_form.zone_id,
     }
-    console.log('dataForm.value', dataForm.value)
     if (val == 2) {
         handlePayPalStandard()
     }
@@ -362,6 +363,7 @@ const apply_btn = async () => {
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
+            orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
                 let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
@@ -383,6 +385,7 @@ const apply_btn = async () => {
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
+            orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
                 let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
@@ -802,12 +805,13 @@ onMounted(async () => {
         const name_addresses = country_list.value.find((v) => {
             if (Totaldata.value.addresses[0].country == v.name) return v.id
         })
-        const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0]?.country_id }, false, false)
+        const res_ship: any = await useApi('country_ship', { "country_id": res.data.data.addresses[0]?.country_id }, false, false)
         const res_zoome: any = await useCSRApi('account_address_zone', { "id": name_addresses.id }, false, false)
         const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data
         shippingMethodList.value = res_ship?.data?.data
+        console.log(shippingMethodList.value, res_ship, '741')
         if (shippingMethodList.value) {
             selectedShippingMethod.value = shippingMethodList.value[0]?.id
         }
@@ -819,11 +823,19 @@ onMounted(async () => {
             ...((res_meCode?.data?.data.addresses as any[]) || []),
             addChangeAddress_data,
         ]
+
+        if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
+            const data_res01 = await useCSRApi('account_coupon_use', {
+                coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
+            }, true, false)
+        }
         const orderData1: any = await useApi('pay_checkout', {}, false, false)
+        orderList_totals.value = orderData1.data.data.totals
         orderData1?.data?.data.payment_fee.coupons.forEach((item: any) => {
             let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
             youhuiArray.push(youhui);
         });
+        placeholders.value = `${orderData1?.data?.data.payment_fee.coupons[0].type == 'F' ? '$' : ''}${orderData1?.data?.data.payment_fee.coupons[0].discount}${orderData1?.data?.data.payment_fee.coupons[0].type == 'P' ? '%' : ''} off on merchandise over $${orderData1?.data?.data.payment_fee.coupons[0].uses_total}`
         options1.value = [notUser.value, ...youhuiArray]
     }
 })
