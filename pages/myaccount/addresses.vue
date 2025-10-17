@@ -19,6 +19,8 @@ useHead({
         { name: 'keywords', content: () => t('seo.addresses.keywords') }
     ]
 })
+
+
 const form_show = ref(false)
 const distinguish = ref(0)
 const refBoole = ref(false)
