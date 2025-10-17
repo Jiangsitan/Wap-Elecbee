@@ -23,7 +23,7 @@ export const useProductsStore = defineStore('products', () => {
         categorys: [],
         certificates: [],
         parameter: {},
-        products_data: {}
+        products_data: {},
     })
     const popupList = ref({
         value3: 0,

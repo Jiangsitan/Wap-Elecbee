@@ -13,15 +13,6 @@ import { useCartStore } from '../../store/module/cart'
 import { useEcommerce } from '@/composables/useEcommerce'
 const productsStore = store();
 const { trackProductViewed, trackProductWishlist } = useEcommerce()
-// useHead(() => {
-//     return {
-//         title: productsStore.products.productsList.detail.meta_title,
-//         meta: [
-//             { name: 'description', content: productsStore.products.productsList.detail.meta_description },
-//             { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
-//         ]
-//     }
-// })
 const route = useRoute();
 const { t, locale } = useI18n()
 const cartStore = useCartStore()
@@ -83,6 +74,7 @@ const pwdSubmit = async () => {
     try {
         const res = await useApi('products', { id: route.params.id, name: route.params.category }, false)
         TotalData.value = res.data.data.product
+        productsStore.products.productsList = res.data.data
         is_special.value = res.data.data.product.master_sku.is_special
         productData.products_data = res.data.data.product
         productData.images = res.data.data.product.images
@@ -127,6 +119,15 @@ const pwdSubmit = async () => {
     } finally { }
 }
 await pwdSubmit()
+useHead(() => {
+    return {
+        title: productsStore.products.productsList.product.meta_title,
+        meta: [
+            { name: 'description', content: productsStore.products.productsList.product.meta_description },
+            { name: 'keywords', content: productsStore.products.productsList.product.meta_keywords }
+        ]
+    }
+})
 const totals = ref(0)
 const priceFormat = ref(0)
 const currency = ref("")
@@ -145,7 +146,6 @@ const stepperChange = ((val) => {
         const matchedPrice = [...productData.originSku.volume_prices]
             .sort((a, b) => b.number - a.number)
             .find(v => val >= v.number)
-        console.log(matchedPrice, '0000')
         if (matchedPrice) {
             finalPrice = Number(matchedPrice.price_currency)
             priceFormat.value = matchedPrice.price_format
@@ -376,7 +376,12 @@ onMounted(() => {
         })
     }
 })
-
+const show_pdf = ref(false)
+const show_pdfImg = ref("")
+const pdfs = (img) => {
+    show_pdf.value = true
+    show_pdfImg.value = img
+}
 
 </script>
 
@@ -584,7 +589,7 @@ onMounted(() => {
                 <div>
                     <span>{{ $t("cart.datasheet") }}</span>
                     <div>
-                        <img :src="productData.parameter.datasheet" alt="">
+                        <img src="../../assets/images/Products/ico_pdf.png" alt="">
                         <span>{{ productData.parameter.product_code }}</span>
                     </div>
                 </div>
@@ -598,7 +603,8 @@ onMounted(() => {
                                     <div><img :src="v" alt=""></div>
                                     <div class="pdf_img">
                                         <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
-                                            <img :src="pdfImg" alt="">
+                                            <img src="../../assets/images/Products/ico_pdf.png" @click="pdfs(pdfImg)"
+                                                alt="">
                                         </div>
                                     </div>
                                 </div>
@@ -608,6 +614,12 @@ onMounted(() => {
 
                 </div>
             </div>
+            <!-- pdf显示照片 -->
+            <van-overlay :show="show_pdf" style="padding: 15px; z-index: 9999999;" @click="show_pdf = false">
+                <div class="wrapper_pdf" style="height: 100%; padding: 15px 0;">
+                    <iframe style="width: 100%;height: 100%;" frameborder="0" :src="show_pdfImg" alt=""></iframe>
+                </div>
+            </van-overlay>
             <div class="datasheet_evaluate" id="secetion3">
                 <div class="evaluate_tit">{{ $t('product.all') }}<span>({{ productData.reviews.length }})</span></div>
                 <div class="evaluate_content">
@@ -1171,8 +1183,8 @@ onMounted(() => {
 
                 >div {
                     margin-right: 4px;
-                    width: 34px;
-                    height: 34px;
+                    width: 16px;
+                    height: 16px;
                 }
 
                 >div:last-child {
@@ -1209,8 +1221,8 @@ onMounted(() => {
             align-items: center;
 
             img {
-                width: 22px;
-                height: 22px;
+                width: 24px;
+                height: 24px;
             }
 
             span {
@@ -1307,7 +1319,7 @@ onMounted(() => {
 
 .specification_table th,
 .specification_table td {
-    padding: 8px;
+    padding: 26px;
     text-align: left;
     padding-left: 3vw;
 }
