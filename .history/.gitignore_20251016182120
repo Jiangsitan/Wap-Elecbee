@@ -1,0 +1,30 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+.nuxt.zip
+.output.zip
+
+# Node dependencies
+node_modules
+
+# Environment files
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+yarn.lock
+package-lock.json
+
+# Local env files
+# .env
+# .env.*
+# !.env.example
