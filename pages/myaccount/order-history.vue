@@ -104,7 +104,7 @@
                                 <van-tag v-if="order.status == 'unpaid'" type="danger">{{ order.status }}</van-tag>
                                 <van-tag v-if="order.status == 'cancelled'" type="default">{{ order.status }}</van-tag>
                             </div>
-                            <div class="flex justify-end" v-if="order.status == 'shipped'">
+                            <div class="flex justify-end" @click="clickTrackOrder(row)" v-if="order.status == 'shipped'">
                                 <div class="tracking-details">{{ t('user.tracking_details') }} <i
                                         class="iconfont icon-arrow-double-left"></i></div>
                             </div>
@@ -151,6 +151,7 @@ const router = useRouter()
 const route = useRoute()
 const { t, locale } = useI18n()
 const orderStore = store()
+const localePath = useLocalePath()
 // 面包屑导航
 const breadcrumbItems = ref([
     {
@@ -206,6 +207,15 @@ const onClickOutside = (e: MouseEvent) => {
         isStatusOpen.value = false
     }
 }
+
+const clickTrackOrder = (val: any) => {
+  console.log(val);
+  orderStore.order.trackMyOrder.orderNumber = val.number
+  orderStore.order.trackMyOrder.email = val.email
+  return navigateTo(localePath('/myaccount/track-my-order'))
+
+}
+
 onMounted(() => {
     document.addEventListener('click', onClickOutside)
 })
