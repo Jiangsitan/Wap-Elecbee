@@ -145,6 +145,8 @@ const handleChange = async (val: any) => {
         const T_data: any = await useApi('pay_checkout', {}, false, false)
         orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
+        total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
+        console.log(total.value,'009')
         const youhuiArray: string[] = [];
         T_data.data.data.payment_fee.coupons.forEach((item: any) => {
             let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`

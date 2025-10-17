@@ -3,7 +3,7 @@ import { ref, reactive, computed, createApp } from 'vue'
 import { showToast, Button, showNotify } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import pull_down from "../../components/contact/pull_down.vue"
-
+import { useI18n } from 'vue-i18n'
 const contactLink = ref({
     "mailto": "mailto:Sale@elecbee.cn",
     "Support": "mailto:Support@eiecbee.cn",
@@ -15,6 +15,7 @@ const hdfg = async function () {
     try {
         const res = await useApi('pay_cart_address', {}, false);
         options = res.data.data.countries
+        console.log(res, '009')
     } catch (error) {
         console.error('API call failed:', error);
     }
@@ -29,6 +30,7 @@ const contactFromData = ref({
     country: "",
     textarea: ""
 })
+const { t } = useI18n()
 const subjectIndex = ref(0)
 const companyCode = ref("")
 const placeholders = ref("")
@@ -63,6 +65,15 @@ const onSubmit = (async (value) => {
         textarea: ""
     })
     await useApi('search_recommend_popular_products', {}, false);
+})
+useHead(() => {
+    return {
+        title: t("contact.titles"),
+        meta: [
+            { name: 'description', content: t("contact.description") },
+            { name: 'keywords', content: t("contact.keywords") }
+        ]
+    }
 })
 </script>
 <template>

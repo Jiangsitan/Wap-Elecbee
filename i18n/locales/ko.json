@@ -248,6 +248,9 @@
         "pay_success":"결제 성공"
     },
     "contact": {
+         "titles":"Elecbee 문의하기 – 고객 지원팀과 연락하세요",
+    "description":"도움이 필요하신가요? 주문, 제품, 배송 또는 제휴 관련 문의는 Elecbee 고객센터로 연락하세요.",
+    "keywords":"Elecbee 문의, 고객지원, 서비스센터, 연락하기",
         "inquiry_items": "유사 제품 문의",
     "get_bulk_discount": "대량 구매 할인 받기",
     "get_warranty": "보증 받기",

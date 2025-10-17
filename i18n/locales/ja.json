@@ -247,6 +247,9 @@
         "pay_success":"支払い成功"
     },
     "contact": {
+         "titles":"Elecbeeお問い合わせ - サポートチームに連絡",
+    "description":"お困りですか?Elecbeeのカスタマーサービスまでご連絡ください。ご注文や発送、商品に関するお問い合わせを承ります。",
+    "keywords":"Elecbee 連絡先, サポート, カスタマーサービス, お問い合わせ",
         "inquiry_items": "類似品についてのお問い合わせ",
     "get_bulk_discount": "まとめ買い割引の確認",
     "get_warranty": "保証を取得",

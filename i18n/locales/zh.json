@@ -236,6 +236,9 @@
     "pay_success":"支付成功"
   },
   "contact": {
+    "titles":"联系Elecbee – 获取支持与帮助",
+    "description":"需要帮助？请联系Elecbee客服，了解订单、产品、发货或合作相关问题，我们将竭诚为您服务。",
+    "keywords":"Elecbee联系方式, Elecbee客服, 客户支持, 联系表单, 帮助中心",
     "inquiry_items": "咨询类似产品",
     "get_bulk_discount": "获取批量折扣",
     "get_warranty": "获取保修服务",

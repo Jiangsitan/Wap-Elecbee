@@ -248,6 +248,9 @@
         "pay_success":"Pagamento bem-sucedido"
     },
     "contact": {
+        "titles":"Contate a Elecbee – Fale com nossa equipe",
+    "description":"Precisa de ajuda? Entre em contato com o atendimento ao cliente Elecbee sobre pedidos, produtos ou envios.",
+    "keywords":"Elecbee contato, suporte, atendimento ao cliente",
         "inquiry_items": "Consulta por itens similares",
     "get_bulk_discount": "Obter desconto por atacado",
     "get_warranty": "Obter garantia",

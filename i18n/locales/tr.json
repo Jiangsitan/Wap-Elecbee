@@ -248,6 +248,9 @@
         "pay_success":"Başarılı Ödeme"
     },
     "contact": {
+        "titles":"Elecbee İletişim – Ekibimizle İletişime Geçin",
+    "description":"Yardıma mı ihtiyacınız var? Sipariş, ürün veya gönderimle ilgili sorularınız için Elecbee müşteri hizmetleriyle iletişime geçin.",
+    "keywords":"Elecbee iletişim, destek, müşteri hizmetleri, yardım merkezi",
         "inquiry_items": "Benzer ürünler için sorgulama",
     "get_bulk_discount": "Toplu indirim alın",
     "get_warranty": "Garanti alın",

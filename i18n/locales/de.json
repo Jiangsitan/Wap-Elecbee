@@ -249,6 +249,9 @@
         "pay_success":"Zahlung erfolgreich"
     },
     "contact": {
+        "titles":"Kontakt Elecbee - Nehmen Sie Kontakt mit uns auf",
+        "description":"Brauchen Sie Hilfe? Kontaktieren Sie den Elecbee-Kundendienst zu Bestellungen, Produkten, Versand oder Partnerschaften.",
+        "keywords":"Elecbee Kontakt, Kundendienst, Support, Hilfe",
         "inquiry_items": "Anfrage für ähnliche Artikel",
     "get_bulk_discount": "Mengenrabatt erhalten",
     "get_warranty": "Garantie erhalten",
