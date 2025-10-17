@@ -109,6 +109,7 @@
     "reset_all": "Reset All"
   },
   "common": {
+    "myaccount":"Myaccount",
     "customcables":"Customcables",
     "track_order":"Track Order",
     "yun_express":"Yun Express : ",
@@ -180,7 +181,7 @@
     "no_data": "No data",
     "register": "Register",
     "all_data_will_be_encrypted": "All data will be encrypted",
-    "i_agree_to_elecbees": "I agree to ELECBEE's",
+    "i_agree_to_elecbees": "I agree to Elecbee's",
     "terms_of_use": "Terms of Use",
     "and": "and",
     "continue_with_google": "Continue with Google",
@@ -247,6 +248,8 @@
     "pay_success":"Pay Success"
   },
   "contact": {
+    "customized_products":"Customized Products",
+    "order_checking":"Order Status Checking",
     "inquiry_items":"Inquiry for similar items",
     "get_bulk_discount":"Get bulk discount",
     "get_warranty":"Get a warranty",

@@ -165,7 +165,7 @@
                             <div id="paypal-button-container-top" class="mt-4" :class="{ 'disabled-button': selectedCount === 0 }">
                             </div>
                         </div>
-                        <div class="log-in-text mt-4" v-if="!token && token == ''">
+                        <div class="log-in-text mt-4" v-if="!token || token == ''">
                             <span class="text-[#B3B3B3]">{{ $t('cart.already_registered') }}</span>
                             <span class="text-[#ffc320] ml-1" @click="navigateTo(localePath('/login'))">{{
                                 $t('cart.log_in') }}</span>

@@ -376,7 +376,12 @@ onMounted(() => {
         })
     }
 })
-
+const show_pdf = ref(false)
+const show_pdfImg = ref("")
+const pdfs = (img) => {
+    show_pdf.value = true
+    show_pdfImg.value = img
+}
 
 </script>
 
@@ -468,7 +473,7 @@ onMounted(() => {
                 <div :class="['addcart_last', !productData.showTier_blo ? 'active' : '']">
                     <p>{{ $t("user.betler_price_more_quantity") }}</p>
                     <van-button type="primary" class="lastBtn" @click="showFromLink()">{{ $t("user.quote")
-                        }}</van-button>
+                    }}</van-button>
                 </div>
 
                 <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
@@ -552,8 +557,8 @@ onMounted(() => {
                 <div class="specification_title">
                     <h2>{{ $t("product.products_specifications") }}</h2>
                     <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
-                    }}<span v-if="checkboxNum">({{ checkboxNum
-                            }})</span> >></span>
+                        }}<span v-if="checkboxNum">({{ checkboxNum
+                        }})</span> >></span>
                 </div>
                 <div class="specification_table">
                     <table>
@@ -584,7 +589,7 @@ onMounted(() => {
                 <div>
                     <span>{{ $t("cart.datasheet") }}</span>
                     <div>
-                        <img :src="productData.parameter.datasheet" alt="">
+                        <img src="../../assets/images/Products/ico_pdf.png" alt="">
                         <span>{{ productData.parameter.product_code }}</span>
                     </div>
                 </div>
@@ -598,7 +603,8 @@ onMounted(() => {
                                     <div><img :src="v" alt=""></div>
                                     <div class="pdf_img">
                                         <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
-                                            <img :src="pdfImg" alt="">
+                                            <img src="../../assets/images/Products/ico_pdf.png" @click="pdfs(pdfImg)"
+                                                alt="">
                                         </div>
                                     </div>
                                 </div>
@@ -608,6 +614,12 @@ onMounted(() => {
 
                 </div>
             </div>
+            <!-- pdf显示照片 -->
+            <van-overlay :show="show_pdf" style="padding: 15px;" @click="show_pdf = false">
+                <div class="wrapper_pdf" style="height: 100%; padding: 15px 0;">
+                    <iframe style="width: 100%;height: 100%;" frameborder="0" :src="show_pdfImg" alt=""></iframe>
+                </div>
+            </van-overlay>
             <div class="datasheet_evaluate" id="secetion3">
                 <div class="evaluate_tit">{{ $t('product.all') }}<span>({{ productData.reviews.length }})</span></div>
                 <div class="evaluate_content">
@@ -659,7 +671,7 @@ onMounted(() => {
                         <div><img :src="item.image" alt=""></div>
                         <div class="recommended_bottom">
                             <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">{{ item.sku
-                                }}</span>
+                            }}</span>
                             <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.ajax_name }}</div>
                             <div class="recommended_flex">
                                 <div>
@@ -1171,8 +1183,8 @@ onMounted(() => {
 
                 >div {
                     margin-right: 4px;
-                    width: 34px;
-                    height: 34px;
+                    width: 16px;
+                    height: 16px;
                 }
 
                 >div:last-child {
@@ -1209,8 +1221,8 @@ onMounted(() => {
             align-items: center;
 
             img {
-                width: 22px;
-                height: 22px;
+                width: 24px;
+                height: 24px;
             }
 
             span {
@@ -1307,7 +1319,7 @@ onMounted(() => {
 
 .specification_table th,
 .specification_table td {
-    padding: 8px;
+    padding: 26px;
     text-align: left;
     padding-left: 3vw;
 }

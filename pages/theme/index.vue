@@ -234,10 +234,10 @@ const goToPage = async (targetPage: number | string) => {
 .dataList {
     >div {
         background-color: #fff;
-        padding: 16px;
+        padding:30px 16px;
         border-radius: 8px;
         box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px;
-        margin-top: 30px;
+        margin-top: 40px;
 
         .time {
             display: flex;
@@ -375,7 +375,7 @@ const goToPage = async (targetPage: number | string) => {
 .desgin_search {
     width: 100%;
     position: relative;
-    margin: 20px 0;
+    margin: 40px 0;
 
     input {
         width: 100%;

@@ -22,14 +22,14 @@
                     </div>
                 </div>
 
-                <div class="section" v-show="searchData.recomment_products && searchData.recomment_products.length > 0">
+                <div class="section" v-show="searchData.popular_products && searchData.popular_products.length > 0">
                     <div class="section-header">
                         <div class="section-title">{{ $t('common.popular_search') }}</div>
                     </div>
                     <div class="popular-list">
-                        <span v-for="(item, idx) in searchData.recomment_products" :key="'p' + idx"
+                        <span v-for="(item, idx) in searchData.popular_products" :key="'p' + idx"
                             class="popular-item">
-                            <NuxtLink :to="item.nuxt_url">{{ item.name }}</NuxtLink>
+                            <NuxtLink :to="localePath('/search/' + encodeURIComponent(item.name))">{{ item.name }}</NuxtLink>
                         </span>
                     </div>
                 </div>
@@ -66,7 +66,7 @@
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import store from '@/store'
 import debounce from 'lodash/debounce'
-type SearchRecommendData = { carousel_words?: Array<{ name: string }>, recomment_products?: any, data?: any }
+type SearchRecommendData = { carousel_words?: Array<{ name: string }>, recomment_products?: any, data?: any, popular_products?: any }
 // 侧边栏显示状态
 const searchShow = ref(false)
 const stores = store()
@@ -79,6 +79,12 @@ const clearHistory = () => stores.common.clearSearchHistory()
 const searchData = ref<SearchRecommendData>({})
 const carouselWords = ref<string[]>([])
 const localePath = useLocalePath()
+
+// 路由变化后自动收起搜索弹窗
+const route = useRoute()
+watch(() => route.fullPath, () => {
+    closeSearch()
+})
 
 // 轮播占位符
 const currentPlaceholder = ref('')
@@ -267,6 +273,9 @@ defineExpose({
     color: #333;
     text-overflow: ellipsis;
     white-space: nowrap;
+    &:active{
+        color: $primary-color;
+    }
 }
 
 /* 仅在 Product Suggestions 区块中一行显示一个 */

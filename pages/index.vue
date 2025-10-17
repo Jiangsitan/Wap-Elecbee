@@ -150,7 +150,7 @@
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.recommendation') }}
         </h2>
-        <van-button plain type="primary" class="shop-more" color="#535353">{{ $t('home.more') }} <i
+        <van-button plain type="primary" class="shop-more" color="#535353" @click="navigateTo(localePath(homeStore.home.homeData?.recommend_product[0].url))">{{ $t('home.more') }} <i
             class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
 
@@ -195,7 +195,7 @@
           <div class="blog-card">
             <img :src="blog.detail?.image" :alt="blog.detail?.title">
             <div class="blog-info">
-              <span class="date">{{ blog.detail?.time }}</span>
+              
               <h3>{{ blog.detail?.title || '##' }}</h3>
             </div>
           </div>
@@ -544,7 +544,7 @@ watch(
       font-weight: 500;
       color: #333;
       text-align: center;
-      padding: 16px 8px;
+      padding: 21px 8px;
       white-space: normal;
       word-wrap: break-word;
       line-height: 1.2;
@@ -644,7 +644,7 @@ watch(
   padding-top: 0;
 
   h2 {
-    font-size: 32px;
+    font-size: 28px;
     font-weight: bold;
     margin: 0;
     color: #333;
@@ -756,7 +756,9 @@ watch(
       bottom: 0;
       background: rgba(0, 0, 0, 0.4);
       width: 100%;
-      height: 144px;
+      height: 80px;
+      display: flex;
+      align-items: center;
 
       .date {
         font-size: 26px;
@@ -851,8 +853,8 @@ watch(
 }
 
 :deep(.shop-more) {
-  width: 120px;
-  height: 48px;
+  width: 110px;
+  height: 40px;
   border-radius: 40px;
   font-size: 20px;
   background: transparent;
@@ -863,6 +865,10 @@ watch(
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  &:active{
+    background: #333333;
+    color:#FDB91A !important;
   }
 }
 
