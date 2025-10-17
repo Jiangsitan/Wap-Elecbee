@@ -228,6 +228,8 @@ img {
 }
 
 .about_wrappers img {
+    width: 100%;
+    height: auto;
     border-radius: 10px;
     display: inline-block;
 }

@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, reactive, computed, createApp } from 'vue'
-import { showToast, Button, showNotify, Field } from 'vant'
+import { Button, showNotify, Field } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import { useRoute } from 'vue-router';
 import store from '@/store'
@@ -91,6 +91,7 @@ const pay_add = async (item: any, num: any) => {
     const res: any = await commonStore.cart.addCart(item, num, false)
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
+        showToast.success('Add to cart successfully')
         return true
     } else {
         return false
@@ -742,7 +743,7 @@ const showBoole = () => {
                 >div:nth-child(2) {
                     display: flex;
                     justify-content: flex-start;
-                    margin-top: 16px;
+                    margin-top: 7px;
 
                     input {
                         display: inline-block;
@@ -807,6 +808,7 @@ const showBoole = () => {
                     font-size: 12px;
                     color: #EB4526;
                     margin-left: 5px;
+                    line-height: 1;
                 }
 
                 >div:nth-child(1) {
@@ -843,16 +845,21 @@ const showBoole = () => {
                             font-weight: 400;
                             font-size: 12px;
                             color: #232323;
+                            line-height: 1;
+                            display: inline-block;
+                            margin-top: 7px;
                         }
 
                         span:nth-child(2) {
                             font-weight: 400;
+                            line-height: 1;
                             font-size: 12px;
                             color: #EB4526;
                         }
 
                         span:nth-child(3) {
                             display: flex;
+                            line-height: 1;
                             justify-content: flex-start;
                             align-items: center;
                         }
@@ -1057,7 +1064,7 @@ const showBoole = () => {
             overflow: hidden;
             border-radius: 20px 20px 0px 0px;
             box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.55);
-            padding: 0px 0px 20px 0px;
+            padding: 0px 0px 0.5vw 0px;
             background-color: #fff;
         }
 

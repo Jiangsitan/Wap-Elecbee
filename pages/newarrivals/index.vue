@@ -125,6 +125,7 @@ const payAdd = (async (val: any) => {
     const res: any = await commonStore.cart.addCart(val, 1, false)
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
+        showToast.success('Add to cart successfully')
         return true
     } else {
         return false
@@ -308,11 +309,13 @@ const payAdd = (async (val: any) => {
                 display: inline-block;
                 margin-right: 20px;
             }
-            .row{
+
+            .row {
                 display: flex;
                 justify-content: flex-end;
                 align-items: center;
-                >img:nth-child(1){
+
+                >img:nth-child(1) {
                     margin-right: 20px;
                 }
             }
