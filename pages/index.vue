@@ -573,7 +573,7 @@ watch(
     .tab-content {
       display: flex;
       gap: 16px;
-      padding: 40px 20px;
+      padding: 40px 20px 30px;
       overflow-x: auto;
 
       /* 隐藏滚动条 */
@@ -591,7 +591,7 @@ watch(
 
     .category-item {
       width: 325px;
-      height: 360px;
+      height: 380px;
       background: #FFFFFF;
       box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.45);
       border-radius: 16px;
@@ -607,7 +607,7 @@ watch(
 
     .category-overlay {
       padding: 0 20px;
-      height: 70px;
+      height: 90px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -615,7 +615,7 @@ watch(
       border-radius: 0 0 16px 16px;
 
       h3 {
-        font-size: 14px;
+        font-size: 18px;
         margin: 0;
         font-weight: 600;
         color: #535353;
@@ -623,8 +623,8 @@ watch(
         line-height: 1.3;
         overflow: hidden;
         display: -webkit-box;
-        -webkit-line-clamp: 3;
-        line-clamp: 3;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
         -webkit-box-orient: vertical;
       }
     }
@@ -633,7 +633,7 @@ watch(
 
 // 推荐产品区域样式
 .product-section {
-  margin: 90px 0 20px 0;
+  margin: 120px 0 20px 0;
 }
 
 .section-header {

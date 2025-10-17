@@ -133,14 +133,12 @@
 import { ref, computed, onMounted } from 'vue'
 import store from '@/store'
 import showToast from '~/composables/showToast'
-import { useEcommerce } from '@/composables/useEcommerce'
 const orderStore = store()
 const localePath = useLocalePath()
 const breadcrumbItems = ref([
     { title: $t('common.home'), text: $t('common.home'), link: '/' },
     { title: $t('common.pay_success'), text: $t('common.pay_success'), link: '/' }
 ])
-const { trackOrderCompleted } = useEcommerce()
 // 是否存在有效的订单数据
 const hasOrderData = computed(() => {
     const orderProduct: any = orderStore.order?.orderProduct
@@ -182,27 +180,44 @@ const checkOrderAndRedirect = () => {
         return
     }
 
-    const productList: any[] = []
-    orderStore.order.orderProduct.order_products.forEach((item: any) => {
-        productList.push({
-            product_id: item.product_sku,
-            sku: item.product_sku,
-            name: item.name,
-            price: item.price,
-            quantity: item.quantity,
-        })
+    const items: any[] = []
+    orderStore.order.orderProduct.order_products.forEach((item: any,index:any) => {
+        items.push({
+        item_id: item.product_sku,
+        item_name: item.name,
+        affiliation: "ELECBEE",
+        index: index,
+        item_brand: item.detail.brand_name || "",
+        item_category: "Electronics",
+        price: parseFloat(item.price),
+        quantity: parseInt(item.quantity),
+      })
     })
-    trackOrderCompleted({
-        checkout_id: orderStore.order.orderProduct.number,
-        order_id: orderStore.order.orderProduct.number,
-        total: orderStore.order.orderProduct.order_totals[orderStore.order.orderProduct.order_totals.length - 1].value,
-        shipping: orderStore.order.orderProduct.order_totals[1].value,
-        tax: orderStore.order.orderProduct.order_totals[2].value,
-        discount: '',
-        coupon: '',
-        currency: orderStore.order.orderProduct.currency_code,
-        products: productList,
-    });
+
+    // 获取订单总额、运费和税费
+    const orderTotals = orderStore.order.orderProduct.order_totals
+    const totalValue = orderTotals[orderTotals.length - 1].value
+    const shippingValue = orderTotals.find((total: any) => total.title.includes('Shipping') || total.title.includes('运费'))?.value || 0
+    const taxValue = orderTotals.find((total: any) => total.title.includes('Tax') || total.title.includes('税费'))?.value || 0
+
+        // Track order completed with gtag (延迟2秒执行)
+        setTimeout(() => {
+      if (typeof window !== 'undefined') {
+        const gtag = (window as any).gtag;
+        if (gtag) {
+          gtag("event", "purchase", {
+            transaction_id: orderStore.order.orderProduct.number,
+            affiliation: "ELECBEE",
+            value: parseFloat(totalValue),
+            tax: parseFloat(taxValue),
+            shipping: parseFloat(shippingValue),
+            currency: orderStore.order.orderProduct.currency_code,
+            coupon: "",
+            items: items,
+          });
+        }
+      }
+    }, 2000);
 
     console.log({
         checkout_id: orderStore.order.orderProduct,

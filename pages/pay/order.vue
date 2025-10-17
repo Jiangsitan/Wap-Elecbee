@@ -1439,11 +1439,6 @@ onMounted(async () => {
             }
         }
 
-        .wire-transfer-content.payoneer-payment-view {
-            position: sticky;
-            z-index: 100;
-        }
-
         .imgLabelGrid {
             display: flex;
         }
