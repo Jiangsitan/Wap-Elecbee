@@ -101,8 +101,8 @@ const requests = async (coupon: any) => {
                             <span class="off">OFF</span>
                         </div>
                         <div class="right">
-                            <p class="tit">{{ value.activity_type }}</p>
-                            <span class="name">{{ value.name }}</span>
+                            <p class="tit">{{ value.name }}</p>
+                            <span class="name">{{ $t("user.Apply_tover") }}({{ value.total_format }})</span>
                             <div class="link_flex">
                                 <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
                                     :loading="loadingStates[value.id]"

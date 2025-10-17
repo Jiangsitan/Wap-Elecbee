@@ -7,7 +7,8 @@
             <div class="search-filter-section">
 
                 <div class="search-item search-with-button">
-                    <van-field v-model="filterSearch.ebee" :placeholder="t('user.search_part_or_keyword_placeholder')" />
+                    <van-field v-model="filterSearch.ebee"
+                        :placeholder="t('user.search_part_or_keyword_placeholder')" />
                     <van-button type="primary" class="search-icon-btn" @click="handleSearch">
                         <template #icon>
                             <i class="iconfont icon-nav_search"></i>
@@ -17,7 +18,8 @@
 
 
                 <div class="search-item">
-                    <van-field v-model="filterSearch.order_po" :placeholder="t('user.search_order_or_po_placeholder')" />
+                    <van-field v-model="filterSearch.order_po"
+                        :placeholder="t('user.search_order_or_po_placeholder')" />
                 </div>
 
 
@@ -102,7 +104,7 @@
                                 <van-tag v-if="order.status == 'unpaid'" type="danger">{{ order.status }}</van-tag>
                                 <van-tag v-if="order.status == 'cancelled'" type="default">{{ order.status }}</van-tag>
                             </div>
-                            <div class="flex justify-end" v-if="order.status == 'shipped'">
+                            <div class="flex justify-end" @click="clickTrackOrder(row)" v-if="order.status == 'shipped'">
                                 <div class="tracking-details">{{ t('user.tracking_details') }} <i
                                         class="iconfont icon-arrow-double-left"></i></div>
                             </div>
@@ -136,10 +138,11 @@
 
 <script lang="ts" setup>
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { useRouter,useRoute } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import store from '@/store'
-
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackProductAdd } = useEcommerce()
 definePageMeta({
     middleware: ['auth'],
 })
@@ -148,6 +151,7 @@ const router = useRouter()
 const route = useRoute()
 const { t, locale } = useI18n()
 const orderStore = store()
+const localePath = useLocalePath()
 // 面包屑导航
 const breadcrumbItems = ref([
     {
@@ -176,11 +180,11 @@ const searchForm = ref({
 // 订单状态选项
 const statusOptions = ref([
     { text: t('user.order_status_filter'), value: '' },
-    { text: t('account.shipped'), value: 'shipped' },
-    { text: t('account.paid'), value: 'paid' },
-    { text: t('account.unpaid'), value: 'unpaid' },
-    { text: t('account.completed'), value: 'completed' },
-    { text: t('account.cancelled'), value: 'cancelled' }
+    { text: t('account.shipped'), value: 'Shipped' },
+    { text: t('account.paid'), value: 'Paid' },
+    { text: t('account.unpaid'), value: 'Unpaid' },
+    { text: t('account.completed'), value: 'Completed' },
+    { text: t('account.cancelled'), value: 'Cancelled' }
 ])
 
 // 自定义下拉菜单（无遮罩层）
@@ -203,6 +207,15 @@ const onClickOutside = (e: MouseEvent) => {
         isStatusOpen.value = false
     }
 }
+
+const clickTrackOrder = (val: any) => {
+  console.log(val);
+  orderStore.order.trackMyOrder.orderNumber = val.number
+  orderStore.order.trackMyOrder.email = val.email
+  return navigateTo(localePath('/myaccount/track-my-order'))
+
+}
+
 onMounted(() => {
     document.addEventListener('click', onClickOutside)
 })
@@ -223,7 +236,7 @@ const filterSearch = reactive({
     dateRange: [] as string[], // 修正为数组类型
 })
 const getorder = async () => {
-    if(route.query.status){
+    if (route.query.status) {
         filterSearch.status = route.query.status as string
     }
     await nextTick()
@@ -247,7 +260,7 @@ const handleSearch = async () => {
         mfr: filterSearch.mfr,
         order_po: filterSearch.order_po,
         status: filterSearch.status,
-        dateRange: searchForm.value.startDate + ',' + searchForm.value.endDate,
+        dateRange: searchForm.value.startDate && searchForm.value.endDate ? searchForm.value.startDate + ',' + searchForm.value.endDate : '',
     }
     const { data, error } = await useCSRApi('account_order_list',
         {
@@ -280,6 +293,7 @@ const handlePageChange = async (page: number) => {
 // 查看订单详情
 const viewOrderDetail = (item: any) => {
     orderStore.order.orderDetail = item
+    return console.log(item, '998')
     router.push(`/myaccount/orderstatushistory`)
 }
 

@@ -8,8 +8,10 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
 import store from '~/store';
+import { useEcommerce } from '@/composables/useEcommerce'
 const route = useRoute();
 const productsStore = store();
+const { trackProductAdd } = useEcommerce();
 const categoryList = ref<any>([]);
 console.log(route.params.id);
 

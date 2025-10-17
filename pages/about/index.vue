@@ -16,7 +16,7 @@ import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
     </div>
     <!-- wrappers -->
     <div class="about_wrappers">
-        <p v-html="$t('about.elecbee_about_introduction').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
+        <p class="txt" v-html="$t('about.elecbee_about_introduction').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
         <img src="https://h5.elecbee.com/_nuxt/about-elecbee.DY7eFmmM.png" alt="">
     </div>
     <!-- characteristic -->
@@ -24,7 +24,7 @@ import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
         <div class="item">
             <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-1.BYvWLNpr.png" alt=""></div>
             <div class="item_number">1,800,000 +</div>
-            <div class="item_text">R{{ $t("about.registered_users") }}</div>
+            <div class="item_text">{{ $t("about.registered_users") }}</div>
         </div>
         <div class="item">
             <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-2.BJ09xweI.png" alt=""></div>
@@ -54,7 +54,7 @@ import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
         <div class="OurStrengths_text">
             <div>
                 <h2>{{ $t("about.in_stock_inventory") }}</h2>
-                <p v-html="$t('about.elecbee_in_stock_inventory').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
+                <p class="txt" v-html="$t('about.elecbee_in_stock_inventory').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
             </div>
             <div>
                 <h2> {{ $t("about.quantity_security") }}</h2>
@@ -63,13 +63,13 @@ import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-2.RTbR4vhO.webp" alt="">
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-3.rSZ74FP4.webp" alt="">
                 </div>
-                <p v-html="$t('about.elecbee_quantity_security').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
+                <p class="txt" v-html="$t('about.elecbee_quantity_security').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
                 <div class="OurStrengths_link"></div>
                 <img src="https://h5.elecbee.com/_nuxt/about-service.BXt1v6yU.png" alt="">
             </div>
             <div>
                 <h2>{{ $t("about.service_team") }}</h2>
-                <p v-html="$t('about.elecbee_service_team').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
+                <p class="txt" v-html="$t('about.elecbee_service_team').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
             </div>
         </div>
     </div>
@@ -82,6 +82,9 @@ img {
 
 :deep(.tits) {
     font-family: 'MiSans', Medium !important;
+}
+.txt{
+    text-indent: 20px;
 }
 
 /* 4 */

@@ -36,8 +36,8 @@
                                             @click="deleteItem(item)" /> -->
                                         <div class="product-price flex items-center">
                                             <div class="price">
-                                                {{ $t('cart.total') }}：{{ item.subtotal_format }} 
-                                                <span>{{ item.sku_detail?.price_symbols }} {{ ((item.sku_detail?.origin_price ?? 0) *  item.quantity).toFixed(2)}}</span>
+                                                {{ $t('cart.total') }}：<span :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.subtotal_format }}</span> 
+                                                <span class="text-[#D8D8D8]" style="font-size: 10px;text-decoration: line-through;margin-left: 4px;" v-if="item.sku_detail?.is_special == 1">{{ item.sku_detail?.price_symbols }} {{ ((item.sku_detail?.origin_price ?? 0) *  item.quantity).toFixed(2)}}</span>
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />
@@ -205,6 +205,8 @@ import { ref, watch, onUnmounted, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import _ from 'lodash';
 import store from '~/store';
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackCartViewed, productRemoved } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -226,6 +228,8 @@ const cart = ref<any>({})
 const shippingMethodActive = ref<any>([])
 const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
+// 批量全选/取消的进行中标记，避免子项触发多次接口
+const isBulkToggling = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
@@ -369,6 +373,8 @@ const selectAll = computed({
     },
     set(val: boolean) {
         if (!cart.value || !Array.isArray(cart.value.carts)) return
+        // 标记批量切换，后续子项 change 将被忽略
+        isBulkToggling.value = true
         cart.value.carts.forEach((i: any) => { i.selected = val })
     }
 })
@@ -376,27 +382,35 @@ const selectAll = computed({
 // 单条目选择状态变更：同步后端并刷新订单摘要
 const onItemSelectChange = async (item: any) => {
     try {
-        // 标记此次变更来自“单选”，用于避免反向触发 onSelectAllChange 中的接口调用
+        // 批量全选/取消进行中则忽略子项事件，避免重复调用
+        if (isBulkToggling.value) return
+        // 标记此次是由单项触发，避免同步引发全选 change 再次请求
         suppressSelectAllChange.value = true
-        // 勾选→select；取消→unselect
+
+        // 根据当前勾选状态，汇总需要提交的 id 集合
+        const ids = (cart.value?.carts || [])
+            .filter((p: any) => (item.selected ? p.selected : !p.selected))
+            .map((p: any) => p.cart_id)
+
         const endpoint = item.selected ? 'pay_cart_select' : 'pay_cart_unselect'
-        // 通知后端更新当前条目的选中状态
-        const res: any = await useCSRApi(endpoint, { cart_ids: [item.cart_id] }, true, false)
+        const res: any = await useCSRApi(endpoint, { cart_ids: ids }, true, false)
         if (res?.data?.code === 200) {
-            // 用后端返回的最新购物车数据覆盖本地
+            // 覆盖最新购物车数据
             cart.value = (res.data.data as any)
+            // 刷新订单摘要（内部会判断是否有选中项）
+            const anySelected = (cart.value?.carts || []).some((i: any) => i.selected)
+            if (anySelected) {
+                await fetchOrderSummary()
+            } else {
+                orderSummary.value = null
+            }
         } else {
             showToast.error(res?.data?.msg || 'Update selection failed')
         }
-        // 若还有任意商品被选中则刷新订单摘要，否则清空
-        const anySelected = (cart.value?.carts || []).some((i: any) => i.selected)
-        if (anySelected) {
-            await fetchOrderSummary()
-        } else {
-            orderSummary.value = null
-        }
     } catch (e: any) {
         showToast.error(e?.message || 'Update selection failed')
+    } finally {
+        suppressSelectAllChange.value = false
     }
 }
 
@@ -408,6 +422,8 @@ const onSelectAllChange = async (val: boolean) => {
         return
     }
     try {
+        // 进入批量切换阶段，确保仅调用一次接口
+        isBulkToggling.value = true
         // 收集所有购物车项 id，批量更新选中/取消
         const ids = (cart.value?.carts || []).map((i: any) => i.cart_id)
         const endpoint = val ? 'pay_cart_select' : 'pay_cart_unselect'
@@ -415,18 +431,16 @@ const onSelectAllChange = async (val: boolean) => {
         if (res?.data?.code === 200) {
             // 覆盖本地购物车为最新状态
             cart.value = (res.data.data as any)
+            // 成功后刷新订单摘要（内部会判断是否有选中项）
+            await fetchOrderSummary()
         } else {
             showToast.error(res?.data?.msg || 'Update selection failed')
         }
-        // 是否仍有选中项，决定是否拉取订单摘要
-        const anySelected = (cart.value?.carts || []).some((i: any) => i.selected)
-        if (anySelected) {
-            await fetchOrderSummary()
-        } else {
-            orderSummary.value = null
-        }
     } catch (e: any) {
         showToast.error(e?.message || 'Update selection failed')
+    } finally {
+        // 结束批量切换阶段
+        isBulkToggling.value = false
     }
 }
 
@@ -515,6 +529,7 @@ onMounted(() => {
             position: index + 1,
         })
     })
+    trackCartViewed(productList)
 });
 
 onUnmounted(() => {

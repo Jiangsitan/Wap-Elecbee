@@ -1,9 +1,9 @@
 <script lang="ts" setup>
 import { ref, reactive, computed, createApp, nextTick, onMounted } from 'vue'
-import { showToast, Button } from 'vant'
+// import { showToast, Button } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import pull_down from "../../components/contact/pull_down.vue"
-import { Loading } from 'vant';
+// import { Loading } from 'vant';
 import store from '@/store'
 const newarri_Tab = ref(["10/Page", "20/Page", "50/Page", "100/Page"])
 const newarritab = ref({
@@ -40,8 +40,13 @@ const handleChange = async function (val: any) {
     resData.value = res?.data?.data as any;
     show.value = false
 }
-const changeLayout = function () {
-    valType.value = valType.value === 'row' ? 'line' : 'row'
+const changeLayout = function (val: string) {
+    if (val == "row") {
+        valType.value = "line"
+    } else {
+        valType.value = "row"
+    }
+    // valType.value = valType.value === 'row' ? 'line' : 'row'
 }
 const handlePageChange = (async (val: number) => {
     if (val == 0 && resData.value.current_page != 1) {
@@ -120,6 +125,7 @@ const payAdd = (async (val: any) => {
     const res: any = await commonStore.cart.addCart(val, 1, false)
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
+        showToast.success('Add to cart successfully')
         return true
     } else {
         return false
@@ -150,18 +156,18 @@ const payAdd = (async (val: any) => {
                     </div>
                     <div>
                         <span>View:</span>
-                        <span class="row" @click="changeLayout">
-                            <img v-show="valType === 'row'" src="../.././assets/images/customcables/xpy_ic_pul-sl.png"
-                                alt="">
-                            <img v-show="valType === 'line'" src="../.././assets/images/customcables/xpy_ic_pul-dl.png"
-                                alt="">
+                        <span class="row">
+                            <img src="../.././assets/images/customcables/xpy_ic_pul-sl.png" alt=""
+                                @click="changeLayout('line')" />
+                            <img src="../.././assets/images/customcables/xpy_ic_pul-dl.png" alt=""
+                                @click="changeLayout('row')" />
                         </span>
                     </div>
                 </div>
                 <div class="arri_list">
                     <ul :class="'flex_row ' + (valType == 'line' ? 'active' : '')">
                         <li v-for="(item, index) in resData.data" :key="item.id">
-                            <div><img :src="item.image" alt=""></div>
+                            <div @click="navLink(item)"><img :src="item.image" alt=""></div>
                             <div v-if="valType == 'line'">
                                 <div @click="navLink(item)">
                                     <h2>{{ item.master_sku.sku }}</h2>
@@ -220,6 +226,10 @@ const payAdd = (async (val: any) => {
     width: 200px;
     height: auto;
     padding: 20px 0;
+}
+
+:deep(.custom-select__arrow) {
+    top: 40%;
 }
 
 .newarri_list {
@@ -297,7 +307,17 @@ const payAdd = (async (val: any) => {
 
             >span:nth-child(1) {
                 display: inline-block;
-                margin-right: 8px;
+                margin-right: 20px;
+            }
+
+            .row {
+                display: flex;
+                justify-content: flex-end;
+                align-items: center;
+
+                >img:nth-child(1) {
+                    margin-right: 20px;
+                }
             }
 
             img {
@@ -317,7 +337,7 @@ const payAdd = (async (val: any) => {
                 width: calc((100% - 20px) /2);
                 background-color: #fff;
                 box-shadow: 1px 1px 5px 0px rgba(209, 209, 209, 0.25);
-                padding: 0px 30px 20px;
+                padding: 30px 30px 20px;
                 margin-top: 18px;
 
                 >div:nth-child(1) {
@@ -392,7 +412,7 @@ const payAdd = (async (val: any) => {
                 width: 100%;
                 background-color: #fff;
                 box-shadow: 1px 1px 5px 0px rgba(209, 209, 209, 0.25);
-                padding: 0px 30px 20px;
+                padding: 30px 30px 20px;
                 margin-top: 18px;
                 display: flex;
                 justify-content: space-between;
@@ -470,7 +490,7 @@ const payAdd = (async (val: any) => {
     >img {
         height: 100%;
         max-width: 100%;
-        min-height: 300px;
+        min-height: 270px;
     }
 
     >.newarriBanner_txt {

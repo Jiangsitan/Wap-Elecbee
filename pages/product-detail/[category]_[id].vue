@@ -10,16 +10,18 @@ import 'swiper/css/pagination'
 import 'swiper/css/navigation'
 import { useRoute } from 'vue-router';
 import { useCartStore } from '../../store/module/cart'
+import { useEcommerce } from '@/composables/useEcommerce'
 const productsStore = store();
-useHead(() => {
-    return {
-        title: productsStore.products.productsList.detail.meta_title,
-        meta: [
-            { name: 'description', content: productsStore.products.productsList.detail.meta_description },
-            { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
-        ]
-    }
-})
+const { trackProductViewed, trackProductWishlist } = useEcommerce()
+// useHead(() => {
+//     return {
+//         title: productsStore.products.productsList.detail.meta_title,
+//         meta: [
+//             { name: 'description', content: productsStore.products.productsList.detail.meta_description },
+//             { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
+//         ]
+//     }
+// })
 const route = useRoute();
 const { t, locale } = useI18n()
 const cartStore = useCartStore()
@@ -75,9 +77,13 @@ const ceshiText = ref('')
 const mesg = ref("")
 const show = ref(false);
 const showFrom = ref(false)
+const is_special = ref(0)
+const TotalData = ref()
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', { id: route.params.id, name: route.params.category }, false)
+        TotalData.value = res.data.data.product
+        is_special.value = res.data.data.product.master_sku.is_special
         productData.products_data = res.data.data.product
         productData.images = res.data.data.product.images
         productData.quantity = res.data.data.product.master_sku.quantity
@@ -125,30 +131,30 @@ const totals = ref(0)
 const priceFormat = ref(0)
 const currency = ref("")
 currency.value = productData.originSku.origin_price_format.match(/[^0-9.\s]/)?.[0] || ''
-priceFormat.value = productData.originSku.price_format
-totals.value = productData.originSku.price
-
+priceFormat.value = productData.originSku.price_currency
+totals.value = productData.originSku.price_currency
+const shownum = ref(0)
 const stepperChange = ((val) => {
+    shownum.value = 1
     let total = 0
-    let finalPrice = productData.originSku.price
-
+    let finalPrice = Number(productData.originSku.price_currency)
     if (val <= 1) {
         numData.value = 1
-        finalPrice = productData.originSku.price
+        finalPrice = productData.originSku.price_currency
     } else if (productData.originSku.volume_prices && productData.originSku.volume_prices.length > 0) {
         const matchedPrice = [...productData.originSku.volume_prices]
             .sort((a, b) => b.number - a.number)
             .find(v => val >= v.number)
-
+        console.log(matchedPrice, '0000')
         if (matchedPrice) {
-            finalPrice = Number(matchedPrice.price)
+            finalPrice = Number(matchedPrice.price_currency)
             priceFormat.value = matchedPrice.price_format
         } else {
-            finalPrice = productData.originSku.price
+            finalPrice = productData.originSku.price_currency
             priceFormat.value = productData.originSku.price_format
         }
     } else {
-        finalPrice = productData.originSku.price
+        finalPrice = productData.originSku.price_currency
         priceFormat.value = productData.originSku.price_format
     }
     cartStore.updateNumData(numData.value)
@@ -156,11 +162,13 @@ const stepperChange = ((val) => {
     total = finalPrice * val
     return totals.value = total.toFixed(2)
 })
+
 if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 1)) {
     const unshiftArray = {
         id: productData.showTier_table[0].id,
         number: 1,
         price: productData.showTier_table[0].price,
+        price_currency: productData.showTier_table[0].price_currency,
         price_format: productData.showTier_table[0].price_format,
         product_id: productData.showTier_table[0].product_id,
         sku_id: productData.showTier_table[0].id,
@@ -169,7 +177,6 @@ if (!productData.showTier_table[0]?.volume_prices?.some(item => item.number === 
     if (productData.showTier_blo) {
         productData.showTier_table[0].volume_prices.unshift(unshiftArray)
     }
-
 
 }
 
@@ -355,6 +362,20 @@ const specificationLink = async () => {
         return navigateTo('/search/attr_' + attributeString.value,)
     }
 }
+onMounted(() => {
+    if (TotalData.value) {
+        const product = TotalData.value
+        trackProductViewed({
+            product_id: product.id.toString(),
+            sku: product.skus[0]?.sku || '',
+            category: product.category?.[0]?.name || '',
+            name: product.name || '',
+            brand: product.brand_name || '',
+            price: Number(product.skus[0]?.price_currency || 0),
+            currency: product.price_symbols || 'USD'
+        })
+    }
+})
 
 
 </script>
@@ -412,18 +433,19 @@ const specificationLink = async () => {
                     </li>
                     <li>
                         <p>{{ $t("pay.unit_price") }}</p>
-                        <span>{{ priceFormat }}</span>
+                        <span><i v-show="shownum == 0">{{ currency }}</i>{{ priceFormat }}</span>
                     </li>
                     <li>
                         <p>{{ $t("cart.ext_price") }}</p>
-                        <span>{{ currency }}{{ totals }}</span>
+                        <span><span>{{ currency }}</span>{{ totals }}</span>
                     </li>
                 </ul>
                 <div class="price">
+                    <!-- v-show="shownum > 0" -->
                     <span>{{ currency }}</span>
                     <span>{{ totals }}</span>
                 </div>
-                <div class="addcart_table" v-if="productData.showTier_blo">
+                <div class="addcart_table" v-if="productData.showTier_blo && is_special == 1">
                     <table>
                         <thead>
                             <tr>
@@ -435,8 +457,9 @@ const specificationLink = async () => {
                         <tbody>
                             <tr v-for="(item, index) in productData.showTier_table[0].volume_prices" :key="index">
                                 <td>{{ item.number }}+</td>
-                                <td>{{ currency }}{{ item.price }}</td>
-                                <td>{{ currency }}{{ Math.ceil(item.number * item.price * 100) / 100 }}</td>
+                                <td>{{ item.price_format }}</td>
+                                <td>{{ currency }}{{ Math.ceil(item.number * Number(item.price_currency) * 100) / 100 }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -445,7 +468,7 @@ const specificationLink = async () => {
                 <div :class="['addcart_last', !productData.showTier_blo ? 'active' : '']">
                     <p>{{ $t("user.betler_price_more_quantity") }}</p>
                     <van-button type="primary" class="lastBtn" @click="showFromLink()">{{ $t("user.quote")
-                    }}</van-button>
+                        }}</van-button>
                 </div>
 
                 <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
@@ -507,8 +530,6 @@ const specificationLink = async () => {
     <div class="peoduct_datasheet">
         <div class="layout">
             <div class="datasheet_flex">
-                <!-- <div v-for="(item, index) in tabData" @click="peoductDatasheet(index)"
-                    :class="{ active: tableDataactive === index }">{{ item.tit }}</div> -->
                 <div v-if="productData.specificationData.length" @click="peoductDatasheet(0)"
                     :class="{ active: tableDataactive === 0 }">
                     {{ $t("user.specification") }}
@@ -531,8 +552,8 @@ const specificationLink = async () => {
                 <div class="specification_title">
                     <h2>{{ $t("product.products_specifications") }}</h2>
                     <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
-                        }}<span v-if="checkboxNum">({{ checkboxNum
-                        }})</span> >></span>
+                    }}<span v-if="checkboxNum">({{ checkboxNum
+                            }})</span> >></span>
                 </div>
                 <div class="specification_table">
                     <table>
@@ -609,7 +630,7 @@ const specificationLink = async () => {
                             </van-cell-group>
                             <van-uploader style="margin-top: 10px;" v-model="popupList.fileList" multiple
                                 :max-count="5" />
-                            <button type="button" @click="popup()">{{ $t("product.submit") }}</button>
+                            <button class="subBtn" type="button" @click="popup()">{{ $t("product.submit") }}</button>
                         </van-popup>
                     </div>
                     <div class="right">
@@ -638,7 +659,7 @@ const specificationLink = async () => {
                         <div><img :src="item.image" alt=""></div>
                         <div class="recommended_bottom">
                             <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">{{ item.sku
-                            }}</span>
+                                }}</span>
                             <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.ajax_name }}</div>
                             <div class="recommended_flex">
                                 <div>
@@ -754,12 +775,12 @@ const specificationLink = async () => {
 .cell_select ul {
     width: 100%;
     position: absolute;
-    bottom: 0;
+    bottom: 7vw;
     left: 0;
-    padding: 15px;
+    padding: 0 15px;
     overflow: auto;
     max-height: 274px;
-    height: 274px;
+    height: 130px;
     background-color: #fff;
     box-shadow: 0px 0px 12px #0000001f;
 }
@@ -1080,15 +1101,19 @@ const specificationLink = async () => {
     color: #232323;
 }
 
+.evaluate_content .left_tit .subBtn {
+    width: 130px;
+}
+
 .evaluate_content .left_tit button {
     display: block;
     border-radius: 5px;
-    padding: 5px 5px;
+    padding: 5px 10px;
     background-color: #232323;
     color: white;
     cursor: pointer;
     margin: 12px 0px 20px;
-    font-size: 16px;
+    font-size: 22px;
 }
 
 .evaluate_content .left_tit span {
@@ -1302,7 +1327,7 @@ const specificationLink = async () => {
 .peoduct_datasheet {
     max-width: 100%;
     margin: 0 auto;
-    padding: 30px 12px;
+    padding: 20px 12px 30px;
     background-color: #f6f6f6;
 }
 
@@ -1310,6 +1335,7 @@ const specificationLink = async () => {
     display: flex;
     justify-content: flex-start;
     align-items: center;
+    padding-bottom: 20px;
 }
 
 .datasheet_flex>div {
@@ -1368,14 +1394,18 @@ const specificationLink = async () => {
     max-height: 41px;
 }
 
-.addcart_content ::v-deep .lastBtn {
-    color: #232323;
-    border-radius: 20px;
-    margin-top: 10px;
-    height: 50px;
-    font-weight: 600;
-    font-size: 20px;
-    width: 212px;
+.addcart_content {
+    :deep(.lastBtn) {
+        color: #232323;
+        border-radius: 20px;
+        margin-top: 10px;
+        height: 50px;
+        font-weight: 600;
+        font-size: 20px;
+        width: 212px;
+        background-color: #FFC320 !important;
+    }
+
 }
 
 .addcart_content .van-stepper {
@@ -1434,6 +1464,12 @@ const specificationLink = async () => {
 
 .addcart_row li {
     width: calc(100% /3);
+}
+
+.addcart_row li:last-child>span {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
 }
 
 .addcart_row li p {
@@ -1525,7 +1561,7 @@ const specificationLink = async () => {
     border-radius: 10px;
     overflow: hidden;
     width: 100%;
-    padding: 15px;
+    padding: 30px 16px 40px;
 }
 
 .addcart_title span {

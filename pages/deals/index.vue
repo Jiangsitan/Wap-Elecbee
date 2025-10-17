@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, reactive, computed, createApp } from 'vue'
-import { showToast, Button, showNotify, Field } from 'vant'
+import { Button, showNotify, Field } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import { useRoute } from 'vue-router';
 import store from '@/store'
@@ -91,6 +91,7 @@ const pay_add = async (item: any, num: any) => {
     const res: any = await commonStore.cart.addCart(item, num, false)
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
+        showToast.success('Add to cart successfully')
         return true
     } else {
         return false
@@ -1057,7 +1058,7 @@ const showBoole = () => {
             overflow: hidden;
             border-radius: 20px 20px 0px 0px;
             box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.55);
-            padding: 0px 0px 20px 0px;
+            padding: 0px 0px 0.5vw 0px;
             background-color: #fff;
         }
 
@@ -1231,7 +1232,7 @@ const showBoole = () => {
 
             P {
                 font-weight: 400;
-                font-size: 16px;
+                font-size: 14px;
                 color: #333333;
                 display: block;
                 padding-left: 9px;

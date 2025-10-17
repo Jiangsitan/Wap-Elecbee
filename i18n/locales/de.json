@@ -109,6 +109,7 @@
         "reset_all": "Alle zurücksetzen"
     },
     "common": {
+        "theme":"Theme",
         "customcables":"Individuelle Kabel",
         "track_order":"Bestellung verfolgen",
         "yun_express":"Yun Express : ",

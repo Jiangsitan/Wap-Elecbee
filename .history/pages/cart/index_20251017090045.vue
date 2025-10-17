@@ -36,7 +36,7 @@
                                             @click="deleteItem(item)" /> -->
                                         <div class="product-price flex items-center">
                                             <div class="price">
-                                                {{ $t('cart.total') }}：<span class="text-[red]">{{ item.subtotal_format }}</span> 
+                                                {{ $t('cart.total') }}：<span :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.subtotal_format }}</span> 
                                                 <span class="text-[#D8D8D8]" style="font-size: 10px;text-decoration: line-through;margin-left: 4px;" v-if="item.sku_detail?.is_special == 1">{{ item.sku_detail?.price_symbols }} {{ ((item.sku_detail?.origin_price ?? 0) *  item.quantity).toFixed(2)}}</span>
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
@@ -54,7 +54,7 @@
                 <!-- Select All Bar -->
                 <div class="cart-select-all flex items-center justify-between" v-if="cart.carts && cart.carts.length">
                     <div class="flex items-center">
-                        <van-checkbox v-model="selectAll" shape="round" icon-size="14px" @change="onSelectAllChange" />
+                        <van-checkbox v-model="selectAll" shape="round" icon-size="14px" @click="onSelectAllClick" @change="onSelectAllChange" />
                         <span class="ml-2 select-all-text">{{ $t('cart.select_all') }}</span>
                         <span class="ml-4 select-all-count">{{ selectedCount }} {{ $t('cart.items_selected') }}</span>
                     </div>
@@ -205,6 +205,8 @@ import { ref, watch, onUnmounted, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import _ from 'lodash';
 import store from '~/store';
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackCartViewed, productRemoved } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -226,6 +228,8 @@ const cart = ref<any>({})
 const shippingMethodActive = ref<any>([])
 const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
+// 批量全选/取消时的标记：用于抑制子项 checkbox 触发的多次 change 事件
+const isBulkToggling = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
@@ -376,6 +380,8 @@ const selectAll = computed({
 // 单条目选择状态变更：同步后端并刷新订单摘要
 const onItemSelectChange = async (item: any) => {
     try {
+        // 若当前处于批量切换（全选/取消全选）流程中，忽略子项触发的 change，以免多次请求
+        if (isBulkToggling.value) return
         // 标记此次变更来自“单选”，用于避免反向触发 onSelectAllChange 中的接口调用
         suppressSelectAllChange.value = true
         // 勾选→select；取消→unselect
@@ -408,6 +414,8 @@ const onSelectAllChange = async (val: boolean) => {
         return
     }
     try {
+        // 进入批量切换阶段：避免逐个子项触发多次接口
+        isBulkToggling.value = true
         // 收集所有购物车项 id，批量更新选中/取消
         const ids = (cart.value?.carts || []).map((i: any) => i.cart_id)
         const endpoint = val ? 'pay_cart_select' : 'pay_cart_unselect'
@@ -427,8 +435,14 @@ const onSelectAllChange = async (val: boolean) => {
         }
     } catch (e: any) {
         showToast.error(e?.message || 'Update selection failed')
+    } finally {
+        // 结束批量切换阶段
+        isBulkToggling.value = false
     }
 }
+
+// 提前在点击阶段设置批量标记，确保在 v-model 更新（以及子项可能的 change 触发）之前生效
+const onSelectAllClick = () => { isBulkToggling.value = true }
 
 const deleteSelected = async () => {
     const { data, error } = await useCSRApi('pay_cart_destroy', {
@@ -515,6 +529,7 @@ onMounted(() => {
             position: index + 1,
         })
     })
+    trackCartViewed(productList)
 });
 
 onUnmounted(() => {

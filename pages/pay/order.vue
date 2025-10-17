@@ -3,8 +3,10 @@ import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import pull_down from "../../components/contact/pull_down.vue"
 import { useRouter, useRoute } from 'vue-router'
 import store from '~/store';
+import { useEcommerce } from '@/composables/useEcommerce'
 const orderStore = store()
 const orderSummary = ref<any>([])
+const { trackCheckoutStarted, addPaymentInfo } = useEcommerce()
 const productDetail = ref<any>([])
 const orderNumber = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
@@ -138,8 +140,10 @@ const handleChange = async (val: any) => {
         coupon_code: val.displayText == "Do not use" ? "none" : Totaldata.value.payment_fee.coupons[val.index - 1].code,
     }, true, false)
     if (res01.code == 200) {
-        showNotify({ type: 'success', message: 'Apply successfully!' });
+        // showNotify({ type: 'success', message: 'Apply successfully!' });
+        showToast.success('Add to cart successfully')
         const T_data: any = await useApi('pay_checkout', {}, false, false)
+        orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
         const youhuiArray: string[] = [];
         T_data.data.data.payment_fee.coupons.forEach((item: any) => {
@@ -199,10 +203,15 @@ const onShippingMethodChange = async (e: any) => {
     Totaldata.value = num_res.data.data
     total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
     const youhuiArray: string[] = [];
-    Totaldata.value.data.data.payment_fee.coupons.forEach((item: any) => {
+    Totaldata.value?.data?.data?.payment_fee?.coupons.forEach((item: any) => {
         let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
         youhuiArray.push(youhui);
     });
+    addPaymentInfo({
+        total: Totaldata.value.totals?.[Totaldata.value.totals.length - 1]?.value?.toString() || '0',
+        currency: 'USD',
+        payment_type: 'shipping_method'
+    })
     options1.value = [notUser.value, ...youhuiArray]
 }
 const onSubmit = (val: any) => {
@@ -236,7 +245,6 @@ const togglePayFormsDetails = async (val: number | string) => {
         "zipcode": delivery_form.code,
         "zone_id": delivery_form.zone_id,
     }
-    console.log('dataForm.value', dataForm.value)
     if (val == 2) {
         handlePayPalStandard()
     }
@@ -355,6 +363,7 @@ const apply_btn = async () => {
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
+            orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
                 let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
@@ -376,6 +385,7 @@ const apply_btn = async () => {
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
+            orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
                 let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
@@ -639,7 +649,6 @@ const handin = async () => {
             const selectedAddress = changeAddress_data.value.find((v) => {
                 if (v.id == _check.value) return v
             })
-            console.log(selectedAddress, 'selectedAddress')
             const res_ship: any = await useApi('country_ship', { "country_id": selectedAddress.country_id }, false, false)
             const res_zoome: any = await useCSRApi('account_address_zone', { "id": selectedAddress.country_id }, false, false)
             const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
@@ -651,12 +660,18 @@ const handin = async () => {
                 ...((res_meCode.data.data.addresses as any[]) || []),
                 addChangeAddress_data,
             ]
+            const youhuiArray: string[] = [];
+            Totaldata.value.payment_fee.coupons.forEach((item: any) => {
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+                youhuiArray.push(youhui);
+            });
+            options1.value = [notUser.value, ...youhuiArray]
             const selectedAddress2 = res_meCode.data.data.addresses.find((v: any) => {
                 if (v.id == _check.value) return v
             })
             if (res_meCode.data.code == 200) {
                 delivery_form.discount = selectedAddress2.country
-                delivery_form.contact_name = selectedAddress2.company
+                delivery_form.contact_name = selectedAddress2.name
                 delivery_form.phone = selectedAddress2.phone
                 delivery_form.address = selectedAddress2.address_1
                 delivery_form.apartment = selectedAddress2.address_2
@@ -754,6 +769,19 @@ onMounted(async () => {
             }
         }
     }
+    const productList1: any = []
+
+    dataList?.carts.forEach((item: any, index: any) => {
+        productList1.push({
+            sku: item.sku,
+            name: item.name,
+            brand: item.brand_name,
+            price: item.price,
+            position: index + 1,
+            quantity: item.quantity
+        })
+    })
+    trackCheckoutStarted(productList1)
     document.addEventListener('mousedown', handleOutside)
     onUnmounted(() => {
         // 组件卸载时销毁 PayPal 按钮实例
@@ -764,11 +792,7 @@ onMounted(async () => {
     })
     if (token) {
         const youhuiArray: string[] = [];
-        Totaldata.value.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
-            youhuiArray.push(youhui);
-        });
-        options1.value = [notUser.value, ...youhuiArray]
+
         delivery_form.discount = Totaldata.value.addresses[0]?.country
         delivery_form.contact_name = Totaldata.value.addresses[0]?.name
         delivery_form.phone = Totaldata.value.addresses[0]?.phone
@@ -781,21 +805,38 @@ onMounted(async () => {
         const name_addresses = country_list.value.find((v) => {
             if (Totaldata.value.addresses[0].country == v.name) return v.id
         })
-        const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0]?.country_id }, false, false)
+        const res_ship: any = await useApi('country_ship', { "country_id": res.data.data.addresses[0]?.country_id }, false, false)
         const res_zoome: any = await useCSRApi('account_address_zone', { "id": name_addresses.id }, false, false)
         const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data
-        shippingMethodList.value = res_ship.data.data
-        selectedShippingMethod.value = shippingMethodList.value[0].id
+        shippingMethodList.value = res_ship?.data?.data
+        console.log(shippingMethodList.value, res_ship, '741')
+        if (shippingMethodList.value) {
+            selectedShippingMethod.value = shippingMethodList.value[0]?.id
+        }
         const addChangeAddress_data = {
             id: "001",
             name: "Use a new address"
         }
         changeAddress_data.value = [
-            ...((res_meCode.data.data.addresses as any[]) || []),
+            ...((res_meCode?.data?.data.addresses as any[]) || []),
             addChangeAddress_data,
         ]
+
+        if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
+            const data_res01 = await useCSRApi('account_coupon_use', {
+                coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
+            }, true, false)
+        }
+        const orderData1: any = await useApi('pay_checkout', {}, false, false)
+        orderList_totals.value = orderData1.data.data.totals
+        orderData1?.data?.data.payment_fee.coupons.forEach((item: any) => {
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+            youhuiArray.push(youhui);
+        });
+        placeholders.value = `${orderData1?.data?.data.payment_fee.coupons[0].type == 'F' ? '$' : ''}${orderData1?.data?.data.payment_fee.coupons[0].discount}${orderData1?.data?.data.payment_fee.coupons[0].type == 'P' ? '%' : ''} off on merchandise over $${orderData1?.data?.data.payment_fee.coupons[0].uses_total}`
+        options1.value = [notUser.value, ...youhuiArray]
     }
 })
 </script>
@@ -891,7 +932,7 @@ onMounted(async () => {
             </div> -->
         </div>
         <!--  -->
-        <div class="order_method" v-show="shippingMethodList.length">
+        <div class="order_method" v-show="shippingMethodList?.length">
             <h2>{{ $t('order.shipping_method') }}</h2>
             <div class="method_tab">
                 <van-radio-group @change="onShippingMethodChange" class="method_item" v-model="selectedShippingMethod">
@@ -901,7 +942,7 @@ onMounted(async () => {
                             <van-radio :name="item.id" icon-size="12"></van-radio>
                             <p>{{ item.express_name_en }}</p>
                         </div>
-                        <span class="money">${{ item.cost_origin }}</span>
+                        <span class="money">{{ item.cost_origin_format }}</span>
                     </div>
                 </van-radio-group>
             </div>
@@ -1066,7 +1107,8 @@ onMounted(async () => {
                                 <van-radio icon-size="14px" :name="item.id"></van-radio>
                                 <div>
                                     <span>
-                                        ({{ $t('account.default') }}),{{ item.name }},{{ item.company }},{{ item.phone
+                                        <i v-show="item.default">({{ $t('account.default') }}),</i>{{ item.name
+                                        }},{{ item.phone
                                         }},{{
                                             item.address_1 }},
                                         {{ item.address_2 }},{{ item.city }},{{ item.zone }},{{ item.country }},{{

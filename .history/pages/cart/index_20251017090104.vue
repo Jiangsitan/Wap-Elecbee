@@ -36,8 +36,8 @@
                                             @click="deleteItem(item)" /> -->
                                         <div class="product-price flex items-center">
                                             <div class="price">
-                                                {{ $t('cart.total') }}：<span class="text-[red]">{{ item.subtotal_format }}</span> 
-                                                <span class="text-[#D8D8D8]" style="font-size: 10px;text-decoration: line-through;margin-left: 4px;">{{ item.sku_detail?.price_symbols }} {{ ((item.sku_detail?.origin_price ?? 0) *  item.quantity).toFixed(2)}}</span>
+                                                {{ $t('cart.total') }}：<span :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.subtotal_format }}</span> 
+                                                <span class="text-[#D8D8D8]" style="font-size: 10px;text-decoration: line-through;margin-left: 4px;" v-if="item.sku_detail?.is_special == 1">{{ item.sku_detail?.price_symbols }} {{ ((item.sku_detail?.origin_price ?? 0) *  item.quantity).toFixed(2)}}</span>
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />
@@ -205,6 +205,8 @@ import { ref, watch, onUnmounted, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import _ from 'lodash';
 import store from '~/store';
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackCartViewed, productRemoved } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -515,6 +517,7 @@ onMounted(() => {
             position: index + 1,
         })
     })
+    trackCartViewed(productList)
 });
 
 onUnmounted(() => {

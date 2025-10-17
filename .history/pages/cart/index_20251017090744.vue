@@ -205,6 +205,8 @@ import { ref, watch, onUnmounted, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import _ from 'lodash';
 import store from '~/store';
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackCartViewed, productRemoved } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -226,6 +228,8 @@ const cart = ref<any>({})
 const shippingMethodActive = ref<any>([])
 const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
+// 批量全选/取消的进行中标记，避免子项触发多次接口
+const isBulkToggling = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
@@ -369,6 +373,8 @@ const selectAll = computed({
     },
     set(val: boolean) {
         if (!cart.value || !Array.isArray(cart.value.carts)) return
+        // 标记批量切换，后续子项 change 将被忽略
+        isBulkToggling.value = true
         cart.value.carts.forEach((i: any) => { i.selected = val })
     }
 })
@@ -376,6 +382,8 @@ const selectAll = computed({
 // 单条目选择状态变更：同步后端并刷新订单摘要
 const onItemSelectChange = async (item: any) => {
     try {
+        // 批量切换中：忽略子项事件，防止多次请求
+        if (isBulkToggling.value) return
         // 标记此次变更来自“单选”，用于避免反向触发 onSelectAllChange 中的接口调用
         suppressSelectAllChange.value = true
         // 勾选→select；取消→unselect
@@ -408,6 +416,8 @@ const onSelectAllChange = async (val: boolean) => {
         return
     }
     try {
+        // 进入批量切换阶段，确保仅调用一次接口
+        isBulkToggling.value = true
         // 收集所有购物车项 id，批量更新选中/取消
         const ids = (cart.value?.carts || []).map((i: any) => i.cart_id)
         const endpoint = val ? 'pay_cart_select' : 'pay_cart_unselect'
@@ -415,18 +425,16 @@ const onSelectAllChange = async (val: boolean) => {
         if (res?.data?.code === 200) {
             // 覆盖本地购物车为最新状态
             cart.value = (res.data.data as any)
+            // 成功后刷新订单摘要（内部会判断是否有选中项）
+            await fetchOrderSummary()
         } else {
             showToast.error(res?.data?.msg || 'Update selection failed')
         }
-        // 是否仍有选中项，决定是否拉取订单摘要
-        const anySelected = (cart.value?.carts || []).some((i: any) => i.selected)
-        if (anySelected) {
-            await fetchOrderSummary()
-        } else {
-            orderSummary.value = null
-        }
     } catch (e: any) {
         showToast.error(e?.message || 'Update selection failed')
+    } finally {
+        // 结束批量切换阶段
+        isBulkToggling.value = false
     }
 }
 
@@ -515,6 +523,7 @@ onMounted(() => {
             position: index + 1,
         })
     })
+    trackCartViewed(productList)
 });
 
 onUnmounted(() => {
