@@ -11,7 +11,14 @@ interface AddressData {
     shipping: any[]
     bill: any[]
 }
-const { t, locale } = useI18n()
+const { t } = useI18n()
+useHead({
+    title: () => t('seo.addresses.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.addresses.description') },
+        { name: 'keywords', content: () => t('seo.addresses.keywords') }
+    ]
+})
 const form_show = ref(false)
 const distinguish = ref(0)
 const refBoole = ref(false)

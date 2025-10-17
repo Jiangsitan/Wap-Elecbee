@@ -1,7 +1,15 @@
 <script setup>
 import { ref, reactive } from 'vue'
 import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
-
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
+useHead({
+    title: () => t('seo.about.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.about.description') },
+        { name: 'keywords', content: () => t('seo.about.keywords') }
+    ]
+})
 </script>
 
 <template enter-class="">
@@ -54,7 +62,8 @@ import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
         <div class="OurStrengths_text">
             <div>
                 <h2>{{ $t("about.in_stock_inventory") }}</h2>
-                <p class="txt" v-html="$t('about.elecbee_in_stock_inventory').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
+                <p class="txt"
+                    v-html="$t('about.elecbee_in_stock_inventory').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
             </div>
             <div>
                 <h2> {{ $t("about.quantity_security") }}</h2>
@@ -63,13 +72,15 @@ import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-2.RTbR4vhO.webp" alt="">
                     <img src="https://h5.elecbee.com/_nuxt/about-certificate-3.rSZ74FP4.webp" alt="">
                 </div>
-                <p class="txt" v-html="$t('about.elecbee_quantity_security').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
+                <p class="txt"
+                    v-html="$t('about.elecbee_quantity_security').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
                 <div class="OurStrengths_link"></div>
                 <img src="https://h5.elecbee.com/_nuxt/about-service.BXt1v6yU.png" alt="">
             </div>
             <div>
                 <h2>{{ $t("about.service_team") }}</h2>
-                <p class="txt" v-html="$t('about.elecbee_service_team').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
+                <p class="txt"
+                    v-html="$t('about.elecbee_service_team').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
             </div>
         </div>
     </div>
@@ -83,7 +94,8 @@ img {
 :deep(.tits) {
     font-family: 'MiSans', Medium !important;
 }
-.txt{
+
+.txt {
     text-indent: 20px;
 }
 

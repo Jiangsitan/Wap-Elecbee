@@ -49,25 +49,29 @@
           <div class="form-options">
             <van-checkbox v-model="form.agreeTerms" shape="square" icon-size="12px">
               {{ $t('common.i_agree_to_elecbees') }} <span class="text-[#ffc320]"
-              @click.stop.prevent="navigateTo(localePath('/faqs/category_elecbee-information_309?page_id=2869'))">
-              {{ $t('common.terms_of_use') }}</span> {{ $t('common.and') }}
-            <span class="text-[#ffc320]" @click.stop.prevent="navigateTo(localePath('/faqs/category_elecbee-information_309?page_id=2871'))">{{ $t('common.privacy_policy') }}</span>
+                @click.stop.prevent="navigateTo(localePath('/faqs/category_elecbee-information_309?page_id=2869'))">
+                {{ $t('common.terms_of_use') }}</span> {{ $t('common.and') }}
+              <span class="text-[#ffc320]"
+                @click.stop.prevent="navigateTo(localePath('/faqs/category_elecbee-information_309?page_id=2871'))">{{
+                  $t('common.privacy_policy') }}</span>
             </van-checkbox>
             <van-checkbox v-model="form.subscribe" shape="square" icon-size="12px">
               <span>{{ $t('register.subscribe_latest_news') }}</span>
-              
+
             </van-checkbox>
           </div>
 
           <div style="margin: 16px 0;">
-            <van-button class="register-btn" block type="primary" native-type="submit" :loading="loading" @click="onSubmit">
+            <van-button class="register-btn" block type="primary" native-type="submit" :loading="loading"
+              @click="onSubmit">
               {{ $t('register.create_account') }}
             </van-button>
           </div>
         </van-form>
 
         <div class="login-link">
-          {{ $t('register.already_have_account') }} <nuxt-link :to="localePath('/login')">{{ $t('login.login') }}</nuxt-link>
+          {{ $t('register.already_have_account') }} <nuxt-link :to="localePath('/login')">{{ $t('login.login')
+          }}</nuxt-link>
         </div>
 
         <van-divider>{{ $t('register.or') }}</van-divider>
@@ -95,6 +99,7 @@ const { siteName, description, shortDescription, siteImage } = useAppConfig()
 definePageMeta({
   middleware: 'guest' // 使用guest中间件
 })
+
 const router = useRouter()
 const localePath = useLocalePath()
 const showPassword = ref(false)
@@ -117,6 +122,13 @@ const loginText = ref<any>(null)
 const validateConfirmPassword = (val: string) => {
   return val === form.password
 }
+useHead({
+  title: () => t('seo.register.title'),
+  meta: [
+    { name: 'description', content: () => t('seo.register.description') },
+    { name: 'keywords', content: () => t('seo.register.keywords') }
+  ]
+})
 
 const { data, error } = await useApi('language_login_register', {}, false, false)
 console.log(data);
@@ -457,15 +469,16 @@ useSeoMeta({
 :deep(.van-cell-group) {
   margin: 0 !important;
 }
-:deep(.register-btn){
+
+:deep(.register-btn) {
   width: 100%;
   border-radius: 40px;
-  color:#2B2B2B;
+  color: #2B2B2B;
   font-size: 28px;
   font-weight: 600;
 }
 
-:deep(.van-divider){
+:deep(.van-divider) {
   border-color: #B3B3B3;
 }
 </style>

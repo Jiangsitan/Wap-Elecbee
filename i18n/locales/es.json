@@ -247,6 +247,118 @@
         "view_text": "Vistas:",
         "pay_success":"Pago exitoso"
     },
+    "seo": {
+        "faqs": {
+            "title": "Elecbee FAQ - Preguntas frecuentes",
+            "description": "Encuentre respuestas a preguntas comunes sobre pedidos Elecbee, envío, pago y soporte de productos. Obtenga ayuda rápida y soluciones aquí.",
+            "keywords": "Elecbee FAQ, ayuda Elecbee, soporte Elecbee, preguntas de pedidos, envío, pago"
+        },
+        "contact_us": {
+            "title": "Contactar Elecbee - Póngase en contacto con nuestro equipo",
+            "description": "¿Necesita ayuda? Contacte con el servicio al cliente de Elecbee para consultas sobre pedidos, productos, envío o asociaciones. Estamos aquí para ayudar.",
+            "keywords": "contacto Elecbee, soporte Elecbee, servicio al cliente, formulario de contacto, centro de ayuda"
+        },
+        "about": {
+            "title": "Acerca de Elecbee - Su proveedor confiable de conectores electrónicos",
+            "description": "Conozca Elecbee, su proveedor confiable de conectores electrónicos. Descubra nuestra historia empresarial, valores y compromiso con componentes electrónicos de calidad.",
+            "keywords": "Acerca de Elecbee, proveedor de conectores electrónicos, información de la empresa, componentes electrónicos"
+        },
+        "sitemap": {
+            "title": "Mapa del sitio Elecbee - Navegar por todas las páginas",
+            "description": "Vea el mapa del sitio completo de Elecbee. Encuentre rápidamente enlaces a todas las categorías de productos, páginas de soporte y secciones de información en nuestro sitio web.",
+            "keywords": "mapa del sitio Elecbee, navegación del sitio, índice de páginas, enlaces de productos"
+        },
+        "register": {
+            "title": "Registrarse en Elecbee - Crear su cuenta",
+            "description": "Únase a Elecbee hoy para acceder a ofertas exclusivas, seguimiento de pedidos y soporte personalizado. Cree su cuenta y comience a comprar conectores y componentes.",
+            "keywords": "registro Elecbee, registrarse, crear cuenta, inicio de sesión del cliente, tienda de conectores"
+        },
+        "login": {
+            "title": "Inicio de sesión Elecbee - Acceder a su cuenta",
+            "description": "Inicie sesión en su cuenta Elecbee para gestionar pedidos, ver historial de compras y rastrear envíos. Acceso rápido y seguro a su tienda de conectores.",
+            "keywords": "inicio de sesión Elecbee, iniciar sesión, cuenta de cliente, seguimiento de pedidos, tienda de conectores"
+        },
+        "cart": {
+            "title": "Carrito de compras - Elecbee",
+            "description": "Revise sus productos seleccionados antes del pago. Elecbee ofrece conectores electrónicos, cables y componentes confiables con envío global rápido.",
+            "keywords": "carrito, pago, Elecbee, conectores electrónicos, cables, componentes, tienda en línea"
+        },
+        "pay_order": {
+            "title": "Pago - Pago seguro",
+            "description": "Complete su compra de forma segura con Elecbee. Ofrecemos múltiples opciones de pago, procesamiento rápido y entrega mundial para todos los conectores y componentes electrónicos.",
+            "keywords": "pago, orden de pago, pago seguro, Elecbee, conectores electrónicos, cables, componentes"
+        },
+        "products": {
+            "title": "Productos Elecbee - Conectores, cables y módulos",
+            "description": "Explore la amplia gama de conectores, cables y módulos electrónicos de alta calidad de Elecbee para proyectos industriales, domésticos y DIY.",
+            "keywords": "Elecbee, conectores, cables, módulos electrónicos, conectores industriales, electrónica DIY, USB, D-Sub, RF"
+        },
+        "blog": {
+            "title": "Blog Elecbee - Perspectivas de la industria, guías de productos y consejos técnicos",
+            "description": "Explore el blog de Elecbee para perspectivas expertas sobre conectores, cables y electrónica. Manténgase actualizado con tendencias de la industria, guías de productos y consejos técnicos.",
+            "keywords": "Elecbee, blog, conectores, cables, electrónica, perspectivas industria, guías productos, consejos técnicos"
+        },
+        "account_setting": {
+            "title": "Configuración de cuenta Elecbee - Gestione su perfil, contraseña y preferencias",
+            "description": "Gestione la configuración de su cuenta Elecbee, actualice su información de perfil, cambie su contraseña y ajuste sus preferencias para una experiencia personalizada.",
+            "keywords": "Elecbee, configuración cuenta, gestión perfil, cambio contraseña, preferencias usuario, seguridad cuenta"
+        },
+        "addresses": {
+            "title": "Libreta de direcciones Elecbee - Gestione sus direcciones de envío y facturación",
+            "description": "Gestione sus direcciones de envío y facturación en su cuenta Elecbee para una experiencia de pago fluida.",
+            "keywords": "Elecbee, libreta direcciones, direcciones envío, direcciones facturación, configuración cuenta"
+        },
+        "coupons": {
+            "title": "Mis cupones Elecbee - Vea y gestione sus descuentos reclamados",
+            "description": "Gestione y verifique sus cupones Elecbee reclamados, vea detalles y úselos para sus pedidos en su cuenta.",
+            "keywords": "Elecbee, mis cupones, cupones reclamados, cupones usados, gestión descuentos, cupones cuenta"
+        },
+        "track_my_order": {
+            "title": "Cuentas de carga Elecbee - Seleccione y gestione su cuenta de envío",
+            "description": "Seleccione y gestione su cuenta de carga Elecbee ingresando el número de cuenta para optimizar su proceso de envío.",
+            "keywords": "Elecbee, cuentas carga, cuenta envío, número cuenta, gestión carga, logística"
+        },
+        "refunds": {
+            "title": "Reembolsos Elecbee - Vea y gestione sus pedidos de reembolso",
+            "description": "Vea y gestione sus pedidos de reembolso en su cuenta Elecbee, rastree el estado y asegure un proceso de reembolso fluido.",
+            "keywords": "Elecbee, reembolsos, pedidos reembolso, gestión reembolsos, reembolsos cuenta, pedidos devolución"
+        },
+        "order_history": {
+            "title": "Historial de pedidos Elecbee - Vea y gestione sus pedidos pasados",
+            "description": "Vea y gestione su historial de pedidos en su cuenta Elecbee. Rastree compras pasadas, vuelva a pedir artículos y acceda a detalles de pedidos.",
+            "keywords": "Elecbee, historial pedidos, pedidos pasados, gestión pedidos, historial compras, volver a pedir"
+        },
+        "coupons": {
+            "title": "Cupones Elecbee - Descuentos exclusivos para su cuenta",
+            "description": "Descubra y canjee cupones exclusivos de Elecbee para ahorrar en su próxima compra.",
+            "keywords": "Elecbee, cupones, descuentos, códigos promocionales, ahorros, cupones de cuenta"
+        },
+        "favourites": {
+            "title": "Favoritos Elecbee - Vea y gestione su lista de deseos",
+            "description": "Vea y gestione sus productos favoritos en su cuenta Elecbee, guarde artículos que le gustan y organice su lista de deseos para acceso fácil.",
+            "keywords": "Elecbee, favoritos, lista de deseos, productos favoritos, guardar artículos, favoritos de cuenta, gestionar lista de deseos"
+        },
+        "newarrivals": {
+            "title": "Novedades - Últimos conectores y componentes en Elecbee",
+            "description": "Descubra los últimos conectores y componentes electrónicos en Elecbee. Manténgase a la vanguardia con nuestras novedades, con soluciones duraderas y precios competitivos.",
+            "keywords": "Elecbee, novedades, conectores, componentes electrónicos, últimos productos, soluciones duraderas, precios competitivos"
+        },
+        "deals": {
+            "title": "Ofertas Elecbee - Top descuentos en conectores y componentes",
+            "description": "Descubra las mejores ofertas en conectores y componentes electrónicos en Elecbee. Disfrute de descuentos por tiempo limitado, artículos más vendidos y ofertas exclusivas.",
+            "keywords": "Elecbee, ofertas, descuentos, conectores, componentes electrónicos, promociones, ofertas por tiempo limitado, más vendidos"
+        },
+        "customcables": {
+            "title": "Cables personalizados Elecbee - Soluciones de arneses de cable de alta calidad a medida",
+            "description": "Elecbee proporciona soluciones de cables personalizados de precisión con prototipado rápido, inventario extenso de conectores y alambres, y soporte de ingeniería dedicado. Personalice sus cables a cualquier tipo, longitud o configuración.",
+            "keywords": "Elecbee, cables personalizados, arneses de cable, soluciones a medida, prototipado rápido, inventario de conectores, soporte de ingeniería, fabricación de precisión"
+        },
+        "theme": {
+            "title": "Páginas temáticas Elecbee - Explore nuestras series de productos y escenarios de aplicación",
+            "description": "Descubra las páginas temáticas de Elecbee mostrando nuestras diversas series de productos y soluciones a medida para varios escenarios de aplicación. Navegue por nuestras páginas categorizadas para encontrar la coincidencia perfecta para sus necesidades.",
+            "keywords": "Elecbee, páginas temáticas, series de productos, escenarios de aplicación, soluciones a medida, páginas categorizadas, categorías de productos, soluciones industriales"
+        }
+    },
     "contact": {
         "titles":"Contacta con Elecbee - Ponte en contacto con nosotros",
         "description":"¿Necesitas ayuda? Contacta con el servicio de atención al cliente de Elecbee para consultas sobre pedidos, productos o envíos.",

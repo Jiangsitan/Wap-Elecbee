@@ -247,6 +247,118 @@
         "view_text": "Görüntüleme:",
         "pay_success":"Başarılı Ödeme"
     },
+    "seo": {
+        "faqs": {
+            "title": "Elecbee SSS - Sık Sorulan Sorular",
+            "description": "Elecbee siparişleri, kargo, ödeme ve ürün desteği hakkında yaygın soruların yanıtlarını bulun. Burada hızlı yardım ve çözümler alın.",
+            "keywords": "Elecbee SSS, Elecbee yardım, Elecbee destek, sipariş soruları, kargo, ödeme"
+        },
+        "contact_us": {
+            "title": "Elecbee ile İletişime Geçin - Ekibimizle İletişime Geçin",
+            "description": "Yardıma mı ihtiyacınız var? Siparişler, ürünler, kargo veya ortaklıklar hakkında sorularınız için Elecbee müşteri hizmetleri ile iletişime geçin. Yardım etmek için buradayız.",
+            "keywords": "Elecbee iletişim, Elecbee destek, müşteri hizmetleri, iletişim formu, yardım merkezi"
+        },
+        "about": {
+            "title": "Elecbee Hakkında - Güvenilir Elektronik Konnektör Tedarikçiniz",
+            "description": "Güvenilir elektronik konnektör tedarikçiniz Elecbee hakkında bilgi edinin. Şirket tarihimizi, değerlerimizi ve kaliteli elektronik bileşenlere olan bağlılığımızı keşfedin.",
+            "keywords": "Elecbee hakkında, elektronik konnektör tedarikçisi, şirket bilgileri, elektronik bileşenler"
+        },
+        "sitemap": {
+            "title": "Elecbee Site Haritası - Tüm Sayfaları Gezin",
+            "description": "Elecbee'nin tam site haritasını görüntüleyin. Web sitemizdeki tüm ürün kategorileri, destek sayfaları ve bilgi bölümlerine hızlıca bağlantılar bulun.",
+            "keywords": "Elecbee site haritası, site navigasyonu, sayfa indeksi, ürün bağlantıları"
+        },
+        "register": {
+            "title": "Elecbee'ye Kayıt Olun - Hesabınızı Oluşturun",
+            "description": "Özel teklifler, sipariş takibi ve kişiselleştirilmiş destek için bugün Elecbee'ye katılın. Hesabınızı oluşturun ve konnektör ve bileşen alışverişine başlayın.",
+            "keywords": "Elecbee kayıt, kayıt ol, hesap oluştur, müşteri girişi, konnektör mağazası"
+        },
+        "login": {
+            "title": "Elecbee Giriş - Hesabınıza Erişin",
+            "description": "Siparişleri yönetmek, satın alma geçmişini görüntülemek ve gönderileri takip etmek için Elecbee hesabınıza giriş yapın. Konnektör mağazanıza hızlı ve güvenli erişim.",
+            "keywords": "Elecbee giriş, giriş yap, müşteri hesabı, sipariş takibi, konnektör mağazası"
+        },
+        "cart": {
+            "title": "Alışveriş Sepeti - Elecbee",
+            "description": "Ödeme yapmadan önce seçtiğiniz ürünleri inceleyin. Elecbee, hızlı küresel nakliye ile güvenilir elektronik konnektörler, kablolar ve bileşenler sunar.",
+            "keywords": "sepet, ödeme, Elecbee, elektronik konnektörler, kablolar, bileşenler, çevrimiçi mağaza"
+        },
+        "pay_order": {
+            "title": "Ödeme - Güvenli Ödeme",
+            "description": "Elecbee ile alışverişinizi güvenle tamamlayın. Tüm elektronik konnektörler ve bileşenler için çoklu ödeme seçenekleri, hızlı işleme ve dünya çapında teslimat sunuyoruz.",
+            "keywords": "ödeme, ödeme siparişi, güvenli ödeme, Elecbee, elektronik konnektörler, kablolar, bileşenler"
+        },
+        "products": {
+            "title": "Elecbee Ürünleri - Konnektörler, Kablolar ve Modüller",
+            "description": "Elecbee'nin endüstriyel, ev ve DIY projeler için geniş yüksek kaliteli konnektör, kablo ve elektronik modül yelpazesini keşfedin.",
+            "keywords": "Elecbee, konnektörler, kablolar, elektronik modüller, endüstriyel konnektörler, DIY elektronik, USB, D-Sub, RF"
+        },
+        "blog": {
+            "title": "Elecbee Blog - Sektör İçgörüleri, Ürün Rehberleri ve Teknik İpuçları",
+            "description": "Elecbee'nin blogunu konnektörler, kablolar ve elektronik hakkında uzman içgörüler için keşfedin. Sektör trendleri, ürün rehberleri ve teknik ipuçları ile güncel kalın.",
+            "keywords": "Elecbee, blog, konnektörler, kablolar, elektronik, sektör içgörüleri, ürün rehberleri, teknik ipuçları"
+        },
+        "account_setting": {
+            "title": "Elecbee Hesap Ayarları - Profilinizi, Şifrenizi ve Tercihlerinizi Yönetin",
+            "description": "Elecbee hesap ayarlarınızı yönetin, profil bilgilerinizi güncelleyin, şifrenizi değiştirin ve kişiselleştirilmiş bir deneyim için tercihlerinizi ayarlayın.",
+            "keywords": "Elecbee, hesap ayarları, profil yönetimi, şifre değiştirme, kullanıcı tercihleri, hesap güvenliği"
+        },
+        "addresses": {
+            "title": "Elecbee Adres Defteri - Teslimat ve Fatura Adreslerinizi Yönetin",
+            "description": "Elecbee hesabınızda teslimat ve fatura adreslerinizi yöneterek sorunsuz bir ödeme deneyimi yaşayın.",
+            "keywords": "Elecbee, adres defteri, teslimat adresleri, fatura adresleri, hesap ayarları"
+        },
+        "coupons": {
+            "title": "Elecbee Kuponlarım - Talep Edilen İndirimlerinizi Görüntüleyin ve Yönetin",
+            "description": "Elecbee'de talep edilen kuponlarınızı yönetin ve kontrol edin, detayları görüntüleyin ve hesabınızda siparişleriniz için kullanın.",
+            "keywords": "Elecbee, kuponlarım, talep edilen kuponlar, kullanılan kuponlar, indirim yönetimi, hesap kuponları"
+        },
+        "track_my_order": {
+            "title": "Elecbee Nakliye Hesapları - Sevkiyat Hesabınızı Seçin ve Yönetin",
+            "description": "Hesap numarasını girerek Elecbee nakliye hesabınızı seçin ve yöneterek sevkiyat sürecinizi optimize edin.",
+            "keywords": "Elecbee, nakliye hesapları, sevkiyat hesabı, hesap numarası, nakliye yönetimi, lojistik"
+        },
+        "refunds": {
+            "title": "Elecbee İadeler - İade Siparişlerinizi Görüntüleyin ve Yönetin",
+            "description": "Elecbee hesabınızda iade siparişlerinizi görüntüleyin ve yönetin, durumu takip edin ve sorunsuz bir iade süreci sağlayın.",
+            "keywords": "Elecbee, iadeler, iade siparişleri, iade yönetimi, hesap iadeleri, iade siparişleri"
+        },
+        "order_history": {
+            "title": "Elecbee Sipariş Geçmişi - Geçmiş Siparişlerinizi Görüntüleyin ve Yönetin",
+            "description": "Elecbee hesabınızda sipariş geçmişinizi görüntüleyin ve yönetin. Geçmiş satın alımları takip edin, ürünleri yeniden sipariş edin ve sipariş detaylarına erişin.",
+            "keywords": "Elecbee, sipariş geçmişi, geçmiş siparişler, sipariş yönetimi, satın alma geçmişi, yeniden sipariş"
+        },
+        "coupons": {
+            "title": "Elecbee Kuponları - Hesabınız İçin Özel İndirimler",
+            "description": "Bir sonraki alışverişinizde tasarruf etmek için özel Elecbee kuponlarını keşfedin ve kullanın.",
+            "keywords": "Elecbee, kuponlar, indirimler, promosyon kodları, tasarruf, hesap kuponları"
+        },
+        "favourites": {
+            "title": "Elecbee Favoriler - İstek Listenizi Görüntüleyin ve Yönetin",
+            "description": "Elecbee hesabınızda favori ürünlerinizi görüntüleyin ve yönetin, beğendiğiniz ürünleri kaydedin ve kolay erişim için istek listenizi düzenleyin.",
+            "keywords": "Elecbee, favoriler, istek listesi, favori ürünler, ürün kaydetme, hesap favorileri, istek listesi yönetimi"
+        },
+        "newarrivals": {
+            "title": "Yeni Gelenler - Elecbee'de En Son Konektörler ve Bileşenler",
+            "description": "Elecbee'de en son konektörleri ve elektronik bileşenleri keşfedin. Dayanıklı çözümler ve rekabetçi fiyatlarla yeni gelenlerimizle önde kalın.",
+            "keywords": "Elecbee, yeni gelenler, konektörler, elektronik bileşenler, en son ürünler, dayanıklı çözümler, rekabetçi fiyatlar"
+        },
+        "deals": {
+            "title": "Elecbee Fırsatları - Konektörler ve Bileşenlerde En İyi İndirimler",
+            "description": "Elecbee'de konektörler ve elektronik bileşenlerde en iyi fırsatları keşfedin. Sınırlı süreli indirimler, en çok satan ürünler ve özel tekliflerden yararlanın.",
+            "keywords": "Elecbee, fırsatlar, indirimler, konektörler, elektronik bileşenler, promosyonlar, sınırlı süreli teklifler, en çok satanlar"
+        },
+        "customcables": {
+            "title": "Elecbee Özel Kablolar - Yüksek Kaliteli Özel Kablo Demeti Çözümleri",
+            "description": "Elecbee, hızlı prototipleme, geniş konektör ve tel envanteri ve özel mühendislik desteği ile hassas özel kablo çözümleri sağlar. Kablolarınızı herhangi bir tür, uzunluk veya konfigürasyona göre özelleştirin.",
+            "keywords": "Elecbee, özel kablolar, kablo demeti, özel çözümler, hızlı prototipleme, konektör envanteri, mühendislik desteği, hassas üretim"
+        },
+        "theme": {
+            "title": "Elecbee Tema Sayfaları - Ürün Serilerimizi ve Uygulama Senaryolarını Keşfedin",
+            "description": "Çeşitli ürün serilerimizi ve çeşitli uygulama senaryoları için özel çözümlerimizi sergileyen Elecbee'nin tema sayfalarını keşfedin. İhtiyaçlarınıza mükemmel uyumu bulmak için kategorize edilmiş sayfalarımızda gezinin.",
+            "keywords": "Elecbee, tema sayfaları, ürün serileri, uygulama senaryoları, özel çözümler, kategorize edilmiş sayfalar, ürün kategorileri, endüstri çözümleri"
+        }
+    },
     "contact": {
         "titles":"Elecbee İletişim – Ekibimizle İletişime Geçin",
     "description":"Yardıma mı ihtiyacınız var? Sipariş, ürün veya gönderimle ilgili sorularınız için Elecbee müşteri hizmetleriyle iletişime geçin.",

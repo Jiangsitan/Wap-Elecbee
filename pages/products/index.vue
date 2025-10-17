@@ -22,14 +22,13 @@
                 <h3 class="category-name">{{ selectedCategory.name }}</h3>
               </div>
 
-    
+
               <div v-if="selectedCategory.children && selectedCategory.children.length > 0" class="subcategories">
                 <div class="subcategories-grid">
-                  <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item"
-                   >
-        
-                   <NuxtLink :to="`${child.nuxt_url}`" class="flex items-center">
-                    <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />
+                  <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item">
+
+                    <NuxtLink :to="`${child.nuxt_url}`" class="flex items-center">
+                      <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />
                       <div class="subcategory-info">
                         <h5 class="subcategory-name ml-4">{{ child.name }}</h5>
                       </div>
@@ -54,8 +53,17 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import type { Category } from '../../types/products'
 import { useApi } from '../../composables/useHttp'
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 // 组合式API和路由
 const router = useRouter()
+useHead({
+  title: () => t('seo.products.title'),
+  meta: [
+    { name: 'description', content: () => t('seo.products.description') },
+    { name: 'keywords', content: () => t('seo.products.keywords') }
+  ]
+})
 const breadcrumbItems = ref([
   {
     title: $t('common.home'),
@@ -96,6 +104,7 @@ const onCategoryChange = (index: number) => {
 
 .sidebar-container {
   padding: 0 20px 20px 20px;
+
   /* 减去导航栏高度 */
   .category-title {
     font-size: 24px;
@@ -251,14 +260,15 @@ const onCategoryChange = (index: number) => {
 :deep(.van-badge) {
   font-size: 20px;
 }
-:deep(.category-image-main){
+
+:deep(.category-image-main) {
   width: 100%;
   height: 166px;
   object-fit: cover;
   border-radius: 16px;
 }
 
-:deep(.van-sidebar-item--select:before){
+:deep(.van-sidebar-item--select:before) {
   height: 40px;
 }
 </style>

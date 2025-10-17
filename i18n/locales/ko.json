@@ -247,6 +247,118 @@
         "view_text": "조회수:",
         "pay_success":"결제 성공"
     },
+    "seo": {
+        "faqs": {
+            "title": "Elecbee FAQ - 자주 묻는 질문",
+            "description": "Elecbee 주문, 배송, 결제 및 제품 지원에 대한 일반적인 질문의 답변을 찾아보세요. 여기서 빠른 도움과 솔루션을 얻을 수 있습니다.",
+            "keywords": "Elecbee FAQ, Elecbee 도움말, Elecbee 지원, 주문 질문, 배송, 결제"
+        },
+        "contact_us": {
+            "title": "Elecbee 문의 - 저희 팀과 연락하세요",
+            "description": "도움이 필요하신가요? 주문, 제품, 배송 또는 파트너십에 대한 문의사항은 Elecbee 고객 서비스에 연락해 주세요. 저희가 도와드리겠습니다.",
+            "keywords": "Elecbee 문의, Elecbee 지원, 고객 서비스, 문의 양식, 도움말 센터"
+        },
+        "about": {
+            "title": "Elecbee 소개 - 신뢰할 수 있는 전자 커넥터 공급업체",
+            "description": "신뢰할 수 있는 전자 커넥터 공급업체인 Elecbee에 대해 알아보세요. 저희 회사의 역사, 가치관, 그리고 고품질 전자 부품에 대한 약속을 발견해 보세요.",
+            "keywords": "Elecbee 소개, 전자 커넥터 공급업체, 회사 정보, 전자 부품"
+        },
+        "sitemap": {
+            "title": "Elecbee 사이트맵 - 모든 페이지 둘러보기",
+            "description": "Elecbee의 전체 사이트맵을 확인하세요. 모든 제품 카테고리, 지원 페이지 및 정보 섹션에 대한 링크를 빠르게 찾을 수 있습니다.",
+            "keywords": "Elecbee 사이트맵, 사이트 내비게이션, 페이지 인덱스, 제품 링크"
+        },
+        "register": {
+            "title": "Elecbee 등록 - 계정 만들기",
+            "description": "오늘 Elecbee에 가입하여 독점 혜택, 주문 추적 및 개인화된 지원에 액세스하세요. 계정을 만들고 커넥터와 컴포넌트 쇼핑을 시작하세요.",
+            "keywords": "Elecbee 등록, 가입, 계정 만들기, 고객 로그인, 커넥터 스토어"
+        },
+        "login": {
+            "title": "Elecbee 로그인 - 계정에 액세스",
+            "description": "Elecbee 계정에 로그인하여 주문 관리, 구매 내역 보기 및 배송 추적을 하세요. 커넥터 스토어에 빠르고 안전하게 액세스하세요.",
+            "keywords": "Elecbee 로그인, 로그인, 고객 계정, 주문 추적, 커넥터 스토어"
+        },
+        "cart": {
+            "title": "쇼핑 카트 - Elecbee",
+            "description": "결제 전에 선택한 제품을 검토하세요. Elecbee는 빠른 글로벌 배송으로 신뢰할 수 있는 전자 커넥터, 케이블 및 컴포넌트를 제공합니다.",
+            "keywords": "카트, 결제, Elecbee, 전자 커넥터, 케이블, 컴포넌트, 온라인 스토어"
+        },
+        "pay_order": {
+            "title": "결제 - 안전한 결제",
+            "description": "Elecbee에서 안전하게 구매를 완료하세요. 모든 전자 커넥터와 컴포넌트에 대해 다양한 결제 옵션, 빠른 처리 및 전 세계 배송을 제공합니다.",
+            "keywords": "결제, 주문 결제, 안전한 결제, Elecbee, 전자 커넥터, 케이블, 컴포넌트"
+        },
+        "products": {
+            "title": "Elecbee 제품 - 커넥터, 케이블 및 모듈",
+            "description": "Elecbee의 다양한 고품질 커넥터, 케이블 및 전자 모듈을 탐색하세요. 산업, 가정 및 DIY 프로젝트용.",
+            "keywords": "Elecbee, 커넥터, 케이블, 전자 모듈, 산업용 커넥터, DIY 전자, USB, D-Sub, RF"
+        },
+        "blog": {
+            "title": "Elecbee 블로그 - 업계 인사이트, 제품 가이드 및 기술 팁",
+            "description": "Elecbee 블로그에서 커넥터, 케이블 및 전자 제품에 대한 전문적인 인사이트를 탐색하세요. 업계 트렌드, 제품 가이드 및 기술 팁을 최신 상태로 유지하세요.",
+            "keywords": "Elecbee, 블로그, 커넥터, 케이블, 전자 제품, 업계 인사이트, 제품 가이드, 기술 팁"
+        },
+        "account_setting": {
+            "title": "Elecbee 계정 설정 - 프로필, 비밀번호 및 환경설정 관리",
+            "description": "Elecbee 계정 설정을 관리하고, 프로필 정보를 업데이트하고, 비밀번호를 변경하고, 개인화된 경험을 위해 환경설정을 조정하세요.",
+            "keywords": "Elecbee, 계정 설정, 프로필 관리, 비밀번호 변경, 사용자 환경설정, 계정 보안"
+        },
+        "addresses": {
+            "title": "Elecbee 주소록 - 배송 및 청구 주소 관리",
+            "description": "Elecbee 계정에서 배송 및 청구 주소를 관리하여 원활한 체크아웃 경험을 얻으세요.",
+            "keywords": "Elecbee, 주소록, 배송 주소, 청구 주소, 계정 설정"
+        },
+        "coupons": {
+            "title": "Elecbee 내 쿠폰 - 청구된 할인 보기 및 관리",
+            "description": "Elecbee에서 청구된 쿠폰을 관리하고 확인하며, 세부 정보를 보고 계정에서 주문에 사용하세요.",
+            "keywords": "Elecbee, 내 쿠폰, 청구된 쿠폰, 사용된 쿠폰, 할인 관리, 계정 쿠폰"
+        },
+        "track_my_order": {
+            "title": "Elecbee 화물 계정 - 배송 계정 선택 및 관리",
+            "description": "계정 번호를 입력하여 Elecbee 화물 계정을 선택하고 관리하여 배송 프로세스를 간소화하세요.",
+            "keywords": "Elecbee, 화물 계정, 배송 계정, 계정 번호, 화물 관리, 물류"
+        },
+        "refunds": {
+            "title": "Elecbee 환불 - 환불 주문 보기 및 관리",
+            "description": "Elecbee 계정에서 환불 주문을 보고 관리하며, 상태를 추적하고 원활한 환불 프로세스를 보장하세요.",
+            "keywords": "Elecbee, 환불, 환불 주문, 환불 관리, 계정 환불, 반품 주문"
+        },
+        "order_history": {
+            "title": "Elecbee 주문 내역 - 과거 주문 보기 및 관리",
+            "description": "Elecbee 계정에서 주문 내역을 보고 관리하세요. 과거 구매를 추적하고, 아이템을 재주문하며, 주문 세부 정보에 액세스하세요.",
+            "keywords": "Elecbee, 주문 내역, 과거 주문, 주문 관리, 구매 내역, 재주문"
+        },
+        "coupons": {
+            "title": "Elecbee 쿠폰 - 계정 전용 할인",
+            "description": "Elecbee 전용 쿠폰을 발견하고 다음 구매에서 할인을 받으세요.",
+            "keywords": "Elecbee, 쿠폰, 할인, 프로모션 코드, 절약, 계정 쿠폰"
+        },
+        "favourites": {
+            "title": "Elecbee 즐겨찾기 - 위시리스트 보기 및 관리",
+            "description": "Elecbee 계정에서 즐겨찾기 제품을 보고 관리하세요. 좋아하는 아이템을 저장하고 위시리스트를 정리하여 쉽게 액세스하세요.",
+            "keywords": "Elecbee, 즐겨찾기, 위시리스트, 즐겨찾기 제품, 아이템 저장, 계정 즐겨찾기, 위시리스트 관리"
+        },
+        "newarrivals": {
+            "title": "신상품 - Elecbee 최신 커넥터 및 컴포넌트",
+            "description": "Elecbee에서 최신 커넥터와 전자 컴포넌트를 발견하세요. 내구성 있는 솔루션과 경쟁력 있는 가격으로 신상품으로 앞서 나가세요.",
+            "keywords": "Elecbee, 신상품, 커넥터, 전자 컴포넌트, 최신 제품, 내구성 솔루션, 경쟁력 가격"
+        },
+        "deals": {
+            "title": "Elecbee 특가 - 커넥터 및 컴포넌트 최고 할인",
+            "description": "Elecbee에서 커넥터와 전자 컴포넌트의 최고 특가를 발견하세요. 한정 시간 할인, 베스트셀러 아이템, 전용 오퍼를 즐기세요.",
+            "keywords": "Elecbee, 특가, 할인, 커넥터, 전자 컴포넌트, 프로모션, 한정 시간 오퍼, 베스트셀러"
+        },
+        "customcables": {
+            "title": "Elecbee 맞춤형 케이블 - 고품질 맞춤형 와이어 하네스 솔루션",
+            "description": "Elecbee는 신속한 프로토타이핑, 광범위한 커넥터 및 와이어 재고, 전담 엔지니어링 지원을 갖춘 정밀 맞춤형 케이블 솔루션을 제공합니다. 케이블을 모든 유형, 길이 또는 구성으로 맞춤화하세요.",
+            "keywords": "Elecbee, 맞춤형 케이블, 와이어 하네스, 맞춤형 솔루션, 신속한 프로토타이핑, 커넥터 재고, 엔지니어링 지원, 정밀 제조"
+        },
+        "theme": {
+            "title": "Elecbee 테마 페이지 - 우리의 제품 시리즈 및 응용 시나리오 탐색",
+            "description": "Elecbee의 테마 페이지를 발견하고 다양한 제품 시리즈와 다양한 응용 시나리오를 위한 맞춤형 솔루션을 확인하세요. 카테고리별 페이지를 탐색하여 요구에 맞는 완벽한 매치를 찾으세요.",
+            "keywords": "Elecbee, 테마 페이지, 제품 시리즈, 응용 시나리오, 맞춤형 솔루션, 카테고리별 페이지, 제품 카테고리, 업계 솔루션"
+        }
+    },
     "contact": {
          "titles":"Elecbee 문의하기 – 고객 지원팀과 연락하세요",
     "description":"도움이 필요하신가요? 주문, 제품, 배송 또는 제휴 관련 문의는 Elecbee 고객센터로 연락하세요.",
