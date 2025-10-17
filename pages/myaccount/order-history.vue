@@ -179,11 +179,11 @@ const searchForm = ref({
 // 订单状态选项
 const statusOptions = ref([
     { text: t('user.order_status_filter'), value: '' },
-    { text: t('account.shipped'), value: 'shipped' },
-    { text: t('account.paid'), value: 'paid' },
-    { text: t('account.unpaid'), value: 'unpaid' },
-    { text: t('account.completed'), value: 'completed' },
-    { text: t('account.cancelled'), value: 'cancelled' }
+    { text: t('account.shipped'), value: 'Shipped' },
+    { text: t('account.paid'), value: 'Paid' },
+    { text: t('account.unpaid'), value: 'Unpaid' },
+    { text: t('account.completed'), value: 'Completed' },
+    { text: t('account.cancelled'), value: 'Cancelled' }
 ])
 
 // 自定义下拉菜单（无遮罩层）
@@ -250,7 +250,7 @@ const handleSearch = async () => {
         mfr: filterSearch.mfr,
         order_po: filterSearch.order_po,
         status: filterSearch.status,
-        dateRange: searchForm.value.startDate + ',' + searchForm.value.endDate,
+        dateRange: searchForm.value.startDate && searchForm.value.endDate ? searchForm.value.startDate + ',' + searchForm.value.endDate : '',
     }
     const { data, error } = await useCSRApi('account_order_list',
         {
