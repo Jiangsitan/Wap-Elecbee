@@ -197,8 +197,8 @@ const checkOrderAndRedirect = () => {
     // 获取订单总额、运费和税费
     const orderTotals = orderStore.order.orderProduct.order_totals
     const totalValue = orderTotals[orderTotals.length - 1].value
-    const shippingValue = orderTotals.find((total: any) => total.title.includes('Shipping') || total.title.includes('运费'))?.value || 0
-    const taxValue = orderTotals.find((total: any) => total.title.includes('Tax') || total.title.includes('税费'))?.value || 0
+    const shippingValue = orderTotals.find((total: any) => total.title.includes('Shipping') || total.title.includes('shipping'))?.value || 0
+    const taxValue = orderTotals.find((total: any) => total.title.includes('US Tax') || total.title.includes('US Tax'))?.value || 0
 
         // Track order completed with gtag (延迟2秒执行)
         setTimeout(() => {
@@ -228,7 +228,7 @@ const checkOrderAndRedirect = () => {
         discount: '',
         coupon: '',
         currency: orderStore.order.orderProduct.currency_code,
-        products: productList,
+        products: items,
     })
 }
 
