@@ -107,7 +107,7 @@ const onAddToCart = async (productItem: Product, index: any) => {
       width: 300px;
       font-size: 20px;
       margin: 0 0 8px;
-      color: #333;
+      color: #999;
       font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
@@ -129,7 +129,7 @@ const onAddToCart = async (productItem: Product, index: any) => {
 
     .product-desc {
       font-size: 20px;
-      color: #999;
+      color: #333;
       margin-top: 8px;
       overflow: hidden;
       display: -webkit-box;

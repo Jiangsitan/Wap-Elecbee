@@ -451,7 +451,7 @@ useSeoMeta({
 
 :deep(.van-field__label) {
   color: #B3B3B3;
-  font-size: 28px;
+  font-size: 24px;
 }
 
 :deep(.van-cell-group) {

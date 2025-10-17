@@ -257,4 +257,8 @@ const onCategoryChange = (index: number) => {
   object-fit: cover;
   border-radius: 16px;
 }
+
+:deep(.van-sidebar-item--select:before){
+  height: 40px;
+}
 </style>

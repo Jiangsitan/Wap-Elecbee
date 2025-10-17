@@ -117,7 +117,6 @@ useHead(() => {
             font-size: 24px !important;
             color: #333333 !important;
             margin: 20px 0;
-            text-align: center;
         }
 
 

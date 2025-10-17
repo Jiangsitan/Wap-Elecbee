@@ -3,16 +3,16 @@
         <CommonBreadcrumb :items="breadcrumbItems" />
         <div class="blog-container">
             <van-tabs v-model:active="active" :ellipsis="false" @click-tab="handleTabClick">
-                <van-tab v-for="(category, index) in blogData.category_list.slice(0, 3)" :key="category.id"
+                <van-tab v-for="(category, index) in blogData.category_list.slice(0, 4)" :key="category.id"
                     :title="category.name" :name="index"></van-tab>
-                <van-tab name="other" class="dropdown-tab">
+                <!-- <van-tab name="other" class="dropdown-tab">
                     <template #title>
                         <div class="dropdown-trigger" @click="toggleDropdown">
                             {{ $t('common.blog') }}.{{ $t('blog.others') }}<van-icon name="arrow-down" class="ml-1"
                                 :class="{ 'rotate-up': showCategoryPopup }" />
                         </div>
                     </template>
-                </van-tab>
+                </van-tab> -->
             </van-tabs>
 
             <!-- 下拉菜单 -->

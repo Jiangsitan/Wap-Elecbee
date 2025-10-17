@@ -276,8 +276,8 @@ const subscribeEmail = async () => {
         }
 
         .terms-checkbox {
-            width: 500px;
-            margin: 20px auto 0;
+            width: 664px;
+            margin: 20px 14px;
             display: flex;
             justify-content: center;
             align-items: center;
