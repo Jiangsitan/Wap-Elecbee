@@ -1,7 +1,6 @@
 <template>
   <div v-if="containerType === 'grid'" :class="['product-grid', { 'list-layout': layout === 'list' }]">
-    <!-- :to="localePath(productItem.nuxt_url)" -->
-    <NuxtLink class="product-card" v-for="(productItem, index) in products" :key="index">
+    <NuxtLink class="product-card" :to="localePath(productItem.nuxt_url)" v-for="(productItem, index) in products" :key="index">
       <div :class="{ 'list-layout': layout === 'list' }">
         <img :src="productItem.image" :alt="productItem.name || 'Product'">
         <div class="product-info">

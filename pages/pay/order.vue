@@ -646,7 +646,6 @@ const handin = async () => {
             const selectedAddress = changeAddress_data.value.find((v) => {
                 if (v.id == _check.value) return v
             })
-            console.log(selectedAddress, 'selectedAddress')
             const res_ship: any = await useApi('country_ship', { "country_id": selectedAddress.country_id }, false, false)
             const res_zoome: any = await useCSRApi('account_address_zone', { "id": selectedAddress.country_id }, false, false)
             const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
@@ -658,6 +657,12 @@ const handin = async () => {
                 ...((res_meCode.data.data.addresses as any[]) || []),
                 addChangeAddress_data,
             ]
+            const youhuiArray: string[] = [];
+            Totaldata.value.payment_fee.coupons.forEach((item: any) => {
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+                youhuiArray.push(youhui);
+            });
+            options1.value = [notUser.value, ...youhuiArray]
             const selectedAddress2 = res_meCode.data.data.addresses.find((v: any) => {
                 if (v.id == _check.value) return v
             })
@@ -784,11 +789,7 @@ onMounted(async () => {
     })
     if (token) {
         const youhuiArray: string[] = [];
-        Totaldata.value.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
-            youhuiArray.push(youhui);
-        });
-        options1.value = [notUser.value, ...youhuiArray]
+
         delivery_form.discount = Totaldata.value.addresses[0]?.country
         delivery_form.contact_name = Totaldata.value.addresses[0]?.name
         delivery_form.phone = Totaldata.value.addresses[0]?.phone
@@ -804,11 +805,12 @@ onMounted(async () => {
         const res_ship: any = await useApi('country_ship', { "country_id": Totaldata.value.addresses[0]?.country_id }, false, false)
         const res_zoome: any = await useCSRApi('account_address_zone', { "id": name_addresses.id }, false, false)
         const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
-        console.log(res_ship, 'res_ship')
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data
         shippingMethodList.value = res_ship?.data?.data
-        selectedShippingMethod.value = shippingMethodList.value[0]?.id
+        if (shippingMethodList.value) {
+            selectedShippingMethod.value = shippingMethodList.value[0]?.id
+        }
         const addChangeAddress_data = {
             id: "001",
             name: "Use a new address"
@@ -817,6 +819,12 @@ onMounted(async () => {
             ...((res_meCode?.data?.data.addresses as any[]) || []),
             addChangeAddress_data,
         ]
+        const orderData1: any = await useApi('pay_checkout', {}, false, false)
+        orderData1?.data?.data.payment_fee.coupons.forEach((item: any) => {
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+            youhuiArray.push(youhui);
+        });
+        options1.value = [notUser.value, ...youhuiArray]
     }
 })
 </script>
@@ -856,7 +864,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                }}</button>
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -940,7 +948,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -973,7 +981,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -984,7 +992,7 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1066,7 +1074,7 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-                }}</button>
+            }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>
