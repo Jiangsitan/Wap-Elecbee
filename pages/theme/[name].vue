@@ -14,8 +14,8 @@ const breadcrumbItems = ref([
         path: '/'
     },
     {
-        title: `${$t('common.deals')}`,
-        path: `/deals`
+        title: `${$t('common.theme')}`,
+        path: `/Theme`
     }, {
         title: `${result}`,
         path: '/design/1'
@@ -148,7 +148,7 @@ const navTourl = function (url: string) {
                                     <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
                                         button-size="18px" input-width="40px" />
                                     <button type="button" @click="add_cart(value)">{{ $t("add_cart_popup.add_to_cart")
-                                    }}</button>
+                                        }}</button>
                                 </div>
                             </div>
                         </div>
