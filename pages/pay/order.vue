@@ -790,7 +790,10 @@ if (token) {
         let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
         youhuiArray.push(youhui);
     });
-    placeholders.value = `${orderData1?.data?.data.payment_fee.coupons[0].type == 'F' ? '$' : ''}${orderData1?.data?.data.payment_fee.coupons[0].discount}${orderData1?.data?.data.payment_fee.coupons[0].type == 'P' ? '%' : ''} off on merchandise over $${orderData1?.data?.data.payment_fee.coupons[0].uses_total}`
+    const coupon = orderData1?.data?.data.payment_fee?.coupons?.[0];
+    placeholders.value = coupon 
+    ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.uses_total}`
+    : ''; 
     options1.value = [notUser.value, ...youhuiArray]
 }
 onMounted(async () => {
