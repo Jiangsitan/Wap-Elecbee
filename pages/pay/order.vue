@@ -1082,7 +1082,7 @@ onMounted(async () => {
         <div class="order_footer">
             <div class="footer_flex">
                 <span>{{ $t("user.order_total") }}</span>
-                <span>USD {{ total }}</span>
+                <span>{{ total }}</span>
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
