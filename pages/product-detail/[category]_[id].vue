@@ -13,15 +13,6 @@ import { useCartStore } from '../../store/module/cart'
 import { useEcommerce } from '@/composables/useEcommerce'
 const productsStore = store();
 const { trackProductViewed, trackProductWishlist } = useEcommerce()
-// useHead(() => {
-//     return {
-//         title: productsStore.products.productsList.detail.meta_title,
-//         meta: [
-//             { name: 'description', content: productsStore.products.productsList.detail.meta_description },
-//             { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
-//         ]
-//     }
-// })
 const route = useRoute();
 const { t, locale } = useI18n()
 const cartStore = useCartStore()
@@ -83,6 +74,7 @@ const pwdSubmit = async () => {
     try {
         const res = await useApi('products', { id: route.params.id, name: route.params.category }, false)
         TotalData.value = res.data.data.product
+        productsStore.products.productsList = res.data.data
         is_special.value = res.data.data.product.master_sku.is_special
         productData.products_data = res.data.data.product
         productData.images = res.data.data.product.images
@@ -127,6 +119,15 @@ const pwdSubmit = async () => {
     } finally { }
 }
 await pwdSubmit()
+useHead(() => {
+    return {
+        title: productsStore.products.productsList.product.meta_title,
+        meta: [
+            { name: 'description', content: productsStore.products.productsList.product.meta_description },
+            { name: 'keywords', content: productsStore.products.productsList.product.meta_keywords }
+        ]
+    }
+})
 const totals = ref(0)
 const priceFormat = ref(0)
 const currency = ref("")
@@ -145,7 +146,6 @@ const stepperChange = ((val) => {
         const matchedPrice = [...productData.originSku.volume_prices]
             .sort((a, b) => b.number - a.number)
             .find(v => val >= v.number)
-        console.log(matchedPrice, '0000')
         if (matchedPrice) {
             finalPrice = Number(matchedPrice.price_currency)
             priceFormat.value = matchedPrice.price_format
@@ -473,7 +473,7 @@ const pdfs = (img) => {
                 <div :class="['addcart_last', !productData.showTier_blo ? 'active' : '']">
                     <p>{{ $t("user.betler_price_more_quantity") }}</p>
                     <van-button type="primary" class="lastBtn" @click="showFromLink()">{{ $t("user.quote")
-                    }}</van-button>
+                        }}</van-button>
                 </div>
 
                 <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
@@ -557,8 +557,8 @@ const pdfs = (img) => {
                 <div class="specification_title">
                     <h2>{{ $t("product.products_specifications") }}</h2>
                     <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
-                        }}<span v-if="checkboxNum">({{ checkboxNum
-                        }})</span> >></span>
+                    }}<span v-if="checkboxNum">({{ checkboxNum
+                            }})</span> >></span>
                 </div>
                 <div class="specification_table">
                     <table>
@@ -615,7 +615,7 @@ const pdfs = (img) => {
                 </div>
             </div>
             <!-- pdf显示照片 -->
-            <van-overlay :show="show_pdf" style="padding: 15px;" @click="show_pdf = false">
+            <van-overlay :show="show_pdf" style="padding: 15px; z-index: 9999999;" @click="show_pdf = false">
                 <div class="wrapper_pdf" style="height: 100%; padding: 15px 0;">
                     <iframe style="width: 100%;height: 100%;" frameborder="0" :src="show_pdfImg" alt=""></iframe>
                 </div>
@@ -671,7 +671,7 @@ const pdfs = (img) => {
                         <div><img :src="item.image" alt=""></div>
                         <div class="recommended_bottom">
                             <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">{{ item.sku
-                            }}</span>
+                                }}</span>
                             <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.ajax_name }}</div>
                             <div class="recommended_flex">
                                 <div>

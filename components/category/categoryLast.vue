@@ -375,7 +375,7 @@ watch(
 .facet-title {
   font-weight: 600;
   margin-bottom: 12px;
-  font-size: 28px;
+  font-size: 24px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
