@@ -450,7 +450,7 @@ const pdfs = (img) => {
                     <span>{{ currency }}</span>
                     <span>{{ totals }}</span>
                 </div>
-                <div class="addcart_table" v-if="productData.showTier_blo && is_special == 1">
+                <div class="addcart_table" v-if="productData.showTier_blo && is_special == 0">
                     <table>
                         <thead>
                             <tr>
