@@ -109,10 +109,10 @@
         "reset_all": "Restablecer todos"
     },
     "common": {
+        "myaccount":"Mi cuenta",
         "customcables":"Cables personalizados",
         "track_order":"Rastrear pedido",
         "yun_express":"Yun Express : ",
-        "track_order": "Seguir pedido",
         "header_coupon_title": "Envío gratis en pedidos superiores a $99 (envío fijo)",
         "theme": "Tema",
         "coupon": "Cupón",

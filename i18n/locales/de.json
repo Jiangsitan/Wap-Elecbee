@@ -109,11 +109,10 @@
         "reset_all": "Alle zurücksetzen"
     },
     "common": {
-        "theme": "Theme",
+        "myaccount":"Mein Konto",
         "customcables": "Individuelle Kabel",
         "track_order": "Bestellung verfolgen",
         "yun_express": "Yun Express : ",
-        "track_order": "Bestellung verfolgen",
         "header_coupon_title": "Kostenloser Versand bei Bestellungen über 99 $ (Pauschalversand)",
         "theme": "Thema",
         "coupon": "Gutschein",
