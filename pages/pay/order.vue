@@ -3,7 +3,9 @@ import { ref, reactive, onMounted, onUnmounted } from 'vue'
 import pull_down from "../../components/contact/pull_down.vue"
 import { useRouter, useRoute } from 'vue-router'
 import store from '~/store';
+import { useI18n } from 'vue-i18n'
 import { useEcommerce } from '@/composables/useEcommerce'
+const { t } = useI18n()
 const orderStore = store()
 const orderSummary = ref<any>([])
 const { trackCheckoutStarted, addPaymentInfo } = useEcommerce()
@@ -24,6 +26,13 @@ const shippingMethodList = ref<any>([])
 const orderList_totals = ref<any[]>(res?.data?.data?.totals || [])
 const orderList_carts = ref<any>(res?.data?.data?.carts)
 const total = ref<number>(0)
+useHead({
+    title: () => t('seo.pay_order.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.pay_order.description') },
+        { name: 'keywords', content: () => t('seo.pay_order.keywords') }
+    ]
+})
 const paypalButtons = ref<any>(null); // 存储 PayPal 按钮实例
 const isPayPalScriptLoaded = ref(false); // 标记脚本是否已加载
 total.value = res?.data?.data?.totals[res?.data?.data?.totals.length - 1].amount_format
@@ -145,6 +154,8 @@ const handleChange = async (val: any) => {
         const T_data: any = await useApi('pay_checkout', {}, false, false)
         orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
+        total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
+        console.log(total.value, '009')
         const youhuiArray: string[] = [];
         T_data.data.data.payment_fee.coupons.forEach((item: any) => {
             let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
@@ -788,7 +799,10 @@ if (token) {
         let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
         youhuiArray.push(youhui);
     });
-    placeholders.value = `${orderData1?.data?.data.payment_fee.coupons[0].type == 'F' ? '$' : ''}${orderData1?.data?.data.payment_fee.coupons[0].discount}${orderData1?.data?.data.payment_fee.coupons[0].type == 'P' ? '%' : ''} off on merchandise over $${orderData1?.data?.data.payment_fee.coupons[0].uses_total}`
+    const coupon = orderData1?.data?.data.payment_fee?.coupons?.[0];
+    placeholders.value = coupon 
+    ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.uses_total}`
+    : ''; 
     options1.value = [notUser.value, ...youhuiArray]
 }
 onMounted(async () => {
@@ -876,7 +890,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                }}</button>
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -960,7 +974,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -993,7 +1007,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -1004,7 +1018,7 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1086,7 +1100,7 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-                }}</button>
+            }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>

@@ -204,6 +204,7 @@
 import { ref, watch, onUnmounted, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import _ from 'lodash';
+import { useI18n } from 'vue-i18n'
 import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
 const { trackCartViewed, productRemoved } = useEcommerce()
@@ -211,6 +212,7 @@ const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
 const isCountryOpen = ref(false);
+const { t } = useI18n()
 const countryRef = ref<HTMLElement | null>(null);
 const countryActive = ref<any>({});
 const token = useCookie('access_token')
@@ -240,7 +242,13 @@ cart.value = data?.data ?? { carts: [] }
 cart.value.carts.forEach((item: any) => {
     item.selected = Boolean(item.selected)
 })
-
+useHead({
+  title: () => t('seo.cart.title'),
+  meta: [
+    { name: 'description', content: () => t('seo.cart.description') },
+    { name: 'keywords', content: () => t('seo.cart.keywords') }
+  ]
+})
 const res: any = await useApi('country_ship', {
     country_code: '',
 }, false)

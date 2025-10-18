@@ -60,7 +60,7 @@ import { ref, reactive } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import store from '~/store'
 const { siteName, description, shortDescription, siteImage } = useAppConfig()
-
+import { useI18n } from 'vue-i18n'
 definePageMeta({
   middleware: 'guest' // 使用guest中间件
 })
@@ -81,6 +81,14 @@ const form = reactive({
 })
 const loginText = ref<any>(null)
 
+const { t } = useI18n()
+useHead({
+  title: () => $t('seo.login.title'),
+  meta: [
+    { name: 'description', content: () => $t('seo.login.description') },
+    { name: 'keywords', content: () => $t('seo.login.keywords') }
+  ]
+})
 const pwdSubmit = async (values: any) => {
   loading.value = true
   try {

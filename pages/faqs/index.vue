@@ -5,8 +5,8 @@
     <div class="faq-header">
       <img src="https://cdn.elecbee.com/catalog/files/help_bg.9091129.BBv624iF.jpg" alt="faq-banner">
       <div class="faq-title">{{ $t('faqs.how_can_we_help') }}</div>
-      <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')" @update:model-value="onSearchInput"
-        @focus="suggestFlag = true" @blur="searchBlur">
+      <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')"
+        @update:model-value="onSearchInput" @focus="suggestFlag = true" @blur="searchBlur">
         <template #left-icon></template>
         <template #right-icon>
           <van-icon name="search" />
@@ -74,6 +74,7 @@ interface Category {
   children?: { name: string; label: string }[]
 }
 
+
 const activeCategory = ref(null);
 const faqData = ref<any>(null);
 const route = useRoute()
@@ -116,7 +117,7 @@ if (route.params.id) {
   const name = str.substring(0, lastUnderscoreIndex);
   const id = str.substring(lastUnderscoreIndex + 1);
   const { data, error } = await useApi('faqs', { category_id: id }, false, false);
-  console.log(data);
+  console.log(data, '009');
   faqData.value = data?.data;
   activeCategory.value = faqData.value?.category_list?.filter((item: any) => item.id == faqData.value?.category_detail?.id)[0]?.id || null;
   //右边默认展开第一个
@@ -124,13 +125,22 @@ if (route.params.id) {
   breadcrumbItems.value.push({ title: faqData.value?.category_detail?.title, path: faqData.value?.category_detail?.nuxt_url })
 } else {
   const { data, error } = await useApi('faqs', { category_id: 0 }, false, false);
-  console.log(data);
+  console.log(data, '008');
   faqData.value = data?.data;
   activeCategory.value = faqData.value?.category_list?.filter((item: any) => item.id == faqData.value?.category_detail?.id)[0]?.id || null;
   //右边默认展开第一个
   activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
   breadcrumbItems.value.push({ title: faqData.value?.category_detail?.title, path: faqData.value?.category_detail?.nuxt_url })
 }
+useHead(() => {
+  return {
+    title: faqData.value.category_detail.meta_title,
+    meta: [
+      { name: 'description', content: faqData.value.category_detail.meta_description },
+      { name: 'keywords', content: faqData.value.category_detail.meta_keywords }
+    ]
+  }
+})
 
 const searchBlur = () => {
   setTimeout(() => {
@@ -424,7 +434,8 @@ watch(() => route.params.id, async (newVal, oldVal) => {
   font-size: 20px;
   width: 419px;
 }
-:deep(.van-search__content){
+
+:deep(.van-search__content) {
   background: #fff !important;
   border-radius: 30px;
   height: 42px;

@@ -98,12 +98,19 @@
 import { ref, reactive, toRefs, onMounted, toRaw, watch, computed } from 'vue'
 import { useRouter, useRoute } from "vue-router"
 import { useApi } from '~/composables/useHttp'
-
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const route = useRoute()
 const active = ref(0)
 // 添加弹窗控制
 const showCategoryPopup = ref(false)
-
+useHead({
+        title: () => t('seo.blog.title'),
+        meta: [
+            { name: 'description', content: () => t('seo.blog.description') },
+            { name: 'keywords', content: () => t('seo.blog.keywords') }
+        ]
+    })
 const breadcrumbItems = ref([
     {
         title: $t('common.home'),

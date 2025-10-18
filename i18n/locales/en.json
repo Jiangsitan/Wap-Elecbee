@@ -247,7 +247,122 @@
     "view_text":"Views:",
     "pay_success":"Pay Success"
   },
+  "seo": {
+    "faqs": {
+      "title": "Elecbee FAQ - Frequently Asked Questions",
+      "description": "Find answers to common questions about Elecbee orders, shipping, payment, and product support. Get quick help and solutions here.",
+      "keywords": "Elecbee FAQ, Elecbee help, Elecbee support, order questions, shipping, payment"
+    },
+    "contact_us": {
+      "title": "Contact Elecbee - Get in Touch with Our Team",
+      "description": "Need assistance? Contact Elecbee's customer service for inquiries about orders, products, shipping, or partnerships. We're here to help.",
+      "keywords": "Elecbee contact, Elecbee support, customer service, contact form, help center"
+    },
+    "about": {
+      "title": "About Elecbee - Your Trusted Electronic Connector Supplier",
+      "description": "Learn about Elecbee, your trusted electronic connector supplier. Discover our company history, values, and commitment to quality electronic components.",
+      "keywords": "About Elecbee, electronic connector supplier, company information, electronic components"
+    },
+    "sitemap": {
+      "title": "Elecbee Sitemap - Browse All Pages",
+      "description": "View the complete sitemap of Elecbee. Quickly find links to all product categories, support pages, and information sections on our website.",
+      "keywords": "Elecbee sitemap, site navigation, page index, product links"
+    },
+    "register": {
+      "title": "Register at Elecbee - Create Your Account",
+      "description": "Join Elecbee today to access exclusive deals, order tracking, and personalized support. Create your account and start shopping for connectors and components.",
+      "keywords": "Elecbee register, sign up, create account, customer login, connector store"
+    },
+    "login": {
+      "title": "Elecbee Login - Access Your Account",
+      "description": "Log in to your Elecbee account to manage orders, view purchase history, and track shipments. Quick, secure access to your connector store.",
+      "keywords": "Elecbee login, sign in, customer account, order tracking, connector store"
+    },
+    "cart": {
+      "title": "Shopping Cart - Elecbee",
+      "description": "Review your selected products before checkout. Elecbee offers reliable electronic connectors, cables, and components with fast global shipping.",
+      "keywords": "cart, checkout, Elecbee, electronic connectors, cables, components, online store"
+    },
+    "pay_order": {
+      "title": "Checkout - Secure Payment",
+      "description": "Complete your purchase securely with Elecbee. We offer multiple payment options, fast processing, and worldwide delivery for all electronic connectors and components.",
+      "keywords": "checkout, pay order, secure payment, Elecbee, electronic connectors, cables, components"
+    },
+    "products": {
+      "title": "Elecbee Products - Connectors, Cables & Modules",
+      "description": "Explore Elecbee's wide range of high-quality connectors, cables, and electronic modules for industrial, home, and DIY projects.",
+      "keywords": "Elecbee, connectors, cables, electronic modules, industrial connectors, DIY electronics, USB, D-Sub, RF"
+    },
+    "blog": {
+      "title": "Elecbee Blog - Industry Insights, Product Guides & Technical Tips",
+      "description": "Explore Elecbee's blog for expert insights on connectors, cables, and electronics. Stay updated with industry trends, product guides, and technical tips.",
+      "keywords": "Elecbee, blog, connectors, cables, electronics, industry insights, product guides, technical tips"
+    },
+    "account_setting": {
+      "title": "Elecbee Account Settings - Manage Your Profile, Password & Preferences",
+      "description": "Manage your Elecbee account settings, update your profile information, change your password, and adjust your preferences for a personalized experience.",
+      "keywords": "Elecbee, account settings, profile management, password change, user preferences, account security"
+    },
+    "addresses": {
+      "title": "Elecbee Address Book - Manage Your Shipping and Billing Addresses",
+      "description": "Manage your shipping and billing addresses in your Elecbee account for a streamlined checkout experience.",
+      "keywords": "Elecbee, address book, shipping addresses, billing addresses, account settings"
+    },
+    "coupons": {
+      "title": "Elecbee My Coupons - View and Manage Your Claimed Discounts",
+      "description": "Manage and check your claimed Elecbee coupons, view details, and use them for your orders in your account.",
+      "keywords": "Elecbee, my coupons, claimed coupons, used coupons, discount management, account coupons"
+    },
+    "track_my_order": {
+      "title": "Elecbee Freight Accounts - Select and Manage Your Shipping Account",
+      "description": "Select and manage your Elecbee freight account by entering the account number to streamline your shipping process.",
+      "keywords": "Elecbee, freight accounts, shipping account, account number, manage freight, logistics"
+    },
+    "refunds": {
+      "title": "Elecbee Refunds - View and Manage Your Refund Orders",
+      "description": "View and manage your refund orders in your Elecbee account, track status, and ensure smooth refund process.",
+      "keywords": "Elecbee, refunds, refund orders, manage refunds, account refunds, return orders"
+    },
+        "order_history": {
+            "title": "Elecbee Order History - View and Manage Your Past Orders",
+            "description": "View and manage your order history in your Elecbee account. Track past purchases, reorder items, and access order details.",
+            "keywords": "Elecbee, order history, past orders, order management, purchase history, reorder"
+        },
+        "coupons": {
+            "title": "Elecbee Coupons - Exclusive Discounts for Your Account",
+            "description": "Discover and redeem exclusive Elecbee coupons to save on your next purchase.",
+            "keywords": "Elecbee, coupons, discounts, promo codes, savings, account coupons"
+        },
+        "favourites": {
+            "title": "Elecbee Favourites - View and Manage Your Wishlist",
+            "description": "View and manage your favourite products in your Elecbee account, save items you like, and organize your wishlist for easy access.",
+            "keywords": "Elecbee, favourites, wishlist, favourite products, save items, account favourites, manage wishlist"
+        },
+        "newarrivals": {
+            "title": "New Arrivals - Latest Connectors & Components at Elecbee",
+            "description": "Discover the latest connectors and electronic components at Elecbee. Stay ahead with our new arrivals, featuring durable solutions and competitive pricing.",
+            "keywords": "Elecbee, new arrivals, connectors, electronic components, latest products, durable solutions, competitive pricing"
+        },
+        "deals": {
+            "title": "Elecbee Deals - Top Discounts on Connectors & Components",
+            "description": "Discover top deals on connectors and electronic components at Elecbee. Enjoy limited-time discounts, best-selling items, and exclusive offers.",
+            "keywords": "Elecbee, deals, discounts, connectors, electronic components, promotions, limited-time offers, best sellers"
+        },
+        "customcables": {
+            "title": "Elecbee Custom Cables - High-Quality Tailored Wire Harness Solutions",
+            "description": "Elecbee provides precision custom cable solutions with rapid prototyping, extensive connector and wire inventory, and dedicated engineering support. Tailor your cables to any type, length, or configuration.",
+            "keywords": "Elecbee, custom cables, wire harness, tailored solutions, rapid prototyping, connector inventory, engineering support, precision manufacturing"
+        },
+        "theme": {
+            "title": "Elecbee Theme Pages - Explore Our Product Series and Application Scenarios",
+            "description": "Discover Elecbee's theme pages showcasing our diverse product series and tailored solutions for various application scenarios. Navigate through our categorized pages to find the perfect match for your needs.",
+            "keywords": "Elecbee, theme pages, product series, application scenarios, tailored solutions, categorized pages, product categories, industry solutions"
+        }
+  },
   "contact": {
+    "titles":"Contact Elecbee – Get in Touch with Our Team",
+    "description":"Need assistance? Contact Elecbee’s customer service for inquiries about orders, products, shipping, or partnerships. We’re here to help you.",
+    "keywords":"Elecbee contact, Elecbee support, customer service, contact form, help center",
     "customized_products":"Customized Products",
     "order_checking":"Order Status Checking",
     "inquiry_items":"Inquiry for similar items",

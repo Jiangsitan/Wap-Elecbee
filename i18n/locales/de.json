@@ -248,7 +248,122 @@
         "view_text": "Ansichten:",
         "pay_success":"Zahlung erfolgreich"
     },
+    "seo": {
+        "faqs": {
+            "title": "Elecbee FAQ - Häufig gestellte Fragen",
+            "description": "Finden Sie Antworten auf häufige Fragen zu Elecbee-Bestellungen, Versand, Zahlung und Produktunterstützung. Erhalten Sie hier schnelle Hilfe und Lösungen.",
+            "keywords": "Elecbee FAQ, Elecbee Hilfe, Elecbee Support, Bestellfragen, Versand, Zahlung"
+        },
+        "contact_us": {
+            "title": "Elecbee kontaktieren - Treten Sie mit unserem Team in Kontakt",
+            "description": "Benötigen Sie Hilfe? Kontaktieren Sie den Elecbee-Kundenservice für Anfragen zu Bestellungen, Produkten, Versand oder Partnerschaften. Wir sind hier, um zu helfen.",
+            "keywords": "Elecbee Kontakt, Elecbee Support, Kundenservice, Kontaktformular, Hilfezentrum"
+        },
+        "about": {
+            "title": "Über Elecbee - Ihr vertrauenswürdiger Elektronik-Connector-Lieferant",
+            "description": "Erfahren Sie mehr über Elecbee, Ihren vertrauenswürdigen Elektronik-Connector-Lieferanten. Entdecken Sie unsere Firmengeschichte, Werte und unser Engagement für hochwertige elektronische Komponenten.",
+            "keywords": "Über Elecbee, Elektronik-Connector-Lieferant, Firmeninformationen, elektronische Komponenten"
+        },
+        "sitemap": {
+            "title": "Elecbee Sitemap - Alle Seiten durchsuchen",
+            "description": "Sehen Sie die vollständige Sitemap von Elecbee. Finden Sie schnell Links zu allen Produktkategorien, Support-Seiten und Informationsbereichen auf unserer Website.",
+            "keywords": "Elecbee Sitemap, Website-Navigation, Seitenindex, Produktlinks"
+        },
+        "register": {
+            "title": "Bei Elecbee registrieren - Konto erstellen",
+            "description": "Treten Sie Elecbee heute bei, um exklusive Angebote, Bestellverfolgung und personalisierte Unterstützung zu erhalten. Erstellen Sie Ihr Konto und beginnen Sie mit dem Einkauf von Steckverbindern und Komponenten.",
+            "keywords": "Elecbee Registrierung, Anmeldung, Konto erstellen, Kunden-Login, Steckverbinder-Shop"
+        },
+        "login": {
+            "title": "Elecbee Login - Zugriff auf Ihr Konto",
+            "description": "Melden Sie sich bei Ihrem Elecbee-Konto an, um Bestellungen zu verwalten, Kaufhistorie anzuzeigen und Sendungen zu verfolgen. Schneller, sicherer Zugriff auf Ihren Steckverbinder-Shop.",
+            "keywords": "Elecbee Login, Anmelden, Kundenkonto, Bestellverfolgung, Steckverbinder-Shop"
+        },
+        "cart": {
+            "title": "Warenkorb - Elecbee",
+            "description": "Überprüfen Sie Ihre ausgewählten Produkte vor dem Checkout. Elecbee bietet zuverlässige elektronische Steckverbinder, Kabel und Komponenten mit schnellem weltweitem Versand.",
+            "keywords": "Warenkorb, Checkout, Elecbee, elektronische Steckverbinder, Kabel, Komponenten, Online-Shop"
+        },
+        "pay_order": {
+            "title": "Checkout - Sichere Zahlung",
+            "description": "Vervollständigen Sie Ihren Kauf sicher bei Elecbee. Wir bieten mehrere Zahlungsoptionen, schnelle Bearbeitung und weltweite Lieferung für alle elektronischen Steckverbinder und Komponenten.",
+            "keywords": "Checkout, Zahlungsbestellung, sichere Zahlung, Elecbee, elektronische Steckverbinder, Kabel, Komponenten"
+        },
+        "products": {
+            "title": "Elecbee Produkte - Steckverbinder, Kabel und Module",
+            "description": "Entdecken Sie Elecbees breite Palette hochwertiger Steckverbinder, Kabel und elektronischer Module für industrielle, häusliche und DIY-Projekte.",
+            "keywords": "Elecbee, Steckverbinder, Kabel, elektronische Module, Industriesteckverbinder, DIY-Elektronik, USB, D-Sub, RF"
+        },
+        "blog": {
+            "title": "Elecbee Blog - Brancheneinblicke, Produktleitfäden und technische Tipps",
+            "description": "Entdecken Sie Elecbees Blog für Experteneinblicke zu Steckverbindern, Kabeln und Elektronik. Bleiben Sie mit Branchentrends, Produktleitfäden und technischen Tipps auf dem Laufenden.",
+            "keywords": "Elecbee, Blog, Steckverbinder, Kabel, Elektronik, Brancheneinblicke, Produktleitfäden, technische Tipps"
+        },
+        "account_setting": {
+            "title": "Elecbee Kontoeinstellungen - Verwalten Sie Ihr Profil, Passwort und Einstellungen",
+            "description": "Verwalten Sie Ihre Elecbee-Kontoeinstellungen, aktualisieren Sie Ihre Profilinformationen, ändern Sie Ihr Passwort und passen Sie Ihre Einstellungen für eine personalisierte Erfahrung an.",
+            "keywords": "Elecbee, Kontoeinstellungen, Profilverwaltung, Passwort ändern, Benutzereinstellungen, Kontosicherheit"
+        },
+        "addresses": {
+            "title": "Elecbee Adressbuch - Verwalten Sie Ihre Versand- und Rechnungsadressen",
+            "description": "Verwalten Sie Ihre Versand- und Rechnungsadressen in Ihrem Elecbee-Konto für ein reibungsloses Checkout-Erlebnis.",
+            "keywords": "Elecbee, Adressbuch, Versandadressen, Rechnungsadressen, Kontoeinstellungen"
+        },
+        "coupons": {
+            "title": "Elecbee Meine Gutscheine - Anzeigen und Verwalten Ihrer beanspruchten Rabatte",
+            "description": "Verwalten und überprüfen Sie Ihre beanspruchten Elecbee-Gutscheine, sehen Sie Details an und verwenden Sie sie für Ihre Bestellungen in Ihrem Konto.",
+            "keywords": "Elecbee, meine Gutscheine, beanspruchte Gutscheine, verwendete Gutscheine, Rabattverwaltung, Kontogutscheine"
+        },
+        "track_my_order": {
+            "title": "Elecbee Frachtkonten - Wählen und Verwalten Sie Ihr Versandkonto",
+            "description": "Wählen und verwalten Sie Ihr Elecbee-Frachtkonto durch Eingabe der Kontonummer, um Ihren Versandprozess zu optimieren.",
+            "keywords": "Elecbee, Frachtkonten, Versandkonto, Kontonummer, Frachtverwaltung, Logistik"
+        },
+        "refunds": {
+            "title": "Elecbee Rückerstattungen - Anzeigen und Verwalten Ihrer Rückerstattungsbestellungen",
+            "description": "Zeigen und verwalten Sie Ihre Rückerstattungsbestellungen in Ihrem Elecbee-Konto, verfolgen Sie den Status und stellen Sie einen reibungslosen Rückerstattungsprozess sicher.",
+            "keywords": "Elecbee, Rückerstattungen, Rückerstattungsbestellungen, Rückerstattungsverwaltung, Kontorückerstattungen, Rücksendebestellungen"
+        },
+        "order_history": {
+            "title": "Elecbee Bestellhistorie - Anzeigen und Verwalten Ihrer vergangenen Bestellungen",
+            "description": "Zeigen und verwalten Sie Ihre Bestellhistorie in Ihrem Elecbee-Konto. Verfolgen Sie vergangene Käufe, bestellen Sie Artikel erneut und greifen Sie auf Bestelldetails zu.",
+            "keywords": "Elecbee, Bestellhistorie, vergangene Bestellungen, Bestellverwaltung, Kaufhistorie, Neu bestellen"
+        },
+        "coupons": {
+            "title": "Elecbee Gutscheine - Exklusive Rabatte für Ihr Konto",
+            "description": "Entdecken und lösen Sie exklusive Elecbee-Gutscheine ein, um bei Ihrem nächsten Einkauf zu sparen.",
+            "keywords": "Elecbee, Gutscheine, Rabatte, Promo-Codes, Ersparnisse, Kontogutscheine"
+        },
+        "favourites": {
+            "title": "Elecbee Favoriten - Anzeigen und Verwalten Ihrer Wunschliste",
+            "description": "Zeigen und verwalten Sie Ihre Lieblingsprodukte in Ihrem Elecbee-Konto, speichern Sie Artikel, die Ihnen gefallen, und organisieren Sie Ihre Wunschliste für einfachen Zugriff.",
+            "keywords": "Elecbee, Favoriten, Wunschliste, Lieblingsprodukte, Artikel speichern, Kontofavoriten, Wunschliste verwalten"
+        },
+        "newarrivals": {
+            "title": "Neuheiten - Neueste Steckverbinder und Komponenten bei Elecbee",
+            "description": "Entdecken Sie die neuesten Steckverbinder und elektronischen Komponenten bei Elecbee. Bleiben Sie mit unseren Neuheiten voraus, die langlebige Lösungen und wettbewerbsfähige Preise bieten.",
+            "keywords": "Elecbee, Neuheiten, Steckverbinder, elektronische Komponenten, neueste Produkte, langlebige Lösungen, wettbewerbsfähige Preise"
+        },
+        "deals": {
+            "title": "Elecbee Angebote - Top-Rabatte auf Steckverbinder und Komponenten",
+            "description": "Entdecken Sie Top-Angebote für Steckverbinder und elektronische Komponenten bei Elecbee. Genießen Sie zeitlich begrenzte Rabatte, Bestseller-Artikel und exklusive Angebote.",
+            "keywords": "Elecbee, Angebote, Rabatte, Steckverbinder, elektronische Komponenten, Promotionen, zeitlich begrenzte Angebote, Bestseller"
+        },
+        "customcables": {
+            "title": "Elecbee maßgeschneiderte Kabel - Hochwertige maßgeschneiderte Kabelbaum-Lösungen",
+            "description": "Elecbee bietet präzise maßgeschneiderte Kabel-Lösungen mit schneller Prototypenentwicklung, umfangreichem Steckverbinder- und Drahtbestand sowie dedizierter Ingenieursunterstützung. Passen Sie Ihre Kabel an jeden Typ, jede Länge oder Konfiguration an.",
+            "keywords": "Elecbee, maßgeschneiderte Kabel, Kabelbaum, maßgeschneiderte Lösungen, schnelle Prototypenentwicklung, Steckverbinder-Bestand, Ingenieursunterstützung, Präzisionsfertigung"
+        },
+        "theme": {
+            "title": "Elecbee Themen-Seiten - Erkunden Sie unsere Produktserien und Anwendungsszenarien",
+            "description": "Entdecken Sie Elecbees Themen-Seiten, die unsere vielfältigen Produktserien und maßgeschneiderte Lösungen für verschiedene Anwendungsszenarien präsentieren. Navigieren Sie durch unsere kategorisierten Seiten, um die perfekte Übereinstimmung für Ihre Bedürfnisse zu finden.",
+            "keywords": "Elecbee, Themen-Seiten, Produktserien, Anwendungsszenarien, maßgeschneiderte Lösungen, kategorisierte Seiten, Produktkategorien, Branchenlösungen"
+        }
+    },
     "contact": {
+        "titles":"Kontakt Elecbee - Nehmen Sie Kontakt mit uns auf",
+        "description":"Brauchen Sie Hilfe? Kontaktieren Sie den Elecbee-Kundendienst zu Bestellungen, Produkten, Versand oder Partnerschaften.",
+        "keywords":"Elecbee Kontakt, Kundendienst, Support, Hilfe",
         "inquiry_items": "Anfrage für ähnliche Artikel",
     "get_bulk_discount": "Mengenrabatt erhalten",
     "get_warranty": "Garantie erhalten",
