@@ -6,8 +6,8 @@ import pull_down from "../../components/contact/pull_down.vue"
 import { useI18n } from 'vue-i18n'
 const contactLink = ref({
     "mailto": "mailto:Sale@elecbee.cn",
-    "Support": "mailto:Support@eiecbee.cn",
-    "Service": "mailto:Service01@elecbee.cn"
+    "Support": "mailto:Support@eiecbee.com",
+    "Service": "mailto:Service01@elecbee.com"
 })
 const subjectData = reactive([`${$t("contact.get_bulk_discount")}`, `${$t("contact.ask_drawing")}`, `${$t("contact.get_warranty")}`, `${$t("contact.inquiry_items")}`])
 let options = [];
