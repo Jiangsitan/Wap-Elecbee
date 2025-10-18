@@ -212,6 +212,16 @@ import type { HomeApiResponse } from '@/types/home';
 import { useEcommerce } from '@/composables/useEcommerce'
 import store from '@/store'
 const { trackProductAdd } = useEcommerce()
+
+// SEO Meta tags for homepage
+useHead({
+  title: () => $t('seo.home.title') + ' | ' + $t('seo.home.title_suffix'),
+  meta: [
+    { name: 'description', content: () => $t('seo.home.description') },
+    { name: 'keywords', content: () => $t('seo.home.keywords') }
+  ]
+})
+
 const homeStore = store()
 const searchValue = ref('')
 const localePath = useLocalePath()

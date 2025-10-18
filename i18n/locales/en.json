@@ -248,6 +248,12 @@
     "pay_success":"Pay Success"
   },
   "seo": {
+    "home": {
+      "title": "Elecbee",
+      "title_suffix": "Full-line Electrical Connectors&components Supplier",
+      "description": "Elecbee: Full-line electrical connectors & electronic components supplier. Durable solutions, competitive pricing, 1-year warranty.",
+      "keywords": "Elecbee connectors,electrical connectors,electronic components,industrial waterproof connectors,custom cable assemblies,M12 connectors"
+    },
     "faqs": {
       "title": "Elecbee FAQ - Frequently Asked Questions",
       "description": "Find answers to common questions about Elecbee orders, shipping, payment, and product support. Get quick help and solutions here.",
