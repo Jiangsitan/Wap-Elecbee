@@ -756,21 +756,21 @@ const handin = async () => {
 }
 if (token) {
     const youhuiArray: string[] = [];
-
-    delivery_form.discount = Totaldata.value.addresses[0]?.country
-    delivery_form.contact_name = Totaldata.value.addresses[0]?.name
-    delivery_form.phone = Totaldata.value.addresses[0]?.phone
-    delivery_form.address = Totaldata.value.addresses[0]?.address_1
-    delivery_form.apartment = Totaldata.value.addresses[0]?.address_2
-    delivery_form.city = Totaldata.value.addresses[0]?.city
-    delivery_form.code = Totaldata.value.addresses[0]?.zipcode
-    delivery_form.tax_etc = Totaldata.value.addresses[0]?.taxId ?? ''
-    delivery_form.countryIds = Totaldata.value.addresses[0]?.country_id
+    const addresses = Totaldata.value.addresses || [];
+    delivery_form.discount = addresses[0]?.country;
+    delivery_form.contact_name = addresses[0]?.name;
+    delivery_form.phone = addresses[0]?.phone;
+    delivery_form.address = addresses[0]?.address_1;
+    delivery_form.apartment = addresses[0]?.address_2;
+    delivery_form.city = addresses[0]?.city;
+    delivery_form.code = addresses[0]?.zipcode;
+    delivery_form.tax_etc = addresses[0]?.taxId ?? '';
+    delivery_form.countryIds = addresses[0]?.country_id;
     const name_addresses = country_list.value.find((v) => {
-        if (Totaldata.value.addresses[0].country == v.name) return v.id
+        addresses[0]?.country === v.name
     })
-    const res_ship: any = await useApi('country_ship', { "country_id": res.data.data.addresses[0]?.country_id }, false, false)
-    const res_zoome: any = await useCSRApi('account_address_zone', { "id": name_addresses.id }, false, false)
+    const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id }, false, false)
+    const res_zoome: any = await useCSRApi('account_address_zone', { "id": name_addresses?.id }, false, false)
     const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
     source_list.value = res_zoome?.data?.data?.zones
     Totaldata.value = res_meCode?.data?.data
