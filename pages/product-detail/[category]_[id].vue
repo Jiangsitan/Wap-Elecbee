@@ -473,7 +473,7 @@ const pdfs = (img) => {
                 <div :class="['addcart_last', !productData.showTier_blo ? 'active' : '']">
                     <p>{{ $t("user.betler_price_more_quantity") }}</p>
                     <van-button type="primary" class="lastBtn" @click="showFromLink()">{{ $t("user.quote")
-                        }}</van-button>
+                    }}</van-button>
                 </div>
 
                 <van-popup class="addcartForm" v-model:show="showFrom" :style="{ padding: '20px' }">
@@ -557,8 +557,8 @@ const pdfs = (img) => {
                 <div class="specification_title">
                     <h2>{{ $t("product.products_specifications") }}</h2>
                     <span class="specification_link" @click="specificationLink">{{ $t("product.show_similal_products")
-                    }}<span v-if="checkboxNum">({{ checkboxNum
-                            }})</span> >></span>
+                        }}<span v-if="checkboxNum">({{ checkboxNum
+                        }})</span> >></span>
                 </div>
                 <div class="specification_table">
                     <table>
@@ -668,10 +668,10 @@ const pdfs = (img) => {
                 <div class="recommended_title">{{ $t("product.recommended_for_you") }}</div>
                 <Swiper :slides-per-view="3" :space-between="10" :modules="modules" class="mySwiper">
                     <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
-                        <div><img :src="item.image" alt=""></div>
+                        <div @click="productsNavlink(item.nuxt_url)"><img :src="item.image" alt=""></div>
                         <div class="recommended_bottom">
                             <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">{{ item.sku
-                                }}</span>
+                            }}</span>
                             <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.ajax_name }}</div>
                             <div class="recommended_flex">
                                 <div>
