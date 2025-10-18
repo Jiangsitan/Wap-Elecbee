@@ -248,6 +248,12 @@
         "pay_success":"Pago exitoso"
     },
     "seo": {
+        "home": {
+            "title": "Elecbee | Proveedor completo de conectores eléctricos y componentes",
+            "title_suffix": "Proveedor completo de conectores eléctricos y componentes",
+            "description": "Elecbee: Proveedor completo de conectores eléctricos y componentes electrónicos. Soluciones duraderas, precios competitivos, garantía de 1 año.",
+            "keywords": "conectores Elecbee,conectores eléctricos,componentes electrónicos,conectores industriales impermeables,ensamblajes de cables personalizados,conectores M12"
+        },
         "faqs": {
             "title": "Elecbee FAQ - Preguntas frecuentes",
             "description": "Encuentre respuestas a preguntas comunes sobre pedidos Elecbee, envío, pago y soporte de productos. Obtenga ayuda rápida y soluciones aquí.",

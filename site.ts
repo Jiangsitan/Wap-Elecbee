@@ -3,8 +3,6 @@
 // @unocss-include
 
 export default {
-  name: 'Elecbee',
-  description: 'Vue Designer Nuxt Vuetify Tailwind CSS',
   author: 'Pinegrow',
   url: '',
   placeholder: '',

@@ -248,6 +248,12 @@
         "pay_success":"Başarılı Ödeme"
     },
     "seo": {
+        "home": {
+            "title": "Elecbee | Tam Seri Elektrik Konnektörleri ve Bileşenleri Tedarikçisi",
+            "title_suffix": "Tam Seri Elektrik Konnektörleri ve Bileşenleri Tedarikçisi",
+            "description": "Elecbee: Tam seri elektrik konnektörleri ve elektronik bileşenleri tedarikçisi. Dayanıklı çözümler, rekabetçi fiyatlar, 1 yıl garanti.",
+            "keywords": "Elecbee konnektörleri,elektrik konnektörleri,elektronik bileşenler,endüstriyel su geçirmez konnektörler,özel kablo montajları,M12 konnektörleri"
+        },
         "faqs": {
             "title": "Elecbee SSS - Sık Sorulan Sorular",
             "description": "Elecbee siparişleri, kargo, ödeme ve ürün desteği hakkında yaygın soruların yanıtlarını bulun. Burada hızlı yardım ve çözümler alın.",

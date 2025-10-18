@@ -109,10 +109,10 @@
         "reset_all": "Alle zurücksetzen"
     },
     "common": {
-        "theme":"Theme",
-        "customcables":"Individuelle Kabel",
-        "track_order":"Bestellung verfolgen",
-        "yun_express":"Yun Express : ",
+        "theme": "Theme",
+        "customcables": "Individuelle Kabel",
+        "track_order": "Bestellung verfolgen",
+        "yun_express": "Yun Express : ",
         "track_order": "Bestellung verfolgen",
         "header_coupon_title": "Kostenloser Versand bei Bestellungen über 99 $ (Pauschalversand)",
         "theme": "Thema",
@@ -246,9 +246,15 @@
         "added_to_cart": "Zum Warenkorb hinzugefügt",
         "please_select_items": "Bitte wählen Sie Artikel aus",
         "view_text": "Ansichten:",
-        "pay_success":"Zahlung erfolgreich"
+        "pay_success": "Zahlung erfolgreich"
     },
     "seo": {
+        "home": {
+            "title": "Elecbee | Vollsortiment Elektrische Steckverbinder & Komponenten Lieferant",
+            "title_suffix": "Vollsortiment Elektrische Steckverbinder & Komponenten Lieferant",
+            "description": "Elecbee: Vollsortiment elektrische Steckverbinder & elektronische Komponenten Lieferant. Langlebige Lösungen, wettbewerbsfähige Preise, 1-Jahr Garantie.",
+            "keywords": "Elecbee Steckverbinder,elektrische Steckverbinder,elektronische Komponenten,industrielle wasserdichte Steckverbinder,maßgeschneiderte Kabelbaugruppen,M12 Steckverbinder"
+        },
         "faqs": {
             "title": "Elecbee FAQ - Häufig gestellte Fragen",
             "description": "Finden Sie Antworten auf häufige Fragen zu Elecbee-Bestellungen, Versand, Zahlung und Produktunterstützung. Erhalten Sie hier schnelle Hilfe und Lösungen.",
@@ -361,13 +367,13 @@
         }
     },
     "contact": {
-        "titles":"Kontakt Elecbee - Nehmen Sie Kontakt mit uns auf",
-        "description":"Brauchen Sie Hilfe? Kontaktieren Sie den Elecbee-Kundendienst zu Bestellungen, Produkten, Versand oder Partnerschaften.",
-        "keywords":"Elecbee Kontakt, Kundendienst, Support, Hilfe",
+        "titles": "Kontakt Elecbee - Nehmen Sie Kontakt mit uns auf",
+        "description": "Brauchen Sie Hilfe? Kontaktieren Sie den Elecbee-Kundendienst zu Bestellungen, Produkten, Versand oder Partnerschaften.",
+        "keywords": "Elecbee Kontakt, Kundendienst, Support, Hilfe",
         "inquiry_items": "Anfrage für ähnliche Artikel",
-    "get_bulk_discount": "Mengenrabatt erhalten",
-    "get_warranty": "Garantie erhalten",
-    "ask_drawing": "Datenblatt/Zeichnung anfordern",
+        "get_bulk_discount": "Mengenrabatt erhalten",
+        "get_warranty": "Garantie erhalten",
+        "ask_drawing": "Datenblatt/Zeichnung anfordern",
         "service_inquiries": "Serviceanfragen",
         "submit": "Absenden",
         "contact_options": "Kontaktoptionen",
@@ -503,8 +509,8 @@
     },
     "product": {
         "eelcbee": "EELCBEE",
-    "related_resources": "Zugehörige Ressourcen",
-    "products_specifications": "Produktspezifikationen",
+        "related_resources": "Zugehörige Ressourcen",
+        "products_specifications": "Produktspezifikationen",
         "contact_sales": "Vertrieb kontaktieren",
         "submit": "SENDEN",
         "specifications": "Technische Daten",
@@ -589,9 +595,9 @@
     "user": {
         "betler_price_more_quantity": "Besserer Preis bei größerer Menge?",
         "quote": "Angebot",
-    "use_coupon": "Gutschein verwenden",
-    "your_coupons_are_waiting": "Ihre Gutscheine warten!",
-    "input_the_coupon_code": "Gutscheincode eingeben",
+        "use_coupon": "Gutschein verwenden",
+        "your_coupons_are_waiting": "Ihre Gutscheine warten!",
+        "input_the_coupon_code": "Gutscheincode eingeben",
         "order_details": "Bestelldetails",
         "order_no": "Bestellnummer",
         "order_date": "Bestelldatum:",
