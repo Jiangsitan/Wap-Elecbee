@@ -770,12 +770,11 @@ if (token) {
         addresses[0]?.country === v.name
     })
     const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id }, false, false)
-    const res_zoome: any = await useCSRApi('account_address_zone', { "id": name_addresses?.id }, false, false)
+    const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id }, false, false)
     const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
     source_list.value = res_zoome?.data?.data?.zones
     Totaldata.value = res_meCode?.data?.data
     shippingMethodList.value = res_ship?.data?.data
-    console.log(shippingMethodList.value, res_ship, '741')
     if (shippingMethodList.value) {
         selectedShippingMethod.value = shippingMethodList.value[0]?.id
     }
@@ -800,9 +799,9 @@ if (token) {
         youhuiArray.push(youhui);
     });
     const coupon = orderData1?.data?.data.payment_fee?.coupons?.[0];
-    placeholders.value = coupon 
-    ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.uses_total}`
-    : ''; 
+    placeholders.value = coupon
+        ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.uses_total}`
+        : '';
     options1.value = [notUser.value, ...youhuiArray]
 }
 onMounted(async () => {
