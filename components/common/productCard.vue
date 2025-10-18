@@ -5,7 +5,7 @@
         <img :src="productItem.image" :alt="productItem.name || 'Product'">
         <div class="product-info">
           <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
-          <div class="product-desc">{{ productItem.meta_description || productItem.description || '' }}</div>
+          <div class="product-desc">{{ productItem.name || '' }}</div>
           <div class="price-cart-row">
             <div class="price">{{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}
             </div>
