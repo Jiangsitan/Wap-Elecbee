@@ -15,7 +15,7 @@ useHead({
 <template enter-class="">
     <!-- banner -->
     <div class="about_Banner">
-        <div class="bannerImages"><img src="https://h5.elecbee.com/_nuxt/about-banner.Cqj1x45k.jpg" alt=""></div>
+        <div class="bannerImages"><img src="../../assets/images/about/about-us.png" alt=""></div>
         <div class="about_Text">
             <h2>{{ $t('about.we_make_it_happen') }}</h2>
             <p>{{ $t('about.your_global_electronic_components_factory_online') }}</p>
@@ -25,32 +25,32 @@ useHead({
     <!-- wrappers -->
     <div class="about_wrappers">
         <p class="txt" v-html="$t('about.elecbee_about_introduction').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
-        <img src="https://h5.elecbee.com/_nuxt/about-elecbee.DY7eFmmM.png" alt="">
+        <img src="../../assets/images/about/about-elecbee.DY7eFmmM.png" alt="">
     </div>
     <!-- characteristic -->
     <div class="about_characteristic flex_row">
         <div class="item">
-            <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-1.BYvWLNpr.png" alt=""></div>
+            <div class="item_icon"><img src="../../assets/images/about/about-icon-1.BYvWLNpr.png" alt=""></div>
             <div class="item_number">1,800,000 +</div>
             <div class="item_text">{{ $t("about.registered_users") }}</div>
         </div>
         <div class="item">
-            <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-2.BJ09xweI.png" alt=""></div>
+            <div class="item_icon"><img src="../../assets/images/about/about-icon-2.BJ09xweI.png" alt=""></div>
             <div class="item_number">3,000 +</div>
             <div class="item_text">{{ $t("about.daily_orders") }}</div>
         </div>
         <div class="item">
-            <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-3.DBBOpH0p.png" alt=""></div>
+            <div class="item_icon"><img src="../../assets/images/about/about-icon-3.DBBOpH0p.png" alt=""></div>
             <div class="item_number">100,000 +</div>
             <div class="item_text">{{ $t("about.products") }}</div>
         </div>
         <div class="item">
-            <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-4.CfijboTE.png" alt=""></div>
+            <div class="item_icon"><img src="../../assets/images/about/about-icon-4.CfijboTE.png" alt=""></div>
             <div class="item_number">12,000 ㎡</div>
             <div class="item_text">{{ $t("about.in_stock_warehouses") }}</div>
         </div>
         <div class="item">
-            <div class="item_icon"><img src="https://h5.elecbee.com/_nuxt/about-icon-5.D7dk-MZH.png" alt=""></div>
+            <div class="item_icon"><img src="../../assets/images/about/about-icon-5.D7dk-MZH.png" alt=""></div>
             <div class="item_number">24 Hours</div>
             <div class="item_text">{{ $t("about.fast_shipping") }}</div>
         </div>
@@ -58,7 +58,7 @@ useHead({
     <!-- OurStrengths -->
     <div class="about_OurStrengths">
         <h2 class="OurStrengths_title">{{ $t("about.our_strengths") }}</h2>
-        <div class="OurStrengths_images"><img src="https://h5.elecbee.com/_nuxt/about-stock.Bl55I70z.png" alt=""></div>
+        <div class="OurStrengths_images"><img src="../../assets/images/about/about-stock.Bl55I70z.png" alt=""></div>
         <div class="OurStrengths_text">
             <div>
                 <h2>{{ $t("about.in_stock_inventory") }}</h2>
@@ -68,14 +68,14 @@ useHead({
             <div>
                 <h2> {{ $t("about.quantity_security") }}</h2>
                 <div class="text_images">
-                    <img src="https://h5.elecbee.com/_nuxt/about-certificate-1.COwEO1YW.webp" alt="">
-                    <img src="https://h5.elecbee.com/_nuxt/about-certificate-2.RTbR4vhO.webp" alt="">
-                    <img src="https://h5.elecbee.com/_nuxt/about-certificate-3.rSZ74FP4.webp" alt="">
+                    <img src="../../assets/images/about/about-certificate-1.COwEO1YW.png" alt="">
+                    <img src="../../assets/images/about/about-certificate-2.RTbR4vhO.png" alt="">
+                    <img src="../../assets/images/about/about-certificate-3.rSZ74FP4.png" alt="">
                 </div>
                 <p class="txt"
                     v-html="$t('about.elecbee_quantity_security').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
                 <div class="OurStrengths_link"></div>
-                <img src="https://h5.elecbee.com/_nuxt/about-service.BXt1v6yU.png" alt="">
+                <img src="../../assets/images/about/about-service.BXt1v6yU.png" alt="">
             </div>
             <div>
                 <h2>{{ $t("about.service_team") }}</h2>
