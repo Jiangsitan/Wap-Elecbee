@@ -6,8 +6,8 @@ import pull_down from "../../components/contact/pull_down.vue"
 import { useI18n } from 'vue-i18n'
 const contactLink = ref({
     "mailto": "mailto:Sale@elecbee.cn",
-    "Support": "mailto:Support@eiecbee.cn",
-    "Service": "mailto:Service01@elecbee.cn"
+    "Support": "mailto:Support@eiecbee.com",
+    "Service": "mailto:Service01@elecbee.com"
 })
 const subjectData = reactive([`${$t("contact.get_bulk_discount")}`, `${$t("contact.ask_drawing")}`, `${$t("contact.get_warranty")}`, `${$t("contact.inquiry_items")}`])
 let options = [];
@@ -93,21 +93,21 @@ useHead(() => {
                 <div><img src="https://h5.elecbee.com/_nuxt/product-inquiry.D-WHtccM.png" alt=""></div>
                 <div>{{ $t("contact.product_inquiry") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.Support">Support@elecbee.cn</nuxt-link>
+                    <nuxt-link :to="contactLink.Support">Support@elecbee.com</nuxt-link>
                 </div>
             </div>
             <div>
                 <div><img src="https://h5.elecbee.com/_nuxt/custom-cable.BW8riPDO.png" alt=""></div>
                 <div>{{ $t("contact.customized_products") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.Support">Sale@elecbee.cn</nuxt-link>
+                    <nuxt-link :to="contactLink.Support">Sale@elecbee.com</nuxt-link>
                 </div>
             </div>
             <div>
                 <div><img src="https://h5.elecbee.com/_nuxt/bulk-purchase.H-8t6CBO.png" alt=""></div>
                 <div>{{ $t("contact.buld_purchase") }}</div>
                 <div>
-                    <nuxt-link :to="contactLink.Service">Sale@elecbee.cn</nuxt-link>
+                    <nuxt-link :to="contactLink.Service">Sale@elecbee.com</nuxt-link>
                 </div>
             </div>
 
