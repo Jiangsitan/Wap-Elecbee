@@ -36,8 +36,14 @@
                                             @click="deleteItem(item)" /> -->
                                         <div class="product-price flex items-center">
                                             <div class="price">
-                                                {{ $t('cart.total') }}：<span :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.subtotal_format }}</span> 
-                                                <span class="text-[#D8D8D8]" style="font-size: 10px;text-decoration: line-through;margin-left: 4px;" v-if="item.sku_detail?.is_special == 1">{{ item.sku_detail?.price_symbols }} {{ ((item.sku_detail?.origin_price ?? 0) *  item.quantity).toFixed(2)}}</span>
+                                                {{ $t('cart.total') }}：<span
+                                                    :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{
+                                                        item.subtotal_format }}</span>
+                                                <span class="text-[#D8D8D8]"
+                                                    style="font-size: 10px;text-decoration: line-through;margin-left: 4px;"
+                                                    v-if="item.sku_detail?.is_special == 1">{{
+                                                        item.sku_detail?.price_symbols }} {{ ((item.sku_detail?.origin_price
+                                                        ?? 0) * item.quantity).toFixed(2) }}</span>
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />
@@ -162,7 +168,8 @@
                         <van-button type="primary" class="secure-checkout-btn" @click="checkoutBtn"><i
                                 class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
                         <div class="continue-button-cart" style="position: sticky;">
-                            <div id="paypal-button-container-top" class="mt-4" :class="{ 'disabled-button': selectedCount === 0 }">
+                            <div id="paypal-button-container-top" class="mt-4"
+                                :class="{ 'disabled-button': selectedCount === 0 }">
                             </div>
                         </div>
                         <div class="log-in-text mt-4" v-if="!token || token == ''">
@@ -243,11 +250,11 @@ cart.value.carts.forEach((item: any) => {
     item.selected = Boolean(item.selected)
 })
 useHead({
-  title: () => t('seo.cart.title'),
-  meta: [
-    { name: 'description', content: () => t('seo.cart.description') },
-    { name: 'keywords', content: () => t('seo.cart.keywords') }
-  ]
+    title: () => t('seo.cart.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.cart.description') },
+        { name: 'keywords', content: () => t('seo.cart.keywords') }
+    ]
 })
 const res: any = await useApi('country_ship', {
     country_code: '',
@@ -347,31 +354,31 @@ const selectedCount = computed(() => {
     return cart.value.carts.filter((i: any) => i.selected).length
 })
 if (selectedCount.value > 0) {
-  const checkout_data = await useApi('pay_checkout', {})
-  const totals = checkout_data?.data?.data?.totals
-  console.log('pay_checkout_total', totals);
-  orderSummary.value = totals || null
+    const checkout_data = await useApi('pay_checkout', {})
+    const totals = checkout_data?.data?.data?.totals
+    console.log('pay_checkout_total', totals);
+    orderSummary.value = totals || null
 } else {
-  orderSummary.value = null
+    orderSummary.value = null
 }
 
 //订单摘要获取函数
 const fetchOrderSummary = async () => {
-  console.log('fetchOrderSummary 被触发')
-  console.log('selectedCount', selectedCount)
-  console.log('orderStore', orderStore)
-  if (selectedCount.value === 0) return // 无选中商品时不请求
-  let shippingMethodCode = 'country_shipping.223.855'; // 默认值
-  if (orderStore.cart.country_ship_list && orderStore.cart.country_ship_list.length > 0) {
-    const firstShipMethod = orderStore.cart.country_ship_list[0];
-    if (firstShipMethod?.shipping_method_code) {
-      shippingMethodCode = firstShipMethod.shipping_method_code;
+    console.log('fetchOrderSummary 被触发')
+    console.log('selectedCount', selectedCount)
+    console.log('orderStore', orderStore)
+    if (selectedCount.value === 0) return // 无选中商品时不请求
+    let shippingMethodCode = 'country_shipping.223.855'; // 默认值
+    if (orderStore.cart.country_ship_list && orderStore.cart.country_ship_list.length > 0) {
+        const firstShipMethod = orderStore.cart.country_ship_list[0];
+        if (firstShipMethod?.shipping_method_code) {
+            shippingMethodCode = firstShipMethod.shipping_method_code;
+        }
     }
-  }
-  // const shippingMethodCode = cartStore.cart.country_ship_list[0].shipping_method_code
-  const checkout_data = await useApi('pay_checkout_update', {shipping_method_code: shippingMethodCode})
-  console.log('pay_checkout_total', checkout_data);
-  orderSummary.value = checkout_data?.data?.data?.totals || null;
+    // const shippingMethodCode = cartStore.cart.country_ship_list[0].shipping_method_code
+    const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodCode })
+    console.log('pay_checkout_total', checkout_data);
+    orderSummary.value = checkout_data?.data?.data?.totals || null;
 }
 
 const selectAll = computed({
@@ -405,6 +412,17 @@ const onItemSelectChange = async (item: any) => {
         if (res?.data?.code === 200) {
             // 覆盖最新购物车数据
             cart.value = (res.data.data as any)
+            const res_12: any = await useCSRApi('country_ship', {
+                country_code: countryItem.value,
+            }, true, false)
+            console.log('关闭');
+            if (res_12.data.data.length > 0) {
+                shippingList.value = res_12.data.data
+                shippingMethodActive.value = res_12.data.data[0]
+            } else {
+                shippingList.value = []
+                shippingMethodActive.value = {}
+            }
             // 刷新订单摘要（内部会判断是否有选中项）
             const anySelected = (cart.value?.carts || []).some((i: any) => i.selected)
             if (anySelected) {
@@ -441,6 +459,17 @@ const onSelectAllChange = async (val: boolean) => {
             cart.value = (res.data.data as any)
             // 成功后刷新订单摘要（内部会判断是否有选中项）
             await fetchOrderSummary()
+            const res_12: any = await useCSRApi('country_ship', {
+                country_code: countryItem.value,
+            }, true, false)
+            console.log('关闭');
+            if (res_12.data.data.length > 0) {
+                shippingList.value = res_12.data.data
+                shippingMethodActive.value = res_12.data.data[0]
+            } else {
+                shippingList.value = []
+                shippingMethodActive.value = {}
+            }
         } else {
             showToast.error(res?.data?.msg || 'Update selection failed')
         }
@@ -492,6 +521,7 @@ watch(
 
         }
     },
+
 )
 
 // Add click outside handler
@@ -607,16 +637,16 @@ const loadPayPalScript = () => {
                     image: item.image,
                 }))
                 try {
-                    const response = await useApi('pay_payment_paypal_create', { 
+                    const response = await useApi('pay_payment_paypal_create', {
                         currency: currency,
-                        amount: orderSummary.value, 
-                        items: items 
+                        amount: orderSummary.value,
+                        items: items
                     }, false, true);
                     console.log('paypal_create', response)
-                    if (response?.data?.code === 200) { 
+                    if (response?.data?.code === 200) {
                         userStore.order.localOrder = (response.data.data as any)?.local_order;
                         return (response.data.data as any)?.paypal_order?.id;
-                    }else{
+                    } else {
                         showToast.error(response?.data?.msg)
                     }
                 } catch (error) {
