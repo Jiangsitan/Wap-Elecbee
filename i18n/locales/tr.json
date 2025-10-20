@@ -248,6 +248,11 @@
         "pay_success":"Başarılı Ödeme"
     },
     "seo": {
+        "manage_tax_number":{
+      "title": "Vergi Numarasını Yönet – Elecbee Satıcı Vergi ID’si",
+      "description": "Elecbee’de satıcı vergi ID’nizi ve vergi numaranızı kolayca girin ve yönetin.",
+      "keywords": "satıcı vergi ID’si, vergi numarası, Elecbee, vergi numarasını yönet, KDV ID"
+    },
         "home": {
             "title": "Elecbee | Tam Seri Elektrik Konnektörleri ve Bileşenleri Tedarikçisi",
             "title_suffix": "Tam Seri Elektrik Konnektörleri ve Bileşenleri Tedarikçisi",
@@ -320,9 +325,9 @@
             "keywords": "Elecbee, kuponlarım, talep edilen kuponlar, kullanılan kuponlar, indirim yönetimi, hesap kuponları"
         },
         "track_my_order": {
-            "title": "Elecbee Nakliye Hesapları - Sevkiyat Hesabınızı Seçin ve Yönetin",
-            "description": "Hesap numarasını girerek Elecbee nakliye hesabınızı seçin ve yöneterek sevkiyat sürecinizi optimize edin.",
-            "keywords": "Elecbee, nakliye hesapları, sevkiyat hesabı, hesap numarası, nakliye yönetimi, lojistik"
+            "title": "Elecbee Siparişimi Takip Et - Paket Takibi",
+            "description": "Elecbee sipariş numaranızı ve e-posta adresinizi girerek paketinizin durumunu gerçek zamanlı olarak takip edin.",
+            "keywords": "Elecbee, sipariş takibi, paket takibi, sipariş durumu, sipariş numarası, e-posta adresi"
         },
         "refunds": {
             "title": "Elecbee İadeler - İade Siparişlerinizi Görüntüleyin ve Yönetin",

@@ -248,6 +248,11 @@
     "pay_success":"Pagamento riuscito"
   },
   "seo": {
+    "manage_tax_number":{
+      "title": "Gestisci numero fiscale – Elecbee ID fiscale commerciante",
+      "description": "Inserisci e gestisci facilmente il tuo numero fiscale e ID fiscale di commerciante su Elecbee.",
+      "keywords": "numero fiscale commerciante, ID fiscale, Elecbee, gestisci numero fiscale, IVA"
+    },
     "home": {
             "title": "Elecbee | Fornitore completo di connettori elettrici e componenti",
             "title_suffix": "Fornitore completo di connettori elettrici e componenti",
@@ -320,9 +325,9 @@
             "keywords": "Elecbee, i miei coupon, coupon richiesti, coupon utilizzati, gestione sconti, coupon account"
         },
         "track_my_order": {
-            "title": "Account di trasporto Elecbee - Seleziona e gestisci il tuo account di spedizione",
-            "description": "Seleziona e gestisci il tuo account di trasporto Elecbee inserendo il numero di account per semplificare il processo di spedizione.",
-            "keywords": "Elecbee, account trasporto, account spedizione, numero account, gestione trasporto, logistica"
+            "title": "Elecbee Traccia il mio ordine - Tracciamento pacchi",
+            "description": "Inserisci il numero dell'ordine e l'indirizzo email per tracciare il tuo pacco Elecbee in tempo reale.",
+            "keywords": "Elecbee, traccia ordine, tracciamento pacchi, stato ordine, numero ordine, indirizzo email"
         },
         "refunds": {
             "title": "Rimborsi Elecbee - Visualizza e gestisci i tuoi ordini di rimborso",
