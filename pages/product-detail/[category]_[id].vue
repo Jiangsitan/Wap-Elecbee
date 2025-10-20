@@ -1512,9 +1512,9 @@ const pdfs = (img) => {
 }
 
 .addcart_table th {
-    background-color: #f5a623;
+    background-color: #FFC320;
     color: #232323;
-    padding: 10px 8px;
+    padding: 24px 8px;
     font-weight: 600;
     font-size: 22px;
 }
