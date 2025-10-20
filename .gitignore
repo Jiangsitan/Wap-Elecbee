@@ -25,6 +25,10 @@ yarn.lock
 package-lock.json
 
 # Local env files
-# .env
-# .env.*
+.env
+.env.*
 # !.env.example
+
+# Ignore Docker files
+Dockerfile
+docker-compose.yml
