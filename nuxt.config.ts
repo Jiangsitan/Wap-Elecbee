@@ -5,6 +5,8 @@ export default defineNuxtConfig({
 
   // 应用配置
   app: {
+    baseURL: '/',
+    buildAssetsDir: '/_nuxt/',
     head: {
       meta: [
         { charset: 'utf-8' },
@@ -23,7 +25,6 @@ export default defineNuxtConfig({
 
   css: [
     "@/assets/css/base.scss",
-    "@/assets/css/vant.css",
     '~/assets/css/global.css',
     '@/assets/css/font.scss',
     '@/assets/iconfont/font_5008887_sn86hy8p6ao/iconfont.css'
@@ -40,6 +41,11 @@ export default defineNuxtConfig({
     'nuxt-delay-hydration', // ✅ 安装后在此声明
     '@nuxtjs/i18n',
   ],
+
+  // Vant 按需样式
+  vant: {
+    importStyle: true
+  },
 
   image: {
     provider: 'ipx',
@@ -106,6 +112,40 @@ $primary-color: #ffc320;`,
         },
       },
     },
+    build: {
+      target: 'es2018',
+      cssCodeSplit: true,
+      chunkSizeWarningLimit: 1000,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules')) {
+              if (id.includes('/vue') || id.includes('vue-router') || id.includes('pinia')) return 'vue';
+              if (id.includes('/vant/')) return 'vant';
+              return 'vendor';
+            }
+          },
+          inlineDynamicImports: false,
+          minifyInternalExports: true
+        },
+        treeshake: true
+      },
+      minify: 'terser',
+      terserOptions: {
+        ecma: 2020,
+        compress: {
+          passes: 3,
+          drop_console: true,
+          drop_debugger: true,
+          pure_funcs: ['console.log','console.info','console.debug','console.trace'],
+          pure_getters: true,
+          keep_infinity: true
+        },
+        mangle: true,
+        format: { comments: false }
+      },
+      sourcemap: false
+    }
   },
 
   // 服务端配置
@@ -119,9 +159,19 @@ $primary-color: #ffc320;`,
           : 'https://elebee.biz/api/**'
       },
       // 🚀 静态资源缓存优化
+      '/_nuxt/**': {
+        headers: {
+          'Cache-Control': 'public, max-age=31536000, immutable'
+        }
+      },
       '/assets/**': {
         headers: {
           'Cache-Control': 'public, max-age=31536000, immutable'
+        }
+      },
+      '/**': {
+        headers: {
+          'Cache-Control': 'no-store'
         }
       },
     },
@@ -158,6 +208,10 @@ $primary-color: #ffc320;`,
       { code: 'ru', name: 'Русский(Russian)',file:'ru.json' },
       { code: 'pt', name: 'Português(Portuguese)',file:'pt.json' }
     ]
+  },
+  experimental: {
+    treeshakeClientOnly: true,
+    renderJsonPayloads: true
   },
 
   tailwindcss: {
