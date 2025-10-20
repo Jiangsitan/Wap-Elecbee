@@ -1173,7 +1173,7 @@ onMounted(async () => {
                         <van-cell-group class="big_form" inset>
                             <li>
                                 <div @click="addressArrayshows(0)">
-                                    <van-field v-model="changeAddress_form.Company" name="Company" readonly />
+                                    <van-field v-model="changeAddress_form.Company" placeholder="Country/Region" name="Company" readonly />
                                     <van-icon name="arrow-down" />
                                 </div>
                                 <ul class="changeItem" v-show="addressArrayshow">
@@ -1185,19 +1185,19 @@ onMounted(async () => {
                             </li>
                             <span v-show="showObj.show1" class="showColor">Select a country</span>
                             <van-field @focus="addressArra1" v-model="changeAddress_form.ContactName"
-                                name="ContactName" />
+                                name="ContactName" placeholder="Contact Name" />
                             <span v-show="showObj.show2" class="showColor">Enter a contact name</span>
-                            <van-field @focus="addressArra1" v-model="changeAddress_form.Telephone" name="Telephone" />
+                            <van-field @focus="addressArra1" placeholder="Phone" v-model="changeAddress_form.Telephone" name="Telephone" />
                             <span v-show="showObj.show3" class="showColor">Enter a telephone</span>
-                            <van-field @focus="addressArra1" v-model="changeAddress_form.Address" name="Address" />
+                            <van-field @focus="addressArra1" placeholder="Address" v-model="changeAddress_form.Address" name="Address" />
                             <span v-show="showObj.show4" class="showColor">Enter a address</span>
-                            <van-field @focus="addressArra1" v-model="changeAddress_form.Apartment_options"
+                            <van-field @focus="addressArra1" placeholder="Apartment, suite, etc. (optional)" v-model="changeAddress_form.Apartment_options"
                                 name="Apartment_options" />
-                            <van-field @focus="addressArra1" v-model="changeAddress_form.City" name="City" />
+                            <van-field @focus="addressArra1" placeholder="City" v-model="changeAddress_form.City" name="City" />
                             <span v-show="showObj.show5" class="showColor">Enter a city</span>
                             <li class="top">
                                 <div @click="addressArrayshows(1)">
-                                    <van-field v-model="changeAddress_form.State" name="State" readonly />
+                                    <van-field v-model="changeAddress_form.State" placeholder="State" name="State" readonly />
                                     <van-icon name="arrow-down" />
                                 </div>
                                 <ul class="changeItem" v-show="addressArrayshow1">
@@ -1207,7 +1207,7 @@ onMounted(async () => {
                                 </ul>
                             </li>
                             <span v-show="showObj.show6" class="showColor">Enter a state</span>
-                            <van-field @focus="addressArra1" v-model="changeAddress_form.ZIP_Code" name="ZIP_Code" />
+                            <van-field @focus="addressArra1" placeholder="ZIP code" v-model="changeAddress_form.ZIP_Code" name="ZIP_Code" />
                             <span v-show="showObj.show7" class="showColor">Enter a werification code</span>
                         </van-cell-group>
                     </van-form>
