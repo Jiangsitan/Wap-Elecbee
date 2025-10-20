@@ -15,8 +15,8 @@ services:
       retries: 3
       start_period: 40s
     networks:
-      - nuxt-network
+      - nuxt-network-wap
 
 networks:
-  nuxt-network:
+  nuxt-network-wap:
     driver: bridge
