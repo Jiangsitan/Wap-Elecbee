@@ -237,6 +237,11 @@
     "pay_success": "支付成功"
   },
   "seo": {
+    "manage_tax_number":{
+      "title": "管理税号 - Elecbee 商家税务识别号",
+      "description": "在 Elecbee 平台轻松输入并管理您的商家税号及税务识别码。",
+      "keywords": "商家税号, 税务识别号, Elecbee, 管理税号, VAT号"
+    },
     "home": {
       "title": "Elecbee | 全系列电气连接器和组件供应商",
       "title_suffix": "全系列电气连接器和组件供应商",
@@ -309,9 +314,9 @@
       "keywords": "Elecbee, 我的优惠券, 已领取优惠券, 已使用优惠券, 折扣管理, 账户优惠券"
     },
     "track_my_order": {
-      "title": "Elecbee货运账户 - 选择和管理您的配送账户",
-      "description": "通过输入账户号码选择和管理您的Elecbee货运账户，简化配送流程。",
-      "keywords": "Elecbee, 货运账户, 配送账户, 账户号码, 管理货运, 物流"
+      "title": "Elecbee 订单跟踪 - 包裹查询",
+      "description": "输入订单号和邮箱地址，实时查询您的 Elecbee 包裹状态",
+      "keywords": "Elecbee, 订单跟踪, 包裹查询, 订单状态, 输入订单号, 邮箱地址"
     },
     "refunds": {
       "title": "Elecbee退款 - 查看和管理您的退款订单",

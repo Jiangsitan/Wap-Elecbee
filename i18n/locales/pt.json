@@ -248,6 +248,11 @@
         "pay_success":"Pagamento bem-sucedido"
     },
     "seo": {
+        "manage_tax_number":{
+      "title": "Gerenciar número fiscal – Elecbee ID fiscal do comerciante",
+      "description": "Insira e gerencie facilmente seu número fiscal e ID fiscal do comerciante no Elecbee.",
+      "keywords": "número fiscal comerciante, ID fiscal, Elecbee, gerenciar número fiscal, IVA"
+    },
         "home": {
             "title": "Elecbee | Fornecedor Completo de Conectores Elétricos e Componentes",
             "title_suffix": "Fornecedor Completo de Conectores Elétricos e Componentes",
@@ -320,9 +325,9 @@
             "keywords": "Elecbee, meus cupons, cupons reivindicados, cupons usados, gerenciamento descontos, cupons conta"
         },
         "track_my_order": {
-            "title": "Contas de frete Elecbee - Selecione e gerencie sua conta de envio",
-            "description": "Selecione e gerencie sua conta de frete Elecbee inserindo o número da conta para otimizar seu processo de envio.",
-            "keywords": "Elecbee, contas frete, conta envio, número conta, gerenciamento frete, logística"
+            "title": "Elecbee Rastrear meu pedido - Rastreamento de pacotes",
+            "description": "Insira o número do pedido e o endereço de e-mail para rastrear seu pacote Elecbee em tempo real.",
+            "keywords": "Elecbee, rastrear pedido, rastreamento de pacotes, status do pedido, número do pedido, endereço de email"
         },
         "refunds": {
             "title": "Reembolsos Elecbee - Visualize e gerencie seus pedidos de reembolso",

@@ -248,6 +248,11 @@
     "pay_success":"Pay Success"
   },
   "seo": {
+    "manage_tax_number":{
+      "title": "Manage Tax Number – Elecbee Merchant Tax ID",
+      "description": "Easily enter and manage your merchant tax ID and tax ID on Elecbee.",
+      "keywords": "merchant tax ID, tax number, Elecbee, manage tax number, VAT ID"
+    },
     "home": {
       "title": "Elecbee",
       "title_suffix": "Full-line Electrical Connectors&components Supplier",
@@ -320,9 +325,9 @@
       "keywords": "Elecbee, my coupons, claimed coupons, used coupons, discount management, account coupons"
     },
     "track_my_order": {
-      "title": "Elecbee Freight Accounts - Select and Manage Your Shipping Account",
-      "description": "Select and manage your Elecbee freight account by entering the account number to streamline your shipping process.",
-      "keywords": "Elecbee, freight accounts, shipping account, account number, manage freight, logistics"
+      "title": "Elecbee Track My Order - Package Tracking",
+      "description": "Enter your order number and email address to track your Elecbee package in real time.",
+      "keywords": "Elecbee, track my order, package tracking, order tracking, order status, check package, order number, email address"
     },
     "refunds": {
       "title": "Elecbee Refunds - View and Manage Your Refund Orders",

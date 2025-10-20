@@ -175,7 +175,7 @@
         ref="productSwipeRef">
         <van-swipe-item v-for="(series, seriesIndex) in homeStore.home.homeData?.recommend_product || []"
           :key="seriesIndex">
-          <CommonProductCard :products="series.detail.slice(0, 6) || []" @add-to-cart="addToCart" layout="grid"
+          <CommonProductCard :products="series.detail.slice(0, 6) || []" layout="grid"
             containerType="grid" />
         </van-swipe-item>
       </van-swipe>
@@ -191,7 +191,7 @@
           $t('home.more') }} <i class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
       <van-swipe :loop="false" :width="280" :show-indicators="false">
-        <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index">
+        <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index" @click="navigateTo(localePath(blog.detail.nuxt_url))">
           <div class="blog-card">
             <img :src="blog.detail?.image" :alt="blog.detail?.title">
             <div class="blog-info">
@@ -264,36 +264,12 @@ const onSeriesChange = (index: number) => {
   updateSeriesProgress(index)
 }
 
-// 添加到购物车
-const addToCart = (product: any) => {
-  console.log('添加到购物车:', product)
-  // 这里可以添加实际的购物车逻辑
-  // 比如调用store或API来添加商品
-}
-
 
 // 导航到分类页面
 const navigateToCategory = (categoryItem: any) => {
   if (categoryItem.detail.nuxt_url) {
     navigateTo(categoryItem.detail.nuxt_url)
   }
-}
-
-// 搜索功能
-const onSearch = (value: string) => {
-  console.log('搜索:', value)
-  // 这里可以添加实际的搜索逻辑
-  // 比如导航到搜索结果页面或调用搜索API
-  if (value.trim()) {
-    // 示例：导航到搜索页面
-    // navigateTo(`/search?q=${encodeURIComponent(value)}`)
-  }
-}
-
-// 清除搜索
-const onClear = () => {
-  console.log('清除搜索')
-  searchValue.value = ''
 }
 
 // 步进式进度：显示“已看数量 / 总数量”

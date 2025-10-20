@@ -248,6 +248,11 @@
     "pay_success":"Paiement réussi"
   },
   "seo": {
+    "manage_tax_number":{
+      "title": "Gérer le numéro fiscal – Elecbee ID fiscal marchand",
+      "description": "Saisissez et gérez facilement votre numéro fiscal marchand et votre identifiant fiscal sur Elecbee.",
+      "keywords": "numéro fiscal marchand, ID fiscal, Elecbee, gérer numéro fiscal, TVA"
+    },
     "home": {
             "title": "Elecbee | Fournisseur complet de connecteurs électriques et composants",
             "title_suffix": "Fournisseur complet de connecteurs électriques et composants",
@@ -320,9 +325,9 @@
             "keywords": "Elecbee, mes coupons, coupons réclamés, coupons utilisés, gestion réductions, coupons compte"
         },
         "track_my_order": {
-            "title": "Comptes de fret Elecbee - Sélectionnez et gérez votre compte d'expédition",
-            "description": "Sélectionnez et gérez votre compte de fret Elecbee en saisissant le numéro de compte pour rationaliser votre processus d'expédition.",
-            "keywords": "Elecbee, comptes fret, compte expédition, numéro compte, gestion fret, logistique"
+            "title": "Suivi de commande Elecbee - Suivi de colis",
+            "description": "Entrez votre numéro de commande et votre adresse e-mail pour suivre votre colis Elecbee en temps réel.",
+            "keywords": "Elecbee, suivi de commande, suivi de colis, état de commande, numéro de commande, adresse e-mail"
         },
         "refunds": {
             "title": "Remboursements Elecbee - Affichez et gérez vos commandes de remboursement",

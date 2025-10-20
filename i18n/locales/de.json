@@ -248,6 +248,11 @@
         "pay_success": "Zahlung erfolgreich"
     },
     "seo": {
+        "manage_tax_number":{
+      "title": "Steuer-Nummer verwalten – Elecbee Händler-Steuer-ID",
+      "description": "Geben Sie Ihre Händler-Steuer-ID und Steuer-Nummer bei Elecbee einfach ein und verwalten Sie diese.",
+      "keywords": "Händler Steuer-ID, Steuer-Nummer, Elecbee, Steuer-Nummer verwalten, USt-ID"
+    },
         "home": {
             "title": "Elecbee | Vollsortiment Elektrische Steckverbinder & Komponenten Lieferant",
             "title_suffix": "Vollsortiment Elektrische Steckverbinder & Komponenten Lieferant",
@@ -320,9 +325,9 @@
             "keywords": "Elecbee, meine Gutscheine, beanspruchte Gutscheine, verwendete Gutscheine, Rabattverwaltung, Kontogutscheine"
         },
         "track_my_order": {
-            "title": "Elecbee Frachtkonten - Wählen und Verwalten Sie Ihr Versandkonto",
-            "description": "Wählen und verwalten Sie Ihr Elecbee-Frachtkonto durch Eingabe der Kontonummer, um Ihren Versandprozess zu optimieren.",
-            "keywords": "Elecbee, Frachtkonten, Versandkonto, Kontonummer, Frachtverwaltung, Logistik"
+            "title": "Elecbee Bestellung verfolgen - Paketverfolgung",
+            "description": "Geben Sie Ihre Bestellnummer und E-Mail-Adresse ein, um Ihr Elecbee-Paket in Echtzeit zu verfolgen.",
+            "keywords": "Elecbee, Bestellung verfolgen, Paketverfolgung, Bestellstatus, Bestellnummer, E-Mail-Adresse"
         },
         "refunds": {
             "title": "Elecbee Rückerstattungen - Anzeigen und Verwalten Ihrer Rückerstattungsbestellungen",
