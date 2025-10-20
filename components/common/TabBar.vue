@@ -62,12 +62,10 @@ const token = useCookie('access_token')
 const normalizePath = (path: string) => {
   return path.replace(/^\/(en|zh_cn)(?=\/|$)/, '')
 }
-
 const showSwitch = computed(() => {
   const p = normalizePath(route.path)
   return p.startsWith('/product-detail')
 })
-const cartStore = store()
 const router = useRouter()
 const { locale } = useI18n()
 const Checkout = () => {
@@ -114,9 +112,14 @@ const handleCartUpdate = () => {
   refreshCart()
 }
 const Shopping_CartList = async () => {
-  const res: any = await useApi('products', { id: route.params.id, name: route.params.category }, false)
-  await cartStores.addCart(res.data.data.product, cartStores.numData, false)
-  await refreshCart()
+  const res1: any = await userStore.cart.addCart(userStore.products.productsList.product, userStore.products.numData, false)
+  if (res1.data.code == 200) {
+    userStore.cart.getCartCount()
+    showToast.success('Add to cart successfully')
+    return true
+  } else {
+    return false
+  }
 }
 
 onMounted(() => {

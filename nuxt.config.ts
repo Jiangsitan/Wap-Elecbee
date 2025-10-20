@@ -156,7 +156,7 @@ $primary-color: #ffc320;`,
       '/api/**': {
         proxy: process.env.VITE_NODE_ENV === 'production' 
           ? 'https://data.elecbee.com/api/**'
-          : 'https://elebee.biz/api/**'
+          : 'http://elecbee.bk/api/**'
       },
       // 🚀 静态资源缓存优化
       '/_nuxt/**': {
@@ -179,7 +179,7 @@ $primary-color: #ffc320;`,
       '/api': {
         target: process.env.VITE_NODE_ENV === 'production' 
           ? 'https://data.elecbee.com/api'
-          : 'https://elebee.biz/api',
+          : 'http://elecbee.bk/api',
         changeOrigin: true
       }
     },
