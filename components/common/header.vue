@@ -4,7 +4,7 @@
             <div class="header-box justify-between w-full">
                 <div class="header-lf flex items-center ">
                     <i class="iconfont icon-nav_cd" @click="showSideMenu"></i>
-                    <img class="logo" src="@/assets/images/logo.png" alt="logo" @click="$router.push('/')">
+                    <img class="logo" src="@/assets/images/logo.png" alt="logo" @click="navigateTo(localePath('/'))">
                 </div>
 
                 <div class="header-rg flex">
@@ -52,7 +52,7 @@ const searchSe = ref<Boolean>(false)
 const userShow = ref<Boolean>(false)
 const route = useRoute()
 const commonStore = store()
-
+const localePath = useLocalePath()
 
 const currencyShow = ref<boolean>(false)
 const currencyList = ref<any[]>([])
