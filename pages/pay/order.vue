@@ -122,7 +122,7 @@ const selectCountry = async (item: any, num: number) => {
         total.value = res3?.data?.data?.totals[res3?.data?.data?.totals.length - 1].amount_format
         const youhuiArray: string[] = [];
         res3.data.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
             youhuiArray.push(youhui);
         });
         options1.value = [notUser.value, ...youhuiArray]
@@ -158,7 +158,7 @@ const handleChange = async (val: any) => {
         console.log(total.value, '009')
         const youhuiArray: string[] = [];
         T_data.data.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
             youhuiArray.push(youhui);
         });
         options1.value = [notUser.value, ...youhuiArray]
@@ -215,7 +215,7 @@ const onShippingMethodChange = async (e: any) => {
     total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
     const youhuiArray: string[] = [];
     Totaldata.value?.data?.data?.payment_fee?.coupons.forEach((item: any) => {
-        let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+        let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
         youhuiArray.push(youhui);
     });
     addPaymentInfo({
@@ -377,7 +377,7 @@ const apply_btn = async () => {
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
                 youhuiArray.push(youhui);
             });
             options1.value = [notUser.value, ...youhuiArray]
@@ -399,7 +399,7 @@ const apply_btn = async () => {
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
                 youhuiArray.push(youhui);
             });
             Totaldata.value = orderData.data.data
@@ -691,7 +691,7 @@ const handin = async () => {
             ]
             const youhuiArray: string[] = [];
             Totaldata.value.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
                 youhuiArray.push(youhui);
             });
             options1.value = [notUser.value, ...youhuiArray]
@@ -827,12 +827,12 @@ if (token) {
     const orderData1: any = await useApi('pay_checkout', {}, false, false)
     orderList_totals.value = orderData1.data.data.totals
     orderData1?.data?.data.payment_fee.coupons.forEach((item: any) => {
-        let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.uses_total}`
+        let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
         youhuiArray.push(youhui);
     });
     const coupon = orderData1?.data?.data.payment_fee?.coupons?.[0];
     placeholders.value = coupon
-        ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.uses_total}`
+        ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.total}`
         : '';
     options1.value = [notUser.value, ...youhuiArray]
 }
