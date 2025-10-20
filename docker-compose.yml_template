@@ -1,7 +1,7 @@
 services:
   nuxt-app:
     image: ${IMAGE}
-    container_name: elecbee-h5-wap-test
+    container_name: elecbee-h5-wap
     restart: unless-stopped
     ports:
       - "3001:3000"  # 宿主端口:容器端口
@@ -15,8 +15,8 @@ services:
       retries: 3
       start_period: 40s
     networks:
-      - nuxt-network
+      - nuxt-network-wap
 
 networks:
-  nuxt-network:
+  nuxt-network-wap:
     driver: bridge
