@@ -1,11 +1,20 @@
 <script lang="ts" setup>
 import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 const breadcrumbItems = ref([
     { title: `${$t("common.home")}`, path: '/' },
     { title: `${$t("account.my_account")}`, path: '/myaccount' },
     { title: `${$t("user.manage_tax_number")}`, path: '' }
 ])
+const { t } = useI18n()
+useHead({
+    title: () => t('seo.manage_tax_number.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.manage_tax_number.description') },
+        { name: 'keywords', content: () => t('seo.manage_tax_number.keywords') }
+    ]
+})
 const show = ref(false)
 const react_id = ref("")
 const change_show = ref(3)
@@ -137,7 +146,7 @@ const closes = function () {
             <div class="wrapper">
                 <div class="flex_row">
                     <h2 class="titles">{{ change_show == 0 ? $t("common.change_number") : $t('common.add_accountNumber')
-                    }}</h2>
+                        }}</h2>
                     <span @click="closes"><img src="../../assets/images/myaccount/delece.png" alt=""></span>
                 </div>
                 <i></i>

@@ -248,6 +248,11 @@
         "pay_success": "支払い成功"
     },
     "seo": {
+        "manage_tax_number":{
+      "title": "税番号を管理 – Elecbee 商用税ID",
+      "description": "Elecbeeで商用税IDおよび税番号を簡単に入力・管理できます。",
+      "keywords": "商用税ID, 税番号, Elecbee, 税番号を管理, VAT番号"
+    },
         "home": {
             "title": "Elecbee | フルライン電気コネクタ・コンポーネントサプライヤー",
             "title_suffix": "フルライン電気コネクタ・コンポーネントサプライヤー",
@@ -320,9 +325,9 @@
             "keywords": "Elecbee, マイクーポン, クレーム済みクーポン, 使用済みクーポン, 割引管理, アカウントクーポン"
         },
         "track_my_order": {
-            "title": "Elecbee貨物アカウント - 配送アカウントの選択と管理",
-            "description": "アカウント番号を入力してElecbee貨物アカウントを選択し、管理して配送プロセスを合理化してください。",
-            "keywords": "Elecbee, 貨物アカウント, 配送アカウント, アカウント番号, 貨物管理, ロジスティクス"
+            "title": "Elecbee 注文追跡 - 荷物追跡",
+            "description": "注文番号とメールアドレスを入力して、Elecbee の荷物状況をリアルタイムで追跡できます。",
+            "keywords": "Elecbee, 注文追跡, 荷物追跡, 注文状況, 注文番号, メールアドレス"
         },
         "refunds": {
             "title": "Elecbee返金 - 返金注文の表示と管理",
