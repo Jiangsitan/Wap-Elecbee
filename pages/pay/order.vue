@@ -286,6 +286,17 @@ const togglePayFormsDetails = async (val: number | string) => {
         console.log('data2', data2);
         console.log('list_url', data2.data.data.list_url);
 
+        if (!data2?.data?.data?.list_url) {
+          showToast.error('1.Payoneer payment list URL is missing');
+          return;
+        }
+
+        if (data2?.data?.data?.list_url) {
+          initPaymentPage(data2.data.data.list_url);
+        } else {
+          showToast.error('2.Payoneer payment list URL is missing');
+        }
+
         if (typeof $ !== 'undefined') {
             if (payoneerPaymentView.value) {
                 const $paymentView = $(payoneerPaymentView.value);
@@ -355,13 +366,13 @@ async function initPaymentPage(listUrl: string) {
 
                     navigateTo(`/pay/success`)
                 } else {
-                    ElMessage.error(resultData.resultInfo || 'Payment processing failed');
+                    showToast.error(resultData.resultInfo || 'Payment processing failed');
                 }
                 return false;
             }
         });
     } else {
-        ElMessage.error('Payment initialization failed');
+        showToast.error('Payment initialization failed');
     }
 }
 

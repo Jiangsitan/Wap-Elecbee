@@ -14,7 +14,7 @@ async function refreshToken() {
   const userStore = store();
   const baseApi = process.env.VITE_NODE_ENV === 'production' 
   ? 'https://data.elecbee.com'
-  : 'https://elebee.biz'
+  : 'http://elecbee.bk'
 
   const res: any = await $fetch(baseApi + `/api/account_refresh_access_token`, {
     method: 'POST',
