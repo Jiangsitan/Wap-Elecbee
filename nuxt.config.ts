@@ -113,38 +113,21 @@ $primary-color: #ffc320;`,
       },
     },
     build: {
-      target: 'es2018',
       cssCodeSplit: true,
-      chunkSizeWarningLimit: 1000,
+      chunkSizeWarningLimit: 1200,
       rollupOptions: {
         output: {
-          manualChunks(id) {
-            if (id.includes('node_modules')) {
-              if (id.includes('/vue') || id.includes('vue-router') || id.includes('pinia')) return 'vue';
-              if (id.includes('/vant/')) return 'vant';
-              return 'vendor';
-            }
-          },
-          inlineDynamicImports: false,
-          minifyInternalExports: true
-        },
-        treeshake: true
+          manualChunks: {
+            vue: ['vue', 'vue-router', 'pinia'],
+            vant: ['vant'],
+            vendor: ['axios', 'lodash-es']
+          }
+        }
       },
-      minify: 'terser',
-      terserOptions: {
-        ecma: 2020,
-        compress: {
-          passes: 3,
-          drop_console: true,
-          drop_debugger: true,
-          pure_funcs: ['console.log','console.info','console.debug','console.trace'],
-          pure_getters: true,
-          keep_infinity: true
-        },
-        mangle: true,
-        format: { comments: false }
-      },
-      sourcemap: false
+      minify: 'esbuild'
+    },
+    esbuild: {
+      drop: process.env.NODE_ENV === 'production' ? ['console', 'debugger'] : []
     }
   },
 
@@ -156,7 +139,7 @@ $primary-color: #ffc320;`,
       '/api/**': {
         proxy: process.env.VITE_NODE_ENV === 'production' 
           ? 'https://data.elecbee.com/api/**'
-          : 'http://elecbee.bk/api/**'
+          : 'https://elebee.biz/api/**'
       },
       // 🚀 静态资源缓存优化
       '/_nuxt/**': {
@@ -179,7 +162,7 @@ $primary-color: #ffc320;`,
       '/api': {
         target: process.env.VITE_NODE_ENV === 'production' 
           ? 'https://data.elecbee.com/api'
-          : 'http://elecbee.bk/api',
+          : 'https://elebee.biz/api',
         changeOrigin: true
       }
     },
@@ -208,10 +191,6 @@ $primary-color: #ffc320;`,
       { code: 'ru', name: 'Русский(Russian)',file:'ru.json' },
       { code: 'pt', name: 'Português(Portuguese)',file:'pt.json' }
     ]
-  },
-  experimental: {
-    treeshakeClientOnly: true,
-    renderJsonPayloads: true
   },
 
   tailwindcss: {
