@@ -1007,7 +1007,8 @@
         "logout_confirm": "¿Está seguro de que desea cerrar sesión?",
         "logout_success": "¡Cierre de sesión exitoso!",
         "logout_failed": "Error al cerrar sesión",
-        "order_information": "Información del pedido"
+        "order_information": "Información del pedido",
+        "order_status_paid": "Pagado"
     },
     "newarrivals": {
         "new_in": "NUEVO",

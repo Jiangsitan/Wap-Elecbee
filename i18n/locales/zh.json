@@ -990,7 +990,8 @@
     "log_out": "退出登录",
     "logout_confirm": "确定要退出登录吗？",
     "logout_success": "退出登录成功！",
-    "logout_failed": "退出登录失败"
+    "logout_failed": "退出登录失败",
+    "order_status_paid": "已支付"
   },
   "newarrivals": {
     "new_in": "新品上市",

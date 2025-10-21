@@ -82,7 +82,7 @@
                 <van-cell :title="$t('account.order_total_colon') + ':'"
                     :value="orderStore.order.orderProduct.total_format" />
                 <van-cell :title="$t('account.order_status_colon') + ':'"
-                    :value="orderStore.order.orderProduct.status" />
+                    :value="$t('account.order_status_paid')" />
                 <van-cell :title="$t('account.paid_amount_colon') + ':'"
                     :value="orderStore.order.orderProduct.total_format" />
             </div>

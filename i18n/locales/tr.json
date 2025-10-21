@@ -1007,7 +1007,8 @@
         "logout_confirm": "Oturumu kapatmak istediğinize emin misiniz?",
         "logout_success": "Oturum başarıyla kapatıldı!",
         "logout_failed": "Oturum kapatma başarısız",
-        "order_information": "Sipariş Bilgileri"
+        "order_information": "Sipariş Bilgileri",
+        "order_status_paid": "Ödendi"
     },
     "newarrivals": {
         "new_in": "YENİ GELDEN",
