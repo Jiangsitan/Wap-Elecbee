@@ -5,10 +5,11 @@ import { useRoute } from 'vue-router';
 import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
 import store from '@/store'
 const route = useRoute();
-const commonStore = store()
+const commonStore = store();
 const parts1 = route.fullPath.split('/');
 const lastPart = parts1[parts1.length - 1];
-const result = lastPart.replace(/_\d+$/, '');
+let result = lastPart.replace(/_\d+$/, '');
+result = result.replace(/-/g, ' ');
 const breadcrumbItems = ref([
     {
         title: `${$t("common.home")}`,
