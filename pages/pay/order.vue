@@ -423,36 +423,35 @@ const apply_btn = async () => {
         }
     }
 }
-const pay_now = async (val: string | number) => {
-    if (delivery_form.discount == "" || delivery_form.contact_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
-
-        return showNotify({ type: 'danger', message: 'Please fill in the address' })
-    } else if (contact_form.value.value == "") {
-        return showNotify({ type: 'danger', message: 'Please input email address' })
-    } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
-        return showNotify({ type: 'danger', message: 'Please fill in the address' })
-    }
-    const dataForm = ref({
-        "address_1": delivery_form.address,
-        "address_2": delivery_form.apartment,
-        "city": delivery_form.city,
-        "company": '',
-        "country_id": Totaldata.value.addresses[0].country_id,
-        "email": contact_form.value.value,
-        'merchantTaxId': '',
-        'name': delivery_form.contact_name,
-        "phone": delivery_form.phone,
-        "taxId": delivery_form.tax_etc,
-        "zipcode": delivery_form.code,
-        "zone_id": delivery_form.zone_id,
-    })
-    const data1: any = await useApi('pay_checkout_confirm', { guest_payment_address: dataForm.value, guest_shipping_address: dataForm.value, 'method_code': val == 3 ? "bank_transfer" : "payoneer", 'method_name': val == 3 ? "Bank Transfer" : "Payoneer", })
-    const orderNumber = data1.data.data.number
-    const data2: any = await useApi('pay_payment_payoneer', { order_number: orderNumber })
-    if (data2.data.code == 200) {
-        navigateTo(data2.data.data.list_url)
-    }
-}
+// const pay_now = async (val: string | number) => {
+//     if (delivery_form.discount == "" || delivery_form.contact_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
+//         return showNotify({ type: 'danger', message: 'Please fill in the address' })
+//     } else if (contact_form.value.value == "") {
+//         return showNotify({ type: 'danger', message: 'Please input email address' })
+//     } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
+//         return showNotify({ type: 'danger', message: 'Please fill in the address' })
+//     }
+//     const dataForm = ref({
+//         "address_1": delivery_form.address,
+//         "address_2": delivery_form.apartment,
+//         "city": delivery_form.city,
+//         "company": '',
+//         "country_id": Totaldata.value.addresses[0].country_id,
+//         "email": contact_form.value.value,
+//         'merchantTaxId': '',
+//         'name': delivery_form.contact_name,
+//         "phone": delivery_form.phone,
+//         "taxId": delivery_form.tax_etc,
+//         "zipcode": delivery_form.code,
+//         "zone_id": delivery_form.zone_id,
+//     })
+//     const data1: any = await useApi('pay_checkout_confirm', { guest_payment_address: dataForm.value, guest_shipping_address: dataForm.value, 'method_code': val == 3 ? "bank_transfer" : "payoneer", 'method_name': val == 3 ? "Bank Transfer" : "Payoneer", })
+//     const orderNumber = data1.data.data.number
+//     const data2: any = await useApi('pay_payment_payoneer', { order_number: orderNumber })
+//     if (data2.data.code == 200) {
+//         navigateTo(data2.data.data.list_url)
+//     }
+// }
 // 添加 PayPal 脚本动态加载
 const loadPayPalScript = () => {
     const paypal_client_id = orderStore.order.paypal_client_id
@@ -797,7 +796,8 @@ const handin = async () => {
         showPopup.value = false
     }
 }
-if (token) {
+// console.log(token.value,'token123')
+if (token.value) {
     try {
         const youhuiArray: string[] = [];
         const addresses = Totaldata.value.addresses || [];
@@ -850,7 +850,6 @@ if (token) {
     }
     catch (error) {
         console.log(error, "error")
-        loadBoole.value = false
     }
 
 }
@@ -1065,7 +1064,7 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]"
-                            @click="togglePayFormsDetails(3)">
+                            @click.once ="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
                                 }}</span></div>
@@ -1148,11 +1147,11 @@ onMounted(async () => {
                 <span>{{ $t("user.order_total") }}</span>
                 <span>{{ total }}</span>
             </div>
-            <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
+            <!-- <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-                }}</button>
+            }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
-                $t("pay.save_and_continue") }}</button>
+                $t("pay.save_and_continue") }}</button> -->
         </div>
         <!--  -->
         <!-- change_address -->
@@ -1249,7 +1248,6 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
-
 .layout {
     padding: 30px 20px 220px 20px;
     background-color: #fff;
