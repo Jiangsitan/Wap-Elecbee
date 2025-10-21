@@ -17,6 +17,13 @@ const breadcrumbItems = ref([
         path: ''
     }
 ])
+useHead({
+    title: () => t('seo.coupons.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.coupons.description') },
+        { name: 'keywords', content: () => t('seo.coupons.keywords') }
+    ]
+})
 const value_inpt = ref<string>("")
 const titles = ref("")
 const request_list = ref<any[]>([])

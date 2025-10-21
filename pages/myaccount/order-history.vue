@@ -104,7 +104,8 @@
                                 <van-tag v-if="order.status == 'unpaid'" type="danger">{{ order.status }}</van-tag>
                                 <van-tag v-if="order.status == 'cancelled'" type="default">{{ order.status }}</van-tag>
                             </div>
-                            <div class="flex justify-end" @click="clickTrackOrder(row)" v-if="order.status == 'shipped'">
+                            <div class="flex justify-end" @click="clickTrackOrder(row)"
+                                v-if="order.status == 'shipped'">
                                 <div class="tracking-details">{{ t('user.tracking_details') }} <i
                                         class="iconfont icon-arrow-double-left"></i></div>
                             </div>
@@ -209,10 +210,10 @@ const onClickOutside = (e: MouseEvent) => {
 }
 
 const clickTrackOrder = (val: any) => {
-  console.log(val);
-  orderStore.order.trackMyOrder.orderNumber = val.number
-  orderStore.order.trackMyOrder.email = val.email
-  return navigateTo(localePath('/myaccount/track-my-order'))
+    console.log(val);
+    orderStore.order.trackMyOrder.orderNumber = val.number
+    orderStore.order.trackMyOrder.email = val.email
+    return navigateTo(localePath('/myaccount/track-my-order'))
 
 }
 
@@ -251,7 +252,13 @@ const getorder = async () => {
 }
 getorder()
 
-
+useHead({
+    title: () => t('seo.order_history.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.order_history.description') },
+        { name: 'keywords', content: () => t('seo.order_history.keywords') }
+    ]
+})
 
 // 搜索处理
 const handleSearch = async () => {
