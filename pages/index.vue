@@ -1,6 +1,7 @@
 <template>
   <div class="home-container">
-    <van-swipe class="banner" :autoplay="5000" indicator-color="#fff" ref="bannerSwipeRef">
+    <van-swipe @click="redirect_page('/product-category/m12-series-connector_100007')" class="banner" :autoplay="5000"
+      indicator-color="#fff" ref="bannerSwipeRef">
       <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.video" :key="index">
         <div class="banner-content">
           <video :src="banner" autoplay loop muted playsinline webkit-playsinline x5-playsinline></video>
@@ -13,14 +14,13 @@
         </div>
       </van-swipe-item> -->
     </van-swipe>
-
     <div class="nav-grid">
       <div class="nav-item">
         <div class="nav-icon hot">
           <img src="@/assets/images/wap-home/home.png" alt="home">
         </div>
         <span><span class="hot-text">100000+<span style="display: none;">123</span>
-        </span>
+          </span>
           <div class="hot-text-sm">{{ $t('home.products') }}</div>
         </span>
       </div>
@@ -93,7 +93,8 @@
               </div>
             </div>
           </div>
-          <div class="learn-more" @click="navigateTo(localePath('/newarrivals'))">{{ $t('add_cart_popup.learn_more') }}<i class="iconfont icon-arrow-double-left"></i>
+          <div class="learn-more" @click="navigateTo(localePath('/newarrivals'))">{{ $t('add_cart_popup.learn_more')
+          }}<i class="iconfont icon-arrow-double-left"></i>
           </div>
         </van-tab>
         <van-tab>
@@ -137,7 +138,8 @@
               </div>
             </div>
           </div>
-          <div class="learn-more" @click="navigateTo(localePath('/deals'))">{{ $t('add_cart_popup.learn_more') }}<i class="iconfont icon-arrow-double-left"></i>
+          <div class="learn-more" @click="navigateTo(localePath('/deals'))">{{ $t('add_cart_popup.learn_more') }}<i
+              class="iconfont icon-arrow-double-left"></i>
           </div>
         </van-tab>
       </van-tabs>
@@ -151,7 +153,8 @@
         <h2 class="flex items-center">
           <div class="space-home mr-2"></div>{{ $t('home.recommendation') }}
         </h2>
-        <van-button plain type="primary" class="shop-more" color="#535353" @click="navigateTo(localePath(homeStore.home.homeData?.recommend_product[0].url))">{{ $t('home.more') }} <i
+        <van-button plain type="primary" class="shop-more" color="#535353"
+          @click="navigateTo(localePath(homeStore.home.homeData?.recommend_product[0].url))">{{ $t('home.more') }} <i
             class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
 
@@ -176,8 +179,7 @@
         ref="productSwipeRef">
         <van-swipe-item v-for="(series, seriesIndex) in homeStore.home.homeData?.recommend_product || []"
           :key="seriesIndex">
-          <CommonProductCard :products="series.detail.slice(0, 6) || []" layout="grid"
-            containerType="grid" />
+          <CommonProductCard :products="series.detail.slice(0, 6) || []" layout="grid" containerType="grid" />
         </van-swipe-item>
       </van-swipe>
     </div>
@@ -192,11 +194,12 @@
           $t('home.more') }} <i class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
       <van-swipe :loop="false" :width="280" :show-indicators="false">
-        <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index" @click="navigateTo(localePath(blog.detail.nuxt_url))">
+        <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index"
+          @click="navigateTo(localePath(blog.detail.nuxt_url))">
           <div class="blog-card">
             <img :src="blog.detail?.image" :alt="blog.detail?.title">
             <div class="blog-info">
-              
+
               <h3>{{ blog.detail?.title || '##' }}</h3>
             </div>
           </div>
@@ -252,7 +255,9 @@ if (homeStore.home.homeData?.banners?.video?.[0]) {
     ]
   })
 }
-
+const redirect_page = (url: any) => {
+  navigateTo(url)
+}
 // 当系列轮播图切换时，同步产品列表
 const onSeriesChange = (index: number) => {
   activeSeriesIndex.value = index
@@ -853,9 +858,10 @@ watch(
     align-items: center;
     justify-content: center;
   }
-  &:active{
+
+  &:active {
     background: #333333;
-    color:#FDB91A !important;
+    color: #FDB91A !important;
   }
 }
 
@@ -885,8 +891,9 @@ watch(
   color: #FDB91A;
   transform: translateY(-10px);
   cursor: pointer;
-  i{
-    transform:translateY(2px);
+
+  i {
+    transform: translateY(2px);
   }
 }
 </style>

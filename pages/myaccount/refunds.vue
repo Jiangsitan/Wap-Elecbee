@@ -7,7 +7,13 @@ import store from '@/store'
 definePageMeta({
     middleware: ['auth'],
 })
-
+useHead({
+    title: () => t('seo.refunds.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.refunds.description') },
+        { name: 'keywords', content: () => t('seo.refunds.keywords') }
+    ]
+})
 const router = useRouter()
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -273,7 +279,7 @@ const clickTrackOrder = async (email: string, number: string) => {
                                 <div class="flex justify-end" v-if="order.status == 'shipped'">
                                     <div class="tracking-details" @click="clickTrackOrder(order.email, order.number)">{{
                                         t('user.tracking_details')
-                                        }} <i class="iconfont icon-arrow-double-left"></i></div>
+                                    }} <i class="iconfont icon-arrow-double-left"></i></div>
                                 </div>
                             </div>
 

@@ -54,8 +54,14 @@ import store from '~/store'
 definePageMeta({
     middleware: ['auth']
 })
-
 const { t } = useI18n()
+useHead({
+    title: () => t('seo.favourites.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.favourites.description') },
+        { name: 'keywords', content: () => t('seo.favourites.keywords') }
+    ]
+})
 const router = useRouter()
 const localePath = useLocalePath()
 const commonStore = store()
@@ -172,7 +178,7 @@ const goProduct = (item: any) => {
         justify-content: center;
         margin-top: 6px;
         margin-right: 20px;
-        
+
     }
 
     .card {
