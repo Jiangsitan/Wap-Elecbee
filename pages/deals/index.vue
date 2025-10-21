@@ -1076,7 +1076,7 @@ const showBoole = () => {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
-                padding: 31px 20px 31px;
+                padding: 16px 20px 16px;
 
                 >span {
                     display: inline-block;
@@ -1123,7 +1123,7 @@ const showBoole = () => {
 
             .discount-option {
                 width: 100%;
-                padding: 0px 20px;
+                padding: 5px 20px 22px;
 
                 ul {
                     width: 100%;
@@ -1150,7 +1150,7 @@ const showBoole = () => {
                 align-items: center;
                 padding-top: 21px;
                 background-color: #fff;
-                padding: 31px 20px 31px;
+                padding: 16px 20px 16px;
 
                 >span {
                     display: inline-block;
@@ -1187,7 +1187,7 @@ const showBoole = () => {
 
             .discount-option {
                 width: 100%;
-                padding: 0px 20px;
+                padding: 5px 20px 22px;
                 background-color: #fff;
 
                 ul {

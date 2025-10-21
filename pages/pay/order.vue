@@ -287,14 +287,14 @@ const togglePayFormsDetails = async (val: number | string) => {
         console.log('list_url', data2.data.data.list_url);
 
         if (!data2?.data?.data?.list_url) {
-          showToast.error('1.Payoneer payment list URL is missing');
-          return;
+            showToast.error('1.Payoneer payment list URL is missing');
+            return;
         }
 
         if (data2?.data?.data?.list_url) {
-          initPaymentPage(data2.data.data.list_url);
+            initPaymentPage(data2.data.data.list_url);
         } else {
-          showToast.error('2.Payoneer payment list URL is missing');
+            showToast.error('2.Payoneer payment list URL is missing');
         }
 
         if (typeof $ !== 'undefined') {
@@ -798,55 +798,63 @@ const handin = async () => {
     }
 }
 if (token) {
-    const youhuiArray: string[] = [];
-    const addresses = Totaldata.value.addresses || [];
-    delivery_form.discount = addresses[0]?.country;
-    delivery_form.contact_name = addresses[0]?.name;
-    delivery_form.phone = addresses[0]?.phone;
-    delivery_form.address = addresses[0]?.address_1;
-    delivery_form.apartment = addresses[0]?.address_2;
-    delivery_form.city = addresses[0]?.city;
-    delivery_form.code = addresses[0]?.zipcode;
-    delivery_form.tax_etc = addresses[0]?.taxId ?? '';
-    delivery_form.countryIds = addresses[0]?.country_id;
-    const name_addresses = country_list.value.find((v) => {
-        addresses[0]?.country === v.name
-    })
-    const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id }, false, false)
-    const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id }, false, false)
-    const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
-    source_list.value = res_zoome?.data?.data?.zones
-    Totaldata.value = res_meCode?.data?.data
-    shippingMethodList.value = res_ship?.data?.data
-    if (shippingMethodList.value) {
-        selectedShippingMethod.value = shippingMethodList.value[0]?.id
-    }
-    const addChangeAddress_data = {
-        id: "001",
-        name: "Use a new address"
-    }
-    changeAddress_data.value = [
-        ...((res_meCode?.data?.data.addresses as any[]) || []),
-        addChangeAddress_data,
-    ]
+    try {
+        const youhuiArray: string[] = [];
+        const addresses = Totaldata.value.addresses || [];
+        delivery_form.discount = addresses[0]?.country;
+        delivery_form.contact_name = addresses[0]?.name;
+        delivery_form.phone = addresses[0]?.phone;
+        delivery_form.address = addresses[0]?.address_1;
+        delivery_form.apartment = addresses[0]?.address_2;
+        delivery_form.city = addresses[0]?.city;
+        delivery_form.code = addresses[0]?.zipcode;
+        delivery_form.tax_etc = addresses[0]?.taxId ?? '';
+        delivery_form.countryIds = addresses[0]?.country_id;
+        const name_addresses = country_list.value.find((v) => {
+            addresses[0]?.country === v.name
+        })
+        const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id }, false, false)
+        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code }, false, false)
+        source_list.value = res_zoome?.data?.data?.zones
+        Totaldata.value = res_meCode?.data?.data
+        shippingMethodList.value = res_ship?.data?.data
+        if (shippingMethodList.value) {
+            selectedShippingMethod.value = shippingMethodList.value[0]?.id
+        }
+        const addChangeAddress_data = {
+            id: "001",
+            name: "Use a new address"
+        }
+        changeAddress_data.value = [
+            ...((res_meCode?.data?.data.addresses as any[]) || []),
+            addChangeAddress_data,
+        ]
 
-    if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
-        const data_res01 = await useCSRApi('account_coupon_use', {
-            coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
-        }, true, false)
+        if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
+            const data_res01 = await useCSRApi('account_coupon_use', {
+                coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
+            }, true, false)
+        }
+        const orderData1: any = await useApi('pay_checkout', {}, false, false)
+        orderList_totals.value = orderData1.data.data.totals
+        orderData1?.data?.data.payment_fee.coupons.forEach((item: any) => {
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
+            youhuiArray.push(youhui);
+        });
+        const coupon = orderData1?.data?.data.payment_fee?.coupons?.[0];
+        placeholders.value = coupon
+            ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.total}`
+            : '';
+        options1.value = [notUser.value, ...youhuiArray]
     }
-    const orderData1: any = await useApi('pay_checkout', {}, false, false)
-    orderList_totals.value = orderData1.data.data.totals
-    orderData1?.data?.data.payment_fee.coupons.forEach((item: any) => {
-        let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
-        youhuiArray.push(youhui);
-    });
-    const coupon = orderData1?.data?.data.payment_fee?.coupons?.[0];
-    placeholders.value = coupon
-        ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.total}`
-        : '';
-    options1.value = [notUser.value, ...youhuiArray]
+    catch (error) {
+        console.log(error, "error")
+        loadBoole.value = false
+    }
+
 }
+
 onMounted(async () => {
     loadPayPalScript()
     const handleOutside = (e: MouseEvent) => {
@@ -932,7 +940,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                    }}</button>
+                }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -1016,7 +1024,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -1049,7 +1057,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -1060,7 +1068,7 @@ onMounted(async () => {
                             @click="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1142,7 +1150,7 @@ onMounted(async () => {
             </div>
             <button type="button" v-if="pay_nowNumber == 2" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t('pay.pay_now')
-            }}</button>
+                }}</button>
             <button type="button" v-if="pay_nowNumber == 3" @click="pay_now(pay_nowNumber)" class="footer_btn">{{
                 $t("pay.save_and_continue") }}</button>
         </div>
@@ -1184,7 +1192,8 @@ onMounted(async () => {
                         <van-cell-group class="big_form" inset>
                             <li>
                                 <div @click="addressArrayshows(0)">
-                                    <van-field v-model="changeAddress_form.Company" placeholder="Country/Region" name="Company" readonly />
+                                    <van-field v-model="changeAddress_form.Company" placeholder="Country/Region"
+                                        name="Company" readonly />
                                     <van-icon name="arrow-down" />
                                 </div>
                                 <ul class="changeItem" v-show="addressArrayshow">
@@ -1195,20 +1204,24 @@ onMounted(async () => {
                                 </ul>
                             </li>
                             <span v-show="showObj.show1" class="showColor">Select a country</span>
-                            <van-field @focus="addressArra1" v-model="changeAddress_form.ContactName"
-                                name="ContactName" placeholder="Contact Name" />
+                            <van-field @focus="addressArra1" v-model="changeAddress_form.ContactName" name="ContactName"
+                                placeholder="Contact Name" />
                             <span v-show="showObj.show2" class="showColor">Enter a contact name</span>
-                            <van-field @focus="addressArra1" placeholder="Phone" v-model="changeAddress_form.Telephone" name="Telephone" />
+                            <van-field @focus="addressArra1" placeholder="Phone" v-model="changeAddress_form.Telephone"
+                                name="Telephone" />
                             <span v-show="showObj.show3" class="showColor">Enter a telephone</span>
-                            <van-field @focus="addressArra1" placeholder="Address" v-model="changeAddress_form.Address" name="Address" />
+                            <van-field @focus="addressArra1" placeholder="Address" v-model="changeAddress_form.Address"
+                                name="Address" />
                             <span v-show="showObj.show4" class="showColor">Enter a address</span>
-                            <van-field @focus="addressArra1" placeholder="Apartment, suite, etc. (optional)" v-model="changeAddress_form.Apartment_options"
-                                name="Apartment_options" />
-                            <van-field @focus="addressArra1" placeholder="City" v-model="changeAddress_form.City" name="City" />
+                            <van-field @focus="addressArra1" placeholder="Apartment, suite, etc. (optional)"
+                                v-model="changeAddress_form.Apartment_options" name="Apartment_options" />
+                            <van-field @focus="addressArra1" placeholder="City" v-model="changeAddress_form.City"
+                                name="City" />
                             <span v-show="showObj.show5" class="showColor">Enter a city</span>
                             <li class="top">
                                 <div @click="addressArrayshows(1)">
-                                    <van-field v-model="changeAddress_form.State" placeholder="State" name="State" readonly />
+                                    <van-field v-model="changeAddress_form.State" placeholder="State" name="State"
+                                        readonly />
                                     <van-icon name="arrow-down" />
                                 </div>
                                 <ul class="changeItem" v-show="addressArrayshow1">
@@ -1218,7 +1231,8 @@ onMounted(async () => {
                                 </ul>
                             </li>
                             <span v-show="showObj.show6" class="showColor">Enter a state</span>
-                            <van-field @focus="addressArra1" placeholder="ZIP code" v-model="changeAddress_form.ZIP_Code" name="ZIP_Code" />
+                            <van-field @focus="addressArra1" placeholder="ZIP code"
+                                v-model="changeAddress_form.ZIP_Code" name="ZIP_Code" />
                             <span v-show="showObj.show7" class="showColor">Enter a werification code</span>
                         </van-cell-group>
                     </van-form>
@@ -1235,10 +1249,12 @@ onMounted(async () => {
 </template>
 
 <style lang="scss" scoped>
+
 .layout {
     padding: 30px 20px 220px 20px;
     background-color: #fff;
     position: relative;
+    z-index: 5;
 
     .show_popup {
         padding: 20px 0px 38px;

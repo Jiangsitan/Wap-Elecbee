@@ -1,6 +1,15 @@
 <template>
-  <div class="layout-container">
-    <CommonHeader  v-if="!route.path.includes('/pay/order')" />
+  <div class="loading_show layout-container" v-if="route.path.includes('/pay/order')">
+    <van-loading color="#ffc320" class="icon_loading" />
+    <CommonHeader v-if="!route.path.includes('/pay/order')" />
+    <slot />
+    <CommonFooter v-if="!route.path.includes('/pay/order')" />
+    <TabBar v-if="!route.path.includes('/pay/order')" />
+    <van-number-keyboard safe-area-inset-bottom />
+    <CommonBackToTop />
+  </div>
+  <div class="layout-container" v-else>
+    <CommonHeader v-if="!route.path.includes('/pay/order')" />
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
     <TabBar v-if="!route.path.includes('/pay/order')" />
@@ -15,9 +24,10 @@ import { defineAsyncComponent } from 'vue'
 import store from '~/store';
 const TabBar = defineAsyncComponent(() => import('~/components/common/TabBar.vue'))
 const route = useRoute()
+console.log(route, '789')
 const commonStore = store()
 const Bksessionid = useCookie('Bksessionid');
-
+let loading = true
 const { data, error } = await useApi('get_session_id', {}, false, false)
 console.log(data)
 if (data) {
@@ -38,6 +48,9 @@ const changeCurrency = async () => {
   const { data: categoriesResponse, error: categoriesError } = await useApi('currency_change', { code: commonStore.common.currencyData.name }, false, false);
 }
 changeCurrency()
+onMounted(() => {
+  loading = false
+})
 </script>
 
 <style scoped lang="scss">
@@ -46,6 +59,17 @@ changeCurrency()
   background-color: #f5f5f5;
 }
 
-</style>
-<style lang="scss">
+.loading_show {
+  width: 100%;
+  height: 100%;
+  position: relative;
+
+  .icon_loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+  }
+}
 </style>
