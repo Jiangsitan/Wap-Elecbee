@@ -1595,10 +1595,10 @@ const pdfs = (img) => {
 .addcart_title h2 {
     font-size: 26px;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.4;
     color: #232323;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 99;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
