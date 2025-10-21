@@ -5,8 +5,6 @@ export default defineNuxtConfig({
 
   // 应用配置
   app: {
-    baseURL: '/',
-    buildAssetsDir: '/_nuxt/',
     head: {
       meta: [
         { charset: 'utf-8' },
@@ -27,7 +25,8 @@ export default defineNuxtConfig({
     "@/assets/css/base.scss",
     '~/assets/css/global.css',
     '@/assets/css/font.scss',
-    '@/assets/iconfont/font_5008887_sn86hy8p6ao/iconfont.css'
+    '@/assets/iconfont/font_5008887_sn86hy8p6ao/iconfont.css',
+    '@/assets/css/vant.css'
   ],
 
   devtools: { enabled: false },

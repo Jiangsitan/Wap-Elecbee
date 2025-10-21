@@ -19,7 +19,7 @@
         <div class="nav-icon hot">
           <img src="@/assets/images/wap-home/home.png" alt="home">
         </div>
-        <span><span class="hot-text">100000+<span style="display: none;">123</span>
+        <span><span class="hot-text">100000+<span style="display: none;">1111</span>
           </span>
           <div class="hot-text-sm">{{ $t('home.products') }}</div>
         </span>

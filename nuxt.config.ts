@@ -5,8 +5,6 @@ export default defineNuxtConfig({
 
   // 应用配置
   app: {
-    baseURL: '/',
-    buildAssetsDir: '/_nuxt/',
     head: {
       meta: [
         { charset: 'utf-8' },
