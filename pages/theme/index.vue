@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref, reactive, computed } from 'vue'
 import { useApi } from '../../composables/useHttp'
+import { useI18n } from 'vue-i18n'
 const breadcrumbItems = ref([
     {
         title: `${$t("common.home")}`,
@@ -11,7 +12,15 @@ const breadcrumbItems = ref([
         path: `/Theme`
     }
 ])
+useHead({
+    title: () => t('seo.theme.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.theme.description') },
+        { name: 'keywords', content: () => t('seo.theme.keywords') }
+    ]
+})
 const input_value = ref("")
+const { t } = useI18n()
 const category_tabData = ref<(any)>({})
 const category_array = ref<(any)>([])
 const page = ref(1)
@@ -234,7 +243,7 @@ const goToPage = async (targetPage: number | string) => {
 .dataList {
     >div {
         background-color: #fff;
-        padding:30px 16px;
+        padding: 30px 16px;
         border-radius: 8px;
         box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px;
         margin-top: 40px;

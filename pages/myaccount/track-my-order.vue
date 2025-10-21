@@ -8,7 +8,14 @@ const breadcrumbItems = ref([
     { title: `${$t("account.my_account")}`, path: '/myaccount' },
     { title: `${$t("user.track_my_order")}`, path: '' }
 ])
-const { t, locale } = useI18n()
+const { t } = useI18n()
+useHead({
+    title: () => t('seo.track_my_order.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.track_my_order.description') },
+        { name: 'keywords', content: () => t('seo.track_my_order.keywords') }
+    ]
+})
 const order_form = ref({
     text01: "",
     text02: ""

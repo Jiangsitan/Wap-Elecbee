@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 const breadcrumbItems = ref([
     { title: 'Home', path: '/' },
     { title: 'My Account', path: '/myaccount' },
@@ -9,6 +10,14 @@ const breadcrumbItems = ref([
 const formData = reactive({
     freightAccount: '',
     accountNumber: ''
+})
+const { t } = useI18n()
+useHead({
+    title: () => t('seo.freightAccounts.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.freightAccounts.description') },
+        { name: 'keywords', content: () => t('seo.freightAccounts.keywords') }
+    ]
 })
 const freightOptions = [
     { value: 'ups', label: 'UPS' },

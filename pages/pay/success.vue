@@ -1,7 +1,7 @@
 <template>
     <div class="myaccount-container">
         <CommonBreadcrumb :items="breadcrumbItems" />
-        <div v-if="hasOrderData">
+        <div v-if="orderStore.order.orderProduct || orderStore.order.orderProduct.number">
             <div class="pay-success-container mb-4">
                 <div class="pay-success-content">
                     <h2 class="flex justify-center items-center">
@@ -139,16 +139,6 @@ const breadcrumbItems = ref([
     { title: $t('common.home'), text: $t('common.home'), link: '/' },
     { title: $t('common.pay_success'), text: $t('common.pay_success'), link: '/' }
 ])
-// 是否存在有效的订单数据
-const hasOrderData = computed(() => {
-    const orderProduct: any = orderStore.order?.orderProduct
-    return !!(
-        orderProduct &&
-        orderProduct.number &&
-        Array.isArray(orderProduct.order_products) &&
-        orderProduct.order_products.length > 0
-    )
-})
 
 const copyOrderNumber = async () => {
     try {
@@ -175,7 +165,7 @@ const copyOrderNumber = async () => {
 
 // 检查订单信息是否为空，如果为空则跳转到个人中心
 const checkOrderAndRedirect = () => {
-    if (!hasOrderData.value) {
+    if (!orderStore.order.orderProduct.number) {
         navigateTo(localePath('/myaccount/order-history'), { replace: true })
         return
     }
@@ -237,18 +227,6 @@ onMounted(() => {
     checkOrderAndRedirect()
 })
 
-
-// 页面离开时清空订单信息
-onBeforeUnmount(() => {
-    orderStore.order.orderProduct = {}
-})
-
-// 监听页面刷新事件
-if (process.client) {
-    window.addEventListener('beforeunload', () => {
-        orderStore.order.orderProduct = {}
-    })
-}
 </script>
 
 <style scoped lang="scss">
