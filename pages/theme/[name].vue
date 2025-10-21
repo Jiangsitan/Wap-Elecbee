@@ -3,8 +3,9 @@ import { ref, reactive, computed } from 'vue'
 import { useApi } from '../../composables/useHttp'
 import { useRoute } from 'vue-router';
 import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
-
+import store from '@/store'
 const route = useRoute();
+const commonStore = store()
 const parts1 = route.fullPath.split('/');
 const lastPart = parts1[parts1.length - 1];
 const result = lastPart.replace(/_\d+$/, '');
@@ -62,17 +63,15 @@ const next = () => {
     }
 }
 const add_cart = async (item: any) => {
-    const form_data = {
-        buy_now: false,
-        quantity: item.cont,
-        sku_id: item.sku_id,
-    }
-    const res_num: any = await useApi('pay_cart_add', form_data, false, false);
-    if (res_num.data.code == 200) {
-        showNotify({ type: 'success', message: res_num.data.msg });
+    const res: any = await commonStore.cart.addCart(item, item.cont, false)
+    if (res.data.code == 200) {
+        commonStore.cart.getCartCount()
+        showToast.success('Add to cart successfully')
+        return true
     } else {
-        showNotify({ type: 'danger', message: res_num.data.msg });
+        return false
     }
+
 }
 const navTourl = function (url: string) {
     navigateTo(url)
@@ -103,15 +102,15 @@ const navTourl = function (url: string) {
             <div class="feture">
                 <h3>{{ $t('design.features') }}</h3>
                 <ul>
-                    <!-- <li v-for="feature in allData.general.fetures">
-                        <van-checkbox v-model="checked" icon-size="14" shape="square"></van-checkbox>
+                    <li v-for="feature in allData.general.fetures">
+                        <!-- <van-checkbox v-model="checked" icon-size="14" shape="square"></van-checkbox> -->
                         <p>{{ feature }}</p>
-                    </li> -->
-                    <li><img src="../../assets/images/desgin/Fetures-icon1.png" alt=""></li>
+                    </li>
+                    <!-- <li><img src="../../assets/images/desgin/Fetures-icon1.png" alt=""></li>
                     <li><img src="../../assets/images/desgin/Fetures-icon2.png" alt=""></li>
                     <li><img src="../../assets/images/desgin/Fetures-icon3.png" alt=""></li>
                     <li><img src="../../assets/images/desgin/Fetures-icon3.png" alt=""></li>
-                    <li><img src="../../assets/images/desgin/Fetures-icon4.png" alt=""></li>
+                    <li><img src="../../assets/images/desgin/Fetures-icon4.png" alt=""></li> -->
                 </ul>
             </div>
             <div class="typical_application">
@@ -340,17 +339,22 @@ const navTourl = function (url: string) {
             display: flex;
             justify-content: flex-start;
             align-items: center;
+            flex-wrap: wrap;
+
+            >li:nth-child(n+2) {
+                margin-top: 11px;
+            }
 
             li {
-                width: calc(100% /5);
-                text-align: center;
+                width: 100%;
+                text-align: left;
 
-                img {
-                    width: 100%;
-                    height: auto;
-                    display: inline-block;
-                    max-width: 75px;
-                }
+                // img {
+                //     width: 100%;
+                //     height: auto;
+                //     display: inline-block;
+                //     max-width: 75px;
+                // }
             }
 
             p {
