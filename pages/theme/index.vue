@@ -121,7 +121,7 @@ const goToPage = async (targetPage: number | string) => {
         <div class="design_banner">
             <img src="../../assets/images/desgin/design-collection-banner.1wtVwCbW.png" alt="">
             <div>
-                <p>{{ $t('design.product') }}</p>
+                <!-- <p>{{ $t('design.product') }}</p> -->
                 <span>{{ $t('design.highlights') }}</span>
             </div>
         </div>
@@ -406,17 +406,20 @@ const goToPage = async (targetPage: number | string) => {
 .design_banner {
     width: 100%;
     position: relative;
+    overflow: hidden;
 
     >div {
         position: absolute;
         top: 50%;
-        left: 24%;
+        left: 45%;
         transform: translate(-50%, -50%);
         z-index: 22;
+        width: 65%;
     }
 
     img {
         width: 100%;
+        height: 216px;
     }
 
     p {
