@@ -1007,7 +1007,8 @@
         "logout_confirm": "ログアウトしてもよろしいですか？",
         "logout_success": "ログアウトが成功しました！",
         "logout_failed": "ログアウトに失敗しました",
-        "order_information": "注文情報"
+        "order_information": "注文情報",
+        "order_status_paid": "支払済み"
     },
     "newarrivals": {
         "new_in": "新着",

@@ -1006,7 +1006,8 @@
         "logout_confirm": "Möchten Sie sich wirklich abmelden?",
         "logout_success": "Erfolgreich abgemeldet!",
         "logout_failed": "Abmeldung fehlgeschlagen",
-        "order_information": "Bestellinformationen"
+        "order_information": "Bestellinformationen",
+        "order_status_paid": "Bezahlt"
     },
     "newarrivals": {
         "new_in": "NEU",

@@ -1006,7 +1006,8 @@
     "logout_confirm": "Sei sicuro di voler uscire?",
     "logout_success": "Uscita riuscita!",
     "logout_failed": "Uscita fallita",
-    "order_information": "Informazioni ordine"
+    "order_information": "Informazioni ordine",
+    "order_status_paid": "Pagato"
   },
   "newarrivals": {
     "new_in": "NUOVO",

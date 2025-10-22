@@ -547,7 +547,6 @@ const changeCountry = (country: any) => {
     isCountryOpen.value = false
 }
 
-// Add and remove event listener
 onMounted(() => {
     document.addEventListener('click', handleClickOutside);
     userStore.cart.getCartCount()
