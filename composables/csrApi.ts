@@ -13,6 +13,8 @@ async function refreshToken() {
   const route = useRoute();
   const userStore = store();
   const config = useRuntimeConfig()
+  console.log('config.public.nodeEnv',config.public.nodeEnv);
+  
   const baseApi = config.public.nodeEnv === 'production'
     ? 'https://data.elecbee.com'
     : 'https://elebee.biz'
