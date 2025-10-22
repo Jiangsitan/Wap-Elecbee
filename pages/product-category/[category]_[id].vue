@@ -1,8 +1,8 @@
 <template>
-  <div>
-      <CategorySecond v-if="categoryList.detail.is_children" :categoryList="categoryList"/>
-      <CategoryLast :categoryList="categoryList"  v-else/>
-  </div>
+    <div>
+        <CategorySecond v-if="categoryList.detail.is_children" :categoryList="categoryList" />
+        <CategoryLast :categoryList="categoryList" v-else />
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -15,8 +15,10 @@ const { trackProductAdd } = useEcommerce();
 const categoryList = ref<any>([]);
 console.log(route.params.id);
 
-const { data, error } = await useApi('categories', {id:route.params.id,category_name:route.params.category}, false, false);
+const { data, error } = await useApi('categories', { id: route.params.id, category_name: route.params.category }, false, false);
+// product_count
 categoryList.value = data?.data;
+console.log(categoryList.value, 'categoryList.value123')
 console.log(data);
 productsStore.products.productsList = data?.data
 
