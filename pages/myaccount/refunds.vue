@@ -3,7 +3,6 @@ import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import store from '@/store'
-
 definePageMeta({
     middleware: ['auth'],
 })
@@ -145,8 +144,11 @@ const handlePageChange = async (page: number) => {
 
 // 查看订单详情
 const viewOrderDetail = (item: any) => {
+    // orderStore.order.orderDetail = item
+    // router.push(`/myaccount/orderstatushistory`)
     orderStore.order.orderDetail = item
-    router.push(`/myaccount/orderstatushistory`)
+    orderStore.order.orderNo = item.number
+    navigateTo('/myaccount/orderstatushistory')
 }
 
 // 跳转物流
@@ -279,7 +281,7 @@ const clickTrackOrder = async (email: string, number: string) => {
                                 <div class="flex justify-end" v-if="order.status == 'shipped'">
                                     <div class="tracking-details" @click="clickTrackOrder(order.email, order.number)">{{
                                         t('user.tracking_details')
-                                    }} <i class="iconfont icon-arrow-double-left"></i></div>
+                                        }} <i class="iconfont icon-arrow-double-left"></i></div>
                                 </div>
                             </div>
 

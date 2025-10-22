@@ -1006,7 +1006,8 @@
     "logout_confirm": "Êtes-vous sûr de vouloir vous déconnecter ?",
     "logout_success": "Déconnexion réussie !",
     "logout_failed": "Échec de la déconnexion",
-    "order_information": "Informations de commande"
+    "order_information": "Informations de commande",
+    "order_status_paid": "Payé"
   },
   "newarrivals": {
     "new_in": "NOUVEAUTÉS",

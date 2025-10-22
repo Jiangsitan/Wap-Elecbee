@@ -1009,7 +1009,8 @@
     "logout_confirm": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
     "logout_success": "تم تسجيل الخروج بنجاح!",
     "logout_failed": "فشل تسجيل الخروج",
-    "order_information": "معلومات الطلب"
+    "order_information": "معلومات الطلب",
+    "order_status_paid": "مدفوع"
   },
   "newarrivals": {
     "new_in": "جديد",

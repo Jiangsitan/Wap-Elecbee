@@ -1,4 +1,5 @@
 <template>
+  <CommonBreadcrumb :items="breadcrumbItems" />
   <div class="products-page">
     <h1 class="title">{{ productsStore.products.productsList.detail.name }}</h1>
     <div class="filters-header">
@@ -37,7 +38,8 @@
         </van-tag>
       </div>
 
-      <van-button class="reset" size="small" plain type="primary" @click="resetAllFilters">{{ $t('category.reset_all') }}</van-button>
+      <van-button class="reset" size="small" plain type="primary" @click="resetAllFilters">{{ $t('category.reset_all')
+      }}</van-button>
     </div>
 
     <div class="results-header">
@@ -45,8 +47,10 @@
         productsStore.products.productsList.total }}</span></div>
       <div class="view-toggle flex items-center">
         <span class="view-text">{{ $t('common.view_text') }}</span>
-        <i class="iconfont icon-fenlei1" @click="viewType = 'grid'" :style="{ color: viewType === 'grid' ? '#ffc320' : '#333' }"></i>
-        <i class="iconfont icon-liebiaoshipailie" @click="viewType = 'list'" :style="{ color: viewType === 'list' ? '#ffc320' : '#333' }"></i>
+        <i class="iconfont icon-fenlei1" @click="viewType = 'grid'"
+          :style="{ color: viewType === 'grid' ? '#ffc320' : '#333' }"></i>
+        <i class="iconfont icon-liebiaoshipailie" @click="viewType = 'list'"
+          :style="{ color: viewType === 'list' ? '#ffc320' : '#333' }"></i>
 
       </div>
     </div>
@@ -54,8 +58,8 @@
     <CommonProductCard :products="productsStore.products.productsList.products_format" @add-to-cart="addToCart"
       @click="onProductClick" :layout="viewType" containerType="grid" />
 
-    <van-pagination v-model="currentPage" :total-items="productsStore.products.productsList.total" :items-per-page="pageSize" :show-page-size="5"
-      class="mt-4 mb-2" @change="handlePageChange">
+    <van-pagination v-model="currentPage" :total-items="productsStore.products.productsList.total"
+      :items-per-page="pageSize" :show-page-size="5" class="mt-4 mb-2" @change="handlePageChange">
       <template #prev-text>
         <van-icon name="arrow-left" />
       </template>
@@ -72,6 +76,7 @@ import { ref, computed, watch } from 'vue'
 import store from '~/store';
 import { useRoute } from 'vue-router';
 import debounce from 'lodash/debounce'
+import { useI18n } from 'vue-i18n'
 interface ProductItem {
   id: string | number
   name: string
@@ -82,6 +87,7 @@ interface ProductItem {
   installation?: string
   pins?: number
 }
+const { t } = useI18n()
 const productsStore = store();
 const searchText = ref('')
 const tags = ref<any[]>([])
@@ -89,7 +95,26 @@ const viewType = ref<'grid' | 'list'>('grid')
 const currentPage = ref<number>(1)
 const pageSize = ref<number>(20)
 const route = useRoute()
-
+function parseUrl(url: string) {
+  const [, category, rawConnector] = url.split('/').filter(Boolean);
+  const connector = rawConnector.split('_')[0].replace(/-/g, '');
+  return { category, connector };
+}
+const url = parseUrl(route.fullPath);
+const breadcrumbItems = ref([
+  {
+    title: t("common.home"),
+    path: '/'
+  },
+  {
+    title: url.category,
+    path: ``
+  },
+  {
+    title: url.connector,
+    path: ``
+  }
+])
 // 初始化筛选条件，并为每个category添加filteredValues
 const initCategoryFilterData = () => {
   productsStore.products.productsList.filter_data.attr.forEach((item: any) => {
@@ -130,7 +155,7 @@ const handlePageChange = async (page: number) => {
       (item: any) => `${item.parentId}:${item.childId}`,
     )
     const attr = formattedPairs.join('|')
-    const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: page, per_page: pageSize.value, attr: attr }, true);
+    const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category, page: page, per_page: pageSize.value, attr: attr }, true);
     productsStore.products.productsList = data?.data
     initCategoryFilterData();
   }
@@ -161,7 +186,7 @@ const onProductClick = (product: any) => {
 const resetAllFilters = () => {
   searchText.value = ''
   productsStore.products.productsList.filter_data.attr.forEach(async (category: any) => {
-    const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: currentPage.value, per_page: pageSize.value }, true);
+    const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category, page: currentPage.value, per_page: pageSize.value }, true);
     productsStore.products.productsList = data?.data
     initCategoryFilterData();
   })
@@ -212,7 +237,7 @@ const handleSearch = async () => {
   pageSize.value = 20
   if (searchText.value !== '') {
     if (process.client) {
-      const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: currentPage.value, per_page: pageSize.value, search: searchText.value }, true);
+      const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category, page: currentPage.value, per_page: pageSize.value, search: searchText.value }, true);
       productsStore.products.productsList = data?.data
       initCategoryFilterData();
     }
@@ -229,7 +254,7 @@ watch(
       )
       const attr = formattedPairs.join('|')
       currentPage.value = 1
-      const { data, error } = await useCSRApi('categories', { id:route.params.id,category_name:route.params.category, page: currentPage.value, per_page: pageSize.value, search: searchText.value, attr: attr }, true);
+      const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category, page: currentPage.value, per_page: pageSize.value, search: searchText.value, attr: attr }, true);
       productsStore.products.productsList = data?.data
       initCategoryFilterData();
       // 新增：数据更新后滚动到顶部
@@ -495,9 +520,11 @@ watch(
   font-size: 28px;
   font-weight: 600;
 }
-.view-text{
+
+.view-text {
   font-size: 24px;
 }
+
 .view-toggle button {
   border: 1px solid #ddd;
   background: #fff;

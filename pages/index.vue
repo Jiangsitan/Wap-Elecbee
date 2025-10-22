@@ -77,10 +77,10 @@
 
           <template #title>
             <div class="font-bold">
-              {{ $t('home.new') }}
+              {{ $t('home.promotion') }}
             </div>
             <div class="fz-18">
-              {{ $t('home.arrivals') }}
+              {{ $t('home.products') }}
             </div>
           </template>
           <div class="tab-content">
@@ -90,6 +90,42 @@
                 :alt="categoryItem.detail.name">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
+              </div>
+              <div class="index_price" @click.stop>
+                <span>{{ categoryItem.detail.price_format }} <span>{{ categoryItem.detail.origin_price_format
+                    }}</span></span>
+                <button type="button" @click="add_pay(categoryItem.detail)"><img
+                    src="../assets/images/customcables/ic_gwc.png" alt=""></button>
+              </div>
+            </div>
+          </div>
+          <div class="learn-more" @click="navigateTo(localePath('/deals'))">{{ $t('add_cart_popup.learn_more')
+          }}<i class="iconfont icon-arrow-double-left"></i>
+          </div>
+        </van-tab>
+        <van-tab>
+
+          <template #title>
+            <div class="font-bold">
+              {{ $t('home.new') }}
+            </div>
+            <div class="fz-18">
+              {{ $t('home.arrivals') }}
+            </div>
+          </template>
+          <div class="tab-content">
+            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[2].data" :key="itemIndex"
+              class="category-item" @click="navigateToCategory(categoryItem)">
+              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
+                :alt="categoryItem.detail.name">
+              <div class="category-overlay">
+                <h3>{{ categoryItem.detail.name }}</h3>
+              </div>
+              <div class="index_price" @click.stop>
+                <span>{{ categoryItem.detail.price_format }} <span>{{ categoryItem.detail.origin_price_format
+                    }}</span></span>
+                <button type="button" @click="add_pay(categoryItem.detail)"><img
+                    src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
             </div>
           </div>
@@ -108,27 +144,6 @@
             </div>
           </template>
           <div class="tab-content">
-            <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[2].data" :key="itemIndex"
-              class="category-item" @click="navigateToCategory(categoryItem)">
-              <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
-              <div class="category-overlay">
-                <h3>{{ categoryItem.detail.name }}</h3>
-              </div>
-            </div>
-          </div>
-        </van-tab>
-        <van-tab>
-
-          <template #title>
-            <div class="font-bold">
-              {{ $t('home.promotion') }}
-            </div>
-            <div class="fz-18">
-              {{ $t('home.products') }}
-            </div>
-          </template>
-          <div class="tab-content">
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[3].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
@@ -136,11 +151,17 @@
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
+              <div class="index_price" @click.stop>
+                <span>{{ categoryItem.detail.price_format }} <span>{{ categoryItem.detail.origin_price_format
+                    }}</span></span>
+                <button type="button" @click="add_pay(categoryItem.detail)"><img
+                    src="../assets/images/customcables/ic_gwc.png" alt=""></button>
+              </div>
             </div>
           </div>
-          <div class="learn-more" @click="navigateTo(localePath('/deals'))">{{ $t('add_cart_popup.learn_more') }}<i
+          <!-- <div class="learn-more" @click="navigateTo(localePath('/deals'))">{{ $t('add_cart_popup.learn_more') }}<i
               class="iconfont icon-arrow-double-left"></i>
-          </div>
+          </div> -->
         </van-tab>
       </van-tabs>
 
@@ -163,7 +184,8 @@
         <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product.slice(0, 1) || []"
           :key="index">
           <div class="series-slide">
-            <img src="@/assets/images/banner.jpg" :alt="series.name || 'Product'" class="series-bg">
+            <img src="../assets//images/home/index_banner.jpg" :alt="series.name || 'Product'" class="series-bg">
+            <!-- <img :src="series.image" :alt="series.name || 'Product'" class="series-bg"> -->
           </div>
         </van-swipe-item>
         <template #indicator="{ active, total }">
@@ -211,6 +233,7 @@
 </template>
 
 <script setup lang="ts">
+
 import { ref, nextTick, onMounted, watch, type ComponentPublicInstance } from 'vue'
 import type { HomeApiResponse } from '@/types/home';
 import { useEcommerce } from '@/composables/useEcommerce'
@@ -238,7 +261,6 @@ const seriesProgress = ref(0)
 const homeData = ref<HomeApiResponse | null>(null);
 
 const { data, error } = await useApi('single_home', {}, false)
-console.log(data);
 homeData.value = ((data as any)?.data as HomeApiResponse) || null;
 homeStore.home.homeData = homeData.value
 
@@ -257,6 +279,16 @@ if (homeStore.home.homeData?.banners?.video?.[0]) {
 }
 const redirect_page = (url: any) => {
   navigateTo(url)
+}
+const add_pay = async (val: any) => {
+  const res: any = await homeStore.cart.addCart(val, 1, false)
+  if (res.data.code == 200) {
+    homeStore.cart.getCartCount()
+    showToast.success('Add to cart successfully')
+    return true
+  } else {
+    return false
+  }
 }
 // 当系列轮播图切换时，同步产品列表
 const onSeriesChange = (index: number) => {
@@ -304,6 +336,49 @@ watch(
 </script>
 
 <style lang="scss" scoped>
+.index_price {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 20px 20px;
+
+  >span {
+    font-size: 26px;
+    color: red;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    >span {
+      font-size: 16px;
+      text-decoration: line-through;
+      color: #999;
+      display: inline-block;
+      margin-left: 10px;
+    }
+  }
+
+  button {
+    border-radius: 50%;
+    background-color: #FDB91A;
+    width: 35px;
+    height: 35px;
+    text-align: center;
+    line-height: 35px;
+    position: relative;
+
+    img {
+      width: 5vw !important;
+      height: 5vw !important;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
 .home-container {
   min-height: 100vh;
   background: #f5f5f5;
@@ -583,7 +658,7 @@ watch(
 
     .category-item {
       width: 325px;
-      height: 380px;
+      height: auto;
       background: #FFFFFF;
       box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.45);
       border-radius: 16px;
@@ -599,10 +674,11 @@ watch(
 
     .category-overlay {
       padding: 0 20px;
-      height: 90px;
+      height: auto;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
       background: #fff;
       border-radius: 0 0 16px 16px;
 
@@ -614,6 +690,7 @@ watch(
         text-align: center;
         line-height: 1.3;
         overflow: hidden;
+        margin: 20px 0;
         display: -webkit-box;
         -webkit-line-clamp: 2;
         line-clamp: 2;
@@ -625,7 +702,7 @@ watch(
 
 // 推荐产品区域样式
 .product-section {
-  margin: 120px 0 20px 0;
+  margin: 150px 0 20px 0;
 }
 
 .section-header {

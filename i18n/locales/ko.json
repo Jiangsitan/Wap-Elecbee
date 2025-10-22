@@ -1007,7 +1007,8 @@
         "logout_confirm": "정말 로그아웃하시겠습니까?",
         "logout_success": "로그아웃 성공!",
         "logout_failed": "로그아웃 실패",
-        "order_information": "주문 정보"
+        "order_information": "주문 정보",
+        "order_status_paid": "지불완료"
     },
     "newarrivals": {
         "new_in": "신제품",

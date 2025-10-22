@@ -1007,7 +1007,8 @@
         "logout_confirm": "Вы уверены, что хотите выйти?",
         "logout_success": "Вы успешно вышли!",
         "logout_failed": "Выход не удался",
-        "order_information": "Информация о заказе"
+        "order_information": "Информация о заказе",
+        "order_status_paid": "Оплачено"
     },
     "newarrivals": {
         "new_in": "НОВИНКА",

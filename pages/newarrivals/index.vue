@@ -16,9 +16,11 @@ const pageSize = ref<number>(20)
 const placeholders = ref("")
 const valType = ref("row")
 const show = ref(false)
+const images = ref("")
 
 // 方法
 const { data } = await useApi('newarrivals', { page: currentPage.value, per_page: pageSize.value, keyword: globalSearch.value }, false)
+images.value = data?.data.banner as any;
 const navLink = (async (val: any) => {
     await navigateTo(`${val.nuxt_url}`)
 })
@@ -131,7 +133,6 @@ const payAdd = (async (val: any) => {
         return false
     }
 })
-
 </script>
 
 <template>
@@ -139,12 +140,13 @@ const payAdd = (async (val: any) => {
     <div class="newarri">
         <div class="layout">
             <div class="newarriBanner">
-                <img src="https://h5.elecbee.com/_nuxt/newarrivals-banner.BF_4iTeB.png" alt="">
-                <div class="newarriBanner_txt">
+                <!-- <img src="https://h5.elecbee.com/_nuxt/newarrivals-banner.BF_4iTeB.png" alt=""> -->
+                <img :src="images" alt="">
+                <!-- <div class="newarriBanner_txt">
                     <p>{{ $t('newarrivals.new_in') }}</p>
                     <p>{{ $t('newarrivals.ws_connectors') }}</p>
                     <p>{{ $t('newarrivals.robust_design_for_secure_connections') }}</p>
-                </div>
+                </div> -->
             </div>
             <!-- list -->
             <div class="newarri_list">
@@ -211,13 +213,13 @@ const payAdd = (async (val: any) => {
             </div>
         </div>
     </div>
-    <div class="show" v-show="show">
+    <div class="shows" v-show="show">
         <van-loading size="24px" vertical>{{ $t("newarrivals.loading") }}</van-loading>
     </div>
 </template>
 
 <style scoped lang="scss">
-.show {
+.shows {
     position: fixed;
     top: 50%;
     left: 50%;
@@ -490,7 +492,7 @@ const payAdd = (async (val: any) => {
     >img {
         height: 100%;
         max-width: 100%;
-        min-height: 270px;
+        // min-height: 270px;
     }
 
     >.newarriBanner_txt {

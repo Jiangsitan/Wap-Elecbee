@@ -1003,7 +1003,8 @@
         "logout_confirm": "Tem certeza de que deseja sair?",
         "logout_success": "Desconectado com sucesso!",
         "logout_failed": "Falha ao desconectar",
-        "order_information": "Informações do Pedido"
+        "order_information": "Informações do Pedido",
+        "order_status_paid": "Pago"
     },
     "newarrivals": {
         "new_in": "NOVIDADES",
