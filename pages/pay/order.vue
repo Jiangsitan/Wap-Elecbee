@@ -31,7 +31,14 @@ useHead({
     meta: [
         { name: 'description', content: () => t('seo.pay_order.description') },
         { name: 'keywords', content: () => t('seo.pay_order.keywords') }
-    ]
+    ],
+    script: [
+    {
+      src: 'https://resources.sandbox.oscato.com/web/libraries/checkout-web/umd/checkout-web-1.14.0.min.js',
+      integrity: 'sha384-s31eL4e9J9mZElaihKGnBZlwxtLk/Rt07nAgnJA6MCMMEt8VrHbaupZeVVughfP+',
+      crossorigin: 'anonymous'
+    }
+  ]
 })
 const paypalButtons = ref<any>(null); // 存储 PayPal 按钮实例
 const isPayPalScriptLoaded = ref(false); // 标记脚本是否已加载
@@ -278,7 +285,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             orderStore.order.orderProduct = data1.data.data.order
         }
         const data2: any = await useApi(
-            'pay_payment_payoneer',
+            'pay_payment_payoneer_new',
             {
                 order_number: orderNumber.value
             }
@@ -286,94 +293,32 @@ const togglePayFormsDetails = async (val: number | string) => {
         console.log('data2', data2);
         console.log('list_url', data2.data.data.list_url);
 
-        if (!data2?.data?.data?.list_url) {
-            showToast.error('1.Payoneer payment list URL is missing');
-            return;
-        }
-
-        if (data2?.data?.data?.list_url) {
-            initPaymentPage(data2.data.data.list_url);
-        } else {
-            showToast.error('2.Payoneer payment list URL is missing');
-        }
-
-        if (typeof $ !== 'undefined') {
-            if (payoneerPaymentView.value) {
-                const $paymentView = $(payoneerPaymentView.value);
-                // 清空paymentNetworks
-                $paymentView.find('#paymentNetworks').empty();
-                // 隐藏submitBtn
-                $paymentView.find('#submitBtn').hide();
-
-                initPaymentPage(data2.data.data.list_url);
-            } else {
-                loadPayoneer(data2.data.data.list_url);
-            }
-        } else {
-            loadPayoneer(data2.data.data.list_url);
-        }
-
+        initialiseCheckout(data2.data.data.longId)
     }
 }
 
-const loadPayoneer = (listUrl: string) => {
-    if (typeof document === 'undefined') return;
+//派安盈支付
+const initialiseCheckout = async (longId: string) => {
+  if (process.client) {
 
-    // 先加载jQuery
-    const jqueryScript = document.createElement('script');
-    jqueryScript.src = '/jquery/jquery-3.5.1.min.js';
-
-    jqueryScript.onload = () => {
-        // jQuery加载完成后加载样式
-        const link = document.createElement('link');
-        link.href = '/payoneer/op-payment-widget-v3-3.61.0.min.css';
-        // link.integrity = 'sha384-OeY/Y4k0SGA7JUtse5AVqfk8CczDF49b4bsVV6EKMwwFhenjnHeZ9pkb3KlZe6ZS';
-        link.rel = 'stylesheet';
-        document.head.appendChild(link);
-
-        // 最后加载Payoneer主脚本
-        const script = document.createElement('script');
-        script.src = '/payoneer/op-payment-widget-v3-3.61.0.min.js';
-        // script.integrity = 'sha384-TVKpUb9MnKNIMBtIRwo8QxQNxAwN73gwXBGBgc0qTvGu/fRyjf+EUsAYS91AKvSr';
-        script.onload = () => {
-            initPaymentPage(listUrl);
-        };
-        document.body.appendChild(script);
+    const configs = {
+      env: "live", // 使用"测试"或"生产"环境
+      longId: longId,
+      // 添加其他可选配置选项，如onComponentListChange, onBeforeCharge, onBeforeError, onPaymentSuccess, onPaymentFailure等
     };
 
-    document.body.appendChild(jqueryScript);
-};
+    // 初始化派安盈支付SDK
+    const checkout = await window.Payoneer.CheckoutWeb(configs);
 
-async function initPaymentPage(listUrl: string) {
-    console.log('触发init');
-    console.log('listUrl', listUrl);
-    // 调用Payoneer checkoutList函数
-    if (typeof (window as any).checkoutList === 'function') {
-        (window as any).checkoutList('paymentNetworks', {
-            payButton: 'submitBtn',
-            payButtonContainer: 'submitBtnContainer',
-            widgetCssUrl: `${window.location.origin}/payoneer/payoneer_widget.css`,
-            listUrl: listUrl,
-            smartSwitch: true,
-            liveValidation: true,
-            cardView: false,
-            proceedFunction: async (resultData: any) => {
-                console.log("Result Data:", resultData);
-                if (resultData.interaction?.code === "PROCEED") {
-                    const cartCountData: any = await useApi('pay_cart_mini', {
-                        order_number: orderNumber.value
-                    }, false, false)
-
-                    navigateTo(`/pay/success`)
-                } else {
-                    showToast.error(resultData.resultInfo || 'Payment processing failed');
-                }
-                return false;
-            }
-        });
-    } else {
-        showToast.error('Payment initialization failed');
+    if (checkout.state === "LOADED") {
+      // 将卡片组件挂载到指定容器
+      const container = document.getElementById("payoneer-cards-wrapper");
+      const cards = checkout.dropIn("cards", {
+        // 可选配置选项
+      }).mount(container);
     }
+  }
+
 }
 
 const apply_btn = async () => {
@@ -1082,11 +1027,8 @@ onMounted(async () => {
                             </div>
                             <!-- Payoneer容器 -->
                             <div class="wire-transfer-content payoneer-payment-view" v-if="checked_bol == 3"
-                                ref="payoneerPaymentView">
-                                <div id="paymentNetworks" class="payment-networks-container"></div>
-                                <div id="submitBtnContainer" class="submit-buttons-container">
-                                    <button id="submitBtn" type="button" class="submit-button"></button>
-                                </div>
+                                id="payoneer-cards-wrapper">
+                                
                             </div>
                         </div>
                     </div>

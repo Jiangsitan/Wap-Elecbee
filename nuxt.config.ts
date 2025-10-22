@@ -48,9 +48,9 @@ export default defineNuxtConfig({
 
   image: {
     provider: 'ipx',
-     dir: 'assets/images',
-     domains: ['assets.ebee.com','mm.digikey.com'],
-     format:['webp'],
+    dir: 'assets/images',
+    domains: ['assets.ebee.com', 'mm.digikey.com'],
+    format: ['webp'],
     // 🚀 图片优化增强
     quality: 85,
   },
@@ -66,7 +66,12 @@ export default defineNuxtConfig({
   runtimeConfig: {
     apiSecret: "123",
     public: {
-      baseURL: process.env.VITE_BASE_API
+      baseURL: process.env.VITE_BASE_API,
+      baseApi: process.env.VITE_BASE_API || '/api',
+      nodeEnv: process.env.VITE_NODE_ENV || 'development',
+      wapUrl: process.env.VITE_WAP_URL || '',
+      baseUrl: process.env.VITE_BASE_URL || ''
+
     }
   },
 
@@ -136,7 +141,7 @@ $primary-color: #ffc320;`,
     minify: true,
     routeRules: {
       '/api/**': {
-        proxy: process.env.VITE_NODE_ENV === 'production' 
+        proxy: process.env.VITE_NODE_ENV === 'production'
           ? 'https://data.elecbee.com/api/**'
           : 'https://elebee.biz/api/**'
       },
@@ -159,7 +164,7 @@ $primary-color: #ffc320;`,
     },
     devProxy: {
       '/api': {
-        target: process.env.VITE_NODE_ENV === 'production' 
+        target: process.env.VITE_NODE_ENV === 'production'
           ? 'https://data.elecbee.com/api'
           : 'https://elebee.biz/api',
         changeOrigin: true
@@ -179,16 +184,16 @@ $primary-color: #ffc320;`,
     locales: [
       { code: 'en', name: 'English', file: 'en.json' },
       { code: 'zh_cn', name: '中文', file: 'zh.json' },
-      { code: 'ar', name:'Arabic', file:'ar.json'},
-      { code: 'de', name:'German', file:'de.json'},
-      { code: 'es', name:'Spanish', file:'es.json'},
-      { code: 'fr', name:'French', file:'fr.json'},
-      { code: 'it', name:'Italian', file:'it.json'},
-      { code: 'ja', name:'Japanese', file:'ja.json'},
-      { code: 'ko', name:'Korean', file:'ko.json'},
-      { code: 'tr', name:'Turkish', file:'tr.json'},
-      { code: 'ru', name: 'Русский(Russian)',file:'ru.json' },
-      { code: 'pt', name: 'Português(Portuguese)',file:'pt.json' }
+      { code: 'ar', name: 'Arabic', file: 'ar.json' },
+      { code: 'de', name: 'German', file: 'de.json' },
+      { code: 'es', name: 'Spanish', file: 'es.json' },
+      { code: 'fr', name: 'French', file: 'fr.json' },
+      { code: 'it', name: 'Italian', file: 'it.json' },
+      { code: 'ja', name: 'Japanese', file: 'ja.json' },
+      { code: 'ko', name: 'Korean', file: 'ko.json' },
+      { code: 'tr', name: 'Turkish', file: 'tr.json' },
+      { code: 'ru', name: 'Русский(Russian)', file: 'ru.json' },
+      { code: 'pt', name: 'Português(Portuguese)', file: 'pt.json' }
     ]
   },
 

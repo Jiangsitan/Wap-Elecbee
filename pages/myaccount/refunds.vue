@@ -148,7 +148,6 @@ const viewOrderDetail = (item: any) => {
     // router.push(`/myaccount/orderstatushistory`)
     orderStore.order.orderDetail = item
     orderStore.order.orderNo = item.number
-    console.log(orderStore.order.orderNo);
     navigateTo('/myaccount/orderstatushistory')
 }
 

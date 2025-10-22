@@ -24,13 +24,26 @@ WORKDIR /app
 COPY package*.json ./
 #RUN npm ci --prefer-offline --no-audit
 # 优化 npm 安装流程
+
+# 设置环境变量解决 oxc-parser 问题
+ENV npm_config_platform=linux
+ENV npm_config_arch=x64
+ENV npm_config_libc=musl
+
+# 清理并重新安装依赖
+#RUN rm -rf node_modules package-lock.json && \
+#    npm install --prefer-offline --no-audit --legacy-peer-deps --build-from-source
+
+# 优化 npm 安装流程
 RUN \
+    rm -rf node_modules package-lock.json && \
     # 1. 设置 npm 缓存目录
     npm config set cache /tmp/npm-cache --global && \
     # 2. 清除旧缓存（跳过强制清理）
     npm cache verify && \
     # 3. 使用更稳定的安装方法
     npm install --prefer-offline --no-audit --loglevel verbose --legacy-peer-deps && \
+    #npm ci --prefer-offline --no-audit --legacy-peer-deps --include=optional && \
     # 4. 清理不必要的文件
     rm -rf /tmp/npm-cache/_logs
 

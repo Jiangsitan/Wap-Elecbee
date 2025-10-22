@@ -49,6 +49,16 @@ const changeCurrency = async () => {
 }
 changeCurrency()
 onMounted(() => {
+  try {
+    const ua = navigator.userAgent || ''
+    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)
+    const reloadKey = 'pc_reload_once'
+    if (!isMobileUA && !sessionStorage.getItem(reloadKey)) {
+      sessionStorage.setItem(reloadKey, '1')
+      location.reload()
+      return
+    }
+  } catch (err) {}
   loading = false
 })
 </script>
