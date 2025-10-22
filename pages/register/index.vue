@@ -76,7 +76,7 @@
 
         <van-divider>{{ $t('register.or') }}</van-divider>
 
-        <nuxt-link to="https://api.ebee.com/social/redirect/google">
+        <nuxt-link :to="googleRedirectUrl">
           <van-button round block class="google-btn">
             <template #icon>
               <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google"
@@ -119,6 +119,11 @@ const form = reactive({
   userName: ''
 })
 const loginText = ref<any>(null)
+
+const config = useRuntimeConfig()
+const googleRedirectUrl = config.public.nodeEnv === 'production' 
+  ? 'https://cms.elecbee.com/social/redirect/google' 
+  : 'https://elebee.biz/social/redirect/google'
 const validateConfirmPassword = (val: string) => {
   return val === form.password
 }
