@@ -34,13 +34,19 @@ ENV npm_config_libc=musl
 #RUN rm -rf node_modules package-lock.json && \
 #    npm install --prefer-offline --no-audit --legacy-peer-deps --build-from-source
 
+
 # 优化 npm 安装流程
 RUN \
-    rm -rf node_modules package-lock.json && \
+    rm -rf node_modules .nuxt dist package-lock.json && \
     # 1. 设置 npm 缓存目录
     npm config set cache /tmp/npm-cache --global && \
     # 2. 清除旧缓存（跳过强制清理）
     npm cache verify && \
+
+    npm cache clean --force && \
+
+    # 或指定稳定版本
+    npm install nuxt@latest && \ 
     # 3. 使用更稳定的安装方法
     npm install --prefer-offline --no-audit --loglevel verbose --legacy-peer-deps && \
     #npm ci --prefer-offline --no-audit --legacy-peer-deps --include=optional && \
@@ -52,7 +58,8 @@ RUN \
 COPY . .
 # RUN npm run build:${ENV_PREFIX}
 # RUN npm install -g yarn
-RUN yarn build:${ENV_PREFIX}
+# RUN yarn build:${ENV_PREFIX}
+RUN npm run build:${ENV_PREFIX}
 
 # --------------------------------------------
 # 生产阶段 - 保持轻量
