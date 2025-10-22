@@ -213,13 +213,13 @@ const payAdd = (async (val: any) => {
             </div>
         </div>
     </div>
-    <div class="show" v-show="show">
+    <div class="shows" v-show="show">
         <van-loading size="24px" vertical>{{ $t("newarrivals.loading") }}</van-loading>
     </div>
 </template>
 
 <style scoped lang="scss">
-.show {
+.shows {
     position: fixed;
     top: 50%;
     left: 50%;
