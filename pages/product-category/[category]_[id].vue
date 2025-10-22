@@ -18,7 +18,6 @@ console.log(route.params.id);
 const { data, error } = await useApi('categories', { id: route.params.id, category_name: route.params.category }, false, false);
 // product_count
 categoryList.value = data?.data;
-console.log(categoryList.value, 'categoryList.value123')
 console.log(data);
 productsStore.products.productsList = data?.data
 
