@@ -24,7 +24,6 @@ import { defineAsyncComponent } from 'vue'
 import store from '~/store';
 const TabBar = defineAsyncComponent(() => import('~/components/common/TabBar.vue'))
 const route = useRoute()
-console.log(route, '789')
 const commonStore = store()
 const Bksessionid = useCookie('Bksessionid');
 let loading = true
