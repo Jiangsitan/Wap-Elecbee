@@ -109,12 +109,20 @@ const breadcrumbItems = ref([
   {
     title: url.category,
     path: ``
-  },
-  {
-    title: url.connector,
-    path: ``
   }
 ])
+
+if (productsStore.products.productsList.category_path) {
+  productsStore.products.productsList.category_path.forEach((category: any) => {
+    breadcrumbItems.value.push({
+      title: category.name,
+      path: category.nuxt_url
+    })
+  })
+}
+
+
+
 // 初始化筛选条件，并为每个category添加filteredValues
 const initCategoryFilterData = () => {
   productsStore.products.productsList.filter_data.attr.forEach((item: any) => {
