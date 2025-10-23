@@ -53,7 +53,6 @@ const handleClick = (item: BreadcrumbItem) => {
     list-style: none;
   }
 
-
   .breadcrumb-item {
     font-size: 24px;
     cursor: pointer;
