@@ -47,7 +47,7 @@ RUN \
     npm cache clean --force && \
 
     # 或指定稳定版本
-    npm install nuxt@latest && \ 
+    npm install nuxt@latest && \
     # 3. 使用更稳定的安装方法
     npm install --prefer-offline --no-audit --loglevel verbose --legacy-peer-deps && \
     #npm ci --prefer-offline --no-audit --legacy-peer-deps --include=optional && \
