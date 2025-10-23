@@ -118,7 +118,7 @@
                                         <div class="shipping-fee-icon">
                                             <div class="font-normal flex"> {{ shippingMethodActive.cost_origin_format ?
                                                 shippingMethodActive.cost_origin_format : '##'
-                                            }}</div>
+                                                }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
                                         </div>
@@ -244,7 +244,7 @@ console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
 console.log('orderStore', orderStore)
 console.log('userStore', userStore)
-
+refreshNuxtData()
 cart.value = data?.data ?? { carts: [] }
 cart.value.carts.forEach((item: any) => {
     item.selected = Boolean(item.selected)
