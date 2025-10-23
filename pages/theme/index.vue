@@ -2,13 +2,14 @@
 import { ref, reactive, computed } from 'vue'
 import { useApi } from '../../composables/useHttp'
 import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const breadcrumbItems = ref([
     {
-        title: `${$t("common.home")}`,
+        title: t("common.home"),
         path: '/'
     },
     {
-        title: `${$t("common.theme")}`,
+        title: t("common.theme"),
         path: `/Theme`
     }
 ])
@@ -20,7 +21,6 @@ useHead({
     ]
 })
 const input_value = ref("")
-const { t } = useI18n()
 const category_tabData = ref<(any)>({})
 const category_array = ref<(any)>([])
 const page = ref(1)
@@ -439,8 +439,7 @@ const goToPage = async (targetPage: number | string) => {
 
     span {
         display: block;
-        font-size: 16px;
-        color: #fff;
+        font-size: 16px;  color: #fff;
     }
 }
 </style>
