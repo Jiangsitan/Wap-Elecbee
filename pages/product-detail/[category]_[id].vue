@@ -383,7 +383,6 @@ const pdfs = (img) => {
     show_pdf.value = true
     show_pdfImg.value = img
 }
-
 </script>
 
 <template>
@@ -617,6 +616,7 @@ const pdfs = (img) => {
             </div>
             <!-- pdf显示照片 -->
             <van-overlay :show="show_pdf" style="padding: 15px; z-index: 9999999;" @click="show_pdf = false">
+                <div class="pdf_cross" @click="show_pdf = false"><van-icon class="ab" name="cross" color="#fff" /></div>
                 <div class="wrapper_pdf" style="height: 100%; padding: 15px 0;">
                     <iframe style="width: 100%;height: 100%;" frameborder="0" :src="show_pdfImg" alt=""></iframe>
                 </div>
@@ -695,6 +695,26 @@ const pdfs = (img) => {
 .recommended_bottom {
     padding: 8px 15px;
     background-color: #fff;
+}
+
+.pdf_cross {
+    position: absolute;
+    top: 6.5%;
+    left: 10%;
+    transform: translate(-50%, -50%);
+    z-index: 99999999999;
+    cursor: pointer;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+
+    .ab {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
 }
 
 .cross {
