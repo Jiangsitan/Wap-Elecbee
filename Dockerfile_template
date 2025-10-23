@@ -13,6 +13,7 @@ RUN apk add --no-cache \
     harfbuzz \
     ca-certificates \
     ttf-freefont \
+    curl \
 	yarn
 
 
