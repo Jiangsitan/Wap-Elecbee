@@ -245,7 +245,7 @@
         "added_to_cart": "カートに追加されました",
         "please_select_items": "アイテムを選択してください",
         "view_text": "閲覧数：",
-        "pay_success": "支払い成功"
+        "pay_success": "支払いが成功しました"
     },
     "seo": {
         "manage_tax_number":{
