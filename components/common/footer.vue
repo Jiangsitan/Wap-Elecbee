@@ -49,6 +49,10 @@
                                 <NuxtLink :to="localePath('/faqs/category_elecbee-information_309?page_id=2869')">{{ $t('common.terms_conditions') }}
                                 </NuxtLink>
                             </van-col>
+                            <van-col span="12">
+                                <NuxtLink :to="localePath('/Theme')">{{ $t("common.theme") }}
+                                </NuxtLink>
+                            </van-col>
                         </van-row>
                     </div>
                 </van-collapse-item>
