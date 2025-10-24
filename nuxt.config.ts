@@ -1,10 +1,12 @@
 import { fileURLToPath } from "node:url";
+const BUILD_VERSION = process.env.APP_BUILD_VERSION || String(Date.now());
 export default defineNuxtConfig({
   ssr: true,
 
 
   // 应用配置
   app: {
+    buildAssetsDir: process.env.NODE_ENV === 'production' ? `/_nuxt/${BUILD_VERSION}/` : '/_nuxt/',
     head: {
       meta: [
         { charset: 'utf-8' },
@@ -70,7 +72,8 @@ export default defineNuxtConfig({
       baseApi: process.env.VITE_BASE_API || '/api',
       nodeEnv: process.env.VITE_NODE_ENV || 'development',
       wapUrl: process.env.VITE_WAP_URL || '',
-      baseUrl: process.env.VITE_BASE_URL || ''
+      baseUrl: process.env.VITE_BASE_URL || '',
+      buildVersion: BUILD_VERSION
 
     }
   },
@@ -154,11 +157,6 @@ $primary-color: #ffc320;`,
       '/assets/**': {
         headers: {
           'Cache-Control': 'public, max-age=31536000, immutable'
-        }
-      },
-      '/**': {
-        headers: {
-          'Cache-Control': 'no-store'
         }
       },
     },

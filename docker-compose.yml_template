@@ -4,12 +4,12 @@ services:
     container_name: elecbee-h5-wap
     restart: unless-stopped
     ports:
-      - "3001:3000"  # 宿主端口:容器端口
+      - "3001:3001"  # 宿主端口:容器端口
     environment:
       - NODE_ENV=production
-      - PORT=3000
+      - PORT=3001
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      test: ["CMD", "curl", "-f", "http://localhost:3001"]
       interval: 30s
       timeout: 10s
       retries: 3
