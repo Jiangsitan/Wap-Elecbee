@@ -88,7 +88,7 @@
                         </van-row>
                         <van-row>
                             <van-col span="12">
-                                <NuxtLink :to="localePath('/sitemap.xml')">{{ $t('common.sitemap') }}</NuxtLink>
+                                <a href="https://www.elecbee.com/sitemap.xml" target="_blank">{{ $t('common.sitemap') }}</a>
                             </van-col>
                             <van-col span="12">
                                 <NuxtLink :to="localePath('/faqs')">{{ $t('common.faq') }}</NuxtLink>
