@@ -248,11 +248,6 @@
         "pay_success":"Ödeme başarılı"
     },
     "seo": {
-        "manage_tax_number":{
-      "title": "Vergi Numarasını Yönet – Elecbee Satıcı Vergi ID’si",
-      "description": "Elecbee’de satıcı vergi ID’nizi ve vergi numaranızı kolayca girin ve yönetin.",
-      "keywords": "satıcı vergi ID’si, vergi numarası, Elecbee, vergi numarasını yönet, KDV ID"
-    },
         "home": {
             "title": "Elecbee | Tam Seri Elektrik Konnektörleri ve Bileşenleri Tedarikçisi",
             "title_suffix": "Tam Seri Elektrik Konnektörleri ve Bileşenleri Tedarikçisi",
@@ -266,13 +261,13 @@
         },
         "contact_us": {
             "title": "Elecbee ile İletişime Geçin - Ekibimizle İletişime Geçin",
-            "description": "Yardıma mı ihtiyacınız var? Sipariş, ürün veya gönderimle ilgili sorularınız için Elecbee müşteri hizmetleriyle iletişime geçin.",
+            "description": "Yardıma mı ihtiyacınız var? Siparişler, ürünler, kargo veya ortaklıklar hakkında sorularınız için Elecbee müşteri hizmetleri ile iletişime geçin. Yardım etmek için buradayız.",
             "keywords": "Elecbee iletişim, Elecbee destek, müşteri hizmetleri, iletişim formu, yardım merkezi"
         },
         "about": {
-            "title": "Elecbee Hakkında – Güvenilir Elektronik Konnektör Tedarikçiniz",
-            "description": "Elecbee, profesyonel bir elektronik konnektör tedarikçisidir. Misyonumuz, kalite standartlarımız ve küresel hizmetimiz hakkında bilgi edinin.",
-            "keywords": "Elecbee, şirket hakkında, konnektör tedarikçisi, elektronik bileşenler"
+            "title": "Elecbee Hakkında - Güvenilir Elektronik Konnektör Tedarikçiniz",
+            "description": "Güvenilir elektronik konnektör tedarikçiniz Elecbee hakkında bilgi edinin. Şirket tarihimizi, değerlerimizi ve kaliteli elektronik bileşenlere olan bağlılığımızı keşfedin.",
+            "keywords": "Elecbee hakkında, elektronik konnektör tedarikçisi, şirket bilgileri, elektronik bileşenler"
         },
         "sitemap": {
             "title": "Elecbee Site Haritası - Tüm Sayfaları Gezin",
@@ -326,8 +321,8 @@
         },
         "track_my_order": {
             "title": "Elecbee Siparişimi Takip Et - Paket Takibi",
-            "description": "Elecbee sipariş numaranızı ve e-posta adresinizi girerek paketinizin durumunu gerçek zamanlı olarak takip edin.",
-            "keywords": "Elecbee, sipariş takibi, paket takibi, sipariş durumu, sipariş numarası, e-posta adresi"
+            "description": "Elecbee ile siparişinizin durumunu ve gönderinizin konumunu gerçek zamanlı olarak takip edin.",
+            "keywords": "Elecbee, sipariş takip, gönderi takip, sipariş durumu, takip numarası, teslimat"
         },
         "refunds": {
             "title": "Elecbee İadeler - İade Siparişlerinizi Görüntüleyin ve Yönetin",
@@ -338,11 +333,6 @@
             "title": "Elecbee Sipariş Geçmişi - Geçmiş Siparişlerinizi Görüntüleyin ve Yönetin",
             "description": "Elecbee hesabınızda sipariş geçmişinizi görüntüleyin ve yönetin. Geçmiş satın alımları takip edin, ürünleri yeniden sipariş edin ve sipariş detaylarına erişin.",
             "keywords": "Elecbee, sipariş geçmişi, geçmiş siparişler, sipariş yönetimi, satın alma geçmişi, yeniden sipariş"
-        },
-        "coupons": {
-            "title": "Elecbee Kuponları - Hesabınız İçin Özel İndirimler",
-            "description": "Bir sonraki alışverişinizde tasarruf etmek için özel Elecbee kuponlarını keşfedin ve kullanın.",
-            "keywords": "Elecbee, kuponlar, indirimler, promosyon kodları, tasarruf, hesap kuponları"
         },
         "favourites": {
             "title": "Elecbee Favoriler - İstek Listenizi Görüntüleyin ve Yönetin",
@@ -368,6 +358,11 @@
             "title": "Elecbee Tema Sayfaları - Ürün Serilerimizi ve Uygulama Senaryolarını Keşfedin",
             "description": "Çeşitli ürün serilerimizi ve çeşitli uygulama senaryoları için özel çözümlerimizi sergileyen Elecbee'nin tema sayfalarını keşfedin. İhtiyaçlarınıza mükemmel uyumu bulmak için kategorize edilmiş sayfalarımızda gezinin.",
             "keywords": "Elecbee, tema sayfaları, ürün serileri, uygulama senaryoları, özel çözümler, kategorize edilmiş sayfalar, ürün kategorileri, endüstri çözümleri"
+        },
+        "freightAccounts":{
+            "title":"Vergi Numarası Yönetimi – Elecbee Satıcı Vergi Kimliği",
+            "description":"Elecbee'de satıcı vergi kimliğinizi ve vergi numaranızı kolayca girin ve yönetin.",
+            "keywords":"satıcı vergi kimliği, vergi numarası, Elecbee, vergi numarası yönetimi, KDV kimliği"
         }
     },
     "contact": {

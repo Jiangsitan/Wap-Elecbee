@@ -248,11 +248,6 @@
         "pay_success":"결제 성공"
     },
     "seo": {
-        "manage_tax_number":{
-      "title": "세금 번호 관리 – Elecbee 거래자 세금 ID",
-      "description": "Elecbee에서 거래자 세금 ID 및 세금 번호를 손쉽게 입력하고 관리하세요.",
-      "keywords": "거래자 세금 ID, 세금 번호, Elecbee, 세금 번호 관리, 부가가치세 ID"
-    },
         "home": {
             "title": "Elecbee | 풀라인 전기 커넥터 및 컴포넌트 공급업체",
             "title_suffix": "풀라인 전기 커넥터 및 컴포넌트 공급업체",
@@ -266,13 +261,13 @@
         },
         "contact_us": {
             "title": "Elecbee 문의 - 저희 팀과 연락하세요",
-            "description": "도움이 필요하신가요? 주문, 제품, 배송 또는 제휴 관련 문의는 Elecbee 고객센터로 연락하세요.",
+            "description": "도움이 필요하신가요? 주문, 제품, 배송 또는 파트너십에 대한 문의사항은 Elecbee 고객 서비스에 연락해 주세요. 저희가 도와드리겠습니다.",
             "keywords": "Elecbee 문의, Elecbee 지원, 고객 서비스, 문의 양식, 도움말 센터"
         },
         "about": {
-            "title": "Elecbee 소개 – 신뢰할 수 있는 전자 커넥터 공급업체",
-            "description": "Elecbee는 전자 커넥터 및 부품 전문 공급업체입니다. 우리의 사명, 품질 기준, 글로벌 서비스를 알아보세요.",
-            "keywords": "Elecbee, 회사소개, 커넥터, 전자부품"
+            "title": "Elecbee 소개 - 신뢰할 수 있는 전자 커넥터 공급업체",
+            "description": "신뢰할 수 있는 전자 커넥터 공급업체인 Elecbee에 대해 알아보세요. 저희 회사의 역사, 가치관, 그리고 고품질 전자 부품에 대한 약속을 발견해 보세요.",
+            "keywords": "Elecbee 소개, 전자 커넥터 공급업체, 회사 정보, 전자 부품"
         },
         "sitemap": {
             "title": "Elecbee 사이트맵 - 모든 페이지 둘러보기",
@@ -325,9 +320,9 @@
             "keywords": "Elecbee, 내 쿠폰, 청구된 쿠폰, 사용된 쿠폰, 할인 관리, 계정 쿠폰"
         },
         "track_my_order": {
-            "title": "Elecbee 주문 추적 - 배송 조회",
-            "description": "주문 번호와 이메일 주소를 입력하여 Elecbee 패키지 상태를 실시간으로 추적하세요.",
-            "keywords": "Elecbee, 주문 추적, 배송 조회, 주문 상태, 주문 번호, 이메일 주소"
+            "title": "Elecbee 내 주문 추적 - 패키지 추적",
+            "description": "Elecbee로 주문 상태와 배송 위치를 실시간으로 추적하세요.",
+            "keywords": "Elecbee, 주문 추적, 배송 추적, 주문 상태, 추적 번호, 배달"
         },
         "refunds": {
             "title": "Elecbee 환불 - 환불 주문 보기 및 관리",
@@ -338,11 +333,6 @@
             "title": "Elecbee 주문 내역 - 과거 주문 보기 및 관리",
             "description": "Elecbee 계정에서 주문 내역을 보고 관리하세요. 과거 구매를 추적하고, 아이템을 재주문하며, 주문 세부 정보에 액세스하세요.",
             "keywords": "Elecbee, 주문 내역, 과거 주문, 주문 관리, 구매 내역, 재주문"
-        },
-        "coupons": {
-            "title": "Elecbee 쿠폰 - 계정 전용 할인",
-            "description": "Elecbee 전용 쿠폰을 발견하고 다음 구매에서 할인을 받으세요.",
-            "keywords": "Elecbee, 쿠폰, 할인, 프로모션 코드, 절약, 계정 쿠폰"
         },
         "favourites": {
             "title": "Elecbee 즐겨찾기 - 위시리스트 보기 및 관리",
@@ -368,6 +358,11 @@
             "title": "Elecbee 테마 페이지 - 우리의 제품 시리즈 및 응용 시나리오 탐색",
             "description": "Elecbee의 테마 페이지를 발견하고 다양한 제품 시리즈와 다양한 응용 시나리오를 위한 맞춤형 솔루션을 확인하세요. 카테고리별 페이지를 탐색하여 요구에 맞는 완벽한 매치를 찾으세요.",
             "keywords": "Elecbee, 테마 페이지, 제품 시리즈, 응용 시나리오, 맞춤형 솔루션, 카테고리별 페이지, 제품 카테고리, 업계 솔루션"
+        },
+        "freightAccounts":{
+            "title":"세금 번호 관리 – Elecbee 상인 세금 ID",
+            "description":"Elecbee에서 상인 세금 ID와 세금 번호를 쉽게 입력하고 관리하세요.",
+            "keywords":"상인 세금 ID, 세금 번호, Elecbee, 세금 번호 관리, VAT ID"
         }
     },
     "contact": {

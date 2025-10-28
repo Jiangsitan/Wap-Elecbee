@@ -248,11 +248,6 @@
         "pay_success": "Zahlung erfolgreich"
     },
     "seo": {
-        "manage_tax_number":{
-      "title": "Steuer-Nummer verwalten – Elecbee Händler-Steuer-ID",
-      "description": "Geben Sie Ihre Händler-Steuer-ID und Steuer-Nummer bei Elecbee einfach ein und verwalten Sie diese.",
-      "keywords": "Händler Steuer-ID, Steuer-Nummer, Elecbee, Steuer-Nummer verwalten, USt-ID"
-    },
         "home": {
             "title": "Elecbee | Vollsortiment Elektrische Steckverbinder & Komponenten Lieferant",
             "title_suffix": "Vollsortiment Elektrische Steckverbinder & Komponenten Lieferant",
@@ -266,13 +261,13 @@
         },
         "contact_us": {
             "title": "Elecbee kontaktieren - Treten Sie mit unserem Team in Kontakt",
-            "description": "Brauchen Sie Hilfe? Kontaktieren Sie den Elecbee-Kundendienst zu Bestellungen, Produkten, Versand oder Partnerschaften.",
+            "description": "Benötigen Sie Hilfe? Kontaktieren Sie den Elecbee-Kundenservice für Anfragen zu Bestellungen, Produkten, Versand oder Partnerschaften. Wir sind hier, um zu helfen.",
             "keywords": "Elecbee Kontakt, Elecbee Support, Kundenservice, Kontaktformular, Hilfezentrum"
         },
         "about": {
-            "title": "Über Elecbee – Ihr vertrauenswürdiger Anbieter für elektronische Steckverbinder",
-            "description": "Elecbee ist ein professioneller Anbieter elektronischer Steckverbinder. Erfahren Sie mehr über unsere Mission, Qualitätsstandards und globalen Service.",
-            "keywords": "Elecbee, Unternehmen, Steckverbinder, elektronische Komponenten"
+            "title": "Über Elecbee - Ihr vertrauenswürdiger Elektronik-Connector-Lieferant",
+            "description": "Erfahren Sie mehr über Elecbee, Ihren vertrauenswürdigen Elektronik-Connector-Lieferanten. Entdecken Sie unsere Firmengeschichte, Werte und unser Engagement für hochwertige elektronische Komponenten.",
+            "keywords": "Über Elecbee, Elektronik-Connector-Lieferant, Firmeninformationen, elektronische Komponenten"
         },
         "sitemap": {
             "title": "Elecbee Sitemap - Alle Seiten durchsuchen",
@@ -325,9 +320,9 @@
             "keywords": "Elecbee, meine Gutscheine, beanspruchte Gutscheine, verwendete Gutscheine, Rabattverwaltung, Kontogutscheine"
         },
         "track_my_order": {
-            "title": "Elecbee Bestellung verfolgen - Paketverfolgung",
-            "description": "Geben Sie Ihre Bestellnummer und E-Mail-Adresse ein, um Ihr Elecbee-Paket in Echtzeit zu verfolgen.",
-            "keywords": "Elecbee, Bestellung verfolgen, Paketverfolgung, Bestellstatus, Bestellnummer, E-Mail-Adresse"
+            "title": "Elecbee Meine Bestellung verfolgen - Paketverfolgung",
+            "description": "Verfolgen Sie den Status Ihrer Bestellung und den Standort Ihrer Sendung in Echtzeit mit Elecbee.",
+            "keywords": "Elecbee, Bestellung verfolgen, Sendung verfolgen, Bestellstatus, Tracking-Nummer, Lieferung"
         },
         "refunds": {
             "title": "Elecbee Rückerstattungen - Anzeigen und Verwalten Ihrer Rückerstattungsbestellungen",
@@ -338,11 +333,6 @@
             "title": "Elecbee Bestellhistorie - Anzeigen und Verwalten Ihrer vergangenen Bestellungen",
             "description": "Zeigen und verwalten Sie Ihre Bestellhistorie in Ihrem Elecbee-Konto. Verfolgen Sie vergangene Käufe, bestellen Sie Artikel erneut und greifen Sie auf Bestelldetails zu.",
             "keywords": "Elecbee, Bestellhistorie, vergangene Bestellungen, Bestellverwaltung, Kaufhistorie, Neu bestellen"
-        },
-        "coupons": {
-            "title": "Elecbee Gutscheine - Exklusive Rabatte für Ihr Konto",
-            "description": "Entdecken und lösen Sie exklusive Elecbee-Gutscheine ein, um bei Ihrem nächsten Einkauf zu sparen.",
-            "keywords": "Elecbee, Gutscheine, Rabatte, Promo-Codes, Ersparnisse, Kontogutscheine"
         },
         "favourites": {
             "title": "Elecbee Favoriten - Anzeigen und Verwalten Ihrer Wunschliste",
@@ -368,6 +358,11 @@
             "title": "Elecbee Themen-Seiten - Erkunden Sie unsere Produktserien und Anwendungsszenarien",
             "description": "Entdecken Sie Elecbees Themen-Seiten, die unsere vielfältigen Produktserien und maßgeschneiderte Lösungen für verschiedene Anwendungsszenarien präsentieren. Navigieren Sie durch unsere kategorisierten Seiten, um die perfekte Übereinstimmung für Ihre Bedürfnisse zu finden.",
             "keywords": "Elecbee, Themen-Seiten, Produktserien, Anwendungsszenarien, maßgeschneiderte Lösungen, kategorisierte Seiten, Produktkategorien, Branchenlösungen"
+        },
+        "freightAccounts":{
+            "title":"Steuernummer verwalten – Elecbee Händler-Steuer-ID",
+            "description":"Geben Sie Ihre Händler-Steuer-ID und Steuernummer auf Elecbee einfach ein und verwalten Sie sie.",
+            "keywords":"Händler-Steuer-ID, Steuernummer, Elecbee, Steuernummer verwalten, Umsatzsteuer-ID"
         }
     },
     "contact": {

@@ -237,127 +237,122 @@
     "pay_success": "支付成功"
   },
   "seo": {
-    "manage_tax_number":{
-      "title": "管理税号 - Elecbee 商家税务识别号",
-      "description": "在 Elecbee 平台轻松输入并管理您的商家税号及税务识别码。",
-      "keywords": "商家税号, 税务识别号, Elecbee, 管理税号, VAT号"
-    },
-    "home": {
-      "title": "Elecbee | 全系列电气连接器和组件供应商",
-      "title_suffix": "全系列电气连接器和组件供应商",
-      "description": "Elecbee：全系列电气连接器和电子组件供应商。耐用解决方案，有竞争力的价格，1年保修。",
-      "keywords": "Elecbee连接器,电气连接器,电子组件,工业防水连接器,定制线缆组件,M12连接器"
-    },
-    "faqs": {
-      "title": "Elecbee常见问题 - 常见问题解答",
-      "description": "查找关于Elecbee订单、配送、支付和产品支持的常见问题答案。在这里获得快速帮助和解决方案。",
-      "keywords": "Elecbee常见问题, Elecbee帮助, Elecbee支持, 订单问题, 配送, 支付"
-    },
+        "home": {
+            "title": "Elecbee | 全系列电气连接器和组件供应商",
+            "title_suffix": "全系列电气连接器和组件供应商",
+            "description": "Elecbee：全系列电气连接器和电子组件供应商。耐用解决方案，有竞争力的价格，1年保修。",
+            "keywords": "Elecbee连接器,电气连接器,电子组件,工业防水连接器,定制线缆组件,M12连接器"
+        },
+        "faqs": {
+            "title": "Elecbee常见问题 - 常见问题解答",
+            "description": "查找关于Elecbee订单、配送、支付和产品支持的常见问题答案。在这里获得快速帮助和解决方案。",
+            "keywords": "Elecbee常见问题, Elecbee帮助, Elecbee支持, 订单问题, 配送, 支付"
+        },
     "contact_us": {
       "title": "联系Elecbee - 与我们的团队取得联系",
-      "description": "需要帮助？请联系Elecbee客服，了解订单、产品、发货或合作相关问题，我们将竭诚为您服务。",
+      "description": "需要帮助？联系Elecbee客服，咨询订单、产品、配送或合作事宜。我们随时为您服务。",
       "keywords": "Elecbee联系, Elecbee支持, 客服, 联系表单, 帮助中心"
     },
     "about": {
-      "title": "关于Elecbee – 您值得信赖的电子连接器供应商",
-      "description": "Elecbee是一家专业的电子连接器及元件供应商，了解我们的企业使命、品质标准与全球服务。",
-      "keywords": "Elecbee, 关于我们, 连接器供应商, 公司简介, 电子元件"
+      "title": "关于Elecbee - 您信赖的电子连接器供应商",
+      "description": "了解Elecbee，您信赖的电子连接器供应商。探索我们的公司历史、价值观和对优质电子元件的承诺。",
+      "keywords": "关于Elecbee, 电子连接器供应商, 公司信息, 电子元件"
     },
-    "sitemap": {
-      "title": "Elecbee网站地图 - 浏览所有页面",
-      "description": "查看Elecbee的完整网站地图。快速找到所有产品类别、支持页面和信息部分的链接。",
-      "keywords": "Elecbee网站地图, 网站导航, 页面索引, 产品链接"
-    },
-    "register": {
-      "title": "注册Elecbee - 创建您的账户",
-      "description": "立即加入Elecbee，享受专属优惠、订单跟踪和个性化支持。创建您的账户，开始购买连接器和组件。",
-      "keywords": "Elecbee注册, 注册账户, 创建账户, 客户登录, 连接器商店"
-    },
-    "login": {
-      "title": "Elecbee登录 - 访问您的账户",
-      "description": "登录您的Elecbee账户，管理订单、查看购买历史和跟踪发货。快速、安全地访问您的连接器商店。",
-      "keywords": "Elecbee登录, 登录账户, 客户账户, 订单跟踪, 连接器商店"
-    },
-    "cart": {
-      "title": "购物车 - Elecbee",
-      "description": "在结账前查看您选择的产品。Elecbee提供可靠的电子连接器、电缆和组件，全球快速配送。",
-      "keywords": "购物车, 结账, Elecbee, 电子连接器, 电缆, 组件, 在线商店"
-    },
-    "pay_order": {
-      "title": "结账 - 安全支付",
-      "description": "在Elecbee安全完成购买。我们提供多种支付方式、快速处理和全球配送，适用于所有电子连接器和组件。",
-      "keywords": "结账, 支付订单, 安全支付, Elecbee, 电子连接器, 电缆, 组件"
-    },
-    "products": {
-      "title": "Elecbee产品 - 连接器、电缆和模块",
-      "description": "探索Elecbee广泛的高质量连接器、电缆和电子模块，适用于工业、家庭和DIY项目。",
-      "keywords": "Elecbee, 连接器, 电缆, 电子模块, 工业连接器, DIY电子, USB, D-Sub, RF"
-    },
-    "blog": {
-      "title": "Elecbee博客 - 行业洞察、产品指南和技术技巧",
-      "description": "探索Elecbee博客，获取连接器、电缆和电子产品的专业见解。了解行业趋势、产品指南和技术技巧。",
-      "keywords": "Elecbee, 博客, 连接器, 电缆, 电子产品, 行业洞察, 产品指南, 技术技巧"
-    },
-    "account_setting": {
-      "title": "Elecbee账户设置 - 管理您的个人资料、密码和偏好",
-      "description": "管理您的Elecbee账户设置，更新个人资料信息，更改密码，并调整偏好以获得个性化体验。",
-      "keywords": "Elecbee, 账户设置, 个人资料管理, 密码更改, 用户偏好, 账户安全"
-    },
-    "addresses": {
-      "title": "Elecbee地址簿 - 管理您的配送和账单地址",
-      "description": "在您的Elecbee账户中管理配送和账单地址，获得流畅的结账体验。",
-      "keywords": "Elecbee, 地址簿, 配送地址, 账单地址, 账户设置"
-    },
-    "coupons": {
-      "title": "Elecbee我的优惠券 - 查看和管理您的已领取折扣",
-      "description": "管理和查看您已领取的Elecbee优惠券，查看详情，并在您的账户中用于订单。",
-      "keywords": "Elecbee, 我的优惠券, 已领取优惠券, 已使用优惠券, 折扣管理, 账户优惠券"
-    },
-    "track_my_order": {
-      "title": "Elecbee 订单跟踪 - 包裹查询",
-      "description": "输入订单号和邮箱地址，实时查询您的 Elecbee 包裹状态",
-      "keywords": "Elecbee, 订单跟踪, 包裹查询, 订单状态, 输入订单号, 邮箱地址"
-    },
-    "refunds": {
-      "title": "Elecbee退款 - 查看和管理您的退款订单",
-      "description": "在您的Elecbee账户中查看和管理退款订单，跟踪状态，确保退款流程顺畅。",
-      "keywords": "Elecbee, 退款, 退款订单, 管理退款, 账户退款, 退货订单"
-    },
-    "order_history": {
-      "title": "Elecbee订单历史 - 查看和管理您的过往订单",
-      "description": "在您的Elecbee账户中查看和管理订单历史。跟踪过往购买、重新订购商品并访问订单详情。",
-      "keywords": "Elecbee, 订单历史, 过往订单, 订单管理, 购买历史, 重新订购"
-    },
-    "coupons": {
-      "title": "Elecbee优惠券 - 专享账户折扣",
-      "description": "发现并兑换Elecbee专享优惠券，在下次购买时享受优惠。",
-      "keywords": "Elecbee, 优惠券, 折扣, 促销代码, 省钱, 账户优惠券"
-    },
-    "favourites": {
-      "title": "Elecbee收藏夹 - 查看和管理您的愿望清单",
-      "description": "在您的Elecbee账户中查看和管理喜爱的产品，保存您喜欢的商品，并整理您的愿望清单以便轻松访问。",
-      "keywords": "Elecbee, 收藏夹, 愿望清单, 喜爱产品, 保存商品, 账户收藏, 管理愿望清单"
-    },
-    "newarrivals": {
-      "title": "新品上市 - Elecbee最新连接器和组件",
-      "description": "在Elecbee发现最新的连接器和电子组件。通过我们的新品上市保持领先，提供耐用解决方案和具有竞争力的价格。",
-      "keywords": "Elecbee, 新品上市, 连接器, 电子组件, 最新产品, 耐用解决方案, 有竞争力的价格"
-    },
-    "deals": {
-      "title": "Elecbee优惠活动 - 连接器和组件顶级折扣",
-      "description": "在Elecbee发现连接器和电子组件的顶级优惠。享受限时折扣、畅销商品和专享优惠。",
-      "keywords": "Elecbee, 优惠活动, 折扣, 连接器, 电子组件, 促销, 限时优惠, 畅销商品"
-    },
-    "customcables": {
-      "title": "Elecbee定制电缆 - 高品质定制线束解决方案",
-      "description": "Elecbee提供精密的定制电缆解决方案，具有快速原型制作、广泛的连接器和线材库存以及专业的工程支持。将您的电缆定制为任何类型、长度或配置。",
-      "keywords": "Elecbee, 定制电缆, 线束, 定制解决方案, 快速原型制作, 连接器库存, 工程支持, 精密制造"
-    },
-    "theme": {
-      "title": "Elecbee主题页面 - 探索我们的产品系列和应用场景",
-      "description": "发现Elecbee的主题页面，展示我们多样化的产品系列以及针对各种应用场景的定制解决方案。浏览我们的分类页面，找到满足您需求的完美匹配。",
-      "keywords": "Elecbee, 主题页面, 产品系列, 应用场景, 定制解决方案, 分类页面, 产品类别, 行业解决方案"
-    }
+        "sitemap": {
+            "title": "Elecbee网站地图 - 浏览所有页面",
+            "description": "查看Elecbee的完整网站地图。快速找到所有产品类别、支持页面和信息部分的链接。",
+            "keywords": "Elecbee网站地图, 网站导航, 页面索引, 产品链接"
+        },
+        "register": {
+            "title": "注册Elecbee - 创建您的账户",
+            "description": "立即加入Elecbee，享受专属优惠、订单跟踪和个性化支持。创建您的账户，开始购买连接器和组件。",
+            "keywords": "Elecbee注册, 注册账户, 创建账户, 客户登录, 连接器商店"
+        },
+        "login": {
+            "title": "Elecbee登录 - 访问您的账户",
+            "description": "登录您的Elecbee账户，管理订单、查看购买历史和跟踪发货。快速、安全地访问您的连接器商店。",
+            "keywords": "Elecbee登录, 登录账户, 客户账户, 订单跟踪, 连接器商店"
+        },
+        "cart": {
+            "title": "购物车 - Elecbee",
+            "description": "在结账前查看您选择的产品。Elecbee提供可靠的电子连接器、电缆和组件，全球快速配送。",
+            "keywords": "购物车, 结账, Elecbee, 电子连接器, 电缆, 组件, 在线商店"
+        },
+        "pay_order": {
+            "title": "结账 - 安全支付",
+            "description": "在Elecbee安全完成购买。我们提供多种支付方式、快速处理和全球配送，适用于所有电子连接器和组件。",
+            "keywords": "结账, 支付订单, 安全支付, Elecbee, 电子连接器, 电缆, 组件"
+        },
+        "products": {
+            "title": "Elecbee产品 - 连接器、电缆和模块",
+            "description": "探索Elecbee广泛的高质量连接器、电缆和电子模块，适用于工业、家庭和DIY项目。",
+            "keywords": "Elecbee, 连接器, 电缆, 电子模块, 工业连接器, DIY电子, USB, D-Sub, RF"
+        },
+        "blog": {
+            "title": "Elecbee博客 - 行业洞察、产品指南和技术技巧",
+            "description": "探索Elecbee博客，获取连接器、电缆和电子产品的专业见解。了解行业趋势、产品指南和技术技巧。",
+            "keywords": "Elecbee, 博客, 连接器, 电缆, 电子产品, 行业洞察, 产品指南, 技术技巧"
+        },
+        "account_setting": {
+            "title": "Elecbee账户设置 - 管理您的个人资料、密码和偏好",
+            "description": "管理您的Elecbee账户设置，更新个人资料信息，更改密码，并调整偏好以获得个性化体验。",
+            "keywords": "Elecbee, 账户设置, 个人资料管理, 密码更改, 用户偏好, 账户安全"
+        },
+        "addresses": {
+            "title": "Elecbee地址簿 - 管理您的配送和账单地址",
+            "description": "在您的Elecbee账户中管理配送和账单地址，获得流畅的结账体验。",
+            "keywords": "Elecbee, 地址簿, 配送地址, 账单地址, 账户设置"
+        },
+        "coupons": {
+            "title": "Elecbee我的优惠券 - 查看和管理您的已领取折扣",
+            "description": "管理和查看您已领取的Elecbee优惠券，查看详情，并在您的账户中用于订单。",
+            "keywords": "Elecbee, 我的优惠券, 已领取优惠券, 已使用优惠券, 折扣管理, 账户优惠券"
+        },
+        "track_my_order": {
+            "title": "Elecbee跟踪我的订单 - 包裹追踪",
+            "description": "使用Elecbee实时跟踪您的订单状态和配送位置。",
+            "keywords": "Elecbee, 跟踪订单, 跟踪配送, 订单状态, 追踪号码, 配送"
+        },
+        "refunds": {
+            "title": "Elecbee退款 - 查看和管理您的退款订单",
+            "description": "在您的Elecbee账户中查看和管理退款订单，跟踪状态，确保退款流程顺畅。",
+            "keywords": "Elecbee, 退款, 退款订单, 管理退款, 账户退款, 退货订单"
+        },
+        "order_history": {
+            "title": "Elecbee订单历史 - 查看和管理您的过往订单",
+            "description": "在您的Elecbee账户中查看和管理订单历史。跟踪过往购买、重新订购商品并访问订单详情。",
+            "keywords": "Elecbee, 订单历史, 过往订单, 订单管理, 购买历史, 重新订购"
+        },
+        "favourites": {
+            "title": "Elecbee收藏夹 - 查看和管理您的愿望清单",
+            "description": "在您的Elecbee账户中查看和管理喜爱的产品，保存您喜欢的商品，并整理您的愿望清单以便轻松访问。",
+            "keywords": "Elecbee, 收藏夹, 愿望清单, 喜爱产品, 保存商品, 账户收藏, 管理愿望清单"
+        },
+        "newarrivals": {
+            "title": "新品上市 - Elecbee最新连接器和组件",
+            "description": "在Elecbee发现最新的连接器和电子组件。通过我们的新品上市保持领先，提供耐用解决方案和具有竞争力的价格。",
+            "keywords": "Elecbee, 新品上市, 连接器, 电子组件, 最新产品, 耐用解决方案, 有竞争力的价格"
+        },
+        "deals": {
+            "title": "Elecbee优惠活动 - 连接器和组件顶级折扣",
+            "description": "在Elecbee发现连接器和电子组件的顶级优惠。享受限时折扣、畅销商品和专享优惠。",
+            "keywords": "Elecbee, 优惠活动, 折扣, 连接器, 电子组件, 促销, 限时优惠, 畅销商品"
+        },
+        "customcables": {
+            "title": "Elecbee定制电缆 - 高品质定制线束解决方案",
+            "description": "Elecbee提供精密的定制电缆解决方案，具有快速原型制作、广泛的连接器和线材库存以及专业的工程支持。将您的电缆定制为任何类型、长度或配置。",
+            "keywords": "Elecbee, 定制电缆, 线束, 定制解决方案, 快速原型制作, 连接器库存, 工程支持, 精密制造"
+        },
+        "theme": {
+            "title": "Elecbee主题页面 - 探索我们的产品系列和应用场景",
+            "description": "发现Elecbee的主题页面，展示我们多样化的产品系列以及针对各种应用场景的定制解决方案。浏览我们的分类页面，找到满足您需求的完美匹配。",
+            "keywords": "Elecbee, 主题页面, 产品系列, 应用场景, 定制解决方案, 分类页面, 产品类别, 行业解决方案"
+        },
+        "freightAccounts":{
+            "title":"管理税号 – Elecbee商户税号",
+            "description":"在Elecbee上轻松输入和管理您的商户税号和税号。",
+            "keywords":"商户税号, 税号, Elecbee, 管理税号, 增值税号"
+        }
   },
   "contact": {
     "titles": "联系Elecbee – 获取支持与帮助",

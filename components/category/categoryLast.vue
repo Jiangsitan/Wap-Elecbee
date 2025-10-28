@@ -191,14 +191,13 @@ const onProductClick = (product: any) => {
 
 
 // 重置所有筛选条件
-const resetAllFilters = () => {
+const resetAllFilters = async() => {
   searchText.value = ''
-  productsStore.products.productsList.filter_data.attr.forEach(async (category: any) => {
-    const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category, page: currentPage.value, per_page: pageSize.value }, true);
-    productsStore.products.productsList = data?.data
-    initCategoryFilterData();
-  })
   tags.value = []
+  currentPage.value = 1
+  // const { data, error } = await useCSRApi('categories', { id: route.params.id, category_name: route.params.category, page: currentPage.value, per_page: pageSize.value }, true);
+  //   productsStore.products.productsList = data?.data
+  //   initCategoryFilterData();
 }
 
 //删除某个选中的tag

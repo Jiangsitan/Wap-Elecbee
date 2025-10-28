@@ -47,6 +47,17 @@ async function refreshToken() {
   return false
 }
 
+// 合并并发刷新：确保同一时间只会有一个 refreshToken 在进行
+let refreshPromise: Promise<boolean> | null = null
+function ensureRefreshToken(): Promise<boolean> {
+  if (!refreshPromise) {
+    refreshPromise = refreshToken().finally(() => {
+      refreshPromise = null
+    })
+  }
+  return refreshPromise
+}
+
 export async function useCSRApi<T = any>(
   endpoint: string,
   payload: Record<string, any> = {},
@@ -129,7 +140,7 @@ export async function useCSRApi<T = any>(
     // 成功返回但业务码为 401（例如接口返回 HTTP 200 且 code=401）
     const respAny: any = response as any;
     if (respAny && typeof respAny === 'object' && respAny.code === 401) {
-      const success = await refreshToken();
+      const success = await ensureRefreshToken();
       if (success) {
         try {
           const token = useCookie('access_token', {
@@ -167,7 +178,7 @@ export async function useCSRApi<T = any>(
   } catch (error: any) {
     // 处理401错误，尝试刷新token
     if (error?.status === 401 || error?.data?.code === 401) {
-      const success = await refreshToken();
+      const success = await ensureRefreshToken();
       if (success) {
         // 刷新成功，重新请求
         try {
@@ -296,7 +307,7 @@ export async function useCSRUpload<T = any>(
     // 成功返回但业务码为 401（例如接口返回 HTTP 200 且 code=401）
     const respAny: any = response as any;
     if (respAny && typeof respAny === 'object' && respAny.code === 401) {
-      const success = await refreshToken();
+      const success = await ensureRefreshToken();
       if (success) {
         try {
           const token = useCookie('access_token');
@@ -340,7 +351,7 @@ export async function useCSRUpload<T = any>(
   } catch (error: any) {
     // 处理401错误，尝试刷新token
     if (error?.status === 401 || error?.data?.code === 401) {
-      const success = await refreshToken();
+      const success = await ensureRefreshToken();
       if (success) {
         // 刷新成功，重新请求
         try {

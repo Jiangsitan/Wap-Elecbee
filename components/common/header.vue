@@ -66,9 +66,11 @@ const selectCurrency = async (val: any) => {
         window.location.reload()
     }
 }
+if(process.client){
+    const { data: categoriesResponse, error: categoriesError } = await useCSRApi('currency_list', {}, false, false);
+    currencyList.value = (categoriesResponse?.data as any) || [];
+}
 
-const { data: categoriesResponse, error: categoriesError } = await useApi('currency_list', {}, false, false);
-currencyList.value = (categoriesResponse?.data as any) || [];
 
 const showSideMenu = () => {
     sideRef.value.sideShow = true
@@ -104,12 +106,12 @@ watch(
         }
     },
 )
-onMounted(() => {
-    if(commonStore.common.currencyData.code == ''){
-        commonStore.common.currencyData.code = '$'
-        commonStore.common.currencyData.name = 'USD'
-    }
-})
+// onMounted(() => {
+//     if(commonStore.common.currencyData.code == ''){
+//         commonStore.common.currencyData.code = '$'
+//         commonStore.common.currencyData.name = 'USD'
+//     }
+// })
 </script>
 
 <script lang="ts">

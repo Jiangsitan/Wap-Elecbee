@@ -12,7 +12,12 @@ const { trackCheckoutStarted, addPaymentInfo } = useEcommerce()
 const productDetail = ref<any>([])
 const orderNumber = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
-const res: any = await useApi('pay_checkout', {}, false, false)
+const getOrderData = async () => {
+    const res: any = await useApi('pay_checkout', {}, false, false)
+    console.log('调用1');
+    return res
+}
+const res: any = await getOrderData()
 const allCountries = ref<any[]>(res?.data?.data?.countries || [])
 const country_list = ref<any[]>([...allCountries.value])
 const options1 = ref<any[]>([])
@@ -159,6 +164,7 @@ const handleChange = async (val: any) => {
         // showNotify({ type: 'success', message: 'Apply successfully!' });
         showToast.success('Add to cart successfully')
         const T_data: any = await useApi('pay_checkout', {}, false, false)
+        console.log('调用2');
         orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
         total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
@@ -330,6 +336,7 @@ const apply_btn = async () => {
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
+            console.log('调用3');
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
@@ -352,6 +359,7 @@ const apply_btn = async () => {
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
+            console.log('调用4');
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
@@ -776,22 +784,23 @@ if (token.value) {
             addChangeAddress_data,
         ]
 
+        orderList_totals.value = res_meCode.data.data.totals
+        res_meCode?.data?.data.payment_fee.coupons.forEach((item: any) => {
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
+            youhuiArray.push(youhui);
+        });
+        const coupon = res_meCode?.data?.data.payment_fee?.coupons?.[0];
+        placeholders.value = coupon
+            ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.total}`
+            : '';
+        options1.value = [notUser.value, ...youhuiArray]
+
         if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
             const data_res01 = await useCSRApi('account_coupon_use', {
                 coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
             }, true, false)
         }
-        const orderData1: any = await useApi('pay_checkout', {}, false, false)
-        orderList_totals.value = orderData1.data.data.totals
-        orderData1?.data?.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
-            youhuiArray.push(youhui);
-        });
-        const coupon = orderData1?.data?.data.payment_fee?.coupons?.[0];
-        placeholders.value = coupon
-            ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.total}`
-            : '';
-        options1.value = [notUser.value, ...youhuiArray]
+        
     }
     catch (error) {
         console.log(error, "error")

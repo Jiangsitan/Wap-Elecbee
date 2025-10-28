@@ -52,6 +52,17 @@ async function refreshToken() {
   return false
 }
 
+// 合并并发刷新：确保同一时间只会有一个 refreshToken 在进行
+let refreshPromise: Promise<boolean> | null = null
+function ensureRefreshToken(): Promise<boolean> {
+  if (!refreshPromise) {
+    refreshPromise = refreshToken().finally(() => {
+      refreshPromise = null
+    })
+  }
+  return refreshPromise
+}
+
 
 export async function useApi<T = any>(endpoint:any, payload: Record<string, any> = {}, isFileUpload = false, showLoading = false) {
   
@@ -113,47 +124,18 @@ export async function useApi<T = any>(endpoint:any, payload: Record<string, any>
         console.log('response._data:', response._data);
         console.log('response.status:', response.status);
         
-        // 检查响应状态码
-        if (response.status === 401) {
-          console.log('401 status code detected');
-          // 先尝试刷新token
-          refreshToken().then(async(success) => {
-            // 只有在刷新成功时才重新请求之前报401错误的接口
-            if (success) {
-              console.log('Token refreshed successfully, refreshing page');
-              // 刷新页面
-              window.location.reload()
-            } else {
-              // 刷新失败，跳转到登录页面
-              const route = useRoute();
-              navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
-              showToast.error('Please log in again');
-            }
-          }).catch(() => {
-            // 刷新请求失败，跳转到登录页面
-            const route = useRoute();
-            navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
-            showToast.error('Please log in again');
-          });
-        }
-        
-        // 检查响应数据中的code字段
+        // 统一仅处理业务码为 401 的场景（HTTP 200 但 code=401）
         if (response._data && response._data.code === 401) {
           console.log('401 code in response data detected');
-          // 先尝试刷新token
-          refreshToken().then(async(success) => {
-            // 只有在刷新成功时才重新请求之前报401错误的接口
+          ensureRefreshToken().then((success) => {
             if (success) {
               console.log('Token refreshed successfully, refreshing page');
-              // 刷新页面
               window.location.reload()
             } else {
-              // 刷新失败，跳转到登录页面
               navigateTo('/login');
               showToast.error('Please log in again');
             }
           }).catch(() => {
-            // 刷新请求失败，跳转到登录页面
             navigateTo('/login');
             showToast.error('Please log in again');
           });
@@ -164,10 +146,10 @@ export async function useApi<T = any>(endpoint:any, payload: Record<string, any>
         console.log('error response:', response);
         console.log('error status:', response?.status);
         
-        // 处理401错误
+        // 统一仅在 HTTP 401 时处理（非 200）
         if (response?.status === 401) {
           console.log('401 error in onResponseError');
-          refreshToken().then(async(success) => {
+          ensureRefreshToken().then((success) => {
             if (success) {
               console.log('Token refreshed successfully, refreshing page');
               window.location.reload()
@@ -189,22 +171,6 @@ export async function useApi<T = any>(endpoint:any, payload: Record<string, any>
     console.log('error.value:', error.value);
     console.log('pending.value:', pending.value);
 
-    // 手动检查响应数据中的401错误
-    if (data.value && data.value.code === 401) {
-      console.log('Manual check: 401 code detected in data');
-      refreshToken().then(async(success) => {
-        if (success) {
-          console.log('Token refreshed successfully, refreshing page');
-          window.location.reload()
-        } else {
-          const route = useRoute();
-          navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
-        }
-      }).catch(() => {
-        const route = useRoute();
-        navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
-      });
-    }
 
     // Watch for pending state to become false and close toast
     watch(pending, (isPending) => {

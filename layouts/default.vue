@@ -27,10 +27,15 @@ const route = useRoute()
 const commonStore = store()
 const Bksessionid = useCookie('Bksessionid');
 let loading = true
-const { data, error } = await useApi('get_session_id', {}, false, false)
-console.log(data)
-if (data) {
-  Bksessionid.value = (data.data as { session_id: string }).session_id
+// 仅在服务端执行，避免 SSR + CSR 双次调用
+if (process.server) {
+  try {
+    const { data, error } = await useApi('get_session_id', {}, false, false)
+    console.log(data)
+    if (data) {
+      Bksessionid.value = (data.data as { session_id: string }).session_id
+    }
+  } catch (e) {}
 }
 
 const changeLanguage = async () => {
@@ -41,25 +46,16 @@ const changeLanguage = async () => {
   const selectedLanguage = match ? match[1] : null;
   const { data, error } = await useApi('locale', { locale: selectedLanguage }, false, false)
 }
-changeLanguage()
+if (process.server) {
+  try { await changeLanguage() } catch (e) {}
+}
 
 const changeCurrency = async () => {
   const { data: categoriesResponse, error: categoriesError } = await useApi('currency_change', { code: commonStore.common.currencyData.name }, false, false);
 }
-changeCurrency()
-onMounted(() => {
-  try {
-    const ua = navigator.userAgent || ''
-    const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua)
-    const reloadKey = 'pc_reload_once'
-    if (!isMobileUA && !sessionStorage.getItem(reloadKey)) {
-      sessionStorage.setItem(reloadKey, '1')
-      location.reload()
-      return
-    }
-  } catch (err) {}
-  loading = false
-})
+if (process.server) {
+  try { await changeCurrency() } catch (e) {}
+}
 </script>
 
 <style scoped lang="scss">

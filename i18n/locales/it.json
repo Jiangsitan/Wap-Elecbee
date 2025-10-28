@@ -248,12 +248,7 @@
     "pay_success":"Pagamento riuscito"
   },
   "seo": {
-    "manage_tax_number":{
-      "title": "Gestisci numero fiscale – Elecbee ID fiscale commerciante",
-      "description": "Inserisci e gestisci facilmente il tuo numero fiscale e ID fiscale di commerciante su Elecbee.",
-      "keywords": "numero fiscale commerciante, ID fiscale, Elecbee, gestisci numero fiscale, IVA"
-    },
-    "home": {
+        "home": {
             "title": "Elecbee | Fornitore completo di connettori elettrici e componenti",
             "title_suffix": "Fornitore completo di connettori elettrici e componenti",
             "description": "Elecbee: Fornitore completo di connettori elettrici e componenti elettronici. Soluzioni durature, prezzi competitivi, garanzia 1 anno.",
@@ -266,13 +261,13 @@
         },
         "contact_us": {
             "title": "Contatta Elecbee - Mettiti in contatto con il nostro team",
-            "description": "Hai bisogno di aiuto? Contatta il servizio clienti Elecbee per domande su ordini, prodotti o spedizioni.",
+            "description": "Hai bisogno di aiuto? Contatta il servizio clienti Elecbee per domande su ordini, prodotti, spedizione o partnership. Siamo qui per aiutare.",
             "keywords": "contatto Elecbee, supporto Elecbee, servizio clienti, modulo di contatto, centro assistenza"
         },
         "about": {
-            "title": "Informazioni su Elecbee – Il tuo fornitore di connettori elettronici affidabile",
-            "description": "Elecbee è un fornitore professionale di connettori elettronici. Scopri la nostra missione, gli standard di qualità e i servizi globali.",
-            "keywords": "Elecbee, azienda, connettori, componenti elettronici"
+            "title": "Chi siamo Elecbee - Il tuo fornitore affidabile di connettori elettronici",
+            "description": "Scopri Elecbee, il tuo fornitore affidabile di connettori elettronici. Esplora la nostra storia aziendale, valori e impegno per componenti elettronici di qualità.",
+            "keywords": "Chi siamo Elecbee, fornitore connettori elettronici, informazioni azienda, componenti elettronici"
         },
         "sitemap": {
             "title": "Mappa del sito Elecbee - Esplora tutte le pagine",
@@ -326,8 +321,8 @@
         },
         "track_my_order": {
             "title": "Elecbee Traccia il mio ordine - Tracciamento pacchi",
-            "description": "Inserisci il numero dell'ordine e l'indirizzo email per tracciare il tuo pacco Elecbee in tempo reale.",
-            "keywords": "Elecbee, traccia ordine, tracciamento pacchi, stato ordine, numero ordine, indirizzo email"
+            "description": "Traccia lo stato del tuo ordine e la posizione della tua spedizione in tempo reale con Elecbee.",
+            "keywords": "Elecbee, traccia ordine, traccia spedizione, stato ordine, numero tracciamento, consegna"
         },
         "refunds": {
             "title": "Rimborsi Elecbee - Visualizza e gestisci i tuoi ordini di rimborso",
@@ -338,11 +333,6 @@
             "title": "Cronologia ordini Elecbee - Visualizza e gestisci i tuoi ordini passati",
             "description": "Visualizza e gestisci la cronologia degli ordini nel tuo account Elecbee. Traccia gli acquisti passati, riordina articoli e accedi ai dettagli degli ordini.",
             "keywords": "Elecbee, cronologia ordini, ordini passati, gestione ordini, cronologia acquisti, riordinare"
-        },
-        "coupons": {
-            "title": "Coupon Elecbee - Sconti esclusivi per il tuo account",
-            "description": "Scopri e riscatta coupon esclusivi Elecbee per risparmiare sul tuo prossimo acquisto.",
-            "keywords": "Elecbee, coupon, sconti, codici promozionali, risparmi, coupon account"
         },
         "favourites": {
             "title": "Preferiti Elecbee - Visualizza e gestisci la tua lista dei desideri",
@@ -368,6 +358,11 @@
             "title": "Pagine tematiche Elecbee - Esplora le nostre serie di prodotti e scenari di applicazione",
             "description": "Scopri le pagine tematiche di Elecbee che mostrano le nostre diverse serie di prodotti e soluzioni su misura per vari scenari di applicazione. Naviga attraverso le nostre pagine categorizzate per trovare la corrispondenza perfetta per le tue esigenze.",
             "keywords": "Elecbee, pagine tematiche, serie di prodotti, scenari di applicazione, soluzioni su misura, pagine categorizzate, categorie di prodotti, soluzioni industriali"
+        },
+        "freightAccounts":{
+            "title":"Gestisci numero di imposta – ID imposta commerciante Elecbee",
+            "description":"Inserisci e gestisci facilmente il tuo ID imposta commerciante e numero di imposta su Elecbee.",
+            "keywords":"ID imposta commerciante, numero di imposta, Elecbee, gestisci numero di imposta, ID IVA"
         }
     },
   "contact": {
