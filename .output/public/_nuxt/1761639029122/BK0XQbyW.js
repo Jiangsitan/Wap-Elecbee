@@ -1,0 +1,1 @@
+import{k as s,l as r,n}from"#entry";import"./BFPcgABj.js";import"./CTBNehDw.js";const c=s((e,a)=>{const t=r("access_token"),o=["/login","/register","/reset"];if(t.value&&o.includes(e.path))return n("/")});export{c as default};

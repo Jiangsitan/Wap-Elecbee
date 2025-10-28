@@ -1,0 +1,2 @@
+const t=".error-container[data-v-76105828]{align-items:center;display:flex;flex-direction:column;justify-content:center;padding:5.33333vw 5.33333vw 16vw;text-align:center}.no-page[data-v-76105828]{transform:translateY(-2.66667vw)}.go-home[data-v-76105828],.no-page[data-v-76105828]{font-size:3.46667vw}.go-home[data-v-76105828]{height:8vw}";export{t as e};
+//# sourceMappingURL=_404_-styles-1.mjs-DPDGIuiV.mjs.map

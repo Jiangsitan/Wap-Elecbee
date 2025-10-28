@@ -1,0 +1,1 @@
+import{k as i,l,m as r,n as a}from"#entry";import{w as s}from"./BFPcgABj.js";import"./CTBNehDw.js";const f=i((e,c)=>{const o=l("access_token"),t=r();if(s(()=>o.value,n=>{n||a(t(`/login?redirect=${encodeURIComponent(e.fullPath)}`))},{immediate:!0}),!o.value&&e.path!=="/login")return a(t(`/login?redirect=${encodeURIComponent(e.fullPath)}`))});export{f as default};
