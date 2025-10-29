@@ -146,7 +146,13 @@ $primary-color: #ffc320;`,
       '/api/**': {
         proxy: process.env.VITE_NODE_ENV === 'production'
           ? 'https://data.elecbee.com/api/**'
-          : 'https://elebee.biz/api/**'
+          : 'https://elebee.biz/api/**',
+        // 添加 headers 传递真实 IP
+        headers: {
+          'X-Forwarded-For': '{{req.headers.x-forwarded-for || req.ip}}',
+          'X-Real-IP': '{{req.headers.x-real-ip || req.ip}}',
+          'X-Forwarded-Host': '{{req.headers.host}}'
+        }
       },
       // 🚀 静态资源缓存优化
       '/_nuxt/**': {
