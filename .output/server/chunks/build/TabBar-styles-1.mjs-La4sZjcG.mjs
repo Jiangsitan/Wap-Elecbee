@@ -1,2 +1,0 @@
-const t=".van-tabbar[data-v-efe08454] .van-tabbar-item .van-tabbar-item__icon img{height:5.86667vw!important;width:5.86667vw!important}.add_btn[data-v-efe08454]{border:1px solid #272727;border-radius:8vw}.add_btn[data-v-efe08454],.buy_btn[data-v-efe08454]{color:#333;font-size:2.66667vw;font-weight:500;line-height:6vw;width:23.33333vw}.buy_btn[data-v-efe08454]{background:#ffc320;border-radius:8vw}";export{t as a};
-//# sourceMappingURL=TabBar-styles-1.mjs-La4sZjcG.mjs.map
