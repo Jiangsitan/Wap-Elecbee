@@ -20,7 +20,7 @@
         </div>
         <CommonSide ref="sideRef" />
         <CommonSearch ref="searchRef" />
-        <van-popup v-model:show="currencyShow" round position="center" :style="{ minHeight: '50%', width: '60%' }">
+        <van-popup v-model:show="currencyShow" round position="center" :style="{ minHeight: '43%', width: '60%' }">
             <div class="currency-popup">
                 <div class="currency-popup__header">
                     <span>{{ $t('common.curreny') }}</span>
@@ -106,12 +106,12 @@ watch(
         }
     },
 )
-// onMounted(() => {
-//     if(commonStore.common.currencyData.code == ''){
-//         commonStore.common.currencyData.code = '$'
-//         commonStore.common.currencyData.name = 'USD'
-//     }
-// })
+onMounted(() => {
+    if (!commonStore.common.currencyData.code) {
+        commonStore.common.currencyData.code = 'USD'
+        commonStore.common.currencyData.name = '$'
+    }
+})
 </script>
 
 <script lang="ts">

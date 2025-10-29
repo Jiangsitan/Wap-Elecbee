@@ -1,6 +1,6 @@
 <template>
   <van-tabbar v-model="active" :fixed="true" :placeholder="true" :safe-area-inset-bottom="true">
-    <van-tabbar-item v-show="showSwitch == false" :to="localePath('/products')">
+    <van-tabbar-item :to="localePath('/products')">
       <template #icon>
         <img src="@/assets/images/wap-home/home-icon.png" alt="shop" :style="{ width: '22px', height: '22px' }"
           v-show="active != 0" />
@@ -27,7 +27,7 @@
       </template>
       {{ $t('common.cart_tab') }}
     </van-tabbar-item>
-    <van-tabbar-item :to="localePath('/myaccount')" v-show="showSwitch == false">
+    <van-tabbar-item :to="localePath('/myaccount')">
       <template #icon>
         <img src="@/assets/images/wap-home/user.png" alt="account" :style="{ width: '22px', height: '22px' }"
           v-show="active != 3" />
@@ -35,12 +35,6 @@
           v-show="active == 3" />
       </template>
       {{ $t('common.my_account_tab') }}
-    </van-tabbar-item>
-    <van-tabbar-item v-show="showSwitch">
-      <button type="button" class="add_btn" @click="Shopping_CartList">{{ $t("product_card.add_to_cart") }}</button>
-    </van-tabbar-item>
-    <van-tabbar-item v-show="showSwitch">
-      <button type="button" class="buy_btn" @click="Checkout">{{ $t("product_card.buy_now") }}</button>
     </van-tabbar-item>
   </van-tabbar>
 </template>
@@ -61,15 +55,6 @@ const token = useCookie('access_token')
 // 规范化路径，移除语言前缀（如 /en 或 /zh_cn），确保计算高亮一致
 const normalizePath = (path: string) => {
   return path.replace(/^\/(en|zh_cn)(?=\/|$)/, '')
-}
-const showSwitch = computed(() => {
-  const p = normalizePath(route.path)
-  return p.startsWith('/product-detail')
-})
-const router = useRouter()
-const { locale } = useI18n()
-const Checkout = () => {
-  router.push(`/${locale.value}/pay/order`)
 }
 
 // 根据当前路由设置激活的标签（支持多语言前缀与子路径）

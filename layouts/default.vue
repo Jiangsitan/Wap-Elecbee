@@ -12,7 +12,8 @@
     <CommonHeader v-if="!route.path.includes('/pay/order')" />
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
-    <TabBar v-if="!route.path.includes('/pay/order')" />
+    
+    <TabBar v-if="!route.path.includes('/pay/order') && !route.path.includes('/product-detail')" />
     <van-number-keyboard safe-area-inset-bottom />
     <CommonBackToTop />
   </div>

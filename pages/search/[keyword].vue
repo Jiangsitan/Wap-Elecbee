@@ -53,7 +53,7 @@ const pageSize = ref<number>(20)
 const route = useRoute();
 const searchForm = ref<any>({
   category_id: "",
-  current_page: 1,
+  page: 1,
   keyword: route.params.keyword,
   per_page: 20,
 })
@@ -71,7 +71,7 @@ console.log('searchData', searchData.value);
 // 分页切换
 const handlePageChange = async (page: number) => {
   currentPage.value = page
-  searchForm.value.current_page = page
+  searchForm.value.page = page
   searchForm.value.per_page = pageSize.value
 
   if (process.client) {

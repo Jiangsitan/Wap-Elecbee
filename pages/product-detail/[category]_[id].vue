@@ -27,6 +27,7 @@ const breadcrumbItems = ref([
         path: ``
     }
 ])
+const productDetailData = ref(null)
 const productData = reactive({
     images: [],
     quantity: 0,
@@ -47,7 +48,8 @@ const productData = reactive({
     categorys: [],
     certificates: [],
     parameter: {},
-    products_data: {}
+    products_data: {},
+    description: ""
 })
 const popupList = ref({
     value3: 0,
@@ -73,6 +75,7 @@ const TotalData = ref()
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', { id: route.params.id, name: route.params.category }, false)
+        
         TotalData.value = res.data.data.product
         productsStore.products.productsList = res.data.data
         is_special.value = res.data.data.product.master_sku.is_special
@@ -88,6 +91,8 @@ const pwdSubmit = async () => {
         productData.sku_info = res.data.data.product.master_sku.model
         productData.specificationData = res.data.data.product.attributes
         productData.parameter = res.data.data.product.parameter
+        productData.description = res.data.data.product.description
+        productDetailData.value = res.data.data
         productData.specificationData.forEach((item, index) => {
             item["checked"] = false
         })
@@ -539,17 +544,18 @@ const pdfs = (img) => {
                     :class="{ active: tableDataactive === 0 }">
                     {{ $t("user.specification") }}
                 </div>
-                <div v-if="productData.certificates.length" @click="peoductDatasheet(1)"
+                <div v-if="productData.description != ''" @click="peoductDatasheet(2)"
                     :class="{ active: tableDataactive === 1 }">
                     {{ $t("cart.description") }}
                 </div>
-                <div @click="peoductDatasheet(2)" :class="{ active: tableDataactive === 2 }">
-                    {{ $t("product.reviews") }}
-                </div>
-                <div v-if="productData.recommend_product.length" @click="peoductDatasheet(3)"
+                <div v-if="productData.recommend_product.length" @click="peoductDatasheet(1)"
                     :class="{ active: tableDataactive === 3 }">
                     {{ $t("cart.datasheet") }}
                 </div>
+                <div @click="peoductDatasheet(2)" v-if="productData.certificates.length > 0" :class="{ active: tableDataactive === 2 }">
+                    {{ $t("product.reviews") }}
+                </div>
+                
             </div>
         </div>
         <div class="datasheet_content">
@@ -572,7 +578,7 @@ const pdfs = (img) => {
                         <tbody>
                             <tr v-for="(item, index) in productData.specificationData" :key="index">
                                 <td>{{ item.attribute_group_name }}</td>
-                                <td v-for="value in item.attributes" :key="index">{{ value.attribute_value }}</td>
+                                <td v-for="value in item.attributes" :key="value.id">{{ value.attribute_value }}</td>
                                 <td><van-checkbox shape="square" v-model="item.checked" @change="handleCheckboxChange"
                                         checked-color="#FFC320"></van-checkbox></td>
                             </tr>
@@ -583,6 +589,9 @@ const pdfs = (img) => {
                         v-if="checkboxNum">({{
                             checkboxNum
                         }})</span> >></span>
+            </div>
+            <div class="product-desc" v-if="productData.description != ''">
+                <div v-html="productData.description"></div>
             </div>
             <div class="datasheet_resources" id="secetion2" v-if="productData.certificates.length">
                 <h2>{{ $t("product.related_resources") }}</h2>
@@ -689,6 +698,7 @@ const pdfs = (img) => {
             </div>
         </div>
     </div>
+    <ProductDetailTabbar :productInfo="productDetailData" :quantity="numData" />
 </template>
 
 <style scoped lang="scss">
@@ -1493,6 +1503,7 @@ const pdfs = (img) => {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding-top: 14px;
 }
 
 .addcart_row li {
@@ -1506,14 +1517,14 @@ const pdfs = (img) => {
 }
 
 .addcart_row li p {
-    font-size: 22px;
+    font-size: 24px;
     color: #232323;
     font-weight: 700;
 }
 
 .addcart_row li span {
     color: #B3B3B3;
-    font-size: 16px;
+    font-size: 20px;
     display: block;
 }
 
