@@ -78,7 +78,7 @@
                 </div>
 
                 <van-cell :title="$t('account.order_date_colon') + ':'"
-                    :value="orderStore.order.orderProduct.created_at" />
+                    :value="orderStore.order.orderProduct.updated_at" />
                 <van-cell :title="$t('account.order_total_colon') + ':'"
                     :value="orderStore.order.orderProduct.total_format" />
                 <van-cell :title="$t('account.order_status_colon') + ':'"

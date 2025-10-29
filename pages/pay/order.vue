@@ -40,8 +40,8 @@ useHead({
     ],
     script: [
         {
-            src: 'https://resources.sandbox.oscato.com/web/libraries/checkout-web/umd/checkout-web-1.14.0.min.js',
-            integrity: 'sha384-s31eL4e9J9mZElaihKGnBZlwxtLk/Rt07nAgnJA6MCMMEt8VrHbaupZeVVughfP+',
+            src: 'https://checkout.payoneer.com/web/libraries/checkout-web/umd/checkout-web-1.21.0.min.js',
+            integrity: 'sha384-BoiN9h2YZWMoetOi4fYRMeZx/HuSjHdCsHsZWh8QGvaZRUDB67MB81yuVVaY3cKp',
             crossorigin: 'anonymous'
         }
     ]
