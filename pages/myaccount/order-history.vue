@@ -300,8 +300,7 @@ const handlePageChange = async (page: number) => {
 // 查看订单详情
 const viewOrderDetail = (item: any) => {
     orderStore.order.orderDetail = item
-    return console.log(item, '998')
-    router.push(`/myaccount/orderstatushistory`)
+    router.push(`/myaccount/orderstatushistory`)   
 }
 
 // 跳转物流
