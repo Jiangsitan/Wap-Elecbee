@@ -41,6 +41,26 @@ export default defineNuxtConfig({
     "@nuxtjs/tailwindcss",
     'nuxt-delay-hydration', // ✅ 安装后在此声明
     '@nuxtjs/i18n',
+    [
+      '@nuxtjs/robots',
+      process.env.VITE_NODE_ENV === 'production'
+        ? {
+            robotsTxt: true,
+            header: true,
+            metaTag: true,
+            disallow: [],
+            groups: [],
+          }
+        : {
+            robotsTxt: true,
+            header: true,
+            metaTag: true,
+            disallow: ['/'],
+            groups: [
+              { userAgent: '*', disallow: ['/'] }
+            ],
+          }
+    ]
   ],
 
   // Vant 按需样式
