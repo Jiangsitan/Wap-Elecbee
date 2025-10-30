@@ -93,7 +93,9 @@ export default defineNuxtConfig({
       nodeEnv: process.env.VITE_NODE_ENV || 'development',
       wapUrl: process.env.VITE_WAP_URL || '',
       baseUrl: process.env.VITE_BASE_URL || '',
-      buildVersion: BUILD_VERSION
+      buildVersion: BUILD_VERSION,
+      payoneerUrl: process.env.VITE_PAYONER_URL,
+      payoneerHash: process.env.VITE_PAYONER_HASH,
 
     }
   },
