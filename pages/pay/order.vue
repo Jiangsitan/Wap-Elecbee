@@ -12,6 +12,7 @@ const { trackCheckoutStarted, addPaymentInfo } = useEcommerce()
 const productDetail = ref<any>([])
 const orderNumber = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
+const config = useRuntimeConfig()
 const getOrderData = async () => {
     const res: any = await useApi('pay_checkout', {}, false, false)
     console.log('调用1');
@@ -38,12 +39,12 @@ useHead({
         { name: 'keywords', content: () => t('seo.pay_order.keywords') }
     ],
     script: [
-    {
-      src: 'https://resources.sandbox.oscato.com/web/libraries/checkout-web/umd/checkout-web-1.14.0.min.js',
-      integrity: 'sha384-s31eL4e9J9mZElaihKGnBZlwxtLk/Rt07nAgnJA6MCMMEt8VrHbaupZeVVughfP+',
-      crossorigin: 'anonymous'
-    }
-  ]
+        {
+            src: 'https://checkout.payoneer.com/web/libraries/checkout-web/umd/checkout-web-1.21.0.min.js',
+            integrity: 'sha384-BoiN9h2YZWMoetOi4fYRMeZx/HuSjHdCsHsZWh8QGvaZRUDB67MB81yuVVaY3cKp',
+            crossorigin: 'anonymous'
+        }
+    ]
 })
 const paypalButtons = ref<any>(null); // 存储 PayPal 按钮实例
 const isPayPalScriptLoaded = ref(false); // 标记脚本是否已加载
@@ -304,25 +305,25 @@ const togglePayFormsDetails = async (val: number | string) => {
 
 //派安盈支付
 const initialiseCheckout = async (longId: string) => {
-  if (process.client) {
+    if (process.client) {
 
-    const configs = {
-      env: "live", // 使用"测试"或"生产"环境
-      longId: longId,
-      // 添加其他可选配置选项，如onComponentListChange, onBeforeCharge, onBeforeError, onPaymentSuccess, onPaymentFailure等
-    };
+        const configs = {
+            env: config.public.nodeEnv === 'production' ? "live" : "test", // 使用"测试"或"生产"环境
+            longId: longId,
+            // 添加其他可选配置选项，如onComponentListChange, onBeforeCharge, onBeforeError, onPaymentSuccess, onPaymentFailure等
+        };
 
-    // 初始化派安盈支付SDK
-    const checkout = await window.Payoneer.CheckoutWeb(configs);
+        // 初始化派安盈支付SDK
+        const checkout = await window.Payoneer.CheckoutWeb(configs);
 
-    if (checkout.state === "LOADED") {
-      // 将卡片组件挂载到指定容器
-      const container = document.getElementById("payoneer-cards-wrapper");
-      const cards = checkout.dropIn("cards", {
-        // 可选配置选项
-      }).mount(container);
+        if (checkout.state === "LOADED") {
+            // 将卡片组件挂载到指定容器
+            const container = document.getElementById("payoneer-cards-wrapper");
+            const cards = checkout.dropIn("cards", {
+                // 可选配置选项
+            }).mount(container);
+        }
     }
-  }
 
 }
 
@@ -799,7 +800,7 @@ if (token.value) {
                 coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
             }, true, false)
         }
-        
+
     }
     catch (error) {
         console.log(error, "error")
@@ -892,7 +893,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                }}</button>
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -976,7 +977,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -1009,7 +1010,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -1017,10 +1018,10 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]"
-                            @click.once ="togglePayFormsDetails(3)">
+                            @click.once="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1036,7 +1037,7 @@ onMounted(async () => {
                             <!-- Payoneer容器 -->
                             <div class="wire-transfer-content payoneer-payment-view" v-if="checked_bol == 3"
                                 id="payoneer-cards-wrapper">
-                                
+
                             </div>
                         </div>
                     </div>

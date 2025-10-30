@@ -1,14 +1,30 @@
 export default defineNuxtRouteMiddleware((to, from) => {
   
     // 跳过 Nuxt 内部与静态资源路由（避免被语言前缀改写导致 404）
-    if (
-      to.path.startsWith('/__nuxt_error') ||
-      to.path.startsWith('/_nuxt') ||
-      to.path.startsWith('/__nuxt') ||
-      to.path.startsWith('/favicon') ||
-      to.path.startsWith('/robots') ||
-      to.path.startsWith('/sitemap')
-    ) {
+    const isInternalOrStatic = (path: string) => {
+      const internalChecks = (p: string) => (
+        p.startsWith('/__nuxt_error') ||
+        p.startsWith('/_nuxt') ||
+        p.startsWith('/__nuxt') ||
+        p.startsWith('/favicon') ||
+        p.startsWith('/robots') ||
+        p.startsWith('/sitemap')
+      )
+
+      // 1) 直接匹配（无语言前缀）
+      if (internalChecks(path)) return true
+
+      // 2) 去掉首个语言段后再匹配（例如 /en/__nuxt_error）
+      const segments = path.split('/').filter(Boolean)
+      if (segments.length > 1) {
+        const pathWithoutFirst = '/' + segments.slice(1).join('/')
+        if (internalChecks(pathWithoutFirst)) return true
+      }
+
+      return false
+    }
+
+    if (isInternalOrStatic(to.path)) {
       return
     }
 
