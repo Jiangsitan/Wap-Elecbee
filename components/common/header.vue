@@ -108,8 +108,8 @@ watch(
 )
 onMounted(() => {
     if (!commonStore.common.currencyData.code) {
-        commonStore.common.currencyData.code = 'USD'
-        commonStore.common.currencyData.name = '$'
+        commonStore.common.currencyData.code = '$'
+        commonStore.common.currencyData.name = 'USD'
     }
 })
 </script>

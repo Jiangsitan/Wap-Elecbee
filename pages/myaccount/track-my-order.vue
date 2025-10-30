@@ -95,11 +95,11 @@ const fallbackCopyText = async (text: string) => {
     <div class="layout">
         <div class="myorder_form">
             <li>
-                <span class="tit">{{ $t('common.order_number') }}</span>
+                <span class="tit"><span class="ml-1">{{ $t('common.order_number') }}</span></span>
                 <input type="text" v-model="order_form.text01" placeholder="Please enter your order number">
             </li>
             <li>
-                <span class="tit">{{ $t('contact.email_address') }}</span>
+                <span class="tit"><span class="ml-1">{{ $t('contact.email_address') }}</span></span>
                 <input type="text" v-model="order_form.text02" placeholder="Please enter your email address">
             </li>
             <button type="button" @click="onSubmit">{{ $t("common.track_order") }}</button>
@@ -262,6 +262,10 @@ const fallbackCopyText = async (text: string) => {
             position: relative;
             padding-left: 12px;
             margin-top: 32px;
+            span{
+                font-size: 26px;
+                transform: translateY(-4px);
+            }
         }
 
         .tit::before {

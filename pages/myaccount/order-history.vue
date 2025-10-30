@@ -104,7 +104,7 @@
                                 <van-tag v-if="order.status == 'unpaid'" type="danger">{{ order.status }}</van-tag>
                                 <van-tag v-if="order.status == 'cancelled'" type="default">{{ order.status }}</van-tag>
                             </div>
-                            <div class="flex justify-end" @click="clickTrackOrder(row)"
+                            <div class="flex justify-end" @click="clickTrackOrder(order)"
                                 v-if="order.status == 'shipped'">
                                 <div class="tracking-details">{{ t('user.tracking_details') }} <i
                                         class="iconfont icon-arrow-double-left"></i></div>
