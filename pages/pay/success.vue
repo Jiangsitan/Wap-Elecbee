@@ -1,5 +1,6 @@
 <template>
-    <div class="myaccount-container">
+    <client-only>
+        <div class="myaccount-container">
         <CommonBreadcrumb :items="breadcrumbItems" />
         <div v-if="orderStore.order.orderProduct || orderStore.order.orderProduct.number">
             <div class="pay-success-container mb-4">
@@ -127,6 +128,8 @@
         </div>
 
     </div>
+    </client-only>
+    
 </template>
 
 <script lang="ts" setup>

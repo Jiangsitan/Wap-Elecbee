@@ -87,6 +87,8 @@ const payment_form = reactive({
 })
 const payment_cheack = ref(true)
 Totaldata.value = res.data.data
+// 添加骨架屏loading状态
+const showPayoneerSkeleton = ref(false)
 // 添加全局dataForm定义
 const dataForm = ref({
     "address_1": "",
@@ -273,6 +275,8 @@ const togglePayFormsDetails = async (val: number | string) => {
         handlePayPalStandard()
     }
     if (val == 3) {
+        // 显示骨架屏
+        showPayoneerSkeleton.value = true
         if (orderNumber.value == '') {
             const data1: any = await useApi(
                 'pay_checkout_confirm',
@@ -315,8 +319,10 @@ const initialiseCheckout = async (longId: string) => {
 
         // 初始化派安盈支付SDK
         const checkout = await window.Payoneer.CheckoutWeb(configs);
-
+// 关闭骨架屏
+            showPayoneerSkeleton.value = false
         if (checkout.state === "LOADED") {
+            
             // 将卡片组件挂载到指定容器
             const container = document.getElementById("payoneer-cards-wrapper");
             const cards = checkout.dropIn("cards", {
@@ -1035,9 +1041,31 @@ onMounted(async () => {
 
                             </div>
                             <!-- Payoneer容器 -->
-                            <div class="wire-transfer-content payoneer-payment-view" v-if="checked_bol == 3"
-                                id="payoneer-cards-wrapper">
+                            <div class="wire-transfer-content payoneer-payment-view" v-if="checked_bol == 3">
+                                <!-- 骨架屏 -->
 
+                                <div class="payoneer-skeleton" v-if="showPayoneerSkeleton">
+                                    <div class="payoner-item-skel" style="border-radius: 4px 4px 0 0;">
+                                        <van-skeleton title :loading="true" />
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="payoner-item-skel-half">
+                                        <van-skeleton title :loading="true" />
+                                    </div>
+                                    <div class="payoner-item-skel-half">
+                                        <van-skeleton title :loading="true"/>
+                                    </div>
+                                    </div>
+                                    
+                                    <div class="payoner-item-skel" style="border-bottom: 1px solid #DCDCDC;border-radius: 0px 0px 4px 4px;">
+                                        <van-skeleton title :loading="true"/>
+                                    </div>
+                                    <van-button type="primary" class="payoner-pay">Pay</van-button>
+                                    
+                                 </div>
+                                <!-- Payoneer支付表单容器 -->
+                                <div id="payoneer-cards-wrapper" v-show="!showPayoneerSkeleton"></div>
                             </div>
                         </div>
                     </div>
@@ -2171,5 +2199,47 @@ onMounted(async () => {
             color: #3F3F3F;
         }
     }
+}
+.payoner-item-skel{
+    width: 642px;
+    height: 96px;
+    border-top: 1px solid #DCDCDC;
+    border-left: 1px solid #DCDCDC;
+    border-right: 1px solid #DCDCDC;
+    line-height: 96px;
+    padding-left: 16px;
+    :deep(.van-skeleton){
+        transform: translateY(100%);
+    }
+
+}
+.payoner-item-skel-half{
+    width: 321px;
+    height: 96px;
+    border-top: 1px solid #DCDCDC;
+    border-left: 1px solid #DCDCDC;
+    border-right: 1px solid #DCDCDC;
+    line-height: 96px;
+    padding-left: 16px;
+    :deep(.van-skeleton){
+        transform: translateY(100%);
+    }
+    &:nth-child(2){
+        border-left: none;
+    }
+}
+.payoner-pay{
+    width: 100%;
+    height: 80px;
+    line-height: 96px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #000;
+    border-radius: 10px;
+    margin-top: 16px;
+    border-color: #000;
+    margin-top: 40px;
 }
 </style>

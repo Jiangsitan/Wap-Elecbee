@@ -591,6 +591,7 @@ const pdfs = (img) => {
                         }})</span> >></span>
             </div>
             <div class="product-desc" v-if="productData.description != ''">
+                <h2>{{ $t("product.description") }}</h2>
                 <div v-html="productData.description"></div>
             </div>
             <div class="datasheet_resources" id="secetion2" v-if="productData.certificates.length">
@@ -605,8 +606,8 @@ const pdfs = (img) => {
                 <div>
                     <span>Certificates</span>
                     <div v-for="(item, index) in productData.certificates" :key="index">
-                        <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper">
-                            <SwiperSlide class="swiper-slide" v-for="v, i in item.images" :key="i">
+                        <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper flex">
+                            <SwiperSlide class="swiper-slide flex" v-for="v, i in item.images" :key="i">
                                 <div>
                                     <div><span>{{ item.name }}</span></div>
                                     <div><img :src="v" alt=""></div>
@@ -1282,6 +1283,24 @@ const pdfs = (img) => {
         padding: 11px 8px 10px 40px;
         border-radius: 12px 12px 0px 0px;
     }
+}
+
+.product-desc{
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 39px 16px 22px;
+    background-color: #fff;
+    box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
+    border-radius: 10px;
+    margin-top: 20px;
+    h2{
+        font-size: 22px;
+        color: #232323;
+        font-weight: 600;
+        line-height: 1;
+        margin-bottom: 20px;
+    }
+
 }
 
 
