@@ -12,7 +12,7 @@ const { trackCheckoutStarted, addPaymentInfo } = useEcommerce()
 const productDetail = ref<any>([])
 const orderNumber = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
-const config = useRuntimeConfig()
+
 const getOrderData = async () => {
     const res: any = await useApi('pay_checkout', {}, false, false)
     console.log('调用1');
@@ -310,7 +310,7 @@ const togglePayFormsDetails = async (val: number | string) => {
 //派安盈支付
 const initialiseCheckout = async (longId: string) => {
     if (process.client) {
-
+        const config = useRuntimeConfig()
         const configs = {
             env: config.public.nodeEnv === 'production' ? "live" : "test", // 使用"测试"或"生产"环境
             longId: longId,
