@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
-import pull_down from "../../components/contact/pull_down.vue"
+import pull_down from "@/components/contact/pull_down.vue"
 import { useRouter, useRoute } from 'vue-router'
 import store from '~/store';
 import { useI18n } from 'vue-i18n'
@@ -12,7 +12,13 @@ const { trackCheckoutStarted, addPaymentInfo } = useEcommerce()
 const productDetail = ref<any>([])
 const orderNumber = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
-const res: any = await useApi('pay_checkout', {}, false, false)
+const config = useRuntimeConfig()
+const getOrderData = async () => {
+    const res: any = await useApi('pay_checkout', {}, false, false)
+    console.log('调用1');
+    return res
+}
+const res: any = await getOrderData()
 const allCountries = ref<any[]>(res?.data?.data?.countries || [])
 const country_list = ref<any[]>([...allCountries.value])
 const options1 = ref<any[]>([])
@@ -33,12 +39,12 @@ useHead({
         { name: 'keywords', content: () => t('seo.pay_order.keywords') }
     ],
     script: [
-    {
-      src: 'https://resources.sandbox.oscato.com/web/libraries/checkout-web/umd/checkout-web-1.14.0.min.js',
-      integrity: 'sha384-s31eL4e9J9mZElaihKGnBZlwxtLk/Rt07nAgnJA6MCMMEt8VrHbaupZeVVughfP+',
-      crossorigin: 'anonymous'
-    }
-  ]
+        {
+            src: config.public.payoneerUrl,
+            integrity: config.public.payoneerHash,
+            crossorigin: 'anonymous'
+        }
+    ]
 })
 const paypalButtons = ref<any>(null); // 存储 PayPal 按钮实例
 const isPayPalScriptLoaded = ref(false); // 标记脚本是否已加载
@@ -61,7 +67,6 @@ const delivery_form = reactive({
     zone_id: ""
 })
 const apply_text = ref("")
-
 const showDropdown = ref(false)
 const showSelect = ref(false)
 const apply_data = ref({})
@@ -73,6 +78,33 @@ const selectedShippingMethod = ref<string>('')
 const placeholders = ref("Select")
 const company = ref("")
 
+// 折扣下拉框相关数据
+const selectedDiscount = reactive({
+    name: "",
+    code: ""
+})
+
+const handleDiscountChange = async (data: any) => {
+    console.log(data);
+
+    selectedDiscount.name = data.item.name
+    selectedDiscount.code = data.item.code
+    console.log('selectedDiscount', selectedDiscount);
+    const { data: res01 } = await useCSRApi('account_coupon_use', {
+                coupon_code: selectedDiscount.code,
+            }, false, false)
+            if (res01.code == 200) {
+                const T_data: any = await useApi('pay_checkout', {}, false, false)
+                console.log('调用2');
+                orderList_totals.value = T_data.data?.data?.totals
+                Totaldata.value = T_data.data.data
+                total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
+
+            }
+
+    
+}
+
 const payment_form = reactive({
     cardNumber: "",
     expMonth: "",
@@ -81,6 +113,8 @@ const payment_form = reactive({
 })
 const payment_cheack = ref(true)
 Totaldata.value = res.data.data
+// 添加骨架屏loading状态
+const showPayoneerSkeleton = ref(false)
 // 添加全局dataForm定义
 const dataForm = ref({
     "address_1": "",
@@ -107,10 +141,42 @@ const search_event = () => {
         )
     }
 }
-const notUser = ref({
+const notUser = ref([{
     name: "Do not use",
     code: "none"
-})
+}])
+console.log('coupons', res?.data?.data?.payment_fee.coupons);
+
+if (res?.data?.data?.payment_fee.coupons.length > 0) {
+    res?.data?.data?.payment_fee.coupons.forEach(async (item: any) => {
+        notUser.value.push(
+            {
+                name: `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`,
+                code: item.code
+            }
+
+        )
+        if (item.checked) {
+            console.log('是优惠卷');
+
+            selectedDiscount.name = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+            selectedDiscount.code = item.code
+            const { data: res01 } = await useCSRApi('account_coupon_use', {
+                coupon_code: selectedDiscount.code,
+            }, false, false)
+            if (res01.code == 200) {
+                const T_data: any = await useApi('pay_checkout', {}, false, false)
+                console.log('调用2');
+                orderList_totals.value = T_data.data?.data?.totals
+                Totaldata.value = T_data.data.data
+                total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
+
+            }
+
+        }
+    })
+}
+
 
 const selectCountry = async (item: any, num: number) => {
     if (num === 0) {
@@ -128,11 +194,7 @@ const selectCountry = async (item: any, num: number) => {
         Totaldata.value = res3.data.data
         total.value = res3?.data?.data?.totals[res3?.data?.data?.totals.length - 1].amount_format
         const youhuiArray: string[] = [];
-        res3.data.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
-            youhuiArray.push(youhui);
-        });
-        options1.value = [notUser.value, ...youhuiArray]
+
     } else {
         showSelect.value = false
         delivery_form.state = item.name
@@ -159,15 +221,12 @@ const handleChange = async (val: any) => {
         // showNotify({ type: 'success', message: 'Apply successfully!' });
         showToast.success('Add to cart successfully')
         const T_data: any = await useApi('pay_checkout', {}, false, false)
+        console.log('调用2');
         orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
         total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
-        const youhuiArray: string[] = [];
-        T_data.data.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
-            youhuiArray.push(youhui);
-        });
-        options1.value = [notUser.value, ...youhuiArray]
+
+
     } else {
         showNotify({ type: 'danger', message: res01.msg })
     }
@@ -219,17 +278,6 @@ const onShippingMethodChange = async (e: any) => {
     orderList_totals.value = num_res.data?.data?.totals
     Totaldata.value = num_res.data.data
     total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
-    const youhuiArray: string[] = [];
-    Totaldata.value?.data?.data?.payment_fee?.coupons.forEach((item: any) => {
-        let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
-        youhuiArray.push(youhui);
-    });
-    addPaymentInfo({
-        total: Totaldata.value.totals?.[Totaldata.value.totals.length - 1]?.value?.toString() || '0',
-        currency: 'USD',
-        payment_type: 'shipping_method'
-    })
-    options1.value = [notUser.value, ...youhuiArray]
 }
 const onSubmit = (val: any) => {
 
@@ -266,6 +314,8 @@ const togglePayFormsDetails = async (val: number | string) => {
         handlePayPalStandard()
     }
     if (val == 3) {
+        // 显示骨架屏
+        showPayoneerSkeleton.value = true
         if (orderNumber.value == '') {
             const data1: any = await useApi(
                 'pay_checkout_confirm',
@@ -298,25 +348,27 @@ const togglePayFormsDetails = async (val: number | string) => {
 
 //派安盈支付
 const initialiseCheckout = async (longId: string) => {
-  if (process.client) {
+    if (process.client) {
 
-    const configs = {
-      env: "live", // 使用"测试"或"生产"环境
-      longId: longId,
-      // 添加其他可选配置选项，如onComponentListChange, onBeforeCharge, onBeforeError, onPaymentSuccess, onPaymentFailure等
-    };
+        const configs = {
+            env: config.public.nodeEnv === 'production' ? "live" : "test", // 使用"测试"或"生产"环境
+            longId: longId,
+            // 添加其他可选配置选项，如onComponentListChange, onBeforeCharge, onBeforeError, onPaymentSuccess, onPaymentFailure等
+        };
 
-    // 初始化派安盈支付SDK
-    const checkout = await window.Payoneer.CheckoutWeb(configs);
+        // 初始化派安盈支付SDK
+        const checkout = await window.Payoneer.CheckoutWeb(configs);
+        // 关闭骨架屏
+        showPayoneerSkeleton.value = false
+        if (checkout.state === "LOADED") {
 
-    if (checkout.state === "LOADED") {
-      // 将卡片组件挂载到指定容器
-      const container = document.getElementById("payoneer-cards-wrapper");
-      const cards = checkout.dropIn("cards", {
-        // 可选配置选项
-      }).mount(container);
+            // 将卡片组件挂载到指定容器
+            const container = document.getElementById("payoneer-cards-wrapper");
+            const cards = checkout.dropIn("cards", {
+                // 可选配置选项
+            }).mount(container);
+        }
     }
-  }
 
 }
 
@@ -329,10 +381,11 @@ const apply_btn = async () => {
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
+            console.log('调用3');
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             options1.value = [notUser.value, ...youhuiArray]
@@ -351,10 +404,11 @@ const apply_btn = async () => {
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
+            console.log('调用4');
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             Totaldata.value = orderData.data.data
@@ -645,7 +699,7 @@ const handin = async () => {
             ]
             const youhuiArray: string[] = [];
             Totaldata.value.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
+                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             options1.value = [notUser.value, ...youhuiArray]
@@ -775,22 +829,23 @@ if (token.value) {
             addChangeAddress_data,
         ]
 
+        orderList_totals.value = res_meCode.data.data.totals
+        res_meCode?.data?.data.payment_fee.coupons.forEach((item: any) => {
+            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+            youhuiArray.push(youhui);
+        });
+        const coupon = res_meCode?.data?.data.payment_fee?.coupons?.[0];
+        placeholders.value = coupon
+            ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over ${coupon.total}`
+            : '';
+        options1.value = [notUser.value, ...youhuiArray]
+
         if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
             const data_res01 = await useCSRApi('account_coupon_use', {
                 coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
             }, true, false)
         }
-        const orderData1: any = await useApi('pay_checkout', {}, false, false)
-        orderList_totals.value = orderData1.data.data.totals
-        orderData1?.data?.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
-            youhuiArray.push(youhui);
-        });
-        const coupon = orderData1?.data?.data.payment_fee?.coupons?.[0];
-        placeholders.value = coupon
-            ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over $${coupon.total}`
-            : '';
-        options1.value = [notUser.value, ...youhuiArray]
+
     }
     catch (error) {
         console.log(error, "error")
@@ -883,7 +938,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                }}</button>
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -967,7 +1022,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -1000,7 +1055,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -1008,10 +1063,10 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]"
-                            @click.once ="togglePayFormsDetails(3)">
+                            @click.once="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1025,9 +1080,32 @@ onMounted(async () => {
 
                             </div>
                             <!-- Payoneer容器 -->
-                            <div class="wire-transfer-content payoneer-payment-view" v-if="checked_bol == 3"
-                                id="payoneer-cards-wrapper">
-                                
+                            <div class="wire-transfer-content payoneer-payment-view" v-if="checked_bol == 3">
+                                <!-- 骨架屏 -->
+
+                                <div class="payoneer-skeleton" v-if="showPayoneerSkeleton">
+                                    <div class="payoner-item-skel" style="border-radius: 4px 4px 0 0;">
+                                        <van-skeleton title :loading="true" />
+                                    </div>
+
+                                    <div class="flex">
+                                        <div class="payoner-item-skel-half">
+                                            <van-skeleton title :loading="true" />
+                                        </div>
+                                        <div class="payoner-item-skel-half">
+                                            <van-skeleton title :loading="true" />
+                                        </div>
+                                    </div>
+
+                                    <div class="payoner-item-skel"
+                                        style="border-bottom: 1px solid #DCDCDC;border-radius: 0px 0px 4px 4px;">
+                                        <van-skeleton title :loading="true" />
+                                    </div>
+                                    <van-button type="primary" class="payoner-pay">Pay</van-button>
+
+                                </div>
+                                <!-- Payoneer支付表单容器 -->
+                                <div id="payoneer-cards-wrapper" v-show="!showPayoneerSkeleton"></div>
                             </div>
                         </div>
                     </div>
@@ -1058,13 +1136,9 @@ onMounted(async () => {
         <!--  -->
         <div class="order_container">
             <h2>{{ $t("cart.discounts") }}</h2>
-            <pull_down :readonly="true" v-model="company" :options="options1" :placeholder="placeholders"
-                display-key="name" value-key="code" @change="handleChange" class="down" />
-            <div class="text">
-                <div v-for="item, index in orderList_totals" :key="index">
-                    <span>{{ item.title }}</span>
-                    <span>{{ item.amount_format }}</span>
-                </div>
+            <div class="discount_dropdown">
+                <pull_down v-model="selectedDiscount.name" :options="notUser" :placeholder="$t('cart.discounts')"
+                    display-key="name" value-key="code" @change="handleDiscountChange" />
             </div>
         </div>
         <!--  -->
@@ -1072,13 +1146,9 @@ onMounted(async () => {
             <h2>{{ $t("pay.order_note") }}</h2>
             <textarea name="text" class="total_text" placeholder="Add special instructions (optional)"></textarea>
             <div class="text">
-                <li>
-                    <span>Subtotal 2 items</span>
-                    <span>{{ orderList_carts.amount_format }}</span>
-                </li>
-                <li>
-                    <span>Shipping</span>
-                    <span>{{ orderList_carts.quantity }}</span>
+                <li v-for="item in orderList_totals" :key="item.id">
+                    <span>{{ item.title }}</span>
+                    <span>{{ item.amount_format }}</span>
                 </li>
             </div>
         </div>
@@ -1703,6 +1773,18 @@ onMounted(async () => {
         line-height: 1;
     }
 
+    .discount_dropdown {
+        margin-top: 20px;
+
+        :deep(.custom-select__input) {
+            font-size: 25px;
+        }
+
+        :deep(.custom-select__option) {
+            font-size: 22px;
+        }
+    }
+
     .down {
         font-size: 25px;
         margin: 20px 0px 16px;
@@ -2161,5 +2243,53 @@ onMounted(async () => {
             color: #3F3F3F;
         }
     }
+}
+
+.payoner-item-skel {
+    width: 642px;
+    height: 96px;
+    border-top: 1px solid #DCDCDC;
+    border-left: 1px solid #DCDCDC;
+    border-right: 1px solid #DCDCDC;
+    line-height: 96px;
+    padding-left: 16px;
+
+    :deep(.van-skeleton) {
+        transform: translateY(100%);
+    }
+
+}
+
+.payoner-item-skel-half {
+    width: 321px;
+    height: 96px;
+    border-top: 1px solid #DCDCDC;
+    border-left: 1px solid #DCDCDC;
+    border-right: 1px solid #DCDCDC;
+    line-height: 96px;
+    padding-left: 16px;
+
+    :deep(.van-skeleton) {
+        transform: translateY(100%);
+    }
+
+    &:nth-child(2) {
+        border-left: none;
+    }
+}
+
+.payoner-pay {
+    width: 100%;
+    height: 80px;
+    line-height: 96px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #000;
+    border-radius: 10px;
+    margin-top: 16px;
+    border-color: #000;
+    margin-top: 40px;
 }
 </style>

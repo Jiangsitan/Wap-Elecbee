@@ -20,7 +20,7 @@
         </div>
         <CommonSide ref="sideRef" />
         <CommonSearch ref="searchRef" />
-        <van-popup v-model:show="currencyShow" round position="center" :style="{ minHeight: '50%', width: '60%' }">
+        <van-popup v-model:show="currencyShow" round position="center" :style="{ minHeight: '43%', width: '60%' }">
             <div class="currency-popup">
                 <div class="currency-popup__header">
                     <span>{{ $t('common.curreny') }}</span>
@@ -66,9 +66,11 @@ const selectCurrency = async (val: any) => {
         window.location.reload()
     }
 }
+if(process.client){
+    const { data: categoriesResponse, error: categoriesError } = await useCSRApi('currency_list', {}, false, false);
+    currencyList.value = (categoriesResponse?.data as any) || [];
+}
 
-const { data: categoriesResponse, error: categoriesError } = await useApi('currency_list', {}, false, false);
-currencyList.value = (categoriesResponse?.data as any) || [];
 
 const showSideMenu = () => {
     sideRef.value.sideShow = true
@@ -105,7 +107,7 @@ watch(
     },
 )
 onMounted(() => {
-    if(commonStore.common.currencyData.code == ''){
+    if (!commonStore.common.currencyData.code) {
         commonStore.common.currencyData.code = '$'
         commonStore.common.currencyData.name = 'USD'
     }

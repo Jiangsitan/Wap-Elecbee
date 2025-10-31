@@ -1,5 +1,4 @@
 # Nuxt dev/build outputs
-.output
 .data
 .nuxt
 .nitro
@@ -25,8 +24,8 @@ yarn.lock
 package-lock.json
 
 # Local env files
-.env
-.env.*
+# .env
+# .env.*
 # !.env.example
 
 # Ignore Docker files

@@ -41,6 +41,26 @@ export default defineNuxtConfig({
     "@nuxtjs/tailwindcss",
     'nuxt-delay-hydration', // ✅ 安装后在此声明
     '@nuxtjs/i18n',
+    [
+      '@nuxtjs/robots',
+      process.env.VITE_NODE_ENV === 'production'
+        ? {
+            robotsTxt: true,
+            header: true,
+            metaTag: true,
+            disallow: [],
+            groups: [],
+          }
+        : {
+            robotsTxt: true,
+            header: true,
+            metaTag: true,
+            disallow: ['/'],
+            groups: [
+              { userAgent: '*', disallow: ['/'] }
+            ],
+          }
+    ]
   ],
 
   // Vant 按需样式
@@ -73,7 +93,9 @@ export default defineNuxtConfig({
       nodeEnv: process.env.VITE_NODE_ENV || 'development',
       wapUrl: process.env.VITE_WAP_URL || '',
       baseUrl: process.env.VITE_BASE_URL || '',
-      buildVersion: BUILD_VERSION
+      buildVersion: BUILD_VERSION,
+      payoneerUrl: process.env.VITE_PAYONER_URL,
+      payoneerHash: process.env.VITE_PAYONER_HASH,
 
     }
   },
@@ -146,7 +168,14 @@ $primary-color: #ffc320;`,
       '/api/**': {
         proxy: process.env.VITE_NODE_ENV === 'production'
           ? 'https://data.elecbee.com/api/**'
-          : 'https://elebee.biz/api/**'
+          : 'https://elebee.biz/api/**',
+        // 添加 headers 传递真实 IP
+        headers: {
+          'X-Forwarded-For': '{{ req.headers["x-forwarded-for"] || req.ip }}', // 传递客户端原始IP
+          'X-Real-IP': '{{ req.ip }}', // 客户端真实IP
+          'X-Forwarded-Host': '{{ req.headers.host }}',
+          'X-Forwarded-Proto': '{{ req.protocol }}' // 传递协议（http/https）
+        }
       },
       // 🚀 静态资源缓存优化
       '/_nuxt/**': {

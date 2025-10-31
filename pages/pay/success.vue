@@ -1,5 +1,6 @@
 <template>
-    <div class="myaccount-container">
+    <client-only>
+        <div class="myaccount-container">
         <CommonBreadcrumb :items="breadcrumbItems" />
         <div v-if="orderStore.order.orderProduct || orderStore.order.orderProduct.number">
             <div class="pay-success-container mb-4">
@@ -78,7 +79,7 @@
                 </div>
 
                 <van-cell :title="$t('account.order_date_colon') + ':'"
-                    :value="orderStore.order.orderProduct.created_at" />
+                    :value="orderStore.order.orderProduct.updated_at" />
                 <van-cell :title="$t('account.order_total_colon') + ':'"
                     :value="orderStore.order.orderProduct.total_format" />
                 <van-cell :title="$t('account.order_status_colon') + ':'"
@@ -127,6 +128,8 @@
         </div>
 
     </div>
+    </client-only>
+    
 </template>
 
 <script lang="ts" setup>

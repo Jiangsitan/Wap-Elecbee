@@ -104,7 +104,7 @@
                                 <van-tag v-if="order.status == 'unpaid'" type="danger">{{ order.status }}</van-tag>
                                 <van-tag v-if="order.status == 'cancelled'" type="default">{{ order.status }}</van-tag>
                             </div>
-                            <div class="flex justify-end" @click="clickTrackOrder(row)"
+                            <div class="flex justify-end" @click="clickTrackOrder(order)"
                                 v-if="order.status == 'shipped'">
                                 <div class="tracking-details">{{ t('user.tracking_details') }} <i
                                         class="iconfont icon-arrow-double-left"></i></div>
@@ -300,8 +300,7 @@ const handlePageChange = async (page: number) => {
 // 查看订单详情
 const viewOrderDetail = (item: any) => {
     orderStore.order.orderDetail = item
-    return console.log(item, '998')
-    router.push(`/myaccount/orderstatushistory`)
+    router.push(`/myaccount/orderstatushistory`)   
 }
 
 // 跳转物流

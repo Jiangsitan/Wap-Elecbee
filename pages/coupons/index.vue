@@ -3,7 +3,14 @@ import { ref, reactive, computed, createApp } from 'vue'
 import { Icon, Toast, Stepper, Button, Checkbox } from 'vant'
 import { useApi } from '../../composables/useHttp'
 import store from '~/store'
-
+// SEO TDK
+useHead({
+    title: () => $t('seo.coupons.title'),
+    meta: [
+        { name: 'description', content: () => $t('seo.coupons.description') },
+        { name: 'keywords', content: () => $t('seo.coupons.keywords') }
+    ]
+})
 const breadcrumbItems = ref([
     {
         title: `${$t("common.home")}`,

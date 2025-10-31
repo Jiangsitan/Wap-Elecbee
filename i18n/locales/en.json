@@ -602,7 +602,7 @@
     "Apply_tover":"Apply to orders over",
     "specification":"Specification",
     "quote":"Quote",
-    "betler_price_more_quantity":"Betler price for more quantity?",
+    "betler_price_more_quantity":"Better price for more quantity?",
     "order_details": "Order Details",
     "use_coupon":"Use Coupon",
     "your_coupons_are_waiting":"Your Coupons Are Waiting!",
@@ -1079,7 +1079,7 @@
     "back_home": "Back Home",
     "kind_reminder": "Kind Reminder",
     "payment_successful": "Payment Successful",
-    "thank_you_for_your_order": "Thank you for your order,We will ship to you within 24 hours."
+    "thank_you_for_your_order": "Thank you for your order，We will ship to you within 24 hours."
   },
   "reset":{
     "reset_your_password": "Reset Your Password",

@@ -345,6 +345,17 @@ const quantityChange = _.debounce(async (product: any) => {
     cart.value = res.data.data
 
     fetchOrderSummary()
+    const res_12: any = await useCSRApi('country_ship', {
+        country_code: countryItem.value,
+    }, true, false)
+    console.log('关闭');
+    if (res_12.data.data.length > 0) {
+        shippingList.value = res_12.data.data
+        shippingMethodActive.value = res_12.data.data[0]
+    } else {
+        shippingList.value = []
+        shippingMethodActive.value = {}
+    }
 
 }, 500);
 
@@ -578,36 +589,6 @@ onUnmounted(() => {
 });
 
 
-const amountData = computed(() => {
-    const subtotal = Number(cart.value.amount || 0);
-    const shippingFee = shippingMethodActive.value?.cost_origin || 0;
-
-    return [
-        {
-            code: "sub_total",
-            title: "Product Total",
-            amount: Number(subtotal.toFixed(4)),
-            amount_format: `$${subtotal.toFixed(2)}`
-        },
-        {
-            code: "shipping",
-            title: "Shipping Fee",
-            amount: Number(shippingFee.toFixed(4)),
-            amount_format: `$${shippingFee.toFixed(2)}`
-        },
-        {
-            code: "payment_fee_1",
-            title: "Handling Fee",
-            seller_id: 0
-        },
-        {
-            code: "order_total",
-            title: "Order Total",
-        }
-    ];
-});
-
-
 // 添加 PayPal 脚本动态加载
 const loadPayPalScript = () => {
     const paypal_client_id = orderStore.order.paypal_client_id
@@ -636,7 +617,7 @@ const loadPayPalScript = () => {
                     image: item.image,
                 }))
                 try {
-                    const response = await useApi('pay_payment_paypal_create', {
+                    const response:any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
                         amount: orderSummary.value,
                         items: items
@@ -654,7 +635,7 @@ const loadPayPalScript = () => {
             },
             onApprove: async function (data: any, actions: any) {
                 try {
-                    const response = await useApi('pay_payment_paypal_capture', {
+                    const response:any = await useApi('pay_payment_paypal_capture', {
                         paypal_order_id: data.orderID,
                         localOrder: userStore.order.localOrder,
                         payment_method: 'paypal express checkout',

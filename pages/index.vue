@@ -175,7 +175,7 @@
           <div class="space-home mr-2"></div>{{ $t('home.recommendation') }}
         </h2>
         <van-button plain type="primary" class="shop-more" color="#535353"
-          @click="navigateTo(localePath(homeStore.home.homeData?.recommend_product[0].url))">{{ $t('home.more') }} <i
+          @click="navigateTo(homeStore.home.homeData?.recommend_product[0].url,{external:true})">{{ $t('home.more') }} <i
             class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
 

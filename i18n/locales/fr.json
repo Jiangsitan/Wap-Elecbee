@@ -248,12 +248,7 @@
     "pay_success":"Paiement réussi"
   },
   "seo": {
-    "manage_tax_number":{
-      "title": "Gérer le numéro fiscal – Elecbee ID fiscal marchand",
-      "description": "Saisissez et gérez facilement votre numéro fiscal marchand et votre identifiant fiscal sur Elecbee.",
-      "keywords": "numéro fiscal marchand, ID fiscal, Elecbee, gérer numéro fiscal, TVA"
-    },
-    "home": {
+        "home": {
             "title": "Elecbee | Fournisseur complet de connecteurs électriques et composants",
             "title_suffix": "Fournisseur complet de connecteurs électriques et composants",
             "description": "Elecbee : Fournisseur complet de connecteurs électriques et composants électroniques. Solutions durables, prix compétitifs, garantie 1 an.",
@@ -266,13 +261,13 @@
         },
         "contact_us": {
             "title": "Contacter Elecbee - Entrez en contact avec notre équipe",
-            "description": "Besoin d’aide ? Contactez le service client Elecbee pour toute question sur les commandes, produits, livraisons ou partenariats.",
+            "description": "Besoin d'aide ? Contactez le service client d'Elecbee pour des questions sur les commandes, les produits, l'expédition ou les partenariats. Nous sommes là pour vous aider.",
             "keywords": "contact Elecbee, support Elecbee, service client, formulaire de contact, centre d'aide"
         },
         "about": {
-            "title": "À propos d’Elecbee – Votre fournisseur de connecteurs électroniques fiable",
-            "description": "Elecbee est un fournisseur professionnel de connecteurs électroniques. Découvrez notre mission, nos standards de qualité et nos services mondiaux.",
-            "keywords": "Elecbee, à propos, fournisseur de connecteurs, profil d’entreprise, composants électroniques"
+            "title": "À propos d'Elecbee - Votre fournisseur de connecteurs électroniques de confiance",
+            "description": "Découvrez Elecbee, votre fournisseur de connecteurs électroniques de confiance. Explorez notre histoire d'entreprise, nos valeurs et notre engagement envers des composants électroniques de qualité.",
+            "keywords": "À propos d'Elecbee, fournisseur de connecteurs électroniques, informations sur l'entreprise, composants électroniques"
         },
         "sitemap": {
             "title": "Plan du site Elecbee - Parcourez toutes les pages",
@@ -325,9 +320,9 @@
             "keywords": "Elecbee, mes coupons, coupons réclamés, coupons utilisés, gestion réductions, coupons compte"
         },
         "track_my_order": {
-            "title": "Suivi de commande Elecbee - Suivi de colis",
-            "description": "Entrez votre numéro de commande et votre adresse e-mail pour suivre votre colis Elecbee en temps réel.",
-            "keywords": "Elecbee, suivi de commande, suivi de colis, état de commande, numéro de commande, adresse e-mail"
+            "title": "Elecbee Suivre ma commande - Suivi de colis",
+            "description": "Suivez le statut de votre commande et l'emplacement de votre expédition en temps réel avec Elecbee.",
+            "keywords": "Elecbee, suivre commande, suivre expédition, statut commande, numéro suivi, livraison"
         },
         "refunds": {
             "title": "Remboursements Elecbee - Affichez et gérez vos commandes de remboursement",
@@ -338,11 +333,6 @@
             "title": "Historique des commandes Elecbee - Affichez et gérez vos commandes passées",
             "description": "Affichez et gérez votre historique des commandes dans votre compte Elecbee. Suivez les achats passés, recommandez des articles et accédez aux détails des commandes.",
             "keywords": "Elecbee, historique commandes, commandes passées, gestion commandes, historique achats, recommander"
-        },
-        "coupons": {
-            "title": "Coupons Elecbee - Remises exclusives pour votre compte",
-            "description": "Découvrez et échangez des coupons exclusifs Elecbee pour économiser sur votre prochain achat.",
-            "keywords": "Elecbee, coupons, remises, codes promo, économies, coupons compte"
         },
         "favourites": {
             "title": "Favoris Elecbee - Affichez et gérez votre liste de souhaits",
@@ -368,6 +358,11 @@
             "title": "Pages thématiques Elecbee - Explorez nos séries de produits et scénarios d'application",
             "description": "Découvrez les pages thématiques d'Elecbee présentant nos séries de produits diversifiées et solutions sur mesure pour divers scénarios d'application. Naviguez dans nos pages catégorisées pour trouver la correspondance parfaite à vos besoins.",
             "keywords": "Elecbee, pages thématiques, séries de produits, scénarios d'application, solutions sur mesure, pages catégorisées, catégories de produits, solutions industrielles"
+        },
+        "freightAccounts":{
+            "title":"Gérer le numéro de taxe – ID de taxe du marchand Elecbee",
+            "description":"Saisissez et gérez facilement votre ID de taxe du marchand et numéro de taxe sur Elecbee.",
+            "keywords":"ID de taxe du marchand, numéro de taxe, Elecbee, gérer numéro de taxe, ID de TVA"
         }
     },
   "contact": {
