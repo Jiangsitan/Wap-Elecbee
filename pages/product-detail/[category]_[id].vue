@@ -1,6 +1,6 @@
 <script setup>
 import { ref, reactive, computed, createApp, watch } from 'vue'
-import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox, showNotify } from 'vant'
+import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Checkbox, showNotify, showImagePreview } from 'vant'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import store from '~/store'
 import { Pagination, Navigation } from 'swiper/modules'
@@ -388,6 +388,16 @@ const pdfs = (img) => {
     show_pdf.value = true
     show_pdfImg.value = img
 }
+// 图片预览方法
+const previewImage = (currentImg, allImages) => {
+    const images = allImages || [currentImg]
+    const startPosition = images.indexOf(currentImg)
+    showImagePreview({
+        images,
+        startPosition: startPosition >= 0 ? startPosition : 0,
+        closeable: true
+    })
+}
 </script>
 
 <template>
@@ -592,15 +602,15 @@ const pdfs = (img) => {
             </div>
             <div class="product-desc" v-if="productData.description != ''">
                 <h2>{{ $t("product.description") }}</h2>
-                <div v-html="productData.description"></div>
+                <div class="product-desc-content" v-html="productData.description"></div>
             </div>
             <div class="datasheet_resources" id="secetion2" v-if="productData.certificates.length">
                 <h2>{{ $t("product.related_resources") }}</h2>
-                <div>
+                <div v-if="productDetailData.product?.parameter?.datasheet != ''">
                     <span>{{ $t("cart.datasheet") }}</span>
                     <div>
                         <img src="../../assets/images/Products/ico_pdf.png" alt="">
-                        <span>{{ productData.parameter.product_code }}</span>
+                        <NuxtLink :to="productDetailData.product?.parameter?.datasheet" target="_blank" class=" text-[#B3B3B3] ml-1" style="font-size:12px;">{{ productDetailData.product?.skus[0]?.sku }}</NuxtLink>
                     </div>
                 </div>
                 <div>
@@ -610,7 +620,7 @@ const pdfs = (img) => {
                             <SwiperSlide class="swiper-slide flex" v-for="v, i in item.images" :key="i">
                                 <div>
                                     <div><span>{{ item.name }}</span></div>
-                                    <div><img :src="v" alt=""></div>
+                                    <div><img :src="v" alt="" @click="previewImage(v, item.images)" style="cursor: pointer;"></div>
                                     <div class="pdf_img">
                                         <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
                                             <img src="../../assets/images/Products/ico_pdf.png" @click="pdfs(pdfImg)"
@@ -1285,7 +1295,7 @@ const pdfs = (img) => {
     }
 }
 
-.product-desc{
+.product-desc-content{
     max-width: 100%;
     margin: 0 auto;
     padding: 39px 16px 22px;
@@ -1750,5 +1760,21 @@ const pdfs = (img) => {
 .swiper-next img {
     width: 30px;
     height: 30px;
+}
+:deep(.product-desc){
+    width: 100%;
+    img{
+        width: 100%;
+        max-width: 700px;
+        height: auto;
+    }
+    .seiya-category-product-detail{
+        width: 700px !important;
+        height: auto !important;
+        margin: 0 auto !important;
+    }
+    h2{
+        font-size: 80px !important;
+    }
 }
 </style>
