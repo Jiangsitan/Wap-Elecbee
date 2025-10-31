@@ -614,9 +614,9 @@ const previewImage = (currentImg, allImages) => {
                 v-if="productDetailData.product?.certificates?.length > 0 || productDetailData.product?.parameter?.datasheet">
                 <h2>{{ $t("product.related_resources") }}</h2>
                 <div v-if="productDetailData.product?.parameter?.datasheet">
-                    <span>{{ $t("cart.datasheet") }}</span>
-                    <div>
-                        <img src="../../assets/images/Products/ico_pdf.png" alt="">
+                    <div class="certificate_title">{{ $t("cart.datasheet") }}</div>
+                    <div class="flex items-center pt-4 pb-4">
+                        <img src="../../assets/images/Products/ico_pdf.png" alt="" style="width: 16px; height: 16px;">
                         <NuxtLink :to="productDetailData.product?.parameter?.datasheet" target="_blank"
                             class=" text-[#B3B3B3] ml-1" style="font-size:12px;">{{
                                 productDetailData.product?.skus[0]?.sku }}</NuxtLink>
