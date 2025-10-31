@@ -199,7 +199,10 @@ const selectItem = (item, index) => {
     ceshiText.value = item
     showLi.value = false
 }
-const tabData = ref([{ tit: "Specification" }, { tit: "Description" }, { tit: 'Reviews' }, { tit: "Datasheet" }])
+const tabData = ref([{ tit: "Specification" }, 
+{ tit: "Description" }, 
+{ tit: 'Reviews' }, 
+{ tit: "Datasheet" }])
 const popup = async () => {
     if (popupList.value.value3 === 0) {
         return showToast('Rating must be between 1-5');
@@ -556,10 +559,10 @@ console.log(currentImg);
                     :class="{ active: tableDataactive === 0 }">
                     {{ $t("user.specification") }}
                 </div>
-                <div v-if="productData.description != ''" @click="peoductDatasheet(2)"
+                <!-- <div v-if="productData.description != ''" @click="peoductDatasheet(2)"
                     :class="{ active: tableDataactive === 1 }">
                     {{ $t("cart.description") }}
-                </div>
+                </div> -->
                 <div v-if="productData.recommend_product.length" @click="peoductDatasheet(1)"
                     :class="{ active: tableDataactive === 3 }">
                     {{ $t("cart.datasheet") }}
@@ -602,10 +605,10 @@ console.log(currentImg);
                             checkboxNum
                         }})</span> >></span>
             </div>
-            <div class="product-desc" v-if="productData.description != ''">
+            <!-- <div class="product-desc" v-if="productData.description != ''">
                 <h2>{{ $t("product.description") }}</h2>
                 <div class="product-desc-content" v-html="productData.description"></div>
-            </div>
+            </div> -->
             <div class="datasheet_resources" id="secetion2" v-if="productData.certificates.length">
                 <h2>{{ $t("product.related_resources") }}</h2>
                 <div v-if="productDetailData.product?.parameter?.datasheet != ''">
