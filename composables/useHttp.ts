@@ -10,11 +10,7 @@ interface ApiResponse<T> {
 
 async function refreshToken() {
   const userStore = store();
-  const refreshTokenCookie = useCookie('refresh_token', {
-    maxAge: 60 * 60 * 24 * 30,
-    path: '/',
-    sameSite: 'lax'
-  })
+  const refreshTokenCookie = useCookie('refresh_token')
   console.log('refreshTokenCookie', refreshTokenCookie.value);
 
   const config = useRuntimeConfig()
@@ -29,11 +25,7 @@ async function refreshToken() {
   console.log('调式', res,res.code == 200);
   if (res.code == 200) {
     if (res?.data?.access_token) {
-      const accessTokenCookie = useCookie('access_token', {
-        maxAge: 60 * 60 * 24 * 7,
-        path: '/',
-        sameSite: 'lax'
-      })
+      const accessTokenCookie = useCookie('access_token')
       accessTokenCookie.value = res.data.access_token
       // userStore.login.token = res.data.access_token
       return true
@@ -69,14 +61,9 @@ export async function useApi<T = any>(endpoint:any, payload: Record<string, any>
   // 修改请求路径以匹配新的代理配置
   const url = `/api/${endpoint}`; // 这个路径会被代理到 https://api.ebee.com/ebee/{endpoint}
   console.log('Request URL:', url);
-  
-  const token = useCookie('access_token', {
-    maxAge: 60 * 60 * 24 * 7,
-    path: '/',
-    sameSite: 'lax'
-  });
+  const userStore = store();
+  const token = userStore.login.token;
   const Bksessionid = useCookie('Bksessionid');
-   console.log('access_token',token.value);
 
   const options: any = {
     method: 'POST',
@@ -94,8 +81,7 @@ export async function useApi<T = any>(endpoint:any, payload: Record<string, any>
   } else {
     options.headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(payload);
-    console.log('access_token',token.value);
-    options.headers['Authorization'] = `Bearer ${useCookie('access_token').value}`;
+    options.headers['Authorization'] = `Bearer ${token}`;
     options.headers['Bksessionid'] = Bksessionid.value ? Bksessionid.value : '';
   }
 
