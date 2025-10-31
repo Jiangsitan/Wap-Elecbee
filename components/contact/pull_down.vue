@@ -97,11 +97,10 @@ const getItemValue = (item) => {
 }
 const handleContainerClick = () => {
     if (props.readonly) {
-        showDropdown.value = !showDropdown.value
-    } else {
-        if (input.value) {
-            input.value.focus()
-        }
+        return // 禁用时不展示下拉菜单
+    }
+    if (input.value) {
+        input.value.focus()
     }
 }
 const handleInput = (e) => {

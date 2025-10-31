@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { ref, reactive, onMounted, onUnmounted } from 'vue'
-import pull_down from "../../components/contact/pull_down.vue"
+import pull_down from "@/components/contact/pull_down.vue"
 import { useRouter, useRoute } from 'vue-router'
 import store from '~/store';
 import { useI18n } from 'vue-i18n'
@@ -67,7 +67,6 @@ const delivery_form = reactive({
     zone_id: ""
 })
 const apply_text = ref("")
-
 const showDropdown = ref(false)
 const showSelect = ref(false)
 const apply_data = ref({})
@@ -78,6 +77,33 @@ const contact_form = ref({ value: "", cheack: true })
 const selectedShippingMethod = ref<string>('')
 const placeholders = ref("Select")
 const company = ref("")
+
+// 折扣下拉框相关数据
+const selectedDiscount = reactive({
+    name: "",
+    code: ""
+})
+
+const handleDiscountChange = async (data: any) => {
+    console.log(data);
+
+    selectedDiscount.name = data.item.name
+    selectedDiscount.code = data.item.code
+    console.log('selectedDiscount', selectedDiscount);
+    const { data: res01 } = await useCSRApi('account_coupon_use', {
+                coupon_code: selectedDiscount.code,
+            }, false, false)
+            if (res01.code == 200) {
+                const T_data: any = await useApi('pay_checkout', {}, false, false)
+                console.log('调用2');
+                orderList_totals.value = T_data.data?.data?.totals
+                Totaldata.value = T_data.data.data
+                total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
+
+            }
+
+    
+}
 
 const payment_form = reactive({
     cardNumber: "",
@@ -119,12 +145,36 @@ const notUser = ref([{
     name: "Do not use",
     code: "none"
 }])
-console.log('coupons',res?.data?.data?.payment_fee.coupons);
+console.log('coupons', res?.data?.data?.payment_fee.coupons);
 
 if (res?.data?.data?.payment_fee.coupons.length > 0) {
-    res?.data?.data?.payment_fee.coupons.forEach((item: any) => {
-        notUser.value.push({ name: item.name, code: item.code })
-    });
+    res?.data?.data?.payment_fee.coupons.forEach(async (item: any) => {
+        notUser.value.push(
+            {
+                name: `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`,
+                code: item.code
+            }
+
+        )
+        if (item.checked) {
+            console.log('是优惠卷');
+
+            selectedDiscount.name = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+            selectedDiscount.code = item.code
+            const { data: res01 } = await useCSRApi('account_coupon_use', {
+                coupon_code: selectedDiscount.code,
+            }, false, false)
+            if (res01.code == 200) {
+                const T_data: any = await useApi('pay_checkout', {}, false, false)
+                console.log('调用2');
+                orderList_totals.value = T_data.data?.data?.totals
+                Totaldata.value = T_data.data.data
+                total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
+
+            }
+
+        }
+    })
 }
 
 
@@ -144,11 +194,7 @@ const selectCountry = async (item: any, num: number) => {
         Totaldata.value = res3.data.data
         total.value = res3?.data?.data?.totals[res3?.data?.data?.totals.length - 1].amount_format
         const youhuiArray: string[] = [];
-        res3.data.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
-            youhuiArray.push(youhui);
-        });
-        options1.value = [notUser.value, ...youhuiArray]
+
     } else {
         showSelect.value = false
         delivery_form.state = item.name
@@ -179,12 +225,8 @@ const handleChange = async (val: any) => {
         orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
         total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
-        const youhuiArray: string[] = [];
-        T_data.data.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
-            youhuiArray.push(youhui);
-        });
-        options1.value = [notUser.value, ...youhuiArray]
+
+
     } else {
         showNotify({ type: 'danger', message: res01.msg })
     }
@@ -236,17 +278,6 @@ const onShippingMethodChange = async (e: any) => {
     orderList_totals.value = num_res.data?.data?.totals
     Totaldata.value = num_res.data.data
     total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
-    const youhuiArray: string[] = [];
-    Totaldata.value?.data?.data?.payment_fee?.coupons.forEach((item: any) => {
-        let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over $${item.total}`
-        youhuiArray.push(youhui);
-    });
-    addPaymentInfo({
-        total: Totaldata.value.totals?.[Totaldata.value.totals.length - 1]?.value?.toString() || '0',
-        currency: 'USD',
-        payment_type: 'shipping_method'
-    })
-    options1.value = [notUser.value, ...youhuiArray]
 }
 const onSubmit = (val: any) => {
 
@@ -907,7 +938,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                }}</button>
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -991,7 +1022,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -1024,7 +1055,7 @@ onMounted(async () => {
                         <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -1035,7 +1066,7 @@ onMounted(async () => {
                             @click.once="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1105,13 +1136,9 @@ onMounted(async () => {
         <!--  -->
         <div class="order_container">
             <h2>{{ $t("cart.discounts") }}</h2>
-            <pull_down :readonly="true" v-model="company" :options="options1" :placeholder="placeholders"
-                display-key="name" value-key="code" @change="handleChange" class="down" />
-            <div class="text">
-                <div v-for="item, index in orderList_totals" :key="index">
-                    <span>{{ item.title }}</span>
-                    <span>{{ item.amount_format }}</span>
-                </div>
+            <div class="discount_dropdown">
+                <pull_down v-model="selectedDiscount.name" :options="notUser" :placeholder="$t('cart.discounts')"
+                    display-key="name" value-key="code" @change="handleDiscountChange" />
             </div>
         </div>
         <!--  -->
@@ -1119,13 +1146,9 @@ onMounted(async () => {
             <h2>{{ $t("pay.order_note") }}</h2>
             <textarea name="text" class="total_text" placeholder="Add special instructions (optional)"></textarea>
             <div class="text">
-                <li>
-                    <span>Subtotal 2 items</span>
-                    <span>{{ orderList_carts.amount_format }}</span>
-                </li>
-                <li>
-                    <span>Shipping</span>
-                    <span>{{ orderList_carts.quantity }}</span>
+                <li v-for="item in orderList_totals" :key="item.id">
+                    <span>{{ item.title }}</span>
+                    <span>{{ item.amount_format }}</span>
                 </li>
             </div>
         </div>
@@ -1748,6 +1771,18 @@ onMounted(async () => {
         font-size: 30px;
         color: #3F3F3F;
         line-height: 1;
+    }
+
+    .discount_dropdown {
+        margin-top: 20px;
+
+        :deep(.custom-select__input) {
+            font-size: 25px;
+        }
+
+        :deep(.custom-select__option) {
+            font-size: 22px;
+        }
     }
 
     .down {
