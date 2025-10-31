@@ -390,6 +390,8 @@ const pdfs = (img) => {
 }
 // 图片预览方法
 const previewImage = (currentImg, allImages) => {
+console.log(currentImg);
+
     const images = allImages || [currentImg]
     const startPosition = images.indexOf(currentImg)
     showImagePreview({
@@ -615,12 +617,12 @@ const previewImage = (currentImg, allImages) => {
                 </div>
                 <div>
                     <span>Certificates</span>
-                    <div v-for="(item, index) in productData.certificates" :key="index">
+                    <div v-for="(item, index) in productDetailData.product?.certificates" :key="index">
                         <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper flex">
-                            <SwiperSlide class="swiper-slide flex" v-for="v, i in item.images" :key="i">
+                            <SwiperSlide class="swiper-slide flex" v-for="(imageItem,imageIndex) in item.images" :key="imageIndex">
                                 <div>
                                     <div><span>{{ item.name }}</span></div>
-                                    <div><img :src="v" alt="" @click="previewImage(v, item.images)" style="cursor: pointer;"></div>
+                                    <div><img :src="imageItem" alt="" style="cursor: pointer;" @click="previewImage(imageItem, item.images)"></div>
                                     <div class="pdf_img">
                                         <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
                                             <img src="../../assets/images/Products/ico_pdf.png" @click="pdfs(pdfImg)"
@@ -1761,7 +1763,7 @@ const previewImage = (currentImg, allImages) => {
     width: 30px;
     height: 30px;
 }
-:deep(.product-desc){
+:deep(.product-desc-content){
     width: 100%;
     img{
         width: 100%;
