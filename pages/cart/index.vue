@@ -345,6 +345,17 @@ const quantityChange = _.debounce(async (product: any) => {
     cart.value = res.data.data
 
     fetchOrderSummary()
+    const res_12: any = await useCSRApi('country_ship', {
+        country_code: countryItem.value,
+    }, true, false)
+    console.log('关闭');
+    if (res_12.data.data.length > 0) {
+        shippingList.value = res_12.data.data
+        shippingMethodActive.value = res_12.data.data[0]
+    } else {
+        shippingList.value = []
+        shippingMethodActive.value = {}
+    }
 
 }, 500);
 
