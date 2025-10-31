@@ -1297,7 +1297,7 @@ console.log(currentImg);
     }
 }
 
-.product-desc-content{
+.product-desc{
     max-width: 100%;
     margin: 0 auto;
     padding: 39px 16px 22px;
