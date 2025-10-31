@@ -5,11 +5,7 @@ export const ssr = false; // 仅客户端渲染
 
 // 刷新token函数
 async function refreshToken() {
-  const refreshTokenCookie = useCookie('refresh_token', {
-    maxAge: 60 * 60 * 24 * 30,
-    path: '/',
-    sameSite: 'lax'
-  })
+  const refreshTokenCookie = useCookie('refresh_token')
   const route = useRoute();
   const userStore = store();
   const config = useRuntimeConfig()
@@ -26,11 +22,7 @@ async function refreshToken() {
   console.log('调式', res,res.code == 200);
   if (res.code == 200) {
     if (res?.data?.access_token) {
-      const accessTokenCookie = useCookie('access_token', {
-        maxAge: 60 * 60 * 24 * 7,
-        path: '/',
-        sameSite: 'lax'
-      })
+      const accessTokenCookie = useCookie('access_token')
       accessTokenCookie.value = res.data.access_token
       return true
     }
@@ -79,16 +71,12 @@ export async function useCSRApi<T = any>(
     let headers: Record<string, string> = {};
 
     // 添加token认证头
-    const token = useCookie('access_token', {
-      maxAge: 60 * 60 * 24 * 7,
-      path: '/',
-      sameSite: 'lax'
-    });
+    const userStore = store();
+    const token = userStore.login.token;
     const Bksessionid = useCookie('Bksessionid');
-    console.log('CSR API - Using token:', token.value);
     
-    if (token.value) {
-      headers['Authorization'] = `Bearer ${token.value}`;
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
     }
     if (Bksessionid.value) {
       headers['Bksessionid'] = Bksessionid.value;
@@ -143,14 +131,10 @@ export async function useCSRApi<T = any>(
       const success = await ensureRefreshToken();
       if (success) {
         try {
-          const token = useCookie('access_token', {
-            maxAge: 60 * 60 * 24 * 7,
-            path: '/',
-            sameSite: 'lax'
-          });
+          const token = useCookie('access_token');
           const Bksessionid = useCookie('Bksessionid');
           const retryHeaders: Record<string, string> = {};
-          if (token.value) retryHeaders['Authorization'] = `Bearer ${token.value}`;
+          if (token) retryHeaders['Authorization'] = `Bearer ${token}`;
           if (Bksessionid.value) retryHeaders['Bksessionid'] = Bksessionid.value;
           if (!isFileUpload) retryHeaders['Content-Type'] = 'application/json';
 
@@ -182,16 +166,12 @@ export async function useCSRApi<T = any>(
       if (success) {
         // 刷新成功，重新请求
         try {
-          const token = useCookie('access_token', {
-            maxAge: 60 * 60 * 24 * 7,
-            path: '/',
-            sameSite: 'lax'
-          });
+          const token = useCookie('access_token');
           const Bksessionid = useCookie('Bksessionid');
           
           let retryHeaders: Record<string, string> = {};
-          if (token.value) {
-            retryHeaders['Authorization'] = `Bearer ${token.value}`;
+          if (token) {
+            retryHeaders['Authorization'] = `Bearer ${token}`;
           }
           if (Bksessionid.value) {
             retryHeaders['Bksessionid'] = Bksessionid.value;
@@ -291,8 +271,8 @@ export async function useCSRUpload<T = any>(
     const token = useCookie('access_token');
     const Bksessionid = useCookie('Bksessionid');
     
-    if (token.value) {
-      headers['Authorization'] = `Bearer ${token.value}`;
+    if (token) {
+      headers['Authorization'] = `Bearer ${token}`;
     }
     if (Bksessionid.value) {
       headers['Bksessionid'] = Bksessionid.value;
@@ -313,7 +293,7 @@ export async function useCSRUpload<T = any>(
           const token = useCookie('access_token');
           const Bksessionid = useCookie('Bksessionid');
           const retryHeaders: Record<string, string> = {};
-          if (token.value) retryHeaders['Authorization'] = `Bearer ${token.value}`;
+          if (token) retryHeaders['Authorization'] = `Bearer ${token}`;
           if (Bksessionid.value) retryHeaders['Bksessionid'] = Bksessionid.value;
 
           const retryFormData = new FormData();
@@ -359,8 +339,8 @@ export async function useCSRUpload<T = any>(
           const Bksessionid = useCookie('Bksessionid');
           
           const retryHeaders: Record<string, string> = {};
-          if (token.value) {
-            retryHeaders['Authorization'] = `Bearer ${token.value}`;
+          if (token) {
+            retryHeaders['Authorization'] = `Bearer ${token}`;
           }
           if (Bksessionid.value) {
             retryHeaders['Bksessionid'] = Bksessionid.value;

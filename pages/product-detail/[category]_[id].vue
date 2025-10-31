@@ -75,7 +75,7 @@ const TotalData = ref()
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', { id: route.params.id, name: route.params.category }, false)
-        
+
         TotalData.value = res.data.data.product
         productsStore.products.productsList = res.data.data
         is_special.value = res.data.data.product.master_sku.is_special
@@ -199,9 +199,9 @@ const selectItem = (item, index) => {
     ceshiText.value = item
     showLi.value = false
 }
-const tabData = ref([{ tit: "Specification" }, 
-{ tit: "Description" }, 
-{ tit: 'Reviews' }, 
+const tabData = ref([{ tit: "Specification" },
+{ tit: "Description" },
+{ tit: 'Reviews' },
 { tit: "Datasheet" }])
 const popup = async () => {
     if (popupList.value.value3 === 0) {
@@ -393,7 +393,7 @@ const pdfs = (img) => {
 }
 // 图片预览方法
 const previewImage = (currentImg, allImages) => {
-console.log(currentImg);
+    console.log(currentImg);
 
     const images = allImages || [currentImg]
     const startPosition = images.indexOf(currentImg)
@@ -567,10 +567,11 @@ console.log(currentImg);
                     :class="{ active: tableDataactive === 3 }">
                     {{ $t("cart.datasheet") }}
                 </div>
-                <div @click="peoductDatasheet(2)" v-if="productData.certificates.length > 0" :class="{ active: tableDataactive === 2 }">
+                <div @click="peoductDatasheet(2)" v-if="productData.certificates.length > 0"
+                    :class="{ active: tableDataactive === 2 }">
                     {{ $t("product.reviews") }}
                 </div>
-                
+
             </div>
         </div>
         <div class="datasheet_content">
@@ -609,33 +610,36 @@ console.log(currentImg);
                 <h2>{{ $t("product.description") }}</h2>
                 <div class="product-desc-content" v-html="productData.description"></div>
             </div> -->
-            <div class="datasheet_resources" id="secetion2" v-if="productDetailData.product?.certificates?.length > 0 || productDetailData.product?.parameter?.datasheet">
+            <div class="datasheet_resources" id="secetion2"
+                v-if="productDetailData.product?.certificates?.length > 0 || productDetailData.product?.parameter?.datasheet">
                 <h2>{{ $t("product.related_resources") }}</h2>
                 <div v-if="productDetailData.product?.parameter?.datasheet">
-                    <span>{{ $t("cart.datasheet") }}</span>
-                    <div>
-                        <img src="../../assets/images/Products/ico_pdf.png" alt="">
-                        <NuxtLink :to="productDetailData.product?.parameter?.datasheet" target="_blank" class=" text-[#B3B3B3] ml-1" style="font-size:12px;">{{ productDetailData.product?.skus[0]?.sku }}</NuxtLink>
+                    <div class="certificate_title">{{ $t("cart.datasheet") }}</div>
+                    <div class="flex items-center pt-4 pb-4">
+                        <img src="../../assets/images/Products/ico_pdf.png" alt="" style="width: 16px; height: 16px;">
+                        <NuxtLink :to="productDetailData.product?.parameter?.datasheet" target="_blank"
+                            class=" text-[#B3B3B3] ml-1" style="font-size:12px;">{{
+                                productDetailData.product?.skus[0]?.sku }}</NuxtLink>
                     </div>
                 </div>
                 <div v-if="productDetailData.product?.certificates?.length > 0">
-                    <span>Certificates</span>
-                    <div v-for="(item, index) in productDetailData.product?.certificates" :key="index">
-                        <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper flex">
-                            <SwiperSlide class="swiper-slide flex" v-for="(imageItem,imageIndex) in item.images" :key="imageIndex">
-                                <div>
-                                    <div><span>{{ item.name }}</span></div>
-                                    <div><img :src="imageItem" alt="" style="cursor: pointer;" @click="previewImage(imageItem, item.images)"></div>
-                                    <div class="pdf_img">
-                                        <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
-                                            <img src="../../assets/images/Products/ico_pdf.png" @click="pdfs(pdfImg)"
-                                                alt="">
-                                        </div>
-                                    </div>
+                    <div class="certificate_title">Certificates</div>
+                    <div class="certificate_list">
+                        <div v-for="(item, index) in productDetailData.product?.certificates" :key="index"
+                        class="certificate_item">
+                        <div v-for="(imageItem, imageIndex) in item.images" :key="imageIndex" class="flex flex-col items-center">
+                            <div class="certificate_name"><span>{{ item.name }}</span></div>
+                            <div class="certificate_image"><img :src="imageItem" alt="" style="cursor: pointer;"
+                                    @click="previewImage(imageItem, item.images)"></div>
+                            <div class="pdf_img flex justify-end items-center">
+                                <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
+                                    <img src="../../assets/images/Products/ico_pdf.png" @click="pdfs(pdfImg)" alt="">
                                 </div>
-                            </SwiperSlide>
-                        </Swiper>
+                            </div>
+                        </div>
                     </div>
+                    </div>
+                    
 
                 </div>
             </div>
@@ -712,6 +716,7 @@ console.log(currentImg);
                     </SwiperSlide>
                 </Swiper>
             </div>
+
         </div>
     </div>
     <ProductDetailTabbar :productInfo="productDetailData" :quantity="numData" />
@@ -1185,122 +1190,84 @@ console.log(currentImg);
 .datasheet_resources {
     max-width: 100%;
     margin: 0 auto;
-    padding: 39px 16px 22px;
+    padding: 39px 20px;
     background-color: #fff;
     box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
     border-radius: 10px;
     margin-top: 20px;
 
-    .my_Swiper {
-        margin-top: 21px;
-
-        .swiper-slide {
-            overflow: hidden;
-            border-radius: 4px 4px 4px 4px;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            padding: 16px 12px 16px 16px;
-
-            span {
-                display: -webkit-box;
-                -webkit-line-clamp: 1;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                font-weight: 500;
-                font-size: 18px;
-                color: #232323;
-            }
-
-            >div {
-                margin-top: 6;
-                padding: 0px 16px;
-
-                img {
-                    width: 100%;
-                    height: 100%;
-                }
-            }
-
-            .pdf_img {
-                display: flex;
-                justify-content: flex-end;
-                align-items: center;
-                margin-top: 6px;
-                width: 100%;
-
-                >div {
-                    margin-right: 4px;
-                    width: 16px;
-                    height: 16px;
-                }
-
-                >div:last-child {
-                    margin-right: 0;
-                }
-
-                img {
-                    width: 100%;
-                    height: 100%;
-                }
-
-                >img:nth-child(n+2) {
-                    margin-right: 4px;
-                }
-            }
-        }
-    }
-
-    >h2 {
-        position: relative;
-        font-size: 23px;
+    h2 {
+        font-size: 22px;
         color: #232323;
         font-weight: 600;
         line-height: 1;
+        margin-bottom: 20px;
     }
 
-    >div:nth-child(2) {
-        margin-top: 21px;
+    .certificate_item {
+        margin-top: 16px;
+        width: 156px;
+        height: 220px;
+        background: #FFFFFF;
+        border-radius: 4px 4px 4px 4px;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 16px 12px 16px 16px;
+        border-radius: 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
 
-        div {
-            padding: 28px 0 28px 39px;
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-
-            img {
-                width: 24px;
-                height: 24px;
+        .certificate_name {
+            font-size: 18px;
+            color: #232323;
+            width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .certificate_image{
+            width: 92px;
+            height: 131px;
+            margin-top: 10px;
+            img{
+                width: 100%;
+                height: 100%;
             }
-
-            span {
-                display: inline-block;
-                font-weight: 600;
-                font-size: 16px;
-                color: #FFC320;
-                text-align: left;
-                font-style: normal;
-                text-transform: none;
-                margin-left: 6px;
+        }
+        .pdf_img{
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 6px;
+            transform: translateY(4px);
+            img{
+                width: 16px;
+                height: 16px;
             }
         }
     }
 
-    >div>span {
-        display: block;
+    .certificate_title {
+        width: 100%;
+        height: 50px;
+        background: #FFC320;
+        border-radius: 12px 12px 0px 0px;
         font-weight: 500;
         font-size: 22px;
         color: #232323;
-        text-align: left;
-        font-style: normal;
-        text-transform: none;
-        line-height: 1;
-        background-color: #FFC320;
-        padding: 11px 8px 10px 40px;
-        border-radius: 12px 12px 0px 0px;
+        display: flex;
+        align-items: center;
+        padding-left: 20px;
+    }
+    .certificate_list{
+        overflow-x: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
     }
 }
 
-.product-desc{
+.product-desc {
     max-width: 100%;
     margin: 0 auto;
     padding: 39px 16px 22px;
@@ -1308,7 +1275,8 @@ console.log(currentImg);
     box-shadow: 1px 1px 4px 0px rgba(209, 209, 209, 0.25), -1px -1px 4px 0px rgba(209, 209, 209, 0.25);
     border-radius: 10px;
     margin-top: 20px;
-    h2{
+
+    h2 {
         font-size: 22px;
         color: #232323;
         font-weight: 600;
@@ -1766,20 +1734,33 @@ console.log(currentImg);
     width: 30px;
     height: 30px;
 }
-:deep(.product-desc-content){
+
+:deep(.product-desc-content) {
     width: 100%;
-    img{
+
+    img {
         width: 100%;
         max-width: 700px;
         height: auto;
     }
-    .seiya-category-product-detail{
+
+    .seiya-category-product-detail {
         width: 700px !important;
         height: auto !important;
         margin: 0 auto !important;
     }
-    h2{
+
+    h2 {
         font-size: 80px !important;
+    }
+}
+
+.certificate_item {
+
+
+    img {
+        width: 92px;
+        height: 131px;
     }
 }
 </style>

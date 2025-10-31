@@ -8,16 +8,9 @@ export const useLoginStore = defineStore(
   () => {
     const token = ref<any>('')
     const userInfo = ref<any>({})
-    const accessToken = useCookie('access_token', {
-      maxAge: 60 * 60 * 24 * 7, // 7天
-      path: '/',
-      sameSite: 'lax'
-    })
-    const refreshToken = useCookie('refresh_token', {
-      maxAge: 60 * 60 * 24 * 30, // 30天
-      path: '/',
-      sameSite: 'lax'
-    })
+    const accessToken = useCookie('access_token')
+    const refreshToken = useCookie('refresh_token')
+    const config = useRuntimeConfig()
     //登出
     const logout = async () => {
       if(process.client){
@@ -35,7 +28,7 @@ export const useLoginStore = defineStore(
           if(res.data.code == 401){ 
             token.value = ''
             userInfo.value = {}
-            navigateTo('/login')
+            window.location.href = config.public.baseUrl
             // 彻底清除cookie
             accessToken.value = null
             refreshToken.value = null
