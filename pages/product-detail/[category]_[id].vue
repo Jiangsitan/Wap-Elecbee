@@ -609,16 +609,16 @@ console.log(currentImg);
                 <h2>{{ $t("product.description") }}</h2>
                 <div class="product-desc-content" v-html="productData.description"></div>
             </div> -->
-            <div class="datasheet_resources" id="secetion2" v-if="productData.certificates.length">
+            <div class="datasheet_resources" id="secetion2" v-if="productDetailData.product?.certificates?.length > 0 || productDetailData.product?.parameter?.datasheet">
                 <h2>{{ $t("product.related_resources") }}</h2>
-                <div v-if="productDetailData.product?.parameter?.datasheet != ''">
+                <div v-if="productDetailData.product?.parameter?.datasheet">
                     <span>{{ $t("cart.datasheet") }}</span>
                     <div>
                         <img src="../../assets/images/Products/ico_pdf.png" alt="">
                         <NuxtLink :to="productDetailData.product?.parameter?.datasheet" target="_blank" class=" text-[#B3B3B3] ml-1" style="font-size:12px;">{{ productDetailData.product?.skus[0]?.sku }}</NuxtLink>
                     </div>
                 </div>
-                <div>
+                <div v-if="productDetailData.product?.certificates?.length > 0">
                     <span>Certificates</span>
                     <div v-for="(item, index) in productDetailData.product?.certificates" :key="index">
                         <Swiper :slides-per-view="3" :space-between="20" class="my_Swiper flex">
