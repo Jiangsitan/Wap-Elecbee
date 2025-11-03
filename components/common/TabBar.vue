@@ -51,7 +51,7 @@ const localePath = useLocalePath()
 const userStore = store()
 const route = useRoute()
 const active = ref<number>(-1)
-const token = useCookie('access_token')
+const token = useCookie('access_token_wrap')
 // 规范化路径，移除语言前缀（如 /en 或 /zh_cn），确保计算高亮一致
 const normalizePath = (path: string) => {
   return path.replace(/^\/(en|zh_cn)(?=\/|$)/, '')

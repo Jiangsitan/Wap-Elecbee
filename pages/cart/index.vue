@@ -222,7 +222,7 @@ const isCountryOpen = ref(false);
 const { t } = useI18n()
 const countryRef = ref<HTMLElement | null>(null);
 const countryActive = ref<any>({});
-const token = useCookie('access_token')
+const token = useCookie('access_token_wrap')
 const breadcrumbItems = ref([
     { title: 'Home', path: '/' },
     { title: 'Shopping Cart', path: '' },
@@ -239,7 +239,6 @@ const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
 // 批量全选/取消的进行中标记，避免子项触发多次接口
 const isBulkToggling = ref(false)
-refreshNuxtData()
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id

@@ -8,8 +8,8 @@ export const useLoginStore = defineStore(
   () => {
     const token = ref<any>('')
     const userInfo = ref<any>({})
-    const accessToken = useCookie('access_token')
-    const refreshToken = useCookie('refresh_token')
+    const accessToken = useCookie('access_token_wrap')
+    const refreshToken = useCookie('refresh_token_wrap')
     const config = useRuntimeConfig()
     //登出
     const logout = async () => {

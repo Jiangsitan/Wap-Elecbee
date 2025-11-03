@@ -86,8 +86,8 @@ const router = useRouter()
 const { t, locale } = useI18n()
 const loginStore = useLoginStore()
 const localePath = useLocalePath()
-const accessToken = useCookie('access_token')
-const refreshToken = useCookie('refresh_token')
+const accessToken = useCookie('access_token_wrap')
+const refreshToken = useCookie('refresh_token_wrap')
 
 // 面包屑导航
 const breadcrumbItems = ref([

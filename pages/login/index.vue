@@ -112,12 +112,12 @@ const pwdSubmit = async (values: any) => {
       showToast.success('Sign In successfully')
       
       // 先设置cookie（配置相同的选项）
-      const userToken = useCookie('access_token', {
+      const userToken = useCookie('access_token_wrap', {
         maxAge: 60 * 60 * 24 * 7, // 7天
         path: '/',
         sameSite: 'lax'
       })
-      const refreshTokenCookie = useCookie('refresh_token', {
+      const refreshTokenCookie = useCookie('refresh_token_wrap', {
         maxAge: 60 * 60 * 24 * 30, // 30天
         path: '/',
         sameSite: 'lax'

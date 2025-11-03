@@ -1,7 +1,7 @@
 
 
 export default defineNuxtRouteMiddleware((to, from) => {
-  const token = useCookie('access_token')
+  const token = useCookie('access_token_wrap')
   const localePath = useLocalePath()
   watch(
     () => token.value, // 监听 token 的值

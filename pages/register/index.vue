@@ -156,8 +156,8 @@ const onSubmit = async (values: any) => {
     if (res?.data?.code === 200) {
       showToast.success(t('register.registration_successful'))
       userStore.login.token = res.data.data.access_token
-      const userToken = useCookie('access_token')
-      const refreshToken = useCookie('refresh_token')
+      const userToken = useCookie('access_token_wrap')
+      const refreshToken = useCookie('refresh_token_wrap')
       userToken.value = res.data.data.access_token
       refreshToken.value = res.data.data.refresh_token
 

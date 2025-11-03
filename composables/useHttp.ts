@@ -10,7 +10,7 @@ interface ApiResponse<T> {
 
 async function refreshToken() {
   const userStore = store();
-  const refreshTokenCookie = useCookie('refresh_token')
+  const refreshTokenCookie = useCookie('refresh_token_wrap')
   console.log('refreshTokenCookie', refreshTokenCookie.value);
 
   const config = useRuntimeConfig()
@@ -20,21 +20,21 @@ async function refreshToken() {
 
   const res: any = await $fetch(baseApi + `/api/account_refresh_access_token`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer refresh_token_' + refreshTokenCookie.value, }
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer refresh_token' + refreshTokenCookie.value, }
   })
   console.log('调式', res,res.code == 200);
   if (res.code == 200) {
     if (res?.data?.access_token) {
-      const accessTokenCookie = useCookie('access_token')
+      const accessTokenCookie = useCookie('access_token_wrap')
       accessTokenCookie.value = res.data.access_token
-      // userStore.login.token = res.data.access_token
+      // userStore.login.token = res.data.access_token_wrap
       return true
     }
   } else {
     const route = useRoute();
     navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`)
-    const accessTokenCookie = useCookie('access_token', { path: '/' })
-    const refreshToken = useCookie('refresh_token', { path: '/' })
+    const accessTokenCookie = useCookie('access_token_wrap', { path: '/' })
+    const refreshToken = useCookie('refresh_token_wrap', { path: '/' })
     accessTokenCookie.value = null
     refreshToken.value = null
     userStore.login.token = ''

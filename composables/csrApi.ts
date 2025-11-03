@@ -5,7 +5,7 @@ export const ssr = false; // 仅客户端渲染
 
 // 刷新token函数
 async function refreshToken() {
-  const refreshTokenCookie = useCookie('refresh_token')
+  const refreshTokenCookie = useCookie('refresh_token_wrap')
   const route = useRoute();
   const userStore = store();
   const config = useRuntimeConfig()
@@ -17,19 +17,19 @@ async function refreshToken() {
 
   const res: any = await $fetch(baseApi + `/api/account_refresh_access_token`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer refresh_token_' + refreshTokenCookie.value, }
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer refresh_token' + refreshTokenCookie.value, }
   })
   console.log('调式', res,res.code == 200);
   if (res.code == 200) {
     if (res?.data?.access_token) {
-      const accessTokenCookie = useCookie('access_token')
-      accessTokenCookie.value = res.data.access_token
+      const accessTokenCookie = useCookie('access_token_wrap')
+      accessTokenCookie.value = res.data.access_token_wrap
       return true
     }
   } else {
     navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
-    const accessTokenCookie = useCookie('access_token', { path: '/' })
-    const refreshToken = useCookie('refresh_token', { path: '/' })
+    const accessTokenCookie = useCookie('access_token_wrap', { path: '/' })
+    const refreshToken = useCookie('refresh_token_wrap', { path: '/' })
     accessTokenCookie.value = null
     refreshToken.value = null
     userStore.login.token = ''
@@ -77,6 +77,7 @@ export async function useCSRApi<T = any>(
     
     if (token) {
       headers['Authorization'] = `Bearer ${token}`;
+      console.log('token', token);
     }
     if (Bksessionid.value) {
       headers['Bksessionid'] = Bksessionid.value;
@@ -131,7 +132,7 @@ export async function useCSRApi<T = any>(
       const success = await ensureRefreshToken();
       if (success) {
         try {
-          const token = useCookie('access_token');
+          const token = useCookie('access_token_wrap');
           const Bksessionid = useCookie('Bksessionid');
           const retryHeaders: Record<string, string> = {};
           if (token) retryHeaders['Authorization'] = `Bearer ${token}`;
@@ -166,7 +167,7 @@ export async function useCSRApi<T = any>(
       if (success) {
         // 刷新成功，重新请求
         try {
-          const token = useCookie('access_token');
+          const token = useCookie('access_token_wrap');
           const Bksessionid = useCookie('Bksessionid');
           
           let retryHeaders: Record<string, string> = {};
@@ -268,7 +269,7 @@ export async function useCSRUpload<T = any>(
 
     // 添加token认证头
     const headers: Record<string, string> = {};
-    const token = useCookie('access_token');
+    const token = useCookie('access_token_wrap');
     const Bksessionid = useCookie('Bksessionid');
     
     if (token) {
@@ -290,7 +291,7 @@ export async function useCSRUpload<T = any>(
       const success = await ensureRefreshToken();
       if (success) {
         try {
-          const token = useCookie('access_token');
+          const token = useCookie('access_token_wrap');
           const Bksessionid = useCookie('Bksessionid');
           const retryHeaders: Record<string, string> = {};
           if (token) retryHeaders['Authorization'] = `Bearer ${token}`;
@@ -335,7 +336,7 @@ export async function useCSRUpload<T = any>(
       if (success) {
         // 刷新成功，重新请求
         try {
-          const token = useCookie('access_token');
+          const token = useCookie('access_token_wrap');
           const Bksessionid = useCookie('Bksessionid');
           
           const retryHeaders: Record<string, string> = {};

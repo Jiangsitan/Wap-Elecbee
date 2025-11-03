@@ -25,7 +25,7 @@ const coupons_data = ref<any>({})
 const localePath = useLocalePath()
 const titles = ref("")
 const loadingStates = ref<Record<number, boolean>>({})
-const token = useCookie('access_token')
+const token = useCookie('access_token_wrap')
 const coupons_list = async () => {
     const res: any = await useApi('coupons', {}, false, false)
     coupons_data.value = res?.data?.data
