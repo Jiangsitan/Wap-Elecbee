@@ -254,6 +254,11 @@
             "description": "Elecbee: Tam seri elektrik konnektörleri ve elektronik bileşenleri tedarikçisi. Dayanıklı çözümler, rekabetçi fiyatlar, 1 yıl garanti.",
             "keywords": "Elecbee konnektörleri,elektrik konnektörleri,elektronik bileşenler,endüstriyel su geçirmez konnektörler,özel kablo montajları,M12 konnektörleri"
         },
+        "search": {
+            "title": "Çevrimiçi {query} bulun | Elecbee",
+            "description": "{query}, Ucuz {query}, Yüksek kaliteli {query}, {query} çevrimiçi satın alın, {query} tedarikçisi",
+            "keywords": "Elecbee.com’da uygun fiyatlar ve küresel teslimatla yüksek kaliteli {query} satın alın. Elecbee, elektronik konnektör ve bileşenlerde uzmanlaşmıştır ve {query} ürünlerini ABD, Birleşik Krallık, Avustralya, Fransa, Almanya, İtalya, Kanada, Hindistan ve daha birçok ülkeye toptan ve perakende olarak sunar."
+        },
         "faqs": {
             "title": "Elecbee SSS - Sık Sorulan Sorular",
             "description": "Elecbee siparişleri, kargo, ödeme ve ürün desteği hakkında yaygın soruların yanıtlarını bulun. Burada hızlı yardım ve çözümler alın.",
@@ -592,6 +597,7 @@
         "returning_desc": "İade, gönderim tarihinden itibaren 30 gün içinde tamamlandığında genellikle kabul edilir, lütfen iade yetkilendirmesi için müşteri hizmetleriyle iletişime geçin. Parçalar kullanılmamış ve orijinal ambalajında olmalıdır. Müşteri gönderim ücretinden sorumludur."
     },
     "user": {
+        "apply_to_over":"Şu tutarın üzerindeki siparişlere uygulanır",
         "quote": "Teklif",
         "betler_price_more_quantity": "Daha fazla miktar için daha iyi fiyat?",
     "use_coupon": "Kupon Kullan",

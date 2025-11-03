@@ -254,6 +254,11 @@
             "description": "Elecbee : Fournisseur complet de connecteurs électriques et composants électroniques. Solutions durables, prix compétitifs, garantie 1 an.",
             "keywords": "connecteurs Elecbee,connecteurs électriques,composants électroniques,connecteurs étanches industriels,assemblages de câbles personnalisés,connecteurs M12"
         },
+        "search": {
+            "title": "Trouver {query} en ligne | Elecbee",
+            "description": "{query}, {query} pas cher, {query} de haute qualité, Acheter {query} en ligne, Fournisseur de {query}",
+            "keywords": "Achetez des {query} de haute qualité sur Elecbee.com à petits prix avec livraison mondiale. Elecbee est spécialisé dans les connecteurs et composants électroniques et propose des {query} en gros et au détail vers les États‑Unis, le Royaume‑Uni, l’Australie, la France, l’Allemagne, l’Italie, le Canada, l’Inde, etc."
+        },
         "faqs": {
             "title": "Elecbee FAQ - Questions fréquemment posées",
             "description": "Trouvez des réponses aux questions courantes sur les commandes Elecbee, l'expédition, le paiement et le support produit. Obtenez une aide rapide et des solutions ici.",
@@ -592,6 +597,7 @@
     "returning_desc": "Les retours sont généralement acceptés dans les 30 jours suivant l'expédition, veuillez contacter le service client pour obtenir une autorisation de retour. Les pièces doivent être neuves et dans leur emballage d'origine. Le client doit prendre en charge les frais d'expédition."
   },
   "user": {
+    "apply_to_over":"S'applique aux commandes supérieures à",
     "quote": "Devis",
     "betler_price_more_quantity": "Meilleur prix pour plus de quantité ?",
     "use_coupon": "Utiliser le coupon",

@@ -170,6 +170,8 @@ if (res?.data?.data?.payment_fee.coupons.length > 0) {
                 orderList_totals.value = T_data.data?.data?.totals
                 Totaldata.value = T_data.data.data
                 total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
+                console.log('优惠卷',notUser.value);
+                
 
             }
 
@@ -212,25 +214,6 @@ const showDropdowns = (num: number) => {
 }
 
 const payment_Submit = () => { }
-const handleChange = async (val: any) => {
-    const { data: res01 } = await useCSRApi('account_coupon_use', {
-        // cart_id: val.value == "" ? "" : Totaldata.value.carts.carts[0]?.sku_id,
-        coupon_code: val.displayText == "Do not use" ? "none" : Totaldata.value.payment_fee.coupons[val.index - 1].code,
-    }, true, false)
-    if (res01.code == 200) {
-        // showNotify({ type: 'success', message: 'Apply successfully!' });
-        showToast.success('Add to cart successfully')
-        const T_data: any = await useApi('pay_checkout', {}, false, false)
-        console.log('调用2');
-        orderList_totals.value = T_data.data?.data?.totals
-        Totaldata.value = T_data.data.data
-        total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
-
-
-    } else {
-        showNotify({ type: 'danger', message: res01.msg })
-    }
-}
 
 const switchfocus = ref(false)
 const isValidEmail = (email: string): boolean => {

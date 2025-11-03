@@ -176,7 +176,7 @@ const payAdd = (async (val: any) => {
                                     <p>{{ item.ajax_name }}</p>
                                 </div>
                                 <div>
-                                    <span @click="navLink(item)">{{ item.master_sku.origin_price_format }}</span>
+                                    <span @click="navLink(item)">{{ item.master_sku.price_format }}</span>
                                     <i @click="payAdd(item)"><img src="../.././assets/images/customcables/ic_gwc.png"
                                             alt=""></i>
                                 </div>
@@ -187,7 +187,7 @@ const payAdd = (async (val: any) => {
                                     <p>{{ item.ajax_name }}</p>
                                 </div>
                                 <div>
-                                    <span @click="navLink(item)">{{ item.master_sku.origin_price_format }}</span>
+                                    <span @click="navLink(item)">{{ item.master_sku.price_format }}</span>
                                     <i @click="payAdd(item)"><img src="../.././assets/images/customcables/ic_gwc.png"
                                             alt=""></i>
                                 </div>

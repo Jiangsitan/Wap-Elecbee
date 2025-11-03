@@ -254,6 +254,11 @@
             "description": "Elecbee: Fornecedor completo de conectores elétricos e componentes eletrônicos. Soluções duráveis, preços competitivos, garantia de 1 ano.",
             "keywords": "conectores Elecbee,conectores elétricos,componentes eletrônicos,conectores industriais à prova d'água,montagens de cabos personalizadas,conectores M12"
         },
+        "search": {
+            "title": "Encontrar {query} online | Elecbee",
+            "description": "{query}, {query} barato, {query} de alta qualidade, Comprar {query} online, Fornecedor de {query}",
+            "keywords": "Compre {query} de alta qualidade na Elecbee.com com preços baixos e entrega global. A Elecbee é especializada em conectores e componentes eletrônicos, oferecendo {query} no atacado e no varejo para os EUA, Reino Unido, Austrália, França, Alemanha, Itália, Canadá, Índia e mais."
+        },
         "faqs": {
             "title": "Elecbee FAQ - Perguntas frequentes",
             "description": "Encontre respostas para perguntas comuns sobre pedidos Elecbee, envio, pagamento e suporte de produtos. Obtenha ajuda rápida e soluções aqui.",
@@ -593,6 +598,7 @@
         "returning_desc": "Devoluções normalmente são aceitas quando concluídas dentro de 30 dias a partir da data de envio. Entre em contato com o serviço ao cliente para obter uma autorização de devolução. As peças devem estar sem uso e na embalagem original. O cliente é responsável pelo frete."
     },
     "user": {
+        "apply_to_over":"Aplicável a pedidos acima de",
         "specification":"Especificação",
         "order_details": "Detalhes do Pedido",
         "order_no": "Nº do Pedido",

@@ -259,6 +259,11 @@
             "description": "Elecbee 주문, 배송, 결제 및 제품 지원에 대한 일반적인 질문의 답변을 찾아보세요. 여기서 빠른 도움과 솔루션을 얻을 수 있습니다.",
             "keywords": "Elecbee FAQ, Elecbee 도움말, Elecbee 지원, 주문 질문, 배송, 결제"
         },
+        "search": {
+            "title": "온라인에서 {query} 찾기 | Elecbee",
+            "description": "{query}, 저렴한 {query}, 고품질 {query}, {query} 온라인 구매, {query} 공급업체",
+            "keywords": "Elecbee.com에서 저렴한 가격과 전세계 배송으로 고품질 {query}를 구매하세요. Elecbee는 전자 커넥터 및 부품을 전문으로 하며, 미국, 영국, 호주, 프랑스, 독일, 이탈리아, 캐나다, 인도 등으로 {query}를 도매 및 소매로 제공합니다."
+        },
         "contact_us": {
             "title": "Elecbee 문의 - 저희 팀과 연락하세요",
             "description": "도움이 필요하신가요? 주문, 제품, 배송 또는 파트너십에 대한 문의사항은 Elecbee 고객 서비스에 연락해 주세요. 저희가 도와드리겠습니다.",
@@ -592,6 +597,7 @@
         "returning_desc": "배송일로부터 30일 이내에 반품을 완료하는 경우 일반적으로 반품이 승인됩니다. 반품 승인을 위해 고객 서비스에 문의하세요. 제품은 미사용 상태이며 원래 포장 상태여야 합니다. 고객은 반품 배송비를 부담해야 합니다."
     },
     "user": {
+        "apply_to_over":"다음 금액 이상 주문에 적용",
         "quote": "견적",
     "use_coupon": "쿠폰 사용",
     "betler_price_more_quantity": "수량이 많을수록 더 좋은 가격?",

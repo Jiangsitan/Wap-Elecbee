@@ -259,6 +259,11 @@
       "description": "Elecbee: Full-line electrical connectors & electronic components supplier. Durable solutions, competitive pricing, 1-year warranty.",
       "keywords": "Elecbee connectors,electrical connectors,electronic components,industrial waterproof connectors,custom cable assemblies,M12 connectors"
     },
+    "search": {
+            "title": "{query} online finden | Elecbee",
+            "description": "{query}, Günstige {query}, Hochwertige {query}, {query} online kaufen, {query} Anbieter",
+            "keywords": "Kaufen Sie hochwertige {query} zu günstigen Preisen mit weltweitem Versand auf Elecbee.com. Elecbee ist auf elektronische Steckverbinder und Komponenten spezialisiert und bietet {query} im Groß- und Einzelhandel in die USA, UK, Australien, Frankreich, Deutschland, Italien, Kanada, Indien u. a. an."
+        },
     "faqs": {
       "title": "Elecbee FAQ - Frequently Asked Questions",
       "description": "Find answers to common questions about Elecbee orders, shipping, payment, and product support. Get quick help and solutions here.",
@@ -599,7 +604,7 @@
     "returning_desc":"Returns are normally accepted when completed within 30 days from date of shipment, please contact customer service for a return authorization. Parts should be unused and in original packaging. Customer has to take charge for the shipping"
   },
   "user": {
-    "Apply_tover":"Apply to orders over",
+    "apply_to_over":"Apply to orders over",
     "specification":"Specification",
     "quote":"Quote",
     "betler_price_more_quantity":"Better price for more quantity?",

@@ -44,6 +44,14 @@ const breadcrumbItems = ref([
   }
 ])
 
+useHead(() => ({
+  title: $t('seo.search.title', { query: route.params.keyword }),
+  meta: [
+    { name: 'description', content: $t('seo.search.description', { query: route.params.keyword }) },
+    { name: 'keywords', content: $t('seo.search.keywords', { query: route.params.keyword }) },
+  ],
+})) 
+
 // 搜索关键词
 const searchKeyword = ref('')
 const tags = ref<any[]>([])

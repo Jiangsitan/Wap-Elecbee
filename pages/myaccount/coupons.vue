@@ -93,7 +93,7 @@ const copy = async (code: string) => {
                         </div>
                         <div class="right">
                             <h2>{{ item.activity_type }}</h2>
-                            <p>{{ item.name }} {{ item.discount_format }}</p>
+                            <p>{{ $t('user.apply_to_over') }} {{ item.total_format }}</p>
                             <div class="btn">
                                 <div @click="copy(item.code)">{{ $t('user.use_coupon') }}</div>
                                 <p>{{ $t('coupons.valid_until') }}{{ formatDate(item.date_end) }}</p>

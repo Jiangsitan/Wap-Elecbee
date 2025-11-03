@@ -243,6 +243,11 @@
             "description": "Elecbee：全系列电气连接器和电子组件供应商。耐用解决方案，有竞争力的价格，1年保修。",
             "keywords": "Elecbee连接器,电气连接器,电子组件,工业防水连接器,定制线缆组件,M12连接器"
         },
+        "search": {
+            "title": "在线查找 {query} | Elecbee",
+            "description": "{query}，便宜的 {query}，高品质 {query}，在线购买 {query}，{query} 供应商",
+            "keywords": "在 Elecbee.com 选购高品质 {query}，低价并支持全球配送。Elecbee 专注电子连接器与元件，提供 {query} 的批发与零售，覆盖美国、英国、澳大利亚、法国、德国、意大利、加拿大、印度等。"
+        },
         "faqs": {
             "title": "Elecbee常见问题 - 常见问题解答",
             "description": "查找关于Elecbee订单、配送、支付和产品支持的常见问题答案。在这里获得快速帮助和解决方案。",
@@ -580,6 +585,7 @@
     "returning_desc": "通常在发货日期30天内完成退货申请。请联系客服获得退货授权。商品须未使用且保持原包装。运费由客户承担。"
   },
   "user": {
+    "apply_to_over":"适用于订单满",
     "quote": "获取报价",
     "use_coupon": "使用优惠券",
     "betler_price_more_quantity": "数量越多，价格越优？",

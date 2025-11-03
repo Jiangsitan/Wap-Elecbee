@@ -269,6 +269,11 @@
             "description": "Erfahren Sie mehr über Elecbee, Ihren vertrauenswürdigen Elektronik-Connector-Lieferanten. Entdecken Sie unsere Firmengeschichte, Werte und unser Engagement für hochwertige elektronische Komponenten.",
             "keywords": "Über Elecbee, Elektronik-Connector-Lieferant, Firmeninformationen, elektronische Komponenten"
         },
+        "search": {
+            "title": "{query} online finden | Elecbee",
+            "description": "{query}, Günstige {query}, Hochwertige {query}, {query} online kaufen, {query} Anbieter",
+            "keywords": "Kaufen Sie hochwertige {query} zu günstigen Preisen mit weltweitem Versand auf Elecbee.com. Elecbee ist auf elektronische Steckverbinder und Komponenten spezialisiert und bietet {query} im Groß- und Einzelhandel in die USA, UK, Australien, Frankreich, Deutschland, Italien, Kanada, Indien u. a. an."
+        },
         "sitemap": {
             "title": "Elecbee Sitemap - Alle Seiten durchsuchen",
             "description": "Sehen Sie die vollständige Sitemap von Elecbee. Finden Sie schnell Links zu allen Produktkategorien, Support-Seiten und Informationsbereichen auf unserer Website.",
@@ -592,6 +597,7 @@
         "returning_desc": "Rückgaben werden normalerweise akzeptiert, wenn sie innerhalb von 30 Tagen nach Versanddatum abgeschlossen werden. Bitte wenden Sie sich an den Kundendienst, um eine Rückgabegenehmigung zu erhalten. Die Teile sollten unbenutzt und in der Originalverpackung sein. Der Kunde trägt die Kosten für den Versand."
     },
     "user": {
+        "apply_to_over":"Gilt für Bestellungen über",
         "betler_price_more_quantity": "Besserer Preis bei größerer Menge?",
         "quote": "Angebot",
         "use_coupon": "Gutschein verwenden",

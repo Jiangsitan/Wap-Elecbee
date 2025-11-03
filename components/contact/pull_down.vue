@@ -14,7 +14,7 @@
             <ul class="custom-select__list">
                 <li v-for="item in options" :key="getItemKey(item)" class="custom-select__option"
                     @click="selectOption(item)">
-                    {{ getItemDisplay(item) }}
+                    {{ item.name }}
                 </li>
             </ul>
         </div>
@@ -77,12 +77,12 @@ const displayValue = computed(() => {
 
     return ''
 })
-const getItemDisplay = (item) => {
-    if (typeof item === 'string' || typeof item === 'number') {
-        return item
-    }
-    return item[props.displayKey] || ''
-}
+// const getItemDisplay = (item) => {
+//     if (typeof item === 'string' || typeof item === 'number') {
+//         return item
+//     }
+//     return item[props.displayKey] || ''
+// }
 const getItemKey = (item) => {
     if (typeof item === 'string' || typeof item === 'number') {
         return item
@@ -203,13 +203,13 @@ $shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 
     &__arrow {
         position: absolute;
-        right: 16px;
-        top: 50%;
+        right: 20px;
+        top: 40%;
         transform: translateY(-50%);
         pointer-events: none;
         color: #999;
-        width: 16px;
-        height: 16px;
+        width: 18px;
+        height: 18px;
     }
 
     &__list {
@@ -223,7 +223,8 @@ $shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
         border-radius: 0 $border-radius $border-radius $border-radius;
         box-shadow: $shadow;
         z-index: 1000;
-        max-height: 120px;
+        max-height: 300px;
+        min-height: 120px;
         overflow-y: auto;
         margin-top: 0px;
 

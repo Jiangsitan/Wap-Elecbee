@@ -254,6 +254,11 @@
             "description": "Elecbee: Fornitore completo di connettori elettrici e componenti elettronici. Soluzioni durature, prezzi competitivi, garanzia 1 anno.",
             "keywords": "connettori Elecbee,connettori elettrici,componenti elettronici,connettori industriali impermeabili,assemblaggi cavi personalizzati,connettori M12"
         },
+        "search": {
+            "title": "Trova {query} online | Elecbee",
+            "description": "{query}, {query} economico, {query} di alta qualità, Compra {query} online, Fornitore di {query}",
+            "keywords": "Acquista {query} di alta qualità su Elecbee.com a prezzi bassi con consegna globale. Elecbee è specializzata in connettori e componenti elettronici, offrendo {query} all’ingrosso e al dettaglio negli Stati Uniti, Regno Unito, Australia, Francia, Germania, Italia, Canada, India e altro."
+        },
         "faqs": {
             "title": "Elecbee FAQ - Domande frequenti",
             "description": "Trova risposte alle domande comuni su ordini Elecbee, spedizione, pagamento e supporto prodotti. Ottieni aiuto rapido e soluzioni qui.",
@@ -592,6 +597,7 @@
     "returning_desc": "I resi sono normalmente accettati se completati entro 30 giorni dalla data di spedizione, si prega di contattare il servizio clienti per ottenere un'autorizzazione al reso. Gli articoli devono essere inutilizzati e nella confezione originale. Il cliente deve sostenere i costi di spedizione."
   },
   "user": {
+    "apply_to_over":"Si applica agli ordini superiori a",
     "quote": "Preventivo",
     "use_coupon": "Usa coupon",
     "betler_price_more_quantity": "Prezzo migliore per quantità maggiori?",
