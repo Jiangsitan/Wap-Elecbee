@@ -11,7 +11,11 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1,user-scalable=0, viewport-fit=cover' },
-        { name: 'format-detection', content: 'telephone=no' }
+        { name: 'format-detection', content: 'telephone=no' },
+        // 禁用缓存
+        { 'http-equiv': 'Cache-Control', content: 'no-cache, no-store, must-revalidate' },
+        { 'http-equiv': 'Pragma', content: 'no-cache' },
+        { 'http-equiv': 'Expires', content: '0' }
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: 'https://www.elecbee.com/image/logode.png' },
@@ -177,15 +181,19 @@ $primary-color: #ffc320;`,
           'X-Forwarded-Proto': '{{ req.protocol }}' // 传递协议（http/https）
         }
       },
-      // 🚀 静态资源缓存优化
+      // 🚀 静态资源缓存优化（根据环境区分）
       '/_nuxt/**': {
         headers: {
-          'Cache-Control': 'public, max-age=31536000, immutable'
+          'Cache-Control': process.env.NODE_ENV === 'production' 
+            ? 'public, max-age=31536000, immutable' 
+            : 'no-cache, no-store, must-revalidate'
         }
       },
       '/assets/**': {
         headers: {
-          'Cache-Control': 'public, max-age=31536000, immutable'
+          'Cache-Control': process.env.NODE_ENV === 'production' 
+            ? 'public, max-age=31536000, immutable' 
+            : 'no-cache, no-store, must-revalidate'
         }
       },
     },
@@ -230,6 +238,7 @@ $primary-color: #ffc320;`,
     exposeConfig: false,
     viewer: false,
   },
+  
 
   // TypeScript配置
   typescript: {
