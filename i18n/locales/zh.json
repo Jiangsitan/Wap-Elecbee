@@ -244,6 +244,8 @@
             "keywords": "Elecbee连接器,电气连接器,电子组件,工业防水连接器,定制线缆组件,M12连接器"
         },
         "search": {
+            "title_find": "查找",
+            "title_online": "在线",
             "title": "在线查找 {query} | Elecbee",
             "description": "{query}，便宜的 {query}，高品质 {query}，在线购买 {query}，{query} 供应商",
             "keywords": "在 Elecbee.com 选购高品质 {query}，低价并支持全球配送。Elecbee 专注电子连接器与元件，提供 {query} 的批发与零售，覆盖美国、英国、澳大利亚、法国、德国、意大利、加拿大、印度等。"

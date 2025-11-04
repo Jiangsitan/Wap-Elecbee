@@ -255,9 +255,11 @@
             "keywords": "connecteurs Elecbee,connecteurs électriques,composants électroniques,connecteurs étanches industriels,assemblages de câbles personnalisés,connecteurs M12"
         },
         "search": {
+            "title_find": "Trouver",
+            "title_online": "En ligne",
             "title": "Trouver {query} en ligne | Elecbee",
             "description": "{query}, {query} pas cher, {query} de haute qualité, Acheter {query} en ligne, Fournisseur de {query}",
-            "keywords": "Achetez des {query} de haute qualité sur Elecbee.com à petits prix avec livraison mondiale. Elecbee est spécialisé dans les connecteurs et composants électroniques et propose des {query} en gros et au détail vers les États‑Unis, le Royaume‑Uni, l’Australie, la France, l’Allemagne, l’Italie, le Canada, l’Inde, etc."
+            "keywords": "Achetez des {query} de haute qualité sur Elecbee.com à petits prix avec livraison mondiale. Elecbee est spécialisé dans les connecteurs et composants électroniques et propose des {query} en gros et au détail vers les États‑Unis, le Royaume‑Uni, l'Australie, la France, l'Allemagne, l'Italie, le Canada, l'Inde, etc."
         },
         "faqs": {
             "title": "Elecbee FAQ - Questions fréquemment posées",

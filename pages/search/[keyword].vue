@@ -50,7 +50,7 @@ const breadcrumbItems = ref([
 ])
 
 useHead(() => ({
-  title: route.params.keyword + ' | Elecbee',
+  title: t('seo.search.title_find') + ' ' + route.params.keyword + ' ' + t('seo.search.title_online') + ' | Elecbee',
   meta: [
     { name: 'description', content: t('seo.search.description', { query: route.params.keyword }) },
     { name: 'keywords', content: t('seo.search.keywords', { query: route.params.keyword }) },

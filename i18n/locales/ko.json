@@ -260,6 +260,8 @@
             "keywords": "Elecbee FAQ, Elecbee 도움말, Elecbee 지원, 주문 질문, 배송, 결제"
         },
         "search": {
+            "title_find": "찾기",
+            "title_online": "온라인",
             "title": "온라인에서 {query} 찾기 | Elecbee",
             "description": "{query}, 저렴한 {query}, 고품질 {query}, {query} 온라인 구매, {query} 공급업체",
             "keywords": "Elecbee.com에서 저렴한 가격과 전세계 배송으로 고품질 {query}를 구매하세요. Elecbee는 전자 커넥터 및 부품을 전문으로 하며, 미국, 영국, 호주, 프랑스, 독일, 이탈리아, 캐나다, 인도 등으로 {query}를 도매 및 소매로 제공합니다."
