@@ -33,6 +33,11 @@
 import { useRoute } from 'vue-router';
 import debounce from 'lodash/debounce'
 import { watch } from 'vue'
+import { useI18n } from 'vue-i18n';
+
+const { t } = useI18n();
+const route = useRoute();
+
 const breadcrumbItems = ref([
   {
     title: 'Home',
@@ -45,10 +50,10 @@ const breadcrumbItems = ref([
 ])
 
 useHead(() => ({
-  title: $t('seo.search.title', { query: route.params.keyword }),
+  title: route.params.keyword + ' | Elecbee',
   meta: [
-    { name: 'description', content: $t('seo.search.description', { query: route.params.keyword }) },
-    { name: 'keywords', content: $t('seo.search.keywords', { query: route.params.keyword }) },
+    { name: 'description', content: t('seo.search.description', { query: route.params.keyword }) },
+    { name: 'keywords', content: t('seo.search.keywords', { query: route.params.keyword }) },
   ],
 })) 
 
@@ -58,7 +63,6 @@ const tags = ref<any[]>([])
 const viewType = ref<'grid' | 'list'>('grid')
 const currentPage = ref<number>(1)
 const pageSize = ref<number>(20)
-const route = useRoute();
 const searchForm = ref<any>({
   category_id: "",
   page: 1,
