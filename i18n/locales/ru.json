@@ -1077,7 +1077,7 @@
         "payment_method": "Способ оплаты",
         "back_home": "На главную",
         "kind_reminder": "Внимание",
-        "payment_successful": "Оплата прошла успешно",
+        "payment_successful": "Оплата прошла успешно!",
         "thank_you_for_your_order": "Спасибо за ваш заказ, мы отправим его вам в течение 24 часов."
     },
     "reset": {

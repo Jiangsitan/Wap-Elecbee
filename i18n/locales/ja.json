@@ -1077,7 +1077,7 @@
         "payment_method": "支払い方法",
         "back_home": "ホームへ戻る",
         "kind_reminder": "ご注意",
-        "payment_successful": "支払い成功",
+        "payment_successful": "支払い成功！",
         "thank_you_for_your_order": "ありがとうございます。24時間以内にお届けします。"
     },
     "reset": {

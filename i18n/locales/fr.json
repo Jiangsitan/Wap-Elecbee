@@ -1076,7 +1076,7 @@
     "payment_method": "Mode de paiement",
     "back_home": "Retour à l'accueil",
     "kind_reminder": "Rappel",
-    "payment_successful": "Paiement réussi",
+    "payment_successful": "Paiement réussi !",
     "thank_you_for_your_order": "Merci pour votre commande, nous vous enverrons en 24 heures."
   },
   "reset": {

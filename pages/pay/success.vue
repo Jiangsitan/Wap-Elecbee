@@ -9,9 +9,6 @@
                         <van-icon name="checked" size="24" color="#FFC320" />
                         <div class="ml-2 pay-text">{{ $t('pay.payment_successful') }} !</div>
                     </h2>
-                    <div class="success-tip">
-                        {{ $t('pay.thank_you_for_your_order') }}
-                    </div>
                     <van-button type="primary" class="continue-shopping" @click="$router.push('/')">{{
                         $t('pay.continue_shopping') }}
                     </van-button>
@@ -29,6 +26,9 @@
                     <template #title>
                         <div class="product-title mb-1">
                             <span style="color: rgba(0,0,0,0.6);">SKU:</span> {{ productItem.detail.master_sku.sku }}
+                        </div>
+                        <div class="product-name mb-1">
+                            <span style="color: rgba(0,0,0,0.6);font-size: 12px;">{{ productItem.detail.name }}</span>
                         </div>
                     </template>
                     <template #desc>
@@ -136,6 +136,8 @@
 import { ref, computed, onMounted } from 'vue'
 import store from '@/store'
 import showToast from '~/composables/showToast'
+import { useEcommerce } from '@/composables/useEcommerce'
+const { zarazOrderCompleted } = useEcommerce()
 const orderStore = store()
 const localePath = useLocalePath()
 const breadcrumbItems = ref([
@@ -168,11 +170,6 @@ const copyOrderNumber = async () => {
 
 // 检查订单信息是否为空，如果为空则跳转到个人中心
 const checkOrderAndRedirect = () => {
-    if (!orderStore.order.orderProduct.number) {
-        navigateTo(localePath('/myaccount/order-history'), { replace: true })
-        return
-    }
-
     const items: any[] = []
     orderStore.order.orderProduct.order_products.forEach((item: any,index:any) => {
         items.push({
@@ -225,9 +222,46 @@ const checkOrderAndRedirect = () => {
     })
 }
 
+// 检测页面是否是刷新行为
+const checkPageRefresh = () => {
+  const pageAccessedByReload = (
+    (typeof window !== 'undefined' && window.performance
+      && window.performance.navigation
+      && window.performance.navigation.type === 1) ||
+    (typeof window !== 'undefined' && window.performance
+      && window.performance.getEntriesByType('navigation')
+      && (window.performance.getEntriesByType('navigation')[0] as any).type === 'reload')
+  )
+  
+  if (pageAccessedByReload) {
+    // 跳转首页（不清空订单数据，避免在跳转前出现错误）
+    navigateTo(localePath('/'))
+    return true
+  }
+  return false
+}
+
 
 onMounted(() => {
+    if (checkPageRefresh()) return
     checkOrderAndRedirect()
+    zarazOrderCompleted({
+    checkout_id: orderStore.order.orderProduct.number,
+    order_id: '',
+    total: orderStore.order.orderProduct.order_totals[orderStore.order.orderProduct.order_totals.length - 1].value_format,
+    shipping: orderStore.order.orderProduct.order_totals.find((total: any) => total.title.includes('Shipping') || total.title.includes('Shipping'))?.value_format || 0,
+    tax: orderStore.order.orderProduct.order_totals.find((total: any) => total.title.includes('US Tax') || total.title.includes('US Tax'))?.value_format || 0,
+    discount: orderStore.order.orderProduct.order_totals.find((total: any) => total.title.includes('Discount') || total.title.includes('Discount'))?.value_format || 0,
+    coupon: orderStore.order.orderProduct.order_totals.find((total: any) => total.title.includes('Coupon') || total.title.includes('Coupon'))?.value_format || 0,
+    currency: orderStore.order.orderProduct.currency_code || 'USD',
+    products: orderStore.order.orderProduct.order_products.map((item: any) => ({
+      name: item.name,
+      price: item.price,
+      quantity: item.quantity,
+      sku: item.product_sku,
+    })),
+  })
+    
 })
 
 </script>
@@ -413,7 +447,7 @@ onMounted(() => {
 }
 
 :deep(.continue-shopping) {
-    width: 280px;
+    width: 300px;
     height: 52px;
     background: #FFC320;
     border-radius: 8px 8px 8px 8px;

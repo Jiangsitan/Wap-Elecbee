@@ -1054,7 +1054,7 @@
     "payment_method": "支付方式",
     "back_home": "返回首页",
     "kind_reminder": "温馨提示",
-    "payment_successful": "支付成功",
+    "payment_successful": "支付成功！",
     "thank_you_for_your_order": "感谢您的订单，我们将在24小时内发货。"
   },
   "reset": {

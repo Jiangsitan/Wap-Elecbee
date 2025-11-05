@@ -1077,7 +1077,7 @@
         "payment_method": "결제 방법",
         "back_home": "홈으로 돌아가기",
         "kind_reminder": "친절한 안내",
-        "payment_successful": "결제 성공",
+        "payment_successful": "결제 성공!",
         "thank_you_for_your_order": "감사합니다. 24시간 이내에 배송됩니다."
     },
     "reset": {
