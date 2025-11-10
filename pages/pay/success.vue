@@ -7,7 +7,7 @@
                 <div class="pay-success-content">
                     <h2 class="flex justify-center items-center">
                         <van-icon name="checked" size="24" color="#FFC320" />
-                        <div class="ml-2 pay-text">{{ $t('pay.payment_successful') }} !</div>
+                        <div class="ml-2 pay-text mb-2">{{ $t('pay.payment_successful') }}</div>
                     </h2>
                     <van-button type="primary" class="continue-shopping" @click="$router.push('/')">{{
                         $t('pay.continue_shopping') }}

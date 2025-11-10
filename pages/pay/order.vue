@@ -903,7 +903,11 @@ onMounted(async () => {
                 <div :class="['int', switchfocus == true ? 'active' : '']">
                     <van-cell-group inset>
                         <van-field v-model="contact_form.value" placeholder="Email" @focus="switch_focus(0)"
-                            @blur="switch_focus(1)" />
+                            @blur="switch_focus(1)" >
+                            <template #left-icon>
+                                <span class="text-red-500">*</span>
+                            </template>
+                        </van-field>
                     </van-cell-group>
                 </div>
                 <div class="cheacks">
@@ -926,6 +930,7 @@ onMounted(async () => {
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
                     <div class="submit_select" @click="showDropdowns(0)">
+                        <span class="text-red-500 asterisk-label">*</span>
                         <input type="text" v-model="delivery_form.discount" placeholder="Country/Region" readonly>
                         <ul v-show="showDropdown">
                             <li>
@@ -947,24 +952,45 @@ onMounted(async () => {
                     </div>
                     <!-- 其他输入框 -->
                     <van-field class="item_name" v-model="delivery_form.contact_name" name="name"
-                        placeholder="Contact Name" @blur="validateEmail('Contact_Name')" />
+                        placeholder="Contact Name" @blur="validateEmail('Contact_Name')" >
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <van-field class="item_phone" v-model="delivery_form.phone" name="phone" placeholder="Phone"
-                        @blur="validateEmail('phone')" />
+                        @blur="validateEmail('phone')" >
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <van-field class="item_address" v-model="delivery_form.address" name="address" placeholder="Address"
-                        @blur="validateEmail('address')" />
+                        @blur="validateEmail('address')" >
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <van-field class="item_apartment" v-model="delivery_form.apartment" name="apartment"
                         placeholder="Apartment, suite, etc. (optional)" />
                     <!-- 省份/州下拉 -->
                     <van-field class="item_city" @blur="validateEmail('city')" v-model="delivery_form.city" name="city"
-                        placeholder="City" />
+                        placeholder="City" >
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <div class="item_discount" @click="showDropdowns(1)">
-                        <input type="text" v-model="delivery_form.state" readonly placeholder="State">
+                        <span class="text-red-500 asterisk-label">*</span>
+                        <input type="text" v-model="delivery_form.state" readonly placeholder="State" class="state-input">
                         <ul class="discountValue" v-show="showSelect">
-                            <li v-for="item in source_list" @click.stop="selectCountry(item, 1)">{{ item.name }}</li>
+                            <li v-for="item in source_list" :key="item.id" @click.stop="selectCountry(item, 1)">{{ item.name }}</li>
                         </ul>
                     </div>
                     <van-field class="item_code" @blur="validateEmail('code')" v-model="delivery_form.code" name="code"
-                        placeholder="ZIP code" />
+                        placeholder="ZIP code" >
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <van-field v-show="delivery_form.discount == 'China'" class="item_etc"
                         @blur="validateEmail('tax_etc')" v-model="delivery_form.tax_etc" name="tax_etc"
                         placeholder="RUT, CPF Tax ID etc" />
@@ -2051,12 +2077,23 @@ onMounted(async () => {
         position: relative;
         z-index: 80;
 
+        .asterisk-label {
+            position: absolute;
+            left: 32px;
+            top: calc(50% + 8px);
+            transform: translateY(-50%);
+            z-index: 1;
+            font-size: 28px;
+            pointer-events: none;
+        }
+
         >input {
             width: 100%;
             border: 1px solid #B3B3B3;
             line-height: 56px;
             border-radius: 10px;
             padding: 16px 30px;
+            padding-left: 56px;
             margin-top: 16px;
             font-size: 25px;
         }
@@ -2108,6 +2145,16 @@ onMounted(async () => {
         z-index: 99;
         width: 100%;
 
+        .asterisk-label {
+            position: absolute;
+            left: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            font-size: 28px;
+            pointer-events: none;
+        }
+
         >input {
             width: 100%;
             border: 1px solid #B3B3B3;
@@ -2117,6 +2164,7 @@ onMounted(async () => {
             font-weight: 400;
             font-size: 25px;
             color: #3F3F3F;
+            padding-left: 56px;
         }
 
         ul {
@@ -2200,7 +2248,7 @@ onMounted(async () => {
         border: 1px solid #b3b3b3;
         padding: 17px 29px;
         border-radius: 10px;
-        display: inline-block;
+        display: flex;
         margin-top: 11px;
     }
 
@@ -2209,7 +2257,7 @@ onMounted(async () => {
         border: 1px solid #FFC320;
         padding: 17px 29px;
         border-radius: 10px;
-        display: inline-block;
+        display: flex;
         margin-top: 11px;
     }
 
@@ -2275,4 +2323,5 @@ onMounted(async () => {
     border-color: #000;
     margin-top: 40px;
 }
+
 </style>

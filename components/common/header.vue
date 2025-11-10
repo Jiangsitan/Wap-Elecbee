@@ -234,7 +234,7 @@ export default {
 
 .logo {
     width: 192px;
-    height: 64px;
+    height: 56px;
     margin-left: 40px;
 }
 
