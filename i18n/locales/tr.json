@@ -41,7 +41,8 @@
         "recent_posts": "Son Gönderiler",
         "no_recent_posts_available": "Son gönderi mevcut değil",
         "tags": "Etiketler",
-        "share": "Paylaş"
+        "share": "Paylaş",
+        "featured_products": "Öne Çıkan Ürünler"
     },
     "cart": {
         "cart_empty_title": "Alışveriş sepetiniz boş.",

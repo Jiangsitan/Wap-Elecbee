@@ -41,7 +41,8 @@
         "recent_posts": "Postagens Recentes",
         "no_recent_posts_available": "Nenhuma postagem recente disponível",
         "tags": "Tags",
-        "share": "Compartilhar"
+        "share": "Compartilhar",
+        "featured_products": "Produtos em Destaque"
     },
     "cart": {
         "cart_empty_title": "Seu carrinho de compras está vazio.",

@@ -41,7 +41,8 @@
         "recent_posts": "최근 게시물",
         "no_recent_posts_available": "최근 게시물이 없습니다",
         "tags": "태그",
-        "share": "공유하기"
+        "share": "공유하기",
+        "featured_products": "추천 제품"
     },
     "cart": {
         "cart_empty_title": "장바구니가 비어 있습니다.",

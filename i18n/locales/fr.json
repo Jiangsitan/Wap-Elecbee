@@ -41,7 +41,8 @@
     "recent_posts": "Articles récents",
     "no_recent_posts_available": "Aucun article récent disponible",
     "tags": "Étiquettes",
-    "share": "Partager"
+    "share": "Partager",
+    "featured_products": "Produits en Vedette"
   },
   "cart": {
     "cart_empty_title": "Votre panier est vide.",

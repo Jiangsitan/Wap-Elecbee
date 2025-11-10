@@ -41,7 +41,8 @@
     "recent_posts": "最新文章",
     "no_recent_posts_available": "暂无最新文章",
     "tags": "标签",
-    "share": "分享"
+    "share": "分享",
+    "featured_products": "精选产品"
   },
   "cart": {
     "cart_empty_title": "您的购物车为空。",

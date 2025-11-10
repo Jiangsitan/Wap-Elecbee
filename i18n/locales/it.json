@@ -41,7 +41,8 @@
     "recent_posts": "Post Recenti",
     "no_recent_posts_available": "Nessun post recente disponibile",
     "tags": "Tag",
-    "share": "Condividi"
+    "share": "Condividi",
+    "featured_products": "Prodotti in Evidenza"
   },
   "cart": {
     "cart_empty_title": "Il tuo carrello è vuoto.",

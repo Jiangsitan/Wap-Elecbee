@@ -41,7 +41,8 @@
         "recent_posts": "Neueste Beiträge",
         "no_recent_posts_available": "Keine aktuellen Beiträge verfügbar",
         "tags": "Schlagwörter",
-        "share": "Teilen"
+        "share": "Teilen",
+        "featured_products": "Empfohlene Produkte"
     },
     "cart": {
         "cart_empty_title": "Ihr Einkaufswagen ist leer.",

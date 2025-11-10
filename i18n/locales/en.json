@@ -41,7 +41,8 @@
     "recent_posts": "Recent Posts",
     "no_recent_posts_available": "No recent posts available",
     "tags": "Tags",
-    "share": "Share"
+    "share": "Share",
+    "featured_products": "Featured Products"
   },
   "cart": {
     "cart_empty_title": "Your shopping cart is empty.",

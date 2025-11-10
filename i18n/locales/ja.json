@@ -41,7 +41,8 @@
         "recent_posts": "最近の投稿",
         "no_recent_posts_available": "最近の投稿はありません",
         "tags": "タグ",
-        "share": "共有"
+        "share": "共有",
+        "featured_products": "おすすめ商品"
     },
     "cart": {
         "cart_empty_title": "ショッピングカートは空です。",

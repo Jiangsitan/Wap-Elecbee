@@ -41,7 +41,8 @@
     "recent_posts": "المشاركات الحديثة",
     "no_recent_posts_available": "لا توجد مشاركات حديثة",
     "tags": "الوسوم",
-    "share": "مشاركة"
+    "share": "مشاركة",
+    "featured_products": "المنتجات المميزة"
   },
   "cart": {
     "cart_empty_title": "سلة التسوق فارغة.",

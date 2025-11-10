@@ -54,8 +54,9 @@
                     </article>
                 </div>
             </section>
+            
             <div class="ct-sidebar">
-
+                <BlogFearureProduct :products="blogData?.featured_parts || []" />
                 <div class="widget_cool_tag_cloud">
                     <h2 class="widget-title">{{ $t('blog.tags') }}</h2>
                     <div class="cool-tag-cloud">
@@ -78,6 +79,7 @@
                         </ul>
                     </div>
                 </div>
+                
             </div>
             <van-pagination v-model="currentPage" :total-items="totalItems" :items-per-page="20" :show-page-size="5"
                 force-ellipses mode="multi">

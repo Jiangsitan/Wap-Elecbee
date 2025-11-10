@@ -52,8 +52,10 @@
                     </div>
                 </div>
             </div>
+            <BlogFearureProduct :products="blogDetail?.featured_parts || []" />
             <BlogTagCloud :tags="blogDetail?.tags || []" />
             <BlogRecentPosts :recent-posts="blogDetail?.recent_posts" />
+             
         </div>
 
 

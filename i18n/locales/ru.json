@@ -41,7 +41,8 @@
         "recent_posts": "Последние публикации",
         "no_recent_posts_available": "Нет доступных последних публикаций",
         "tags": "Теги",
-        "share": "Поделиться"
+        "share": "Поделиться",
+        "featured_products": "Рекомендуемые товары"
     },
     "cart": {
         "cart_empty_title": "Ваша корзина пуста.",
