@@ -316,6 +316,7 @@ useHead(() => {
         span{
             word-wrap: break-word !important;
             line-height: 50px;
+            font-size: 24px !important;
         }
     }
 }
