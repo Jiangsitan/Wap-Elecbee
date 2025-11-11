@@ -26,10 +26,15 @@ const localePath = useLocalePath()
 const titles = ref("")
 const loadingStates = ref<Record<number, boolean>>({})
 const token = useCookie('access_token_wrap')
+const newCoupons = ref<any>([])
+const expiringSoonCoupons = ref<any>([])
+
 const coupons_list = async () => {
     const res: any = await useApi('coupons', {}, false, false)
     coupons_data.value = res?.data?.data
-    titles.value = res.data.data.coupons[0]?.activity_type
+    newCoupons.value = coupons_data.value.new_coupons
+    expiringSoonCoupons.value = coupons_data.value.customize_coupons
+    // titles.value = res.data.data.coupons[0]?.activity_type
 }
 await coupons_list()
 const formatDate = (timestamp: number | string): string => {
@@ -83,47 +88,86 @@ const requests = async (coupon: any) => {
         <div class="header_section">
             <h2 class="coupons_title">{{ $t('coupons.coupons_are_waiting_them_expire') }}</h2>
             <NuxtLink class="view_coupons" :to="localePath('/myaccount')">
-                <span>{{ $t('coupons.view_my_coupons') }}</span>
+                <span style="font-size: 14px;">{{ $t('coupons.view_my_coupons') }}</span>
                 <i class="iconfont icon-arrow-double-left ml-1"></i>
             </NuxtLink>
         </div>
-        <div class="section_title">
-            <h2>{{ titles }}</h2>
-        </div>
-        <div>
-        </div>
-        <div class="item_data" v-for="value in coupons_data.coupons" :key="value.id">
-            <ul>
-                <li>
-                    <div class="coupons_img">
-                        <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+        <div v-if="newCoupons.length > 0">
+            <div class="section_title">
+                <h2>New Customer Gift</h2>
+            </div>
+            <div class="item_data" v-for="value in newCoupons" :key="value.id">
+                <ul>
+                    <li>
+                        <div class="coupons_img">
+                            <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                            </div>
+                            <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
                         </div>
-                        <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
-                    </div>
-                    <div class="bottom">
-                        <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
-                            <span class="img" v-if="value.type == 'F'">$</span>
-                            <span class="discount">{{ value.discount }}</span>
-                            <span class="discount_p" v-if="value.type == 'P'">%</span>
-                            <span class="off">OFF</span>
-                        </div>
-                        <div class="right">
-                            <p class="tit">{{ value.name }}</p>
-                            <span class="name">{{ $t("user.Apply_tover") }}({{ value.total_format }})</span>
-                            <div class="link_flex">
-                                <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
-                                    :loading="loadingStates[value.id]"
-                                    :disabled="value.has_get !== 0 || loadingStates[value.id]"
-                                    @click="requests(value)">{{
-                                        value.has_get === 0 ? 'Collect Coupon' :
-                                            'Claimed' }}</button>
-                                <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
+                        <div class="bottom">
+                            <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
+                                <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
+                                <span class="discount">{{ value.discount }}</span>
+                                <span class="discount_p" v-if="value.type == 'P'">%</span>
+                                <span class="off">OFF</span>
+                            </div>
+                            <div class="right">
+                                <p class="tit">{{ value.name }}</p>
+                                <span class="name">Apply to orders over {{ value.total_format }}</span>
+                                <div class="link_flex">
+                                    <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
+                                        :loading="loadingStates[value.id]"
+                                        :disabled="value.has_get !== 0 || loadingStates[value.id]"
+                                        @click="requests(value)">{{
+                                            value.has_get === 0 ? 'Collect Coupon' :
+                                                'Claimed' }}</button>
+                                    <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </li>
-            </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
+
+        <div v-if="expiringSoonCoupons.length > 0">
+            <div class="section_title">
+                <h2>Expiring Soon！</h2>
+            </div>
+            <div class="item_data" v-for="value in expiringSoonCoupons" :key="value.id">
+                <ul>
+                    <li>
+                        <div class="coupons_img">
+                            <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                            </div>
+                            <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
+                        </div>
+                        <div class="bottom">
+                            <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
+                                <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
+                                <span class="discount">{{ value.discount }}</span>
+                                <span class="discount_p" v-if="value.type == 'P'">%</span>
+                                <span class="off">OFF</span>
+                            </div>
+                            <div class="right">
+                                <p class="tit">{{ value.name }}</p>
+                                <span class="name">Apply to orders over {{ value.total_format }}</span>
+                                <div class="link_flex">
+                                    <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
+                                        :loading="loadingStates[value.id]"
+                                        :disabled="value.has_get !== 0 || loadingStates[value.id]"
+                                        @click="requests(value)">{{
+                                            value.has_get === 0 ? 'Collect Coupon' :
+                                                'Claimed' }}</button>
+                                    <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
         <div class="coupon_terms">
             <h3>{{ $t('coupons.coupon_terms') }}</h3>
             <ul class="terms_list">
@@ -369,6 +413,9 @@ const requests = async (coupon: any) => {
             color: #232323;
         }
     }
+}
+.coupons_title{
+    font-size: 28px !important;
 }
 
 .f3 {

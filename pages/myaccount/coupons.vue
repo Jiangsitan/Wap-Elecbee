@@ -26,11 +26,14 @@ useHead({
 })
 const value_inpt = ref<string>("")
 const titles = ref("")
-const request_list = ref<any[]>([])
+const request_list = ref<any>({})
+const newCoupons = ref<any>([])
+const expiringSoonCoupons = ref<any>([])
 const dataList = async function () {
     const res: any = await useApi('account_coupon_list', {}, false, false)
     request_list.value = res.data.data
-    titles.value = res.data.data[0]?.activity_type
+    newCoupons.value = request_list.value.new_coupons
+    expiringSoonCoupons.value = request_list.value.customize_coupons
 }
 await dataList()
 // 搜索
@@ -74,34 +77,72 @@ const copy = async (code: string) => {
                 <button type="button" @click="onSeach">{{ $t('coupons.add_coupon') }}</button>
             </div>
         </div>
-        <div class="lists">
-            <div class="tit">
-                <h2>{{ titles }}</h2>
+        <div v-if="newCoupons.length > 0">
+            <div class="section_title">
+                <h2>New Customer Gift</h2>
             </div>
-            <ul>
-                <li v-for="item in request_list" :key="item.id">
-                    <div class="list_img">
-                        <img v-if="item.tags !== 0" src="../../assets/images/coupons/coupons_01.png" alt="">
-                        <img v-else src="../../assets/images/coupons/coupons_02.png" alt="">
-                    </div>
-                    <div class="list_content">
-                        <div class="left">
-                            <p v-if="item.type == 'F'">$</p>
-                            <p>{{ item.discount }}</p>
-                            <p v-if="item.type == 'P'">%</p>
-                            <p class="off">{{ $t('coupons.off') }}</p>
+            <div class="item_data" v-for="value in newCoupons" :key="value.id">
+                <ul>
+                    <li>
+                        <div class="coupons_img">
+                            <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                            </div>
+                            <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
                         </div>
-                        <div class="right">
-                            <h2>{{ item.activity_type }}</h2>
-                            <p>{{ $t('user.apply_to_over') }} {{ item.total_format }}</p>
-                            <div class="btn">
-                                <div @click="copy(item.code)">{{ $t('user.use_coupon') }}</div>
-                                <p>{{ $t('coupons.valid_until') }}{{ formatDate(item.date_end) }}</p>
+                        <div class="bottom">
+                            <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
+                                <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
+                                <span class="discount">{{ value.discount }}</span>
+                                <span class="discount_p" v-if="value.type == 'P'">%</span>
+                                <span class="off">OFF</span>
+                            </div>
+                            <div class="right">
+                                <p class="tit">{{ value.name }}</p>
+                                <span class="name">Apply to orders over {{ value.total_format }}</span>
+                                <div class="link_flex">
+                                    <button :class="[value.has_get !== 0 ? 'active' : '']" type="button" :disabled="value.has_get !== 0" @click="copy(value.code)">Use
+                                        Coupon</button>
+                                    <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </li>
-            </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div v-if="expiringSoonCoupons.length > 0">
+            <div class="section_title">
+                <h2>Expiring Soon！</h2>
+            </div>
+            <div class="item_data" v-for="value in expiringSoonCoupons" :key="value.id">
+                <ul>
+                    <li>
+                        <div class="coupons_img">
+                            <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                            </div>
+                            <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
+                        </div>
+                        <div class="bottom">
+                            <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
+                                <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
+                                <span class="discount">{{ value.discount }}</span>
+                                <span class="discount_p" v-if="value.type == 'P'">%</span>
+                                <span class="off">OFF</span>
+                            </div>
+                            <div class="right">
+                                <p class="tit">{{ value.name }}</p>
+                                <span class="name">Apply to orders over {{ value.total_format }}</span>
+                                <div class="link_flex">
+                                    <button :class="[value.has_get !== 0 ? 'active' : '']" type="button">Use
+                                        Coupon</button>
+                                    <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
         </div>
         <div class="coupon_terms">
             <h3>{{ $t('coupons.coupon_terms') }}</h3>
@@ -340,7 +381,133 @@ const copy = async (code: string) => {
         font-size: 28px;
         color: #232323;
     }
+}
 
-    .coupons_seach {}
+.item_data {
+    margin-top: 28px;
+
+    li {
+        list-style: none;
+        width: 100%;
+        margin-top: 20px;
+        position: relative;
+
+        .coupons_img {
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        .bottom {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .right {
+        flex: 1;
+        padding: 20px 40px;
+        position: relative;
+
+        .tit {
+            font-weight: 600;
+            font-size: 24px;
+            color: #232323;
+        }
+
+        .name {
+            display: block;
+            font-weight: 400;
+            font-size: 20px;
+            margin-top: 8px;
+            color: #8A8A8A;
+        }
+
+        .link_flex {
+            display: flex;
+            justify-content: flex-start;
+            margin-top: 20px;
+            align-items: center;
+
+            button {
+                width: 183px;
+                line-height: 35px;
+                background: #FFBA00;
+                border-radius: 4px 4px 4px 4px;
+                font-weight: 600;
+                font-size: 20px;
+                padding: 4px 5px;
+                color: #FFFFFF;
+            }
+
+            button.active {
+                background-color: #b3b3b3;
+            }
+
+            span {
+                font-weight: 400;
+                font-size: 16px;
+                color: #8A8A8A;
+                display: inline-block;
+                margin-left: 12px;
+            }
+        }
+    }
+
+
+    .discount_format {
+        display: flex;
+        width: 200px;
+        align-items: center;
+        justify-content: center;
+
+        .discount,
+        .img,
+        .discount_p {
+            font-weight: 600;
+            font-size: 44px;
+            color: #FFFFFF;
+        }
+
+        >.off {
+            font-weight: 600;
+            font-size: 18px;
+            display: inline-block;
+            transform: translateY(5px);
+            color: #FFFFFF;
+        }
+    }
+}
+
+.section_title {
+    margin-top: 28px;
+
+    >h2 {
+        position: relative;
+        font-weight: 600;
+        font-size: 24px;
+        color: #333333;
+        padding-left: 16px;
+        line-height: 1;
+    }
+
+    >h2::before {
+        content: "";
+        display: block;
+        width: 8px;
+        height: 100%;
+        background-color: #FFC320;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
 }
 </style>
