@@ -814,7 +814,10 @@
         "use_now": "ŞİMDİ KULLAN",
         "copy_to_you": "Size Kopyala",
         "add_coupon_success": "Kupon ekleme başarılı!",
-        "add_coupon_failed": "Kupon ekleme başarısız!"
+        "add_coupon_failed": "Kupon ekleme başarısız!",
+        "collect_coupon": "Kuponu al",
+        "new_customer_gift": "Yeni müşteri hediyesi",
+        "expiring_soon": "Yakında sona eriyor"
     },
     "customcables": {
         "design_custom_cable": "Özel Kablo Tasarla",

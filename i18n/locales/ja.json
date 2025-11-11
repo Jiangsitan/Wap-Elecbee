@@ -814,7 +814,10 @@
         "use_now": "今すぐ利用",
         "copy_to_you": "コピーしました",
         "add_coupon_success": "クーポンの追加に成功しました！",
-        "add_coupon_failed": "クーポンの追加に失敗しました！"
+        "add_coupon_failed": "クーポンの追加に失敗しました！",
+        "collect_coupon": "クーポンを受け取る",
+        "new_customer_gift": "新規顧客特典",
+        "expiring_soon": "まもなく期限切れ"
     },
     "customcables": {
         "design_custom_cable": "カスタムケーブルを設計",

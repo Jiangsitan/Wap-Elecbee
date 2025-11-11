@@ -810,7 +810,10 @@
         "use_now": "USAR AGORA",
         "copy_to_you": "Copiado para você",
         "add_coupon_success": "Cupom adicionado com sucesso!",
-        "add_coupon_failed": "Falha ao adicionar cupom!"
+        "add_coupon_failed": "Falha ao adicionar cupom!",
+        "collect_coupon": "Obter cupom",
+        "new_customer_gift": "Presente para novos clientes",
+        "expiring_soon": "Expira em breve"
     },
     "customcables": {
         "design_custom_cable": "PROJETE CABO PERSONALIZADO",

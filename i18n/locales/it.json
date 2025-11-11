@@ -813,7 +813,10 @@
     "use_now": "USA ORA",
     "copy_to_you": "Copiato per te",
     "add_coupon_success": "Aggiunta del coupon riuscita!",
-    "add_coupon_failed": "Aggiunta del coupon fallita!"
+    "add_coupon_failed": "Aggiunta del coupon fallita!",
+    "collect_coupon": "Ottieni coupon",
+    "new_customer_gift": "Regalo per i nuovi clienti",
+    "expiring_soon": "In scadenza"
   },
   "customcables": {
     "design_custom_cable": "PROGETTA CAVO SU MISURA",

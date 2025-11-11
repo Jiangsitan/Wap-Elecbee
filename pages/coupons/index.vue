@@ -34,7 +34,6 @@ const coupons_list = async () => {
     coupons_data.value = res?.data?.data
     newCoupons.value = coupons_data.value.new_coupons
     expiringSoonCoupons.value = coupons_data.value.customize_coupons
-    // titles.value = res.data.data.coupons[0]?.activity_type
 }
 await coupons_list()
 const formatDate = (timestamp: number | string): string => {
@@ -45,8 +44,8 @@ const formatDate = (timestamp: number | string): string => {
     return `${year}/${month}/${day}`
 }
 const requests = async (coupon: any) => {
-    if (coupon.has_get !== 0 || loadingStates.value[coupon.id]) {
-        return
+    if(coupon.has_get == 1){
+        return navigateTo(localePath('/'))
     }
     loadingStates.value[coupon.id] = true
 
@@ -72,7 +71,6 @@ const requests = async (coupon: any) => {
                 throw new Error(claimData.msg)
             }
         } catch (err) {
-            console.error('Failed to claim coupon:', err)
         } finally {
             loadingStates.value[coupon.id] = false
         }
@@ -94,33 +92,32 @@ const requests = async (coupon: any) => {
         </div>
         <div v-if="newCoupons.length > 0">
             <div class="section_title">
-                <h2>New Customer Gift</h2>
+                <h2>{{ $t('coupons.new_customer_gift') }}</h2>
             </div>
             <div class="item_data" v-for="value in newCoupons" :key="value.id">
                 <ul>
                     <li>
                         <div class="coupons_img">
-                            <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                            <div><img src="../../assets/images/coupons/coupons_01.png" alt="">
                             </div>
-                            <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
+                           
                         </div>
                         <div class="bottom">
                             <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
                                 <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
                                 <span class="discount">{{ value.discount }}</span>
                                 <span class="discount_p" v-if="value.type == 'P'">%</span>
-                                <span class="off">OFF</span>
+                                <span class="off" v-if="value.type == 'P'">OFF</span>
                             </div>
                             <div class="right">
                                 <p class="tit">{{ value.name }}</p>
-                                <span class="name">Apply to orders over {{ value.total_format }}</span>
+                                <span class="name">{{ $t('user.apply_to_over') }} {{ value.total_format }}</span>
                                 <div class="link_flex">
-                                    <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
+                                    <button class="coupons_button"  type="button"
                                         :loading="loadingStates[value.id]"
-                                        :disabled="value.has_get !== 0 || loadingStates[value.id]"
                                         @click="requests(value)">{{
-                                            value.has_get === 0 ? 'Collect Coupon' :
-                                                'Claimed' }}</button>
+                                            value.has_get === 0 ? $t('coupons.collect_coupon') :
+                                                $t('coupons.use_now') }}</button>
                                     <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
                                 </div>
                             </div>
@@ -132,15 +129,14 @@ const requests = async (coupon: any) => {
 
         <div v-if="expiringSoonCoupons.length > 0">
             <div class="section_title">
-                <h2>Expiring Soon！</h2>
+                <h2>{{ $t('coupons.expiring_soon') }}！</h2>
             </div>
             <div class="item_data" v-for="value in expiringSoonCoupons" :key="value.id">
                 <ul>
                     <li>
                         <div class="coupons_img">
-                            <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                            <div><img src="../../assets/images/coupons/coupons_01.png" alt="">
                             </div>
-                            <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
                         </div>
                         <div class="bottom">
                             <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
@@ -151,14 +147,13 @@ const requests = async (coupon: any) => {
                             </div>
                             <div class="right">
                                 <p class="tit">{{ value.name }}</p>
-                                <span class="name">Apply to orders over {{ value.total_format }}</span>
+                                <span class="name">{{ $t('user.apply_to_over') }} {{ value.total_format }}</span>
                                 <div class="link_flex">
-                                    <button :class="[value.has_get !== 0 ? 'active' : '']" type="button"
+                                    <button  type="button"
                                         :loading="loadingStates[value.id]"
-                                        :disabled="value.has_get !== 0 || loadingStates[value.id]"
                                         @click="requests(value)">{{
-                                            value.has_get === 0 ? 'Collect Coupon' :
-                                                'Claimed' }}</button>
+                                             value.has_get === 0 ? $t('coupons.collect_coupon') :
+                                             $t('coupons.use_now') }}</button>
                                     <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
                                 </div>
                             </div>
@@ -389,8 +384,9 @@ const requests = async (coupon: any) => {
             font-weight: 600;
             font-size: 18px;
             display: inline-block;
-            transform: translateY(5px);
+            transform: translateY(10px);
             color: #FFFFFF;
+            margin-right: 2px;
         }
     }
 }

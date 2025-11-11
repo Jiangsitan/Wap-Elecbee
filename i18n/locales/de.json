@@ -813,7 +813,10 @@
         "use_now": "JETZT VERWENDEN",
         "copy_to_you": "In Ihre Zwischenablage kopiert",
         "add_coupon_success": "Gutschein erfolgreich hinzugefügt!",
-        "add_coupon_failed": "Hinzufügen des Gutscheins fehlgeschlagen!"
+        "add_coupon_failed": "Hinzufügen des Gutscheins fehlgeschlagen!",
+        "collect_coupon": "Gutschein holen",
+        "new_customer_gift": "Geschenk für Neukunden",
+        "expiring_soon": "Läuft bald ab"
     },
     "customcables": {
         "design_custom_cable": "INDIVIDUELLES KABEL ENTWERFEN",

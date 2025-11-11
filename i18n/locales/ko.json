@@ -814,7 +814,10 @@
         "use_now": "지금 사용",
         "copy_to_you": "복사 완료",
         "add_coupon_success": "쿠폰 추가 성공!",
-        "add_coupon_failed": "쿠폰 추가 실패!"
+        "add_coupon_failed": "쿠폰 추가 실패!",
+        "collect_coupon": "쿠폰 받기",
+        "new_customer_gift": "신규 고객 선물",
+        "expiring_soon": "곧 만료"
     },
     "customcables": {
         "design_custom_cable": "맞춤 케이블 설계",

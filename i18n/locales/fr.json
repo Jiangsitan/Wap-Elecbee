@@ -813,7 +813,10 @@
     "use_now": "UTILISER MAINTENANT",
     "copy_to_you": "Copié",
     "add_coupon_success": "Coupon ajouté avec succès !",
-    "add_coupon_failed": "Échec de l'ajout du coupon !"
+    "add_coupon_failed": "Échec de l'ajout du coupon !",
+    "collect_coupon": "Obtenir le coupon",
+    "new_customer_gift": "Cadeau pour nouveaux clients",
+    "expiring_soon": "Expire bientôt"
   },
   "customcables": {
     "design_custom_cable": "CRÉEZ VOTRE CÂBLE SUR MESURE",

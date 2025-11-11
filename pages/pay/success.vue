@@ -24,12 +24,13 @@
                 <van-card v-for="(productItem, productIndex) in orderStore.order.orderProduct.order_products"
                     :key="productIndex" :thumb="productItem.detail.image">
                     <template #title>
-                        <div class="product-title mb-1">
-                            <span style="color: rgba(0,0,0,0.6);">SKU:</span> {{ productItem.detail.master_sku.sku }}
-                        </div>
                         <div class="product-name mb-1">
                             <span style="color: rgba(0,0,0,0.6);font-size: 12px;">{{ productItem.detail.name }}</span>
                         </div>
+                        <div class="product-title mb-1">
+                            <span style="color: rgba(0,0,0,0.6);">SKU:</span> {{ productItem.detail.master_sku.sku }}
+                        </div>
+                       
                     </template>
                     <template #desc>
                         <div class="product-desc flex justify-between mb-1">

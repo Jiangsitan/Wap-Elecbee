@@ -29,6 +29,7 @@ const titles = ref("")
 const request_list = ref<any>({})
 const newCoupons = ref<any>([])
 const expiringSoonCoupons = ref<any>([])
+const localePath = useLocalePath()
 const dataList = async function () {
     const res: any = await useApi('account_coupon_list', {}, false, false)
     request_list.value = res.data.data
@@ -55,12 +56,9 @@ const formatDate = (timestamp: number | string): string => {
     return `${year}/${month}/${day}`
 }
 // 复制
-const copy = async (code: string) => {
-    try {
-        await navigator.clipboard.writeText(code)
-        showNotify({ type: 'success', message: "Coupon code has been copied to clipboard" });
-    } catch (err) {
-        showNotify({ type: 'danger', message: "Copy failed" });
+const useCoupons = async (val:any) => {
+    if(val.has_get == 1){
+        return navigateTo(localePath('/'))
     }
 }
 </script>
@@ -79,29 +77,27 @@ const copy = async (code: string) => {
         </div>
         <div v-if="newCoupons.length > 0">
             <div class="section_title">
-                <h2>New Customer Gift</h2>
+                <h2>{{ $t('coupons.new_customer_gift') }}</h2>
             </div>
             <div class="item_data" v-for="value in newCoupons" :key="value.id">
                 <ul>
                     <li>
                         <div class="coupons_img">
-                            <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                            <div><img src="../../assets/images/coupons/coupons_01.png" alt="">
                             </div>
-                            <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
                         </div>
                         <div class="bottom">
                             <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
                                 <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
                                 <span class="discount">{{ value.discount }}</span>
                                 <span class="discount_p" v-if="value.type == 'P'">%</span>
-                                <span class="off">OFF</span>
+                                <span class="off" v-if="value.type == 'P'">OFF</span>
                             </div>
                             <div class="right">
                                 <p class="tit">{{ value.name }}</p>
-                                <span class="name">Apply to orders over {{ value.total_format }}</span>
+                                <span class="name">{{ $t('user.apply_to_over') }} {{ value.total_format }}</span>
                                 <div class="link_flex">
-                                    <button :class="[value.has_get !== 0 ? 'active' : '']" type="button" :disabled="value.has_get !== 0" @click="copy(value.code)">Use
-                                        Coupon</button>
+                                    <button type="button" @click="useCoupons(value)">{{ $t('coupons.use_now') }}</button>
                                     <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
                                 </div>
                             </div>
@@ -113,29 +109,27 @@ const copy = async (code: string) => {
 
         <div v-if="expiringSoonCoupons.length > 0">
             <div class="section_title">
-                <h2>Expiring Soon！</h2>
+                <h2>{{ $t('coupons.expiring_soon') }}！</h2>
             </div>
             <div class="item_data" v-for="value in expiringSoonCoupons" :key="value.id">
                 <ul>
                     <li>
                         <div class="coupons_img">
-                            <div v-if="value.has_get == 0"><img src="../../assets/images/coupons/coupons_01.png" alt="">
+                            <div><img src="../../assets/images/coupons/coupons_01.png" alt="">
                             </div>
-                            <div v-else><img src="../../assets/images/coupons/coupons_02.png" alt=""></div>
                         </div>
                         <div class="bottom">
                             <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
                                 <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
                                 <span class="discount">{{ value.discount }}</span>
                                 <span class="discount_p" v-if="value.type == 'P'">%</span>
-                                <span class="off">OFF</span>
+                                <span class="off" v-if="value.type == 'P'">OFF</span>
                             </div>
                             <div class="right">
                                 <p class="tit">{{ value.name }}</p>
-                                <span class="name">Apply to orders over {{ value.total_format }}</span>
+                                <span class="name">{{ $t('user.apply_to_over') }} {{ value.total_format }}</span>
                                 <div class="link_flex">
-                                    <button :class="[value.has_get !== 0 ? 'active' : '']" type="button">Use
-                                        Coupon</button>
+                                    <button type="button" @click="useCoupons(value)">{{ $t('coupons.use_now') }}</button>
                                     <span>{{ $t('coupons.valid_until') }} {{ formatDate(value.date_end) }}</span>
                                 </div>
                             </div>
@@ -481,7 +475,7 @@ const copy = async (code: string) => {
             font-weight: 600;
             font-size: 18px;
             display: inline-block;
-            transform: translateY(5px);
+            transform: translateY(10px);
             color: #FFFFFF;
         }
     }

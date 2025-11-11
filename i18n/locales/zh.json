@@ -797,7 +797,10 @@
     "use_now": "立即使用",
     "copy_to_you": "已复制到您的剪贴板",
     "add_coupon_success": "添加优惠券成功！",
-    "add_coupon_failed": "添加优惠券失败！"
+    "add_coupon_failed": "添加优惠券失败！",
+    "collect_coupon": "领取优惠券",
+    "new_customer_gift": "新客礼遇",
+    "expiring_soon": "即将过期"
   },
   "customcables": {
     "design_custom_cable": "设计定制线缆",

@@ -816,7 +816,10 @@
     "use_now": "استخدم الآن",
     "copy_to_you": "نسخ إليك",
     "add_coupon_success": "تمت إضافة القسيمة بنجاح!",
-    "add_coupon_failed": "فشلت إضافة القسيمة!"
+    "add_coupon_failed": "فشلت إضافة القسيمة!",
+    "collect_coupon": "احصل على القسيمة",
+    "new_customer_gift": "هدية للعميل الجديد",
+    "expiring_soon": "سينتهي قريبًا"
   },
   "customcables": {
     "design_custom_cable": "تصميم كابل مخصص",

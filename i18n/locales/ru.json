@@ -814,7 +814,10 @@
         "use_now": "ИСПОЛЬЗОВАТЬ СЕЙЧАС",
         "copy_to_you": "Скопировано",
         "add_coupon_success": "Купон успешно добавлен!",
-        "add_coupon_failed": "Не удалось добавить купон!"
+        "add_coupon_failed": "Не удалось добавить купон!",
+        "collect_coupon": "Получить купон",
+        "new_customer_gift": "Подарок для новых клиентов",
+        "expiring_soon": "Скоро истекает"
     },
     "customcables": {
         "design_custom_cable": "СПРОЕКТИРУЙТЕ СОБСТВЕННЫЙ КАБЕЛЬ",

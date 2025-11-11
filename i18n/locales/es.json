@@ -814,7 +814,10 @@
         "use_now": "USAR AHORA",
         "copy_to_you": "Copiado para usted",
         "add_coupon_success": "¡Cupón agregado exitosamente!",
-        "add_coupon_failed": "¡Error al agregar cupón!"
+        "add_coupon_failed": "¡Error al agregar cupón!",
+        "collect_coupon": "Obtener cupón",
+        "new_customer_gift": "Regalo para nuevos clientes",
+        "expiring_soon": "Próximos a vencer"
     },
     "customcables": {
         "design_custom_cable": "DISEÑAR CABLE PERSONALIZADO",

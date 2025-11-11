@@ -246,7 +246,7 @@
     "added_to_cart": "Added to cart",
     "please_select_items": "Please select items",
     "view_text": "Views:",
-    "pay_success": "Payment Succeeded"
+    "pay_success": "Pay Success"
   },
   "seo": {
     "manage_tax_number": {
@@ -820,7 +820,10 @@
     "use_now": "USE NOW",
     "copy_to_you": "Copy To You",
     "add_coupon_success": "Add coupon success!",
-    "add_coupon_failed": "Add coupon failed!"
+    "add_coupon_failed": "Add coupon failed!",
+    "collect_coupon": "Collect Coupon",
+    "new_customer_gift": "New Customer Gift",
+    "expiring_soon": "Expiring Soon"
   },
   "customcables": {
     "design_custom_cable": "DESIGN CUSTOM CABLE",
@@ -1085,7 +1088,7 @@
     "payment_method": "Payment Method",
     "back_home": "Back Home",
     "kind_reminder": "Kind Reminder",
-    "payment_successful": "Payment Succeeded!",
+    "payment_successful": "PAYMENT SUCCESSFUL",
     "thank_you_for_your_order": "Thank you for your order，We will ship to you within 24 hours."
   },
   "reset": {
