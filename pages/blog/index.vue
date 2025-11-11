@@ -60,9 +60,11 @@
                 <div class="widget_cool_tag_cloud">
                     <h2 class="widget-title">{{ $t('blog.tags') }}</h2>
                     <div class="cool-tag-cloud">
-                        <div class="tag-cloud-link" v-for="tag in blogData.tags" :key="tag.id">
-                            <img src="@/assets/images/tage.png" alt="tag">
-                            <div class="tag-text">{{ tag.name }}</div>
+                        <div class="tag-cloud-link" v-for="tag in blogData.tags" :key="tag.tag_id">
+                            <NuxtLink :to="localePath(`/blog/tag_${tag.name}_${tag.tag_id}`)">
+                                <img src="@/assets/images/tage.png" alt="tag">
+                                <div class="tag-text">{{ tag.name }}</div>
+                            </NuxtLink>
                         </div>
                     </div>
                 </div>
@@ -105,6 +107,7 @@ const { t } = useI18n()
 const route = useRoute()
 const active = ref(0)
 // 添加弹窗控制
+const localePath = useLocalePath()
 const showCategoryPopup = ref(false)
 useHead({
         title: () => t('seo.blog.title'),

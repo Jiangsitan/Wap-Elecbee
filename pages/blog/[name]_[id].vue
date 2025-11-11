@@ -312,6 +312,12 @@ useHead(() => {
             }
         }
     }
+    h2{
+        span{
+            word-wrap: break-word !important;
+            line-height: 50px;
+        }
+    }
 }
 
 :deep(.van-icon-envelop-o) {
