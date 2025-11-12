@@ -104,8 +104,8 @@ const requests = async (coupon: any) => {
                         </div>
                         <div class="bottom">
                             <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
-                                <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
-                                <span class="discount">{{ value.discount }}</span>
+                                <span class="discount" v-if="value.type == 'F'">{{ value.discount_format }}</span>
+                                <span class="discount" v-if="value.type == 'P'">{{ value.discount }}</span>
                                 <span class="discount_p" v-if="value.type == 'P'">%</span>
                                 <span class="off" v-if="value.type == 'P'">OFF</span>
                             </div>
@@ -140,10 +140,10 @@ const requests = async (coupon: any) => {
                         </div>
                         <div class="bottom">
                             <div :class="['discount_format', value.has_get !== 0 ? 'active' : '']">
-                                <span class="img" v-if="value.type == 'F'">{{ value.discount_symbols }}</span>
-                                <span class="discount">{{ value.discount }}</span>
+                                <span class="discount" v-if="value.type == 'F'">{{ value.discount_format }}</span>
+                                <span class="discount" v-if="value.type == 'P'">{{ value.discount }}</span>
                                 <span class="discount_p" v-if="value.type == 'P'">%</span>
-                                <span class="off">OFF</span>
+                                <span class="off" v-if="value.type == 'P'">OFF</span>
                             </div>
                             <div class="right">
                                 <p class="tit">{{ value.name }}</p>
@@ -173,10 +173,10 @@ const requests = async (coupon: any) => {
                 <li>{{ $t('coupons.terms_list_5') }}</li>
                 <li>{{ $t('coupons.terms_list_6') }}</li>
                 <li>{{ $t('coupons.terms_list_7') }}</li>
-                <li>{{ $t('coupons.terms_list_8') }} <NuxtLink class="f3" to="../contact-us">{{
+                <li>{{ $t('coupons.terms_list_8') }} <NuxtLink class="f3" to="/myaccount/coupons">{{
                     $t("coupons.terms_list_8_1") }}</NuxtLink>.
                 </li>
-                <li>{{ $t('coupons.terms_list_9_1') }} <NuxtLink class="f3" to="../contact-us">{{
+                <li>{{ $t('coupons.terms_list_9_1') }} <NuxtLink class="f3" to="/contact-us">{{
                     $t('coupons.terms_list_9_2') }}</NuxtLink>.</li>
             </ul>
         </div>
@@ -375,8 +375,8 @@ const requests = async (coupon: any) => {
         .discount,
         .img,
         .discount_p {
-            font-weight: 600;
-            font-size: 44px;
+            font-weight: 400;
+            font-size: 32px;
             color: #FFFFFF;
         }
 
@@ -384,7 +384,7 @@ const requests = async (coupon: any) => {
             font-weight: 600;
             font-size: 18px;
             display: inline-block;
-            transform: translateY(10px);
+            transform: translateY(4px);
             color: #FFFFFF;
             margin-right: 2px;
         }

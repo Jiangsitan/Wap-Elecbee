@@ -111,6 +111,7 @@ const payment_form = reactive({
     expYear: "",
     securityCode: ""
 })
+const orderNumberCookie = useCookie('order_number')
 const payment_cheack = ref(true)
 Totaldata.value = res.data.data
 // 添加骨架屏loading状态
@@ -277,8 +278,11 @@ const togglePayFormsDetails = async (val: number | string) => {
     } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
     } else if (['138', '43', '30', '160'].includes(String(delivery_form.countryIds))) {
-        checked_bol.value = 12
-        return showNotify({ type: 'danger', message: 'Please fill in the tax ID' })
+        if(delivery_form.tax_etc == ''){
+            checked_bol.value = 12
+            return showNotify({ type: 'danger', message: 'Please fill in the tax ID' })
+        }
+       
     }
 
 
@@ -318,6 +322,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             orderNumber.value = data1.data.data.number
             orderStore.order.order = data1.data.data.order
             orderStore.order.orderProduct = data1.data.data.order
+            orderNumberCookie.value = orderStore.common.encryptPassword(data1.data.data.number)
         }
         const data2: any = await useApi(
             'pay_payment_payoneer_new',
@@ -502,6 +507,7 @@ const loadPayPalScript = () => {
                         orderStore.order.orderSuccess.total_format = (response.data.data as any)?.total_format
                         orderStore.order.order = response.data.data.data
                         orderStore.order.orderProduct = response.data.data.data
+                        orderNumberCookie.value = orderStore.common.encryptPassword((response.data.data as any)?.order_number)
                         navigateTo(`/pay/success`)
                     }
                 } catch (error) {
@@ -529,6 +535,7 @@ const handlePayPalStandard = async () => {
     orderNumber.value = data1.data.data.number
     orderStore.order.order = data1.data.data.order
     orderStore.order.orderProduct = data1.data.data.order
+    orderNumberCookie.value = orderStore.common.encryptPassword(data1.data.data.number)
 
     // 创建 PayPal Standard 订单
     const res: any = await useApi(
