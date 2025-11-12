@@ -42,7 +42,7 @@
                     <template #tags>
                         <div class="product-desc flex justify-between mb-1">
                             <div style="color: rgba(0,0,0,0.6);">{{ $t('account.unit_price_colon') }}</div>
-                            <div>{{ productItem.price }}</div>
+                            <div>{{ productItem.price_format }}</div>
                         </div>
                     </template>
                     <template #price>
