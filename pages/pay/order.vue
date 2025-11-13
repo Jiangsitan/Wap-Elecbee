@@ -400,6 +400,7 @@ const apply_btn = async () => {
             const orderData: any = await useApi('pay_checkout', {}, false, false)
             console.log('调用4');
             orderList_totals.value = orderData.data?.data?.totals
+            total.value = orderData.data?.data?.totals[orderData.data?.data?.totals.length - 1].amount_format
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
                 let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
