@@ -184,7 +184,7 @@
         <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product.slice(0, 1) || []"
           :key="index">
           <div class="series-slide">
-            <img src="../assets//images/home/index_banner.jpg" :alt="series.name || 'Product'" class="series-bg">
+            <img src="../assets//images/home/wap-home-banner.jpg" :alt="series.name || 'Product'" class="series-bg">
             <!-- <img :src="series.image" :alt="series.name || 'Product'" class="series-bg"> -->
           </div>
         </van-swipe-item>
