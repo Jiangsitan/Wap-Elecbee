@@ -90,8 +90,9 @@ const handleDiscountChange = async (data: any) => {
     selectedDiscount.name = data.item.name
     selectedDiscount.code = data.item.code
     console.log('selectedDiscount', selectedDiscount);
-    const { data: res01 } = await useCSRApi('account_coupon_use', {
-        coupon_code: selectedDiscount.code,
+    const { data: res01 } = await useCSRApi('coupon_use_code', {
+        code: selectedDiscount.code,
+        email:contact_form.value.value
     }, false, false)
     if (res01.code == 200) {
         const T_data: any = await useApi('pay_checkout', {}, false, false)
@@ -162,8 +163,9 @@ if (res?.data?.data?.payment_fee.coupons.length > 0) {
 
             selectedDiscount.name = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
             selectedDiscount.code = item.code
-            const { data: res01 } = await useCSRApi('account_coupon_use', {
-                coupon_code: selectedDiscount.code,
+            const { data: res01 } = await useCSRApi('coupon_use_code', {
+                code: selectedDiscount.code,
+                email:contact_form.value.value
             }, false, false)
             if (res01.code == 200) {
                 const T_data: any = await useApi('pay_checkout', {}, false, false)
@@ -367,7 +369,7 @@ const apply_btn = async () => {
     const data_1: any = apply_data.value
     if (delivery_form.discount == "") {
         const res_data: any = await useCSRApi('coupon_use_code', {
-            coupon_code: apply_text.value,
+            coupon: apply_text.value,
             email:contact_form.value.value
         }, true, false)
         if (res_data.data.code == 200) {
@@ -391,7 +393,7 @@ const apply_btn = async () => {
     } else {
         const res_data: any = await useCSRApi('coupon_use_code', {
             email:contact_form.value.value,
-            coupon_code: apply_text.value,
+            code: apply_text.value,
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
@@ -868,8 +870,9 @@ if (token.value) {
         options1.value = [notUser.value, ...youhuiArray]
 
         if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
-            const data_res01 = await useCSRApi('account_coupon_use', {
-                coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
+            const data_res01 = await useCSRApi('coupon_use_code', {
+                code: res?.data?.data?.payment_fee?.coupons[0].code,
+                email:contact_form.value.value
             }, true, false)
         }
 
