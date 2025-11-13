@@ -45,7 +45,7 @@ export const useOrderStore = defineStore(
       {
         key: 'order',
         storage: process.client ? localStorage : undefined,
-        pick: ['orderDetail','orderSuccess','orderProduct','trackMyOrder'],
+        pick: ['orderDetail','orderSuccess','orderProduct','trackMyOrder','orderNumber'],
       },
       {
         key: 'order-session',
