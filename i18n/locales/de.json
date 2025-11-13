@@ -1081,7 +1081,8 @@
         "back_home": "Zurück zur Startseite",
         "kind_reminder": "Hinweis",
         "payment_successful": "Zahlung erfolgreich!",
-        "thank_you_for_your_order": "Vielen Dank für Ihre Bestellung, wir werden Ihnen innerhalb von 24 Stunden liefern."
+        "thank_you_for_your_order": "Vielen Dank für Ihre Bestellung, wir werden Ihnen innerhalb von 24 Stunden liefern.",
+        "pay_success": "Zahlung erfolgreich"
     },
     "reset": {
         "reset_your_password": "Passwort zurücksetzen",

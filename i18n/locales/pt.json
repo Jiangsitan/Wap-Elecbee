@@ -1078,7 +1078,8 @@
         "back_home": "Voltar à Página Inicial",
         "kind_reminder": "Lembrete Amigável",
         "payment_successful": "Pagamento realizado com sucesso!",
-        "thank_you_for_your_order": "Obrigado por seu pedido, nós o enviaremos em 24 horas."
+        "thank_you_for_your_order": "Obrigado por seu pedido, nós o enviaremos em 24 horas.",
+        "pay_success": "Pagamento realizado com sucesso"
     },
     "reset": {
         "reset_your_password": "Redefinir Sua Senha",

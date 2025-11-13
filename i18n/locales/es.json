@@ -1082,7 +1082,8 @@
         "back_home": "Volver al inicio",
         "kind_reminder": "Recordatorio amable",
         "payment_successful": "¡Pago exitoso!",
-        "thank_you_for_your_order": "Gracias por su pedido, nosotros le enviaremos en 24 horas."
+        "thank_you_for_your_order": "Gracias por su pedido, nosotros le enviaremos en 24 horas.",
+        "pay_success": "Pago exitoso"
     },
     "reset": {
         "reset_your_password": "Restablecer su contraseña",

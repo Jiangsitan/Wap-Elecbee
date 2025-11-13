@@ -366,8 +366,9 @@ const initialiseCheckout = async (longId: string) => {
 const apply_btn = async () => {
     const data_1: any = apply_data.value
     if (delivery_form.discount == "") {
-        const res_data: any = await useCSRApi('account_coupon_use', {
+        const res_data: any = await useCSRApi('coupon_use_code', {
             coupon_code: apply_text.value,
+            email:contact_form.value.value
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
@@ -376,7 +377,7 @@ const apply_btn = async () => {
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+                let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             options1.value = [notUser.value, ...youhuiArray]
@@ -388,8 +389,8 @@ const apply_btn = async () => {
             showNotify({ type: 'danger', message: res_data.msg })
         }
     } else {
-        const res_data: any = await useCSRApi('account_coupon_use', {
-            cart_id: data_1.carts.carts[0].cart_id,
+        const res_data: any = await useCSRApi('coupon_use_code', {
+            email:contact_form.value.value,
             coupon_code: apply_text.value,
         }, true, false)
         if (res_data.data.code == 200) {
@@ -399,7 +400,7 @@ const apply_btn = async () => {
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+                let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             Totaldata.value = orderData.data.data
@@ -705,7 +706,7 @@ const handin = async () => {
             ]
             const youhuiArray: string[] = [];
             Totaldata.value.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+                let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             options1.value = [notUser.value, ...youhuiArray]
@@ -856,13 +857,14 @@ if (token.value) {
 
         orderList_totals.value = res_meCode.data.data.totals
         res_meCode?.data?.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+            let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
             youhuiArray.push(youhui);
         });
         const coupon = res_meCode?.data?.data.payment_fee?.coupons?.[0];
         placeholders.value = coupon
-            ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over ${coupon.total}`
+            ? `${coupon.type == 'F' ? coupon.discount_format : coupon.discount}${coupon.type == 'P' ? '%' : ''} off on merchandise over ${coupon.total}`
             : '';
+            
         options1.value = [notUser.value, ...youhuiArray]
 
         if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
@@ -1460,12 +1462,6 @@ onMounted(async () => {
 
             li:nth-child(n+2) {
                 margin-top: 20px;
-            }
-
-            li:last-child {
-                >div:last-child {
-                    display: none;
-                }
             }
 
             li {

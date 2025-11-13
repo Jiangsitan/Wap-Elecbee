@@ -1082,7 +1082,8 @@
         "back_home": "Anasayfaya Dön",
         "kind_reminder": "Nazik Hatırlatma",
         "payment_successful": "Başarılı Ödeme!",
-        "thank_you_for_your_order": "Teşekkürler. 24 saat içinde gönderilecektir."
+        "thank_you_for_your_order": "Teşekkürler. 24 saat içinde gönderilecektir.",
+        "pay_success": "Ödeme başarılı"
     },
     "reset": {
         "reset_your_password": "Şifrenizi Sıfırlayın",

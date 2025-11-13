@@ -1082,7 +1082,8 @@
         "back_home": "ホームへ戻る",
         "kind_reminder": "ご注意",
         "payment_successful": "支払い成功！",
-        "thank_you_for_your_order": "ありがとうございます。24時間以内にお届けします。"
+        "thank_you_for_your_order": "ありがとうございます。24時間以内にお届けします。",
+        "pay_success": "支払いが成功しました"
     },
     "reset": {
         "reset_your_password": "パスワードをリセット",

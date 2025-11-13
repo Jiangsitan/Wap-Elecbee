@@ -143,7 +143,10 @@ import { useRoute } from 'vue-router'
 import { showToast } from '@/composables/showToast'
 const { t } = useI18n()
 const route = useRoute()
-const breadcrumbItems = [{ title: t('pay.pay_success'), path: '/pay/success' }]
+const breadcrumbItems = [{
+        title: `${$t("common.home")}`,
+        path: '/'
+    },{ title: t('pay.pay_success'), path: '/pay/success' }]
 const orderStore = store()
 const router = useRouter()
 const isLoading = ref(true)
