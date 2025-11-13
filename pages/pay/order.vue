@@ -322,7 +322,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             orderNumber.value = data1.data.data.number
             orderStore.order.order = data1.data.data.order
             orderStore.order.orderProduct = data1.data.data.order
-            orderNumberCookie.value = orderStore.common.encryptPassword(data1.data.data.number)
+            orderStore.order.orderNumber = orderStore.common.encryptPassword(data1.data.data.number)
         }
         const data2: any = await useApi(
             'pay_payment_payoneer_new',
@@ -508,7 +508,7 @@ const loadPayPalScript = () => {
                         orderStore.order.orderSuccess.total_format = (response.data.data as any)?.total_format
                         orderStore.order.order = response.data.data.data
                         orderStore.order.orderProduct = response.data.data.data
-                        orderNumberCookie.value = orderStore.common.encryptPassword((response.data.data as any)?.order_number)
+                        orderStore.order.orderNumber = orderStore.common.encryptPassword((response.data.data as any)?.order_number)
                         navigateTo(`/pay/success`)
                     }
                 } catch (error) {
@@ -536,7 +536,7 @@ const handlePayPalStandard = async () => {
     orderNumber.value = data1.data.data.number
     orderStore.order.order = data1.data.data.order
     orderStore.order.orderProduct = data1.data.data.order
-    orderNumberCookie.value = orderStore.common.encryptPassword(data1.data.data.number)
+    orderStore.order.orderNumber = orderStore.common.encryptPassword(data1.data.data.number)
 
     // 创建 PayPal Standard 订单
     const res: any = await useApi(

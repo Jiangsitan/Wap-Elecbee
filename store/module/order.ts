@@ -10,6 +10,7 @@ export const useOrderStore = defineStore(
       order_number: '',
       total_format: '',
     })
+    const orderNumber = ref<string>('')
 
     const localOrder = ref<any>({})
     const trackMyOrder = reactive({
@@ -37,7 +38,7 @@ export const useOrderStore = defineStore(
     const stripe_code = ref<string>('')
     const order = ref<any>({})
 
-    return { paypal_client_id,order,stripe_code,orderList, orderDetail,trackMyOrder, orderSuccess, orderProduct,selectCountry,shippingAddressForm,brank_transfer,localOrder,orderNo }
+    return { paypal_client_id,order,stripe_code,orderList,orderNumber, orderDetail,trackMyOrder, orderSuccess, orderProduct,selectCountry,shippingAddressForm,brank_transfer,localOrder,orderNo }
   },
   {
     persist: [
