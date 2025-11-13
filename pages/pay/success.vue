@@ -158,7 +158,7 @@ orderStore.cart.getCartCount()
 const orderData: any = await useCSRApi(
   'order_detail',
   {
-    order_id: route.query.PayerID ? route.query.PayerID : '',
+    order_id: route.query.PID ? route.query.PID : '',
   }, true, false
 )
 console.log('orderData', orderData);
