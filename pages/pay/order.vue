@@ -512,7 +512,7 @@ const loadPayPalScript = () => {
                         orderStore.order.order = response.data.data.data
                         orderStore.order.orderProduct = response.data.data.data
                         orderStore.order.orderNumber = orderStore.common.encryptPassword((response.data.data as any)?.order_number)
-                        navigateTo(`/pay/success`)
+                        navigateTo(localePath('/pay/success' + '?number=' + orderStore.common.encryptPassword((response.data.data as any)?.order_number || '')))
                     }
                 } catch (error) {
                     console.log('Capture error:', error);
