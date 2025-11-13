@@ -1043,7 +1043,7 @@ onMounted(async () => {
                         </template>
                     </van-field>
                     <van-field class="item_etc"
-                        v-show="['138', '43', '30', '160'].includes(String(delivery_form.countryIds))"
+                        v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))"
                         @blur="validateEmail('tax_etc')" v-model="delivery_form.tax_etc" name="tax_etc"
                         placeholder="RUT, CPF Tax ID etc">
                         <template #left-icon>
