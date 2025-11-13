@@ -79,7 +79,7 @@ const useCoupons = async (val:any) => {
             <div class="section_title">
                 <h2>{{ $t('coupons.new_customer_gift') }}</h2>
             </div>
-            <div class="item_data" v-for="value in newCoupons" :key="value.id" v-show="value.has_use == 0">
+            <div class="item_data" v-for="value in newCoupons" :key="value.id" v-show="value.has_use == 0 || value.expire == false">
                 <ul>
                     <li>
                         <div class="coupons_img">
@@ -111,7 +111,7 @@ const useCoupons = async (val:any) => {
             <div class="section_title">
                 <h2>{{ $t('coupons.expiring_soon') }}！</h2>
             </div>
-            <div class="item_data" v-for="value in expiringSoonCoupons" :key="value.id" v-show="value.has_use == 0">
+            <div class="item_data" v-for="value in expiringSoonCoupons" :key="value.id" v-show="value.has_use == 0 || value.expire == false">
                 <ul>
                     <li>
                         <div class="coupons_img">
