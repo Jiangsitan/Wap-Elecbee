@@ -49,7 +49,7 @@ export const useCommonStore = defineStore(
           }
         );
         
-        return CryptoJS.enc.Base64.stringify(iv) + ':' + encrypted.toString();
+        return CryptoJS.enc.Hex.stringify(iv) + ':' + encrypted.ciphertext.toString(CryptoJS.enc.Hex);
       };
 
 
