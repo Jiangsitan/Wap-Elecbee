@@ -274,8 +274,8 @@
             "title_find": "Finden",
             "title_online": "Online",
             "title": "{query} online finden | Elecbee",
-            "description": "{query}, Günstige {query}, Hochwertige {query}, {query} online kaufen, {query} Anbieter",
-            "keywords": "Kaufen Sie hochwertige {query} zu günstigen Preisen mit weltweitem Versand auf Elecbee.com. Elecbee ist auf elektronische Steckverbinder und Komponenten spezialisiert und bietet {query} im Groß- und Einzelhandel in die USA, UK, Australien, Frankreich, Deutschland, Italien, Kanada, Indien u. a. an."
+            "description": "Kaufen Sie hochwertige {query} zu günstigen Preisen mit weltweitem Versand auf Elecbee.com. Elecbee ist auf elektronische Steckverbinder und Komponenten spezialisiert und bietet {query} im Groß- und Einzelhandel in die USA, UK, Australien, Frankreich, Deutschland, Italien, Kanada, Indien u. a. an.",
+            "keywords": "{query}, Günstige {query}, Hochwertige {query}, {query} online kaufen, {query} Anbieter"
         },
         "sitemap": {
             "title": "Elecbee Sitemap - Alle Seiten durchsuchen",

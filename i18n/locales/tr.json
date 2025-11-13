@@ -259,8 +259,8 @@
             "title_find": "Bulun",
             "title_online": "Çevrimiçi",
             "title": "Çevrimiçi {query} bulun | Elecbee",
-            "description": "{query}, Ucuz {query}, Yüksek kaliteli {query}, {query} çevrimiçi satın alın, {query} tedarikçisi",
-            "keywords": "Elecbee.com'da uygun fiyatlar ve küresel teslimatla yüksek kaliteli {query} satın alın. Elecbee, elektronik konnektör ve bileşenlerde uzmanlaşmıştır ve {query} ürünlerini ABD, Birleşik Krallık, Avustralya, Fransa, Almanya, İtalya, Kanada, Hindistan ve daha birçok ülkeye toptan ve perakende olarak sunar."
+            "description": "Elecbee.com'da uygun fiyatlar ve küresel teslimatla yüksek kaliteli {query} satın alın. Elecbee, elektronik konnektör ve bileşenlerde uzmanlaşmıştır ve {query} ürünlerini ABD, Birleşik Krallık, Avustralya, Fransa, Almanya, İtalya, Kanada, Hindistan ve daha birçok ülkeye toptan ve perakende olarak sunar.",
+            "keywords": "{query}, Ucuz {query}, Yüksek kaliteli {query}, {query} çevrimiçi satın alın, {query} tedarikçisi"
         },
         "faqs": {
             "title": "Elecbee SSS - Sık Sorulan Sorular",

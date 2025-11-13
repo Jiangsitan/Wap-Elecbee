@@ -259,8 +259,8 @@
             "title_find": "Encontrar",
             "title_online": "Online",
             "title": "Encontrar {query} online | Elecbee",
-            "description": "{query}, {query} barato, {query} de alta qualidade, Comprar {query} online, Fornecedor de {query}",
-            "keywords": "Compre {query} de alta qualidade na Elecbee.com com preços baixos e entrega global. A Elecbee é especializada em conectores e componentes eletrônicos, oferecendo {query} no atacado e no varejo para os EUA, Reino Unido, Austrália, França, Alemanha, Itália, Canadá, Índia e mais."
+            "description": "Compre {query} de alta qualidade na Elecbee.com com preços baixos e entrega global. A Elecbee é especializada em conectores e componentes eletrônicos, oferecendo {query} no atacado e no varejo para os EUA, Reino Unido, Austrália, França, Alemanha, Itália, Canadá, Índia e mais.",
+            "keywords": "{query}, {query} barato, {query} de alta qualidade, Comprar {query} online, Fornecedor de {query}"
         },
         "faqs": {
             "title": "Elecbee FAQ - Perguntas frequentes",

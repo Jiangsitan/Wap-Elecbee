@@ -259,8 +259,8 @@
             "title_find": "探す",
             "title_online": "オンライン",
             "title": "{query} をオンラインで探す | Elecbee",
-            "description": "{query}、安い {query}、高品質 {query}、{query} をオンラインで購入、{query} 供給業者",
-            "keywords": "Elecbee.com で高品質の {query} を低価格と世界配送で購入。Elecbee は電子コネクタとコンポーネントを専門とし、米国、英国、オーストラリア、フランス、ドイツ、イタリア、カナダ、インドなどへ {query} を卸売・小売で提供します。"
+            "description": "Elecbee.com で高品質の {query} を低価格と世界配送で購入。Elecbee は電子コネクタとコンポーネントを専門とし、米国、英国、オーストラリア、フランス、ドイツ、イタリア、カナダ、インドなどへ {query} を卸売・小売で提供します。",
+            "keywords": "{query}、安い {query}、高品質 {query}、{query} をオンラインで購入、{query} 供給業者"
         },
         "faqs": {
             "title": "Elecbee FAQ - よくある質問",

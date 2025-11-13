@@ -263,8 +263,8 @@
     "search": {
       "title_find": "Find",
       "title_online": "Online",
-      "description": "{query}, Cheap {query}, High quality {query}, Buy {query} online, {query} supplier",
-      "keywords": "Buy high-quality {query} at affordable prices with worldwide shipping at Elecbee.com. Elecbee specializes in electronic connectors and components, offering {query} wholesale and retail to USA, UK, Australia, France, Germany, Italy, Canada, India, etc."
+      "description": "Buy high-quality {query} at affordable prices with worldwide shipping at Elecbee.com. Elecbee specializes in electronic connectors and components, offering {query} wholesale and retail to USA, UK, Australia, France, Germany, Italy, Canada, India, etc.",
+      "keywords": "{query}, Cheap {query}, High quality {query}, Buy {query} online, {query} supplier"
     },
     "faqs": {
       "title": "Elecbee FAQ - Frequently Asked Questions",
