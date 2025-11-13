@@ -41,7 +41,8 @@
     "recent_posts": "المشاركات الحديثة",
     "no_recent_posts_available": "لا توجد مشاركات حديثة",
     "tags": "الوسوم",
-    "share": "مشاركة"
+    "share": "مشاركة",
+    "featured_products": "المنتجات المميزة"
   },
   "cart": {
     "cart_empty_title": "سلة التسوق فارغة.",
@@ -299,8 +300,8 @@
       "title_find": "ابحث عن",
       "title_online": "عبر الإنترنت",
       "title": "ابحث عن {query} عبر الإنترنت | Elecbee",
-      "description": "{query}، {query} رخيص، {query} عالي الجودة، اشترِ {query} عبر الإنترنت، مورّد {query}",
-      "keywords": "اشترِ {query} عالي الجودة من Elecbee.com بأسعار منخفضة وشحن عالمي. تتخصص Elecbee في الموصلات والمكونات الإلكترونية، وتقدم {query} بالجملة والتجزئة إلى الولايات المتحدة والمملكة المتحدة وأستراليا وفرنسا وألمانيا وإيطاليا وكندا والهند والمزيد."
+      "description": "اشترِ {query} عالي الجودة من Elecbee.com بأسعار منخفضة وشحن عالمي. تتخصص Elecbee في الموصلات والمكونات الإلكترونية، وتقدم {query} بالجملة والتجزئة إلى الولايات المتحدة والمملكة المتحدة وأستراليا وفرنسا وألمانيا وإيطاليا وكندا والهند والمزيد.",
+      "keywords": "{query}، {query} رخيص، {query} عالي الجودة، اشترِ {query} عبر الإنترنت، مورّد {query}"
     },
     "faqs": {
       "title": "Elecbee الأسئلة الشائعة - الأسئلة المتكررة",
@@ -635,7 +636,7 @@
     "update": "تحديث",
     "unsubscribe": "إلغاء الاشتراك",
     "account_setting": "إعدادات الحساب",
-    "username": "اسم المستخدم",
+    "username": "تغيير الاسم",
     "email": "البريد الإلكتروني",
     "change_email": "تغيير البريد الإلكتروني",
     "password": "كلمة المرور",
@@ -815,7 +816,10 @@
     "use_now": "استخدم الآن",
     "copy_to_you": "نسخ إليك",
     "add_coupon_success": "تمت إضافة القسيمة بنجاح!",
-    "add_coupon_failed": "فشلت إضافة القسيمة!"
+    "add_coupon_failed": "فشلت إضافة القسيمة!",
+    "collect_coupon": "احصل على القسيمة",
+    "new_customer_gift": "هدية للعميل الجديد",
+    "expiring_soon": "سينتهي قريبًا"
   },
   "customcables": {
     "design_custom_cable": "تصميم كابل مخصص",
@@ -1079,8 +1083,9 @@
     "payment_method": "طريقة الدفع",
     "back_home": "العودة للصفحة الرئيسية",
     "kind_reminder": "تذكير ودي",
-    "payment_successful": "دفع ناجح",
-    "thank_you_for_your_order": "شكرا لك على طلبك، سنقوم بشحنه لك في غضون 24 ساعة."
+    "payment_successful": "دفع ناجح!",
+    "thank_you_for_your_order": "شكرا لك على طلبك، سنقوم بشحنه لك في غضون 24 ساعة.",
+    "pay_success": "تم الدفع بنجاح"
   },
   "reset": {
     "reset_your_password": "إعادة تعيين كلمة المرور",

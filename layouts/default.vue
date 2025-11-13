@@ -58,16 +58,14 @@ if (process.server) {
   try { await changeCurrency() } catch (e) {}
 }
 
-const getGoogleToken = async() => {
-  if(route.query.token){
+const getGoogleToken = async () => {
+  if (route.query.token) {
     const token = route.query.token as string
     commonStore.login.token = token
     const userToken = route.query.access_token
     const refreshToken = route.query.refresh_token
-    if(userToken && refreshToken){
-      useCookie('access_token').value = userToken as string
-      useCookie('refresh_token').value = refreshToken as string
-    }
+    useCookie('access_token').value = userToken as string
+    useCookie('refresh_token').value = refreshToken as string
     const user_data = await useCSRApi('account_user_index', {}, false, false)
     commonStore.login.userInfo = user_data?.data?.data
   }

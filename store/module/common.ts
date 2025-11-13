@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-
+import CryptoJS from 'crypto-js';
 
 export const useCommonStore = defineStore(
     'common',
@@ -31,6 +31,26 @@ export const useCommonStore = defineStore(
                 ...searchHistory.value.filter((k) => k !== value),
             ].slice(0, 10)
         }
+        // AES 加密函数（可逆）
+    const encryptPassword = (val: any) => {
+        // 确保密钥为32字节
+        const SECRET_KEY = 'elecbee'.padEnd(32, '0');
+        
+        const key = CryptoJS.enc.Utf8.parse(SECRET_KEY);
+        const iv = CryptoJS.lib.WordArray.random(16);
+        
+        const encrypted = CryptoJS.AES.encrypt(
+          CryptoJS.enc.Utf8.parse(val),
+          key,
+          {
+            iv: iv,
+            mode: CryptoJS.mode.CBC,
+            padding: CryptoJS.pad.Pkcs7
+          }
+        );
+        
+        return CryptoJS.enc.Hex.stringify(iv) + ':' + encrypted.ciphertext.toString(CryptoJS.enc.Hex);
+      };
 
 
 
@@ -38,7 +58,7 @@ export const useCommonStore = defineStore(
             searchHistory.value = []
         }
 
-        return { categories, searchHistory, setSearchHistory, addSearchHistory, clearSearchHistory,currencyData,favoritesCount,setFavoritesCount }
+        return { categories, searchHistory, setSearchHistory, addSearchHistory, clearSearchHistory,currencyData,favoritesCount,setFavoritesCount,encryptPassword }
     },
     {
         persist: {

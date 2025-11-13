@@ -41,7 +41,8 @@
         "recent_posts": "최근 게시물",
         "no_recent_posts_available": "최근 게시물이 없습니다",
         "tags": "태그",
-        "share": "공유하기"
+        "share": "공유하기",
+        "featured_products": "추천 제품"
     },
     "cart": {
         "cart_empty_title": "장바구니가 비어 있습니다.",
@@ -263,8 +264,8 @@
             "title_find": "찾기",
             "title_online": "온라인",
             "title": "온라인에서 {query} 찾기 | Elecbee",
-            "description": "{query}, 저렴한 {query}, 고품질 {query}, {query} 온라인 구매, {query} 공급업체",
-            "keywords": "Elecbee.com에서 저렴한 가격과 전세계 배송으로 고품질 {query}를 구매하세요. Elecbee는 전자 커넥터 및 부품을 전문으로 하며, 미국, 영국, 호주, 프랑스, 독일, 이탈리아, 캐나다, 인도 등으로 {query}를 도매 및 소매로 제공합니다."
+            "description": "Elecbee.com에서 저렴한 가격과 전세계 배송으로 고품질 {query}를 구매하세요. Elecbee는 전자 커넥터 및 부품을 전문으로 하며, 미국, 영국, 호주, 프랑스, 독일, 이탈리아, 캐나다, 인도 등으로 {query}를 도매 및 소매로 제공합니다.",
+            "keywords": "{query}, 저렴한 {query}, 고품질 {query}, {query} 온라인 구매, {query} 공급업체"
         },
         "contact_us": {
             "title": "Elecbee 문의 - 저희 팀과 연락하세요",
@@ -633,7 +634,7 @@
         "update": "업데이트",
         "unsubscribe": "구독 취소",
         "account_setting": "계정 설정",
-        "username": "사용자 이름",
+        "username": "이름 변경",
         "email": "이메일",
         "change_email": "이메일 변경",
         "password": "비밀번호",
@@ -813,7 +814,10 @@
         "use_now": "지금 사용",
         "copy_to_you": "복사 완료",
         "add_coupon_success": "쿠폰 추가 성공!",
-        "add_coupon_failed": "쿠폰 추가 실패!"
+        "add_coupon_failed": "쿠폰 추가 실패!",
+        "collect_coupon": "쿠폰 받기",
+        "new_customer_gift": "신규 고객 선물",
+        "expiring_soon": "곧 만료"
     },
     "customcables": {
         "design_custom_cable": "맞춤 케이블 설계",
@@ -1077,8 +1081,9 @@
         "payment_method": "결제 방법",
         "back_home": "홈으로 돌아가기",
         "kind_reminder": "친절한 안내",
-        "payment_successful": "결제 성공",
-        "thank_you_for_your_order": "감사합니다. 24시간 이내에 배송됩니다."
+        "payment_successful": "결제 성공!",
+        "thank_you_for_your_order": "감사합니다. 24시간 이내에 배송됩니다.",
+        "pay_success": "결제 성공"
     },
     "reset": {
         "reset_your_password": "비밀번호 재설정",

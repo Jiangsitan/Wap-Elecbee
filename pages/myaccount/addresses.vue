@@ -335,24 +335,19 @@ const add_Form = async function (num: string | number) {
                         </div>
                         <van-cell-group inset>
                             <li>
-                                <span>{{ $t("user.contact_name") }}</span>
-                                <van-field v-model="form_content.username" required name="username" />
+                                <van-field v-model="form_content.username" required name="username" :placeholder="$t('user.contact_name')" />
                             </li>
                             <li>
-                                <span>{{ $t("user.tel_mobile") }}</span>
-                                <van-field v-model="form_content.mobile" required name="mobile" />
+                                <van-field v-model="form_content.mobile" required name="mobile" :placeholder="$t('user.tel_mobile')" />
                             </li>
                             <li>
-                                <span>{{ $t("user.company_name") }}</span>
-                                <van-field v-model="form_content.company_name" name="company_name" />
+                                <van-field v-model="form_content.company_name" name="company_name" :placeholder="$t('user.company_name')" />
                             </li>
                             <li>
-                                <span>{{ $t("user.postal_code") }}</span>
-                                <van-field v-model="form_content.code" required name="code" />
+                                <van-field v-model="form_content.code" required name="code" :placeholder="$t('user.postal_code')" />
                             </li>
                             <li class="not_selece">
-                                <span>{{ $t("user.country") }}</span>
-                                <van-field v-model="form_content.country" required name="country"
+                                <van-field v-model="form_content.country" required name="country" :placeholder="$t('user.country')"
                                     @click="refBooles(0)" />
                                 <!-- <select :name="form_content.country" id="select_01" v-model="form_content.country"
                                     >
@@ -367,9 +362,8 @@ const add_Form = async function (num: string | number) {
                                 </ul>
                             </li>
                             <li class="not_selece2">
-                                <span>{{ $t("user.state") }}</span>
                                 <van-field :name="form_content.state" required v-model="form_content.state"
-                                    @click="refBooles(1)" />
+                                    @click="refBooles(1)" :placeholder="$t('user.state')" />
                                 <ul v-if="refBoole2" @click.stop>
                                     <li v-for="item in array_zoomes" :key="item.id" :value="item.id">
                                         <span @click="refChild2(item)">{{ item.name }}</span>
@@ -382,16 +376,13 @@ const add_Form = async function (num: string | number) {
                                 </select> -->
                             </li>
                             <li>
-                                <span>{{ $t("user.city") }}</span>
-                                <van-field v-model="form_content.city" required name="city" />
+                                <van-field v-model="form_content.city" required name="city" :placeholder="$t('user.city')" />
                             </li>
                             <li>
-                                <span>{{ $t("user.address_line1") }}</span>
-                                <van-field v-model="form_content.address1" name="address1" />
+                                <van-field v-model="form_content.address1" name="address1" :placeholder="$t('user.address_line1')" />
                             </li>
                             <li>
-                                <span>{{ $t("user.address_line2") }}</span>
-                                <van-field v-model="form_content.address2" name="address2" />
+                                <van-field v-model="form_content.address2" name="address2" :placeholder="$t('user.address_line2')" />
                             </li>
                         </van-cell-group>
                         <div class="btn">
@@ -442,12 +433,13 @@ const add_Form = async function (num: string | number) {
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        width: 95%;
-        height: 55%;
+        width: 78%;
+        height: 74%;
         overflow: auto;
         padding: 16px 0;
         background-color: #fff;
         border-radius: 10px;
+        padding: 10px 0;
 
         .flex {
             display: flex;
@@ -457,6 +449,7 @@ const add_Form = async function (num: string | number) {
 
             span {
                 font-weight: 600;
+                font-size: 28px;
             }
         }
 
@@ -521,7 +514,7 @@ const add_Form = async function (num: string | number) {
 
             button {
                 background-color: #FFC320;
-                color: #fff;
+                color: rgba(0,0,0,0.8);
                 font-weight: bold;
                 font-size: 28px;
                 width: 100%;
@@ -532,7 +525,7 @@ const add_Form = async function (num: string | number) {
 
         li {
             list-style: none;
-            margin-top: 15px;
+            margin-top: 20px;
 
             span {
                 font-weight: 600;
@@ -544,10 +537,11 @@ const add_Form = async function (num: string | number) {
         }
 
         :deep(.van-cell.van-field) {
-            border: 1px solid #b3b3b3;
+            border: 1px solid rgba(0,0,0,0.1);
             border-radius: 10px;
             padding: 8px;
             font-size: 24px;
+            color: rgba(0,0,0,0.5);
         }
     }
 

@@ -53,8 +53,10 @@
                 </div>
             </section>
             <div class="ct-sidebar">
-                <BlogTagCloud :tags="blogData?.tags || []" />
+                <BlogFearureProduct :products="blogData?.recommend_product || []" />
+                <BlogTagCloud :tags="blogData?.featured_parts || []" />
                 <BlogRecentPosts :recent-posts="blogData?.recent_posts || []" />
+                
             </div>
             <van-pagination v-model="currentPage" :total-items="totalItems" :items-per-page="20" :show-page-size="5"
                 force-ellipses mode="multi">

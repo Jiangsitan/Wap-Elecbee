@@ -41,7 +41,8 @@
         "recent_posts": "Neueste Beiträge",
         "no_recent_posts_available": "Keine aktuellen Beiträge verfügbar",
         "tags": "Schlagwörter",
-        "share": "Teilen"
+        "share": "Teilen",
+        "featured_products": "Empfohlene Produkte"
     },
     "cart": {
         "cart_empty_title": "Ihr Einkaufswagen ist leer.",
@@ -273,8 +274,8 @@
             "title_find": "Finden",
             "title_online": "Online",
             "title": "{query} online finden | Elecbee",
-            "description": "{query}, Günstige {query}, Hochwertige {query}, {query} online kaufen, {query} Anbieter",
-            "keywords": "Kaufen Sie hochwertige {query} zu günstigen Preisen mit weltweitem Versand auf Elecbee.com. Elecbee ist auf elektronische Steckverbinder und Komponenten spezialisiert und bietet {query} im Groß- und Einzelhandel in die USA, UK, Australien, Frankreich, Deutschland, Italien, Kanada, Indien u. a. an."
+            "description": "Kaufen Sie hochwertige {query} zu günstigen Preisen mit weltweitem Versand auf Elecbee.com. Elecbee ist auf elektronische Steckverbinder und Komponenten spezialisiert und bietet {query} im Groß- und Einzelhandel in die USA, UK, Australien, Frankreich, Deutschland, Italien, Kanada, Indien u. a. an.",
+            "keywords": "{query}, Günstige {query}, Hochwertige {query}, {query} online kaufen, {query} Anbieter"
         },
         "sitemap": {
             "title": "Elecbee Sitemap - Alle Seiten durchsuchen",
@@ -632,7 +633,7 @@
         "update": "Aktualisieren",
         "unsubscribe": "Abmelden",
         "account_setting": "Kontoeinstellungen",
-        "username": "Benutzername",
+        "username": "Namen ändern",
         "email": "E-Mail",
         "change_email": "E-Mail ändern",
         "password": "Passwort",
@@ -812,7 +813,10 @@
         "use_now": "JETZT VERWENDEN",
         "copy_to_you": "In Ihre Zwischenablage kopiert",
         "add_coupon_success": "Gutschein erfolgreich hinzugefügt!",
-        "add_coupon_failed": "Hinzufügen des Gutscheins fehlgeschlagen!"
+        "add_coupon_failed": "Hinzufügen des Gutscheins fehlgeschlagen!",
+        "collect_coupon": "Gutschein holen",
+        "new_customer_gift": "Geschenk für Neukunden",
+        "expiring_soon": "Läuft bald ab"
     },
     "customcables": {
         "design_custom_cable": "INDIVIDUELLES KABEL ENTWERFEN",
@@ -1076,8 +1080,9 @@
         "payment_method": "Zahlungsmethode",
         "back_home": "Zurück zur Startseite",
         "kind_reminder": "Hinweis",
-        "payment_successful": "Zahlung erfolgreich",
-        "thank_you_for_your_order": "Vielen Dank für Ihre Bestellung, wir werden Ihnen innerhalb von 24 Stunden liefern."
+        "payment_successful": "Zahlung erfolgreich!",
+        "thank_you_for_your_order": "Vielen Dank für Ihre Bestellung, wir werden Ihnen innerhalb von 24 Stunden liefern.",
+        "pay_success": "Zahlung erfolgreich"
     },
     "reset": {
         "reset_your_password": "Passwort zurücksetzen",

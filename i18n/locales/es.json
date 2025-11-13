@@ -41,7 +41,8 @@
         "recent_posts": "Entradas recientes",
         "no_recent_posts_available": "No hay entradas recientes disponibles",
         "tags": "Etiquetas",
-        "share": "Compartir"
+        "share": "Compartir",
+        "featured_products": "Productos Destacados"
     },
     "cart": {
         "cart_empty_title": "Tu carrito de compras está vacío.",
@@ -258,8 +259,8 @@
             "title_find": "Encontrar",
             "title_online": "En línea",
             "title": "Encontrar {query} en línea | Elecbee",
-            "description": "{query}, {query} barato, {query} de alta calidad, Comprar {query} en línea, Proveedor de {query}",
-            "keywords": "Compre {query} de alta calidad en Elecbee.com con precios bajos y envío global. Elecbee se especializa en conectores y componentes electrónicos, ofreciendo {query} al por mayor y al por menor a Estados Unidos, Reino Unido, Australia, Francia, Alemania, Italia, Canadá, India y más."
+            "description": "Compre {query} de alta calidad en Elecbee.com con precios bajos y envío global. Elecbee se especializa en conectores y componentes electrónicos, ofreciendo {query} al por mayor y al por menor a Estados Unidos, Reino Unido, Australia, Francia, Alemania, Italia, Canadá, India y más.",
+            "keywords": "{query}, {query} barato, {query} de alta calidad, Comprar {query} en línea, Proveedor de {query}"
         },
         "faqs": {
             "title": "Elecbee FAQ - Preguntas frecuentes",
@@ -633,7 +634,7 @@
         "update": "Actualizar",
         "unsubscribe": "Darse de baja",
         "account_setting": "Configuración de cuenta",
-        "username": "Nombre de usuario",
+        "username": "Cambiar nombre",
         "email": "Correo electrónico",
         "change_email": "Cambiar correo electrónico",
         "password": "Contraseña",
@@ -813,7 +814,10 @@
         "use_now": "USAR AHORA",
         "copy_to_you": "Copiado para usted",
         "add_coupon_success": "¡Cupón agregado exitosamente!",
-        "add_coupon_failed": "¡Error al agregar cupón!"
+        "add_coupon_failed": "¡Error al agregar cupón!",
+        "collect_coupon": "Obtener cupón",
+        "new_customer_gift": "Regalo para nuevos clientes",
+        "expiring_soon": "Próximos a vencer"
     },
     "customcables": {
         "design_custom_cable": "DISEÑAR CABLE PERSONALIZADO",
@@ -1077,8 +1081,9 @@
         "payment_method": "Método de pago",
         "back_home": "Volver al inicio",
         "kind_reminder": "Recordatorio amable",
-        "payment_successful": "Pago exitoso",
-        "thank_you_for_your_order": "Gracias por su pedido, nosotros le enviaremos en 24 horas."
+        "payment_successful": "¡Pago exitoso!",
+        "thank_you_for_your_order": "Gracias por su pedido, nosotros le enviaremos en 24 horas.",
+        "pay_success": "Pago exitoso"
     },
     "reset": {
         "reset_your_password": "Restablecer su contraseña",

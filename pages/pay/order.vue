@@ -90,19 +90,20 @@ const handleDiscountChange = async (data: any) => {
     selectedDiscount.name = data.item.name
     selectedDiscount.code = data.item.code
     console.log('selectedDiscount', selectedDiscount);
-    const { data: res01 } = await useCSRApi('account_coupon_use', {
-                coupon_code: selectedDiscount.code,
-            }, false, false)
-            if (res01.code == 200) {
-                const T_data: any = await useApi('pay_checkout', {}, false, false)
-                console.log('调用2');
-                orderList_totals.value = T_data.data?.data?.totals
-                Totaldata.value = T_data.data.data
-                total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
+    const { data: res01 } = await useCSRApi('coupon_use_code', {
+        code: selectedDiscount.code,
+        email:contact_form.value.value
+    }, false, false)
+    if (res01.code == 200) {
+        const T_data: any = await useApi('pay_checkout', {}, false, false)
+        console.log('调用2');
+        orderList_totals.value = T_data.data?.data?.totals
+        Totaldata.value = T_data.data.data
+        total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
 
-            }
+    }
 
-    
+
 }
 
 const payment_form = reactive({
@@ -111,6 +112,7 @@ const payment_form = reactive({
     expYear: "",
     securityCode: ""
 })
+const orderNumberCookie = useCookie('order_number')
 const payment_cheack = ref(true)
 Totaldata.value = res.data.data
 // 添加骨架屏loading状态
@@ -161,8 +163,9 @@ if (res?.data?.data?.payment_fee.coupons.length > 0) {
 
             selectedDiscount.name = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
             selectedDiscount.code = item.code
-            const { data: res01 } = await useCSRApi('account_coupon_use', {
-                coupon_code: selectedDiscount.code,
+            const { data: res01 } = await useCSRApi('coupon_use_code', {
+                code: selectedDiscount.code,
+                email:contact_form.value.value
             }, false, false)
             if (res01.code == 200) {
                 const T_data: any = await useApi('pay_checkout', {}, false, false)
@@ -170,8 +173,8 @@ if (res?.data?.data?.payment_fee.coupons.length > 0) {
                 orderList_totals.value = T_data.data?.data?.totals
                 Totaldata.value = T_data.data.data
                 total.value = T_data?.data?.data?.totals[T_data?.data?.data?.totals.length - 1].amount_format
-                console.log('优惠卷',notUser.value);
-                
+                console.log('优惠卷', notUser.value);
+
 
             }
 
@@ -276,6 +279,12 @@ const togglePayFormsDetails = async (val: number | string) => {
         return showNotify({ type: 'danger', message: 'Please input email address' })
     } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
+    } else if (['138', '43', '30', '160'].includes(String(delivery_form.countryIds))) {
+        if(delivery_form.tax_etc == ''){
+            checked_bol.value = 12
+            return showNotify({ type: 'danger', message: 'Please fill in the tax ID' })
+        }
+       
     }
 
 
@@ -315,6 +324,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             orderNumber.value = data1.data.data.number
             orderStore.order.order = data1.data.data.order
             orderStore.order.orderProduct = data1.data.data.order
+            orderStore.order.orderNumber = orderStore.common.encryptPassword(data1.data.data.number)
         }
         const data2: any = await useApi(
             'pay_payment_payoneer_new',
@@ -358,8 +368,9 @@ const initialiseCheckout = async (longId: string) => {
 const apply_btn = async () => {
     const data_1: any = apply_data.value
     if (delivery_form.discount == "") {
-        const res_data: any = await useCSRApi('account_coupon_use', {
-            coupon_code: apply_text.value,
+        const res_data: any = await useCSRApi('coupon_use_code', {
+            coupon: apply_text.value,
+            email:contact_form.value.value
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
@@ -368,7 +379,7 @@ const apply_btn = async () => {
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+                let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             options1.value = [notUser.value, ...youhuiArray]
@@ -380,18 +391,19 @@ const apply_btn = async () => {
             showNotify({ type: 'danger', message: res_data.msg })
         }
     } else {
-        const res_data: any = await useCSRApi('account_coupon_use', {
-            cart_id: data_1.carts.carts[0].cart_id,
-            coupon_code: apply_text.value,
+        const res_data: any = await useCSRApi('coupon_use_code', {
+            email:contact_form.value.value,
+            code: apply_text.value,
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
             console.log('调用4');
             orderList_totals.value = orderData.data?.data?.totals
+            total.value = orderData.data?.data?.totals[orderData.data?.data?.totals.length - 1].amount_format
             const youhuiArray: string[] = [];
             orderData.data.data.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+                let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             Totaldata.value = orderData.data.data
@@ -499,7 +511,8 @@ const loadPayPalScript = () => {
                         orderStore.order.orderSuccess.total_format = (response.data.data as any)?.total_format
                         orderStore.order.order = response.data.data.data
                         orderStore.order.orderProduct = response.data.data.data
-                        navigateTo(`/pay/success`)
+                        orderStore.order.orderNumber = orderStore.common.encryptPassword((response.data.data as any)?.order_number)
+                        navigateTo(localePath('/pay/success' + '?number=' + orderStore.common.encryptPassword((response.data.data as any)?.order_number || '')))
                     }
                 } catch (error) {
                     console.log('Capture error:', error);
@@ -526,6 +539,7 @@ const handlePayPalStandard = async () => {
     orderNumber.value = data1.data.data.number
     orderStore.order.order = data1.data.data.order
     orderStore.order.orderProduct = data1.data.data.order
+    orderStore.order.orderNumber = orderStore.common.encryptPassword(data1.data.data.number)
 
     // 创建 PayPal Standard 订单
     const res: any = await useApi(
@@ -574,7 +588,8 @@ const changeAddress_form = reactive({
     Apartment_options: "",
     City: "",
     State: "",
-    ZIP_Code: ""
+    ZIP_Code: "",
+    taxId: ""
 })
 const addressArrayshows = function (num: number | string) {
     if (num == 0) {
@@ -650,6 +665,18 @@ const addressArra1 = function () {
     addressArrayshow1.value = false
 }
 const changeAddress = async () => {
+    // 确保 "Use a new address" 选项存在
+    const hasNewAddressOption = changeAddress_data.value.some(item => item.id === '001')
+    if (!hasNewAddressOption) {
+        const addChangeAddress_data = {
+            id: "001",
+            name: "Use a new address"
+        }
+        changeAddress_data.value = [
+            ...changeAddress_data.value,
+            addChangeAddress_data,
+        ]
+    }
     showPopup.value = true
     _check.value = 0
     show_addreses.value = 0
@@ -682,7 +709,7 @@ const handin = async () => {
             ]
             const youhuiArray: string[] = [];
             Totaldata.value.payment_fee.coupons.forEach((item: any) => {
-                let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+                let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
                 youhuiArray.push(youhui);
             });
             options1.value = [notUser.value, ...youhuiArray]
@@ -745,6 +772,16 @@ const handin = async () => {
         } else {
             showObj.value.show7 = false
         }
+        // 检查特定国家是否需要税号
+        const taxRequiredCountries = ['Norway', 'Chile', 'Brazil', 'taiwan', 'Mexico']
+        if (taxRequiredCountries.includes(changeAddress_form.Company)) {
+            if (changeAddress_form.taxId == "") {
+                showObj.value.show7 = true
+                return showNotify({ type: 'danger', message: 'Please enter the tax number' })
+            } else {
+                showObj.value.show7 = false
+            }
+        }
         const numId: any = addressArray.value.find((v) => {
             if (changeAddress_form.Company == v.name) return v.id
         })
@@ -755,21 +792,30 @@ const handin = async () => {
             address_1: changeAddress_form.Address,
             address_2: changeAddress_form.Apartment_options,
             city: changeAddress_form.City,
-            company: changeAddress_form.ContactName,
-            country: changeAddress_form.Company,
+            company: "",
             country_id: numId.id,
             default: 1,
-            id: zonesObj.value?.id,
             name: changeAddress_form.ContactName,
             phone: changeAddress_form.Telephone,
-            type: 2,
+            type: 1,
             zipcode: changeAddress_form.ZIP_Code,
-            zone: changeAddress_form.State,
-            zone_id: zoom_id.id
+            zone_id: zoom_id.id,
+            taxId: changeAddress_form.taxId
         }
         const res04: any = await useCSRApi('account_address_edit', address, false, false)
         if (res04.data.code == 200) {
             showNotify({ type: 'success', message: res04.data.msg })
+            // 移除 "Use a new address" 选项（如果存在），添加新地址，然后再添加回来
+            const newAddressOption = changeAddress_data.value.find(item => item.id === '001')
+            const addressesWithoutNew = changeAddress_data.value.filter(item => item.id !== '001')
+            changeAddress_data.value = [
+                ...addressesWithoutNew,
+                address,
+                ...(newAddressOption ? [newAddressOption] : [{
+                    id: "001",
+                    name: "Use a new address"
+                }])
+            ]
         } else {
             showNotify({ type: 'danger', message: res04.data.msg })
         }
@@ -814,18 +860,20 @@ if (token.value) {
 
         orderList_totals.value = res_meCode.data.data.totals
         res_meCode?.data?.data.payment_fee.coupons.forEach((item: any) => {
-            let youhui = `${item.type == 'F' ? '$' : ''}${item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
+            let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
             youhuiArray.push(youhui);
         });
         const coupon = res_meCode?.data?.data.payment_fee?.coupons?.[0];
         placeholders.value = coupon
-            ? `${coupon.type === 'F' ? '$' : ''}${coupon.discount}${coupon.type === 'P' ? '%' : ''} off on merchandise over ${coupon.total}`
+            ? `${coupon.type == 'F' ? coupon.discount_format : coupon.discount}${coupon.type == 'P' ? '%' : ''} off on merchandise over ${coupon.total}`
             : '';
+            
         options1.value = [notUser.value, ...youhuiArray]
 
         if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
-            const data_res01 = await useCSRApi('account_coupon_use', {
-                coupon_code: res?.data?.data?.payment_fee?.coupons[0].code,
+            const data_res01 = await useCSRApi('coupon_use_code', {
+                code: res?.data?.data?.payment_fee?.coupons[0].code,
+                email:contact_form.value.value
             }, true, false)
         }
 
@@ -903,7 +951,11 @@ onMounted(async () => {
                 <div :class="['int', switchfocus == true ? 'active' : '']">
                     <van-cell-group inset>
                         <van-field v-model="contact_form.value" placeholder="Email" @focus="switch_focus(0)"
-                            @blur="switch_focus(1)" />
+                            @blur="switch_focus(1)">
+                            <template #left-icon>
+                                <span class="text-red-500">*</span>
+                            </template>
+                        </van-field>
                     </van-cell-group>
                 </div>
                 <div class="cheacks">
@@ -926,6 +978,7 @@ onMounted(async () => {
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
                     <div class="submit_select" @click="showDropdowns(0)">
+                        <span class="text-red-500 asterisk-label">*</span>
                         <input type="text" v-model="delivery_form.discount" placeholder="Country/Region" readonly>
                         <ul v-show="showDropdown">
                             <li>
@@ -947,27 +1000,56 @@ onMounted(async () => {
                     </div>
                     <!-- 其他输入框 -->
                     <van-field class="item_name" v-model="delivery_form.contact_name" name="name"
-                        placeholder="Contact Name" @blur="validateEmail('Contact_Name')" />
+                        placeholder="Contact Name" @blur="validateEmail('Contact_Name')">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <van-field class="item_phone" v-model="delivery_form.phone" name="phone" placeholder="Phone"
-                        @blur="validateEmail('phone')" />
+                        @blur="validateEmail('phone')">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <van-field class="item_address" v-model="delivery_form.address" name="address" placeholder="Address"
-                        @blur="validateEmail('address')" />
+                        @blur="validateEmail('address')">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <van-field class="item_apartment" v-model="delivery_form.apartment" name="apartment"
                         placeholder="Apartment, suite, etc. (optional)" />
                     <!-- 省份/州下拉 -->
                     <van-field class="item_city" @blur="validateEmail('city')" v-model="delivery_form.city" name="city"
-                        placeholder="City" />
+                        placeholder="City">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
                     <div class="item_discount" @click="showDropdowns(1)">
-                        <input type="text" v-model="delivery_form.state" readonly placeholder="State">
+                        <span class="text-red-500 asterisk-label">*</span>
+                        <input type="text" v-model="delivery_form.state" readonly placeholder="State"
+                            class="state-input">
                         <ul class="discountValue" v-show="showSelect">
-                            <li v-for="item in source_list" @click.stop="selectCountry(item, 1)">{{ item.name }}</li>
+                            <li v-for="item in source_list" :key="item.id" @click.stop="selectCountry(item, 1)">{{
+                                item.name }}
+                            </li>
                         </ul>
                     </div>
                     <van-field class="item_code" @blur="validateEmail('code')" v-model="delivery_form.code" name="code"
-                        placeholder="ZIP code" />
-                    <van-field v-show="delivery_form.discount == 'China'" class="item_etc"
+                        placeholder="ZIP code">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+                    <van-field class="item_etc"
+                        v-show="['138', '43', '30', '160'].includes(String(delivery_form.countryIds))"
                         @blur="validateEmail('tax_etc')" v-model="delivery_form.tax_etc" name="tax_etc"
-                        placeholder="RUT, CPF Tax ID etc" />
+                        placeholder="RUT, CPF Tax ID etc">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
 
                 </van-cell-group>
             </van-form>
@@ -1148,7 +1230,14 @@ onMounted(async () => {
                 $t("pay.save_and_continue") }}</button> -->
         </div>
         <!--  -->
-        <!-- change_address -->
+
+
+
+
+
+
+
+        <!--修改地址弹窗-->
         <div class="address_List">
             <van-popup v-model:show="showPopup" class="show_popup">
                 <div class="addressList_data">
@@ -1160,23 +1249,30 @@ onMounted(async () => {
                     <van-radio-group v-show="show_addreses == 0" class="horizontal_list" v-model="_check"
                         direction="horizontal">
                         <ul>
-                            <li v-for="item, index in changeAddress_data" :key="item.id">
-                                <van-radio icon-size="14px" :name="item.id"></van-radio>
-                                <div @click="edit_addresses(item)">
-                                    <span>
-                                        <i v-show="item.default">({{ $t('account.default') }}),</i>
-                                        <i v-show="item.name">{{ item.name }}</i>
-                                        <i v-show="item.phone">,{{ item.phone }},</i>
-                                        <i v-show="item.address_1">{{ item.address_1 }},</i>
-                                        <i v-show="item.address_2">{{ item.address_2 }},</i>
-                                        <i v-show="item.city">{{ item.city }},</i>
-                                        <i v-show="item.zone">{{ item.zone }},</i>
-                                        <i v-show="item.country">{{ item.country }},</i>
-                                        <i v-show="item.zipcode">{{ item.zipcode }}</i>
-                                    </span>
-                                </div>
-                                <div @click="edit_addresses(item)"><img src="../../assets/images/myaccount/ic_edit.png"
-                                        alt=""></div>
+                            <li v-for="(item, index) in changeAddress_data.filter(item => item.id !== '001')" :key="index">
+                                <van-radio icon-size="14px" :name="item.id">
+                                    <div @click="edit_addresses(item)">
+                                        <span>
+                                            <i v-show="item.default">({{ $t('account.default') }}),</i>
+                                            <i v-show="item.name">{{ item.name }}</i>
+                                            <i v-show="item.phone">,{{ item.phone }},</i>
+                                            <i v-show="item.address_1">{{ item.address_1 }},</i>
+                                            <i v-show="item.address_2">{{ item.address_2 }},</i>
+                                            <i v-show="item.city">{{ item.city }},</i>
+                                            <i v-show="item.zone">{{ item.zone }},</i>
+                                            <i v-show="item.country">{{ item.country }},</i>
+                                            <i v-show="item.zipcode">{{ item.zipcode }}</i>
+                                        </span>
+                                    </div>
+                                </van-radio>
+                            </li>
+                            <!-- Use a new address 选项 -->
+                            <li>
+                                <van-radio icon-size="14px" :name="'001'">
+                                    <div @click="edit_addresses({ id: '001', name: 'Use a new address' })">
+                                        {{ $t('order.use_a_new_address') }}
+                                    </div>
+                                </van-radio>
                             </li>
                         </ul>
                     </van-radio-group>
@@ -1186,7 +1282,9 @@ onMounted(async () => {
                             <li>
                                 <div @click="addressArrayshows(0)">
                                     <van-field v-model="changeAddress_form.Company" placeholder="Country/Region"
-                                        name="Company" readonly />
+                                        name="Company" readonly><template #left-icon>
+                                            <span class="text-red-500">*</span>
+                                        </template></van-field>
                                     <van-icon name="arrow-down" />
                                 </div>
                                 <ul class="changeItem" v-show="addressArrayshow">
@@ -1198,23 +1296,36 @@ onMounted(async () => {
                             </li>
                             <span v-show="showObj.show1" class="showColor">Select a country</span>
                             <van-field @focus="addressArra1" v-model="changeAddress_form.ContactName" name="ContactName"
-                                placeholder="Contact Name" />
+                                placeholder="Contact Name"><template #left-icon>
+                                    <span class="text-red-500">*</span>
+                                </template></van-field>
                             <span v-show="showObj.show2" class="showColor">Enter a contact name</span>
                             <van-field @focus="addressArra1" placeholder="Phone" v-model="changeAddress_form.Telephone"
-                                name="Telephone" />
+                                name="Telephone"><template #left-icon>
+                                    <span class="text-red-500">*</span>
+                                </template></van-field>
                             <span v-show="showObj.show3" class="showColor">Enter a telephone</span>
                             <van-field @focus="addressArra1" placeholder="Address" v-model="changeAddress_form.Address"
-                                name="Address" />
+                                name="Address">
+                                <template #left-icon>
+                                    <span class="text-red-500">*</span>
+                                </template>
+                            </van-field>
                             <span v-show="showObj.show4" class="showColor">Enter a address</span>
                             <van-field @focus="addressArra1" placeholder="Apartment, suite, etc. (optional)"
-                                v-model="changeAddress_form.Apartment_options" name="Apartment_options" />
+                                v-model="changeAddress_form.Apartment_options" name="Apartment_options"></van-field>
                             <van-field @focus="addressArra1" placeholder="City" v-model="changeAddress_form.City"
-                                name="City" />
+                                name="City">
+                                <template #left-icon>
+                                    <span class="text-red-500">*</span>
+                                </template></van-field>
                             <span v-show="showObj.show5" class="showColor">Enter a city</span>
                             <li class="top">
                                 <div @click="addressArrayshows(1)">
                                     <van-field v-model="changeAddress_form.State" placeholder="State" name="State"
-                                        readonly />
+                                        readonly><template #left-icon>
+                                            <span class="text-red-500">*</span>
+                                        </template></van-field>
                                     <van-icon name="arrow-down" />
                                 </div>
                                 <ul class="changeItem" v-show="addressArrayshow1">
@@ -1225,8 +1336,16 @@ onMounted(async () => {
                             </li>
                             <span v-show="showObj.show6" class="showColor">Enter a state</span>
                             <van-field @focus="addressArra1" placeholder="ZIP code"
-                                v-model="changeAddress_form.ZIP_Code" name="ZIP_Code" />
-                            <span v-show="showObj.show7" class="showColor">Enter a werification code</span>
+                                v-model="changeAddress_form.ZIP_Code" name="ZIP_Code"><template #left-icon>
+                                    <span class="text-red-500">*</span>
+                                </template></van-field>
+                            <van-field
+                                v-show="['Norway', 'Chile', 'Brazil', 'taiwan', 'Mexico'].includes(String(changeAddress_form.Company))"
+                                @focus="addressArra1" placeholder="RUT, CPF Tax ID etc."
+                                v-model="changeAddress_form.taxId" name="taxId"><template #left-icon>
+                                    <span class="text-red-500">*</span>
+                                </template></van-field>
+                            <span v-show="showObj.show7" class="showColor">Enter a tax number</span>
                         </van-cell-group>
                     </van-form>
 
@@ -1265,16 +1384,19 @@ onMounted(async () => {
 
     .big_form {
         :deep(.van-field__control) {
-            border: 1px solid #B3B3B3;
-            border-radius: 10px;
-            line-height: 80px;
-            padding: 0px 16px;
-            margin-top: 28px;
+            height: 80px;
+
         }
 
         :deep(.van-cell.van-field) {
-            margin: 0 0;
-            padding: 0px 0px 0px 0px;
+            height: 80px;
+            margin: 20px 0;
+            padding: 0px 0px 0px 20px;
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+
         }
 
         >li {
@@ -1337,19 +1459,13 @@ onMounted(async () => {
 
         .horizontal_list {
             ul {
-                padding: 28px 30px;
+                padding: 28px 0px;
                 max-height: 500px;
                 overflow: auto;
             }
 
             li:nth-child(n+2) {
                 margin-top: 20px;
-            }
-
-            li:last-child {
-                >div:last-child {
-                    display: none;
-                }
             }
 
             li {
@@ -2051,12 +2167,23 @@ onMounted(async () => {
         position: relative;
         z-index: 80;
 
+        .asterisk-label {
+            position: absolute;
+            left: 32px;
+            top: calc(50% + 8px);
+            transform: translateY(-50%);
+            z-index: 1;
+            font-size: 28px;
+            pointer-events: none;
+        }
+
         >input {
             width: 100%;
             border: 1px solid #B3B3B3;
             line-height: 56px;
             border-radius: 10px;
             padding: 16px 30px;
+            padding-left: 56px;
             margin-top: 16px;
             font-size: 25px;
         }
@@ -2108,6 +2235,16 @@ onMounted(async () => {
         z-index: 99;
         width: 100%;
 
+        .asterisk-label {
+            position: absolute;
+            left: 32px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1;
+            font-size: 28px;
+            pointer-events: none;
+        }
+
         >input {
             width: 100%;
             border: 1px solid #B3B3B3;
@@ -2117,6 +2254,7 @@ onMounted(async () => {
             font-weight: 400;
             font-size: 25px;
             color: #3F3F3F;
+            padding-left: 56px;
         }
 
         ul {
@@ -2200,7 +2338,7 @@ onMounted(async () => {
         border: 1px solid #b3b3b3;
         padding: 17px 29px;
         border-radius: 10px;
-        display: inline-block;
+        display: flex;
         margin-top: 11px;
     }
 
@@ -2209,7 +2347,7 @@ onMounted(async () => {
         border: 1px solid #FFC320;
         padding: 17px 29px;
         border-radius: 10px;
-        display: inline-block;
+        display: flex;
         margin-top: 11px;
     }
 

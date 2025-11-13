@@ -41,7 +41,8 @@
         "recent_posts": "最近の投稿",
         "no_recent_posts_available": "最近の投稿はありません",
         "tags": "タグ",
-        "share": "共有"
+        "share": "共有",
+        "featured_products": "おすすめ商品"
     },
     "cart": {
         "cart_empty_title": "ショッピングカートは空です。",
@@ -258,8 +259,8 @@
             "title_find": "探す",
             "title_online": "オンライン",
             "title": "{query} をオンラインで探す | Elecbee",
-            "description": "{query}、安い {query}、高品質 {query}、{query} をオンラインで購入、{query} 供給業者",
-            "keywords": "Elecbee.com で高品質の {query} を低価格と世界配送で購入。Elecbee は電子コネクタとコンポーネントを専門とし、米国、英国、オーストラリア、フランス、ドイツ、イタリア、カナダ、インドなどへ {query} を卸売・小売で提供します。"
+            "description": "Elecbee.com で高品質の {query} を低価格と世界配送で購入。Elecbee は電子コネクタとコンポーネントを専門とし、米国、英国、オーストラリア、フランス、ドイツ、イタリア、カナダ、インドなどへ {query} を卸売・小売で提供します。",
+            "keywords": "{query}、安い {query}、高品質 {query}、{query} をオンラインで購入、{query} 供給業者"
         },
         "faqs": {
             "title": "Elecbee FAQ - よくある質問",
@@ -633,7 +634,7 @@
         "update": "更新",
         "unsubscribe": "購読解除",
         "account_setting": "アカウント設定",
-        "username": "ユーザー名",
+        "username": "名前を変更",
         "email": "メール",
         "change_email": "メールアドレスを変更",
         "password": "パスワード",
@@ -813,7 +814,10 @@
         "use_now": "今すぐ利用",
         "copy_to_you": "コピーしました",
         "add_coupon_success": "クーポンの追加に成功しました！",
-        "add_coupon_failed": "クーポンの追加に失敗しました！"
+        "add_coupon_failed": "クーポンの追加に失敗しました！",
+        "collect_coupon": "クーポンを受け取る",
+        "new_customer_gift": "新規顧客特典",
+        "expiring_soon": "まもなく期限切れ"
     },
     "customcables": {
         "design_custom_cable": "カスタムケーブルを設計",
@@ -1077,8 +1081,9 @@
         "payment_method": "支払い方法",
         "back_home": "ホームへ戻る",
         "kind_reminder": "ご注意",
-        "payment_successful": "支払い成功",
-        "thank_you_for_your_order": "ありがとうございます。24時間以内にお届けします。"
+        "payment_successful": "支払い成功！",
+        "thank_you_for_your_order": "ありがとうございます。24時間以内にお届けします。",
+        "pay_success": "支払いが成功しました"
     },
     "reset": {
         "reset_your_password": "パスワードをリセット",

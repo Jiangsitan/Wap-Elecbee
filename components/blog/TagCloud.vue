@@ -2,9 +2,11 @@
     <div class="widget_cool_tag_cloud" v-if="tags && tags.length > 0">
         <h2 class="widget-title">{{ $t('blog.tags') }}</h2>
         <div class="cool-tag-cloud">
-            <div class="tag-cloud-link" v-for="tag in tags" :key="tag.id">
-                <img src="@/assets/images/tage.png" alt="tag">
-                <div class="tag-text">{{ tag.name }}</div>
+            <div class="tag-cloud-link" v-for="tag in tags" :key="tag.tag_id">
+                <NuxtLink :to="localePath(`/blog/tag_${tag.name}_${tag.tag_id}`)">
+                    <img src="@/assets/images/tage.png" alt="tag">
+                    <div class="tag-text">{{ tag.name }}</div>
+                </NuxtLink>
             </div>
         </div>
     </div>
@@ -12,13 +14,13 @@
 
 <script setup lang="ts">
 interface Tag {
-    id: string | number
+    tag_id: string | number
     name: string
 }
-
 defineProps<{
-    tags: Tag[]
+    tags: any[]
 }>()
+const localePath = useLocalePath()
 </script>
 
 <style scoped lang="scss">
@@ -67,7 +69,7 @@ defineProps<{
         .tag-text {
             position: absolute;
             top: 0;
-            left: 0;
+            left: 10px;
             width: 167px;
             height: 52px;
             color: #fff;

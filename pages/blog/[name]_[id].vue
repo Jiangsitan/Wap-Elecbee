@@ -1,9 +1,10 @@
 <template>
     <div class="ct-container">
-        <div class="flex justify-between pr-3">
+        <div class="">
             <CommonBreadcrumb :items="breadcrumbItems" />
-            <div class="blog-title-rg">
+            <div class="blog-title-rg flex justify-end pr-4 mb-1">
                 <i class="iconfont icon-bk_ic_date"></i> <span>{{ blogDetail?.page_detail?.time }}</span>
+                <van-icon name="manager-o" size="12" color="#FDB91A" class="ml-2"/><span>ELECBEE</span>
                 <van-icon name="eye-o" /> <span>{{ blogDetail?.page_detail?.views }}</span>
             </div>
         </div>
@@ -51,8 +52,10 @@
                     </div>
                 </div>
             </div>
+            <BlogFearureProduct :products="blogDetail?.featured_parts || []" />
             <BlogTagCloud :tags="blogDetail?.tags || []" />
             <BlogRecentPosts :recent-posts="blogDetail?.recent_posts" />
+             
         </div>
 
 
@@ -80,6 +83,9 @@ console.log('data', data);
 
 blogDetail.value = data?.data;
 console.log('blogDetail', blogDetail.value);
+if (blogDetail?.value.page_detail?.title) {
+    breadcrumbItems.value.push({ title: blogDetail?.value.page_detail?.title, path: blogDetail.value.nuxt_url })
+}
 
 useHead(() => {
     return {
@@ -304,6 +310,13 @@ useHead(() => {
                 line-height: 30px;
                 font-family: 'MiSans', sans-serif !important;
             }
+        }
+    }
+    h2{
+        span{
+            word-wrap: break-word !important;
+            line-height: 50px;
+            font-size: 24px !important;
         }
     }
 }

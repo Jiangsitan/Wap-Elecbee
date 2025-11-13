@@ -41,7 +41,8 @@
         "recent_posts": "Postagens Recentes",
         "no_recent_posts_available": "Nenhuma postagem recente disponível",
         "tags": "Tags",
-        "share": "Compartilhar"
+        "share": "Compartilhar",
+        "featured_products": "Produtos em Destaque"
     },
     "cart": {
         "cart_empty_title": "Seu carrinho de compras está vazio.",
@@ -258,8 +259,8 @@
             "title_find": "Encontrar",
             "title_online": "Online",
             "title": "Encontrar {query} online | Elecbee",
-            "description": "{query}, {query} barato, {query} de alta qualidade, Comprar {query} online, Fornecedor de {query}",
-            "keywords": "Compre {query} de alta qualidade na Elecbee.com com preços baixos e entrega global. A Elecbee é especializada em conectores e componentes eletrônicos, oferecendo {query} no atacado e no varejo para os EUA, Reino Unido, Austrália, França, Alemanha, Itália, Canadá, Índia e mais."
+            "description": "Compre {query} de alta qualidade na Elecbee.com com preços baixos e entrega global. A Elecbee é especializada em conectores e componentes eletrônicos, oferecendo {query} no atacado e no varejo para os EUA, Reino Unido, Austrália, França, Alemanha, Itália, Canadá, Índia e mais.",
+            "keywords": "{query}, {query} barato, {query} de alta qualidade, Comprar {query} online, Fornecedor de {query}"
         },
         "faqs": {
             "title": "Elecbee FAQ - Perguntas frequentes",
@@ -629,7 +630,7 @@
         "update": "Atualizar",
         "unsubscribe": "Cancelar Inscrição",
         "account_setting": "Configuração da Conta",
-        "username": "Nome de Usuário",
+        "username": "Alterar Nome",
         "email": "E-mail",
         "change_email": "Alterar E-mail",
         "password": "Senha",
@@ -809,7 +810,10 @@
         "use_now": "USAR AGORA",
         "copy_to_you": "Copiado para você",
         "add_coupon_success": "Cupom adicionado com sucesso!",
-        "add_coupon_failed": "Falha ao adicionar cupom!"
+        "add_coupon_failed": "Falha ao adicionar cupom!",
+        "collect_coupon": "Obter cupom",
+        "new_customer_gift": "Presente para novos clientes",
+        "expiring_soon": "Expira em breve"
     },
     "customcables": {
         "design_custom_cable": "PROJETE CABO PERSONALIZADO",
@@ -1073,8 +1077,9 @@
         "payment_method": "Método de Pagamento",
         "back_home": "Voltar à Página Inicial",
         "kind_reminder": "Lembrete Amigável",
-        "payment_successful": "Pagamento realizado com sucesso",
-        "thank_you_for_your_order": "Obrigado por seu pedido, nós o enviaremos em 24 horas."
+        "payment_successful": "Pagamento realizado com sucesso!",
+        "thank_you_for_your_order": "Obrigado por seu pedido, nós o enviaremos em 24 horas.",
+        "pay_success": "Pagamento realizado com sucesso"
     },
     "reset": {
         "reset_your_password": "Redefinir Sua Senha",

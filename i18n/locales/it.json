@@ -41,7 +41,8 @@
     "recent_posts": "Post Recenti",
     "no_recent_posts_available": "Nessun post recente disponibile",
     "tags": "Tag",
-    "share": "Condividi"
+    "share": "Condividi",
+    "featured_products": "Prodotti in Evidenza"
   },
   "cart": {
     "cart_empty_title": "Il tuo carrello è vuoto.",
@@ -258,8 +259,8 @@
             "title_find": "Trova",
             "title_online": "Online",
             "title": "Trova {query} online | Elecbee",
-            "description": "{query}, {query} economico, {query} di alta qualità, Compra {query} online, Fornitore di {query}",
-            "keywords": "Acquista {query} di alta qualità su Elecbee.com a prezzi bassi con consegna globale. Elecbee è specializzata in connettori e componenti elettronici, offrendo {query} all'ingrosso e al dettaglio negli Stati Uniti, Regno Unito, Australia, Francia, Germania, Italia, Canada, India e altro."
+            "description": "Acquista {query} di alta qualità su Elecbee.com a prezzi bassi con consegna globale. Elecbee è specializzata in connettori e componenti elettronici, offrendo {query} all'ingrosso e al dettaglio negli Stati Uniti, Regno Unito, Australia, Francia, Germania, Italia, Canada, India e altro.",
+            "keywords": "{query}, {query} economico, {query} di alta qualità, Compra {query} online, Fornitore di {query}"
         },
         "faqs": {
             "title": "Elecbee FAQ - Domande frequenti",
@@ -632,7 +633,7 @@
     "update": "Aggiorna",
     "unsubscribe": "Annulla iscrizione",
     "account_setting": "Impostazioni account",
-    "username": "Nome utente",
+    "username": "Cambia nome",
     "email": "Email",
     "change_email": "Cambia email",
     "password": "Password",
@@ -812,7 +813,10 @@
     "use_now": "USA ORA",
     "copy_to_you": "Copiato per te",
     "add_coupon_success": "Aggiunta del coupon riuscita!",
-    "add_coupon_failed": "Aggiunta del coupon fallita!"
+    "add_coupon_failed": "Aggiunta del coupon fallita!",
+    "collect_coupon": "Ottieni coupon",
+    "new_customer_gift": "Regalo per i nuovi clienti",
+    "expiring_soon": "In scadenza"
   },
   "customcables": {
     "design_custom_cable": "PROGETTA CAVO SU MISURA",
@@ -1076,8 +1080,9 @@
     "payment_method": "Metodo di pagamento",
     "back_home": "Torna alla home",
     "kind_reminder": "Promemoria gentile",
-    "payment_successful": "Pagamento riuscito",
-    "thank_you_for_your_order": "Grazie per il tuo ordine, ti invieremo in 24 ore."
+    "payment_successful": "Pagamento riuscito!",
+    "thank_you_for_your_order": "Grazie per il tuo ordine, ti invieremo in 24 ore.",
+    "pay_success": "Pagamento riuscito"
   },
   "reset": {
     "reset_your_password": "Reimposta la tua password",

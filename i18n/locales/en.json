@@ -41,7 +41,8 @@
     "recent_posts": "Recent Posts",
     "no_recent_posts_available": "No recent posts available",
     "tags": "Tags",
-    "share": "Share"
+    "share": "Share",
+    "featured_products": "Featured Products"
   },
   "cart": {
     "cart_empty_title": "Your shopping cart is empty.",
@@ -245,7 +246,7 @@
     "added_to_cart": "Added to cart",
     "please_select_items": "Please select items",
     "view_text": "Views:",
-    "pay_success": "Payment Succeeded"
+    "pay_success": "Pay Success"
   },
   "seo": {
     "manage_tax_number": {
@@ -262,8 +263,8 @@
     "search": {
       "title_find": "Find",
       "title_online": "Online",
-      "description": "{query}, Cheap {query}, High quality {query}, Buy {query} online, {query} supplier",
-      "keywords": "Buy high-quality {query} at affordable prices with worldwide shipping at Elecbee.com. Elecbee specializes in electronic connectors and components, offering {query} wholesale and retail to USA, UK, Australia, France, Germany, Italy, Canada, India, etc."
+      "description": "Buy high-quality {query} at affordable prices with worldwide shipping at Elecbee.com. Elecbee specializes in electronic connectors and components, offering {query} wholesale and retail to USA, UK, Australia, France, Germany, Italy, Canada, India, etc.",
+      "keywords": "{query}, Cheap {query}, High quality {query}, Buy {query} online, {query} supplier"
     },
     "faqs": {
       "title": "Elecbee FAQ - Frequently Asked Questions",
@@ -639,7 +640,7 @@
     "update": "Update",
     "unsubscribe": "Unsubscribe",
     "account_setting": "Account Setting",
-    "username": "Username",
+    "username": "Change Name",
     "email": "Email",
     "change_email": "Change Email",
     "password": "Password",
@@ -805,6 +806,7 @@
     "terms_list_7": "Elecbee reserves the right to interpret the terms.",
     "terms_list_8": "You can check your available coupons under",
     "terms_list_8_1": "My Account > Coupons",
+    "coupon_center": "Coupon Center",
     "terms_list_9_1": "If you have any questions, please feel free to contact our",
     "terms_list_9_2": "customer service",
     "terms_list_10": "*Please read the rules carefully. By participating, users are considered to have fully read and understood the rules and agree to abide by them voluntarily.",
@@ -819,7 +821,10 @@
     "use_now": "USE NOW",
     "copy_to_you": "Copy To You",
     "add_coupon_success": "Add coupon success!",
-    "add_coupon_failed": "Add coupon failed!"
+    "add_coupon_failed": "Add coupon failed!",
+    "collect_coupon": "Collect Coupon",
+    "new_customer_gift": "New Customer Gift",
+    "expiring_soon": "Expiring Soon"
   },
   "customcables": {
     "design_custom_cable": "DESIGN CUSTOM CABLE",
@@ -1084,8 +1089,9 @@
     "payment_method": "Payment Method",
     "back_home": "Back Home",
     "kind_reminder": "Kind Reminder",
-    "payment_successful": "Payment Successful",
-    "thank_you_for_your_order": "Thank you for your order，We will ship to you within 24 hours."
+    "payment_successful": "PAYMENT SUCCESSFUL",
+    "thank_you_for_your_order": "Thank you for your order，We will ship to you within 24 hours.",
+    "pay_success": "Pay Success"
   },
   "reset": {
     "reset_your_password": "Reset Your Password",

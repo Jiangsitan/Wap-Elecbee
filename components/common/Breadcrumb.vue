@@ -17,8 +17,8 @@ import { withDefaults, defineProps } from 'vue'
 import { useRouter } from 'vue-router'
 
 interface BreadcrumbItem {
-  title: string
-  path?: string
+  title: any
+  path?: any
 }
 
 interface Props {

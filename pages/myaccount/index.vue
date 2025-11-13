@@ -191,9 +191,8 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .myaccount-container {
-    min-height: 100vh;
     background-color: #f5f5f5;
-    padding-bottom: 20px;
+    padding-bottom: 80px;
 }
 
 .account-content {

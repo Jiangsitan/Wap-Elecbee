@@ -41,7 +41,8 @@
     "recent_posts": "最新文章",
     "no_recent_posts_available": "暂无最新文章",
     "tags": "标签",
-    "share": "分享"
+    "share": "分享",
+    "featured_products": "精选产品"
   },
   "cart": {
     "cart_empty_title": "您的购物车为空。",
@@ -247,8 +248,8 @@
             "title_find": "查找",
             "title_online": "在线",
             "title": "在线查找 {query} | Elecbee",
-            "description": "{query}，便宜的 {query}，高品质 {query}，在线购买 {query}，{query} 供应商",
-            "keywords": "在 Elecbee.com 选购高品质 {query}，低价并支持全球配送。Elecbee 专注电子连接器与元件，提供 {query} 的批发与零售，覆盖美国、英国、澳大利亚、法国、德国、意大利、加拿大、印度等。"
+            "description": "在 Elecbee.com 选购高品质 {query}，低价并支持全球配送。Elecbee 专注电子连接器与元件，提供 {query} 的批发与零售，覆盖美国、英国、澳大利亚、法国、德国、意大利、加拿大、印度等。",
+            "keywords": "{query}，便宜的 {query}，高品质 {query}，在线购买 {query}，{query} 供应商"
         },
         "faqs": {
             "title": "Elecbee常见问题 - 常见问题解答",
@@ -621,7 +622,7 @@
     "update": "更新",
     "unsubscribe": "取消订阅",
     "account_setting": "账户设置",
-    "username": "用户名",
+    "username": "更改名称",
     "email": "邮箱",
     "change_email": "更改邮箱",
     "password": "密码",
@@ -796,7 +797,10 @@
     "use_now": "立即使用",
     "copy_to_you": "已复制到您的剪贴板",
     "add_coupon_success": "添加优惠券成功！",
-    "add_coupon_failed": "添加优惠券失败！"
+    "add_coupon_failed": "添加优惠券失败！",
+    "collect_coupon": "领取优惠券",
+    "new_customer_gift": "新客礼遇",
+    "expiring_soon": "即将过期"
   },
   "customcables": {
     "design_custom_cable": "设计定制线缆",
@@ -1054,8 +1058,9 @@
     "payment_method": "支付方式",
     "back_home": "返回首页",
     "kind_reminder": "温馨提示",
-    "payment_successful": "支付成功",
-    "thank_you_for_your_order": "感谢您的订单，我们将在24小时内发货。"
+    "payment_successful": "支付成功！",
+    "thank_you_for_your_order": "感谢您的订单，我们将在24小时内发货。",
+    "pay_success": "支付成功"
   },
   "reset": {
     "reset_your_password": "重置密码",
