@@ -254,7 +254,7 @@ const validateEmail = async (val: string) => {
         showNotify({ type: 'danger', message: 'Enter a verification code' })
     }
     if (delivery_form.tax_etc == "" && val == "tax_etc") {
-        showNotify({ type: 'danger', message: 'RUT, CPF Tax ID etc. is required' })
+        showNotify({ type: 'danger', message: 'RUT,CPF,NIN, Tax ID etc. is required' })
     }
 }
 const selectedShippingMethod1 = ref('')
@@ -1043,9 +1043,9 @@ onMounted(async () => {
                         </template>
                     </van-field>
                     <van-field class="item_etc"
-                        v-show="['138', '43', '30', '160'].includes(String(delivery_form.countryIds))"
+                        v-show="['138', '43', '30', '160','206'].includes(String(delivery_form.countryIds))"
                         @blur="validateEmail('tax_etc')" v-model="delivery_form.tax_etc" name="tax_etc"
-                        placeholder="RUT, CPF Tax ID etc">
+                        placeholder="RUT,CPF,NIN, Tax ID etc">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1341,7 +1341,7 @@ onMounted(async () => {
                                 </template></van-field>
                             <van-field
                                 v-show="['Norway', 'Chile', 'Brazil', 'taiwan', 'Mexico'].includes(String(changeAddress_form.Company))"
-                                @focus="addressArra1" placeholder="RUT, CPF Tax ID etc."
+                                @focus="addressArra1" placeholder="RUT,CPF,NIN, Tax ID etc."
                                 v-model="changeAddress_form.taxId" name="taxId"><template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template></van-field>
