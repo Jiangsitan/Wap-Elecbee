@@ -31,7 +31,7 @@ async function refreshToken() {
       return true
     }
   } else {
-    navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+    // navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
     const accessTokenCookie = useCookie('access_token_wrap', { path: '/' })
     const refreshToken = useCookie('refresh_token_wrap', { path: '/' })
     accessTokenCookie.value = null
