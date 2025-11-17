@@ -158,9 +158,9 @@ export async function useCSRApi<T = any>(
           return { data: null, error: retryError };
         }
       } else {
-        const route = useRoute();
+        // const route = useRoute();
         
-        navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+        // navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
 
         return { data: null, error: new Error('Unauthorized') };
       }
@@ -327,9 +327,9 @@ export async function useCSRUpload<T = any>(
           return { data: null, error: retryError };
         }
       } else {
-        const route = useRoute();
+        // const route = useRoute();
         
-        navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
+        // navigateTo(`/login?redirect=${encodeURIComponent(route.fullPath)}`);
         return { data: null, error: new Error('Unauthorized') };
       }
     }
@@ -378,8 +378,6 @@ export async function useCSRUpload<T = any>(
           return { data: null, error: retryError };
         }
       } else {
-        // 刷新失败，跳转到登录页面
-        navigateTo('/login');
         return { data: null, error };
       }
     }
