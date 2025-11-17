@@ -101,24 +101,24 @@ const validateConfirmPassword = (val: string) => {
 }
 
 // AES 加密函数（可逆）
-const encryptPassword = (password: string) => {
-  // 确保密钥为32字节
-  const SECRET_KEY = 'elecbee'.padEnd(32, '0');
-  
-  const key = CryptoJS.enc.Utf8.parse(SECRET_KEY);
-  const iv = CryptoJS.lib.WordArray.random(16);
-  
-  const encrypted = CryptoJS.AES.encrypt(
-    CryptoJS.enc.Utf8.parse(password),
-    key,
-    {
-      iv: iv,
-      mode: CryptoJS.mode.CBC,
-      padding: CryptoJS.pad.Pkcs7
-    }
-  );
-  
-  return CryptoJS.enc.Base64.stringify(iv) + ':' + encrypted.toString();
+const encryptPassword = (val: any) => {
+    // 确保密钥为32字节
+    const SECRET_KEY = 'elecbee'.padEnd(32, '0');
+    
+    const key = CryptoJS.enc.Utf8.parse(SECRET_KEY);
+    const iv = CryptoJS.lib.WordArray.random(16);
+    
+    const encrypted = CryptoJS.AES.encrypt(
+        CryptoJS.enc.Utf8.parse(val),
+        key,
+        {
+        iv: iv,
+        mode: CryptoJS.mode.CBC,
+        padding: CryptoJS.pad.Pkcs7
+        }
+    );
+    
+    return CryptoJS.enc.Hex.stringify(iv) + ':' + encrypted.ciphertext.toString(CryptoJS.enc.Hex);
 };
 
 const onSendCode = async () => {
