@@ -78,10 +78,6 @@ import { useI18n } from 'vue-i18n'
 import { useLoginStore } from '~/store/module/login'
 import { showConfirmDialog } from 'vant'
 
-definePageMeta({
-    middleware: ['auth'],
-})
-
 const router = useRouter()
 const { t, locale } = useI18n()
 const loginStore = useLoginStore()
