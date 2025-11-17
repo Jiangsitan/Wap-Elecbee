@@ -23,7 +23,11 @@ async function refreshToken() {
   if (res.code == 200) {
     if (res?.data?.access_token) {
       const accessTokenCookie = useCookie('access_token_wrap')
-      accessTokenCookie.value = res.data.access_token_wrap
+      // 接口可能返回 access_token 或 access_token_wrap，这里同时兼容两种字段名
+      const newToken = (res.data as any).access_token || (res.data as any).access_token_wrap
+      // 同时更新 cookie 和 Pinia 中的 token
+      accessTokenCookie.value = newToken
+      userStore.login.token = newToken
       return true
     }
   } else {
@@ -70,9 +74,11 @@ export async function useCSRApi<T = any>(
     let requestBody: any;
     let headers: Record<string, string> = {};
 
-    // 添加token认证头
+    // 添加token认证头（优先使用 cookie 中的最新 token，其次使用 Pinia 中的 token）
     const userStore = store();
-    const token = userStore.login.token;
+    const accessTokenCookie = useCookie('access_token_wrap');
+    const token = accessTokenCookie.value || userStore.login.token;
+    console.log('[useCSRApi] endpoint:', endpoint, 'token(from cookie):', accessTokenCookie.value, 'token(from store):', userStore.login.token);
     const Bksessionid = useCookie('Bksessionid');
     
     if (token) {

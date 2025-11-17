@@ -161,11 +161,14 @@ const onSubmit = async () => {
 
     if (res.data.code == 200) {
         loading.value = false
-        userStore.login.token = res.data.data.access_token
+        // 兼容不同字段名的 token 返回格式
+        const newAccessToken = res.data.data.access_token || res.data.data.access_token_wrap || res.data.data.token
+        const newRefreshToken = res.data.data.refresh_token || res.data.data.refresh_token_wrap
+        userStore.login.token = newAccessToken
         const userToken = useCookie('access_token_wrap')
         const refreshToken = useCookie('refresh_token_wrap')
-        userToken.value = res.data.data.access_token
-        refreshToken.value = res.data.data.refresh_token
+        userToken.value = newAccessToken
+        refreshToken.value = newRefreshToken
 
         await nextTick()
 

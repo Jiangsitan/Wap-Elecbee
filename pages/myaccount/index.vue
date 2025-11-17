@@ -159,10 +159,13 @@ const handleLogout = async () => {
 
         showToast.success(t('account.logout_success'))
 
-        // 跳转到登录页
-        setTimeout(() => {
-            router.push(localePath('/'))
-        }, 500)
+        if(process.client){
+            // 跳转到登录页
+            setTimeout(() => {
+                const config = useRuntimeConfig()
+                window.location.href = config.public.baseUrl
+            }, 500)
+        }
     } catch (error) {
         // 用户取消登出
         console.log('User cancelled logout')

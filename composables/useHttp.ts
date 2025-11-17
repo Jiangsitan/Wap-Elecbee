@@ -26,8 +26,11 @@ async function refreshToken() {
   if (res.code == 200) {
     if (res?.data?.access_token) {
       const accessTokenCookie = useCookie('access_token_wrap')
-      accessTokenCookie.value = res.data.access_token
-      // userStore.login.token = res.data.access_token_wrap
+      // 后端可能返回 access_token 或 access_token_wrap，这里做兼容处理
+      const newToken = (res.data as any).access_token || (res.data as any).access_token_wrap
+      accessTokenCookie.value = newToken
+      // 同步更新 Pinia 中的 token，确保后续请求头使用最新的 token
+      userStore.login.token = newToken
       return true
     }
   } else {
@@ -62,7 +65,10 @@ export async function useApi<T = any>(endpoint:any, payload: Record<string, any>
   const url = `/api/${endpoint}`; // 这个路径会被代理到 https://api.ebee.com/ebee/{endpoint}
   console.log('Request URL:', url);
   const userStore = store();
-  const token = userStore.login.token;
+  // 优先使用最新的 cookie 中的 token，其次使用 Pinia 中的 token，避免两者不同步导致使用旧 token
+  const accessTokenCookie = useCookie('access_token_wrap');
+  const token = accessTokenCookie.value || userStore.login.token;
+  console.log('[useApi] endpoint:', endpoint, 'token(from cookie):', accessTokenCookie.value, 'token(from store):', userStore.login.token);
   const Bksessionid = useCookie('Bksessionid');
 
   const options: any = {

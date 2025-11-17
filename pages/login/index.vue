@@ -122,18 +122,17 @@ const pwdSubmit = async (values: any) => {
         path: '/',
         sameSite: 'lax'
       })
-      
-      userToken.value = res.data.data.access_token
-      refreshTokenCookie.value = res.data.data.refresh_token
+      // 后端可能返回不同字段名，这里做兼容处理
+      const newAccessToken = res.data.data.access_token || res.data.data.access_token_wrap || res.data.data.token
+      const newRefreshToken = res.data.data.refresh_token || res.data.data.refresh_token_wrap
+      userToken.value = newAccessToken
+      refreshTokenCookie.value = newRefreshToken
       
       // 然后更新store
-      userStore.login.token = res.data.data.access_token
+      userStore.login.token = newAccessToken
       
       // 等待下一个tick确保cookie已写入
       await nextTick()
-
-      // 再次验证cookie确实已设置
-      console.log('Login - New token set:', userToken.value)
       
       if (userToken.value) {
         const user_data: any = await useApi('account_user_index', {}, false)
