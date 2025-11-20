@@ -62,7 +62,7 @@ const delivery_form = reactive({
     city: "",
     state: "",
     code: "",
-    tax_etc: "",
+    merchantTaxId: "",
     countryIds: "",
     zone_id: ""
 })
@@ -128,7 +128,6 @@ const dataForm = ref({
     'merchantTaxId': "",
     'name': "",
     "phone": "",
-    "taxId": "",
     "zipcode": "",
     "zone_id": "",
 })
@@ -253,7 +252,7 @@ const validateEmail = async (val: string) => {
     if (delivery_form.code === "" && val === 'code') {
         showNotify({ type: 'danger', message: 'Enter a verification code' })
     }
-    if (delivery_form.tax_etc == "" && val == "tax_etc") {
+    if (delivery_form.merchantTaxId == "" && val == "merchantTaxId") {
         showNotify({ type: 'danger', message: 'RUT,CPF,NIN, Tax ID etc. is required' })
     }
 }
@@ -277,10 +276,10 @@ const togglePayFormsDetails = async (val: number | string) => {
     } else if (contact_form.value.value == "") {
         checked_bol.value = 12
         return showNotify({ type: 'danger', message: 'Please input email address' })
-    } else if (delivery_form.discount == 'China' && delivery_form.tax_etc == "") {
+    } else if (delivery_form.discount == 'China' && delivery_form.merchantTaxId == "") {
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
-    } else if (['138', '43', '30', '160'].includes(String(delivery_form.countryIds))) {
-        if(delivery_form.tax_etc == ''){
+    } else if (['138', '43', '30', '160','206'].includes(String(delivery_form.countryIds))) {
+        if(delivery_form.merchantTaxId == ''){
             checked_bol.value = 12
             return showNotify({ type: 'danger', message: 'Please fill in the tax ID' })
         }
@@ -295,10 +294,9 @@ const togglePayFormsDetails = async (val: number | string) => {
         "company": '',
         "country_id": delivery_form.countryIds,
         "email": contact_form.value.value,
-        'merchantTaxId': '',
         'name': delivery_form.contact_name,
         "phone": delivery_form.phone,
-        "taxId": delivery_form.tax_etc,
+        'merchantTaxId': delivery_form.merchantTaxId,
         "zipcode": delivery_form.code,
         "zone_id": delivery_form.zone_id,
     }
@@ -835,7 +833,7 @@ if (token.value) {
         delivery_form.apartment = addresses[0]?.address_2;
         delivery_form.city = addresses[0]?.city;
         delivery_form.code = addresses[0]?.zipcode;
-        delivery_form.tax_etc = addresses[0]?.taxId ?? '';
+        delivery_form.merchantTaxId = addresses[0]?.taxId ?? '';
         delivery_form.countryIds = addresses[0]?.country_id;
         const name_addresses = country_list.value.find((v) => {
             addresses[0]?.country === v.name
@@ -1044,7 +1042,7 @@ onMounted(async () => {
                     </van-field>
                     <van-field class="item_etc"
                         v-show="['138', '43', '30', '160','206'].includes(String(delivery_form.countryIds))"
-                        @blur="validateEmail('tax_etc')" v-model="delivery_form.tax_etc" name="tax_etc"
+                        @blur="validateEmail('merchantTaxId')" v-model="delivery_form.merchantTaxId" name="merchantTaxId"
                         placeholder="RUT,CPF,NIN, Tax ID etc">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
@@ -1342,7 +1340,7 @@ onMounted(async () => {
                             <van-field
                                 v-show="['Norway', 'Chile', 'Brazil', 'taiwan', 'Mexico'].includes(String(changeAddress_form.Company))"
                                 @focus="addressArra1" placeholder="RUT,CPF,NIN, Tax ID etc."
-                                v-model="changeAddress_form.merchantTaxId" name="taxId"><template #left-icon>
+                                v-model="changeAddress_form.merchantTaxId" name="merchantTaxId"><template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template></van-field>
                             <span v-show="showObj.show7" class="showColor">Enter a tax number</span>
