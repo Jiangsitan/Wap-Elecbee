@@ -51,9 +51,6 @@ import { useRouter } from 'vue-router'
 import { useCSRApi } from '@/composables/csrApi'
 import showToast from '@/composables/showToast'
 import store from '~/store'
-definePageMeta({
-    middleware: ['auth']
-})
 const { t } = useI18n()
 useHead({
     title: () => t('seo.favourites.title'),

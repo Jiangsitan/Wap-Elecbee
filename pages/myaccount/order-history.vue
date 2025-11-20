@@ -144,9 +144,6 @@ import { useI18n } from 'vue-i18n'
 import store from '@/store'
 import { useEcommerce } from '@/composables/useEcommerce'
 const { trackProductAdd } = useEcommerce()
-definePageMeta({
-    middleware: ['auth'],
-})
 
 const router = useRouter()
 const route = useRoute()

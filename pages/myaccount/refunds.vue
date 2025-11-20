@@ -3,9 +3,6 @@ import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import store from '@/store'
-definePageMeta({
-    middleware: ['auth'],
-})
 useHead({
     title: () => t('seo.refunds.title'),
     meta: [
