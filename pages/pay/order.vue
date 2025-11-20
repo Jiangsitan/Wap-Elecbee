@@ -589,7 +589,7 @@ const changeAddress_form = reactive({
     City: "",
     State: "",
     ZIP_Code: "",
-    taxId: ""
+    merchantTaxId: ""
 })
 const addressArrayshows = function (num: number | string) {
     if (num == 0) {
@@ -775,7 +775,7 @@ const handin = async () => {
         // 检查特定国家是否需要税号
         const taxRequiredCountries = ['Norway', 'Chile', 'Brazil', 'taiwan', 'Mexico']
         if (taxRequiredCountries.includes(changeAddress_form.Company)) {
-            if (changeAddress_form.taxId == "") {
+            if (changeAddress_form.merchantTaxId == "") {
                 showObj.value.show7 = true
                 return showNotify({ type: 'danger', message: 'Please enter the tax number' })
             } else {
@@ -800,7 +800,7 @@ const handin = async () => {
             type: 1,
             zipcode: changeAddress_form.ZIP_Code,
             zone_id: zoom_id.id,
-            taxId: changeAddress_form.taxId
+            merchantTaxId: changeAddress_form.merchantTaxId
         }
         const res04: any = await useCSRApi('account_address_edit', address, false, false)
         if (res04.data.code == 200) {
@@ -1342,7 +1342,7 @@ onMounted(async () => {
                             <van-field
                                 v-show="['Norway', 'Chile', 'Brazil', 'taiwan', 'Mexico'].includes(String(changeAddress_form.Company))"
                                 @focus="addressArra1" placeholder="RUT,CPF,NIN, Tax ID etc."
-                                v-model="changeAddress_form.taxId" name="taxId"><template #left-icon>
+                                v-model="changeAddress_form.merchantTaxId" name="taxId"><template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template></van-field>
                             <span v-show="showObj.show7" class="showColor">Enter a tax number</span>

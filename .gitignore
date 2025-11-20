@@ -6,6 +6,7 @@
 dist
 .nuxt.zip
 .output.zip
+.output
 
 # Node dependencies
 node_modules
