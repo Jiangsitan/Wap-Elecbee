@@ -108,7 +108,7 @@ const breadcrumbItems = ref([
   },
   {
     title: url.category,
-    path: ``
+    path: `/products`
   }
 ])
 

@@ -24,7 +24,7 @@ const breadcrumbItems = ref([
     },
     {
         title: `${$t("nav.products")}`,
-        path: ``
+        path: `/products`
     }
 ])
 const productDetailData = ref(null)

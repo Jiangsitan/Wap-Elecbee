@@ -434,7 +434,7 @@ const add_Form = async function (num: string | number) {
         left: 50%;
         transform: translate(-50%, -50%);
         width: 78%;
-        height: 74%;
+        height: 60%;
         overflow: auto;
         padding: 16px 0;
         background-color: #fff;
