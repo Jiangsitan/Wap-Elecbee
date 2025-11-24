@@ -94,7 +94,9 @@
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
               <div class="index_price" @click.stop>
-                <span>{{ categoryItem.detail.price_format }} <span>{{ categoryItem.detail.origin_price_format
+                <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
+                  categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1">{{
+                    categoryItem.detail.origin_price_format
                     }}</span></span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
@@ -124,7 +126,9 @@
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
               <div class="index_price" @click.stop>
-                <span>{{ categoryItem.detail.price_format }} <span>{{ categoryItem.detail.origin_price_format
+                <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
+                  categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1"> {{
+                    categoryItem.detail.origin_price_format
                     }}</span></span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
@@ -154,8 +158,12 @@
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
               <div class="index_price" @click.stop>
-                <span>{{ categoryItem.detail.price_format }} <span>{{ categoryItem.detail.origin_price_format
-                    }}</span></span>
+                <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">
+                  {{ categoryItem.detail.price_format }}
+                  <span v-if="categoryItem.detail.is_special == 1">
+                    {{ categoryItem.detail.origin_price_format }}
+                  </span>
+                </span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
@@ -177,8 +185,8 @@
           <div class="space-home mr-2"></div>{{ $t('home.recommendation') }}
         </h2>
         <van-button plain type="primary" class="shop-more" color="#535353"
-          @click="navigateTo(homeStore.home.homeData?.recommend_product[0].url,{external:true})">{{ $t('home.more') }} <i
-            class="iconfont icon-arrow-double-left"></i></van-button>
+          @click="navigateTo(homeStore.home.homeData?.recommend_product[0].url, { external: true })">{{ $t('home.more') }}
+          <i class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
 
 
@@ -346,8 +354,7 @@ watch(
   padding: 0px 20px 20px;
 
   >span {
-    font-size: 26px;
-    color: red;
+    font-size: 24px;
     display: flex;
     justify-content: flex-start;
     align-items: center;

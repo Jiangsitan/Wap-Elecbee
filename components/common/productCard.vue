@@ -7,7 +7,13 @@
           <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
           <div class="product-desc">{{ productItem.name || '' }}</div>
           <div class="price-cart-row">
-            <div class="price">{{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}
+            <div class="price" >
+              <span :class="productItem.master_sku.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">
+                {{ productItem.master_sku.price_format ? productItem.master_sku.price_format : '0.00' }}
+              </span>
+              <span v-if="productItem.master_sku.is_special == 1" class="origin-price">
+                {{ productItem.master_sku.origin_price_format ? productItem.master_sku.origin_price_format : '0.00' }}
+              </span>
             </div>
             <button class="add-cart" @click.stop.prevent="onAddToCart(productItem, index)">
               <i class="iconfont icon-nav_gwc"></i>
@@ -292,5 +298,12 @@ const onAddToCart = async (productItem: Product, index: any) => {
   cursor: pointer;
 
 
+}
+.origin-price{
+  font-size: 18px;
+  color: #999;
+  text-decoration: line-through;
+  margin-left: 4px;
+  font-weight: 400;
 }
 </style>
