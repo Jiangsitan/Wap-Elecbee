@@ -6,6 +6,7 @@ export interface Banner {
   name: string;
   images_url: string;
   jump_url: string;
+  nuxt_url?: string;
 
   // 可为空字段
   bg_color: string | null;
