@@ -563,11 +563,11 @@ const previewImage = (currentImg, allImages) => {
                     :class="{ active: tableDataactive === 1 }">
                     {{ $t("cart.description") }}
                 </div> -->
-                <div v-if="productData.recommend_product.length" @click="peoductDatasheet(1)"
+                <div v-if="productDetailData.product?.parameter?.datasheet != ''" @click="peoductDatasheet(1)"
                     :class="{ active: tableDataactive === 3 }">
                     {{ $t("cart.datasheet") }}
                 </div>
-                <div @click="peoductDatasheet(2)" v-if="productData.certificates.length > 0"
+                <div @click="peoductDatasheet(2)" v-if="productData.reviews.length > 0"
                     :class="{ active: tableDataactive === 2 }">
                     {{ $t("product.reviews") }}
                 </div>
@@ -682,7 +682,7 @@ const previewImage = (currentImg, allImages) => {
                             <span> {{ item.percent }}%</span>
                         </div>
                     </div>
-                    <div class="text" v-for="(item, index) in productData.reviews" :key="item.id">
+                    <div class="text" v-for="(item) in productData.reviews" :key="item.id">
                         <div>
                             <van-rate :readonly="true" v-model="item.star" :size="12" color="#FFC320" void-icon="star"
                                 void-color="#eee" />
