@@ -2,17 +2,19 @@
   <div class="home-container">
     <van-swipe @click="redirect_page('/product-category/m12-series-connector_100007')" class="banner" :autoplay="5000"
       indicator-color="#fff" ref="bannerSwipeRef">
-      <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.video" :key="index">
+      <!-- <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.video" :key="index">
         <div class="banner-content">
           <video :src="banner" autoplay loop muted playsinline webkit-playsinline x5-playsinline></video>
-          <!-- <img :src="banner.images_url" :alt="banner.name" class="banner-bg"> -->
-        </div>
-      </van-swipe-item>
-      <!-- <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.image" :key="index">
-        <div class="banner-content">
           <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
         </div>
       </van-swipe-item> -->
+      <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.image" :key="index">
+        <div class="banner-content">
+          <NuxtLink :to="banner.nuxt_url">
+            <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
+          </NuxtLink>
+        </div>
+      </van-swipe-item>
     </van-swipe>
     <div class="nav-grid">
       <div class="nav-item">
