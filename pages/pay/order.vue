@@ -340,7 +340,8 @@ const togglePayFormsDetails = async (val: number | string) => {
 //派安盈支付
 const initialiseCheckout = async (longId: string) => {
     if (process.client) {
-
+         console.log('longId', longId);
+         
         const configs = {
             env: config.public.nodeEnv === 'production' ? "live" : "test", // 使用"测试"或"生产"环境
             longId: longId,
@@ -349,10 +350,11 @@ const initialiseCheckout = async (longId: string) => {
 
         // 初始化派安盈支付SDK
         const checkout = await window.Payoneer.CheckoutWeb(configs);
+        console.log('checkout', checkout);
         // 关闭骨架屏
         showPayoneerSkeleton.value = false
         if (checkout.state === "LOADED") {
-
+            console.log('checkout.state', checkout.state);
             // 将卡片组件挂载到指定容器
             const container = document.getElementById("payoneer-cards-wrapper");
             const cards = checkout.dropIn("cards", {

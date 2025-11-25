@@ -160,6 +160,7 @@ const orderData: any = await useCSRApi(
   {
     order_id: route.query.PID ? orderStore.common.encryptPassword(route.query.PID) : route.query.transactionId ? orderStore.common.encryptPassword(route.query.transactionId) : '',
     number: route.query.number ? route.query.number : '',
+    cache_locale: useCookie('i18n_redirected')?.value || 'en'
   }, true, false
 )
 console.log('orderData', orderData);
