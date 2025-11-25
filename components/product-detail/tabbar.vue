@@ -18,7 +18,8 @@
             </van-badge>
         </NuxtLink>
 
-        <van-button type="primary" class="add_btn" @click="Shopping_CartList">{{ $t('product_card.add_to_cart') }}</van-button>
+        <van-button type="primary" class="add_btn" @click="Shopping_CartList">{{ $t('product_card.add_to_cart')
+            }}</van-button>
 
         <van-button type="primary" class="buy_btn" @click="Checkout">{{ $t('product_card.buy_now') }}</van-button>
     </van-tabbar>
@@ -32,32 +33,32 @@ import { showToast } from '@/composables/showToast'
 import { useEcommerce } from '@/composables/useEcommerce'
 const { trackProductClick } = useEcommerce()
 const props = defineProps<{
-  productInfo: any;
-  quantity: number;
+    productInfo: any;
+    quantity: number;
 }>()
 
 const userStore = store()
 const active = ref<number>(-1)
-
+const localePath = useLocalePath()
 const Shopping_CartList = async () => {
-  const res: any = await userStore.cart.addCart(props.productInfo.product, 1, false)
-  if (res.data.code == 200) {
-    userStore.cart.getCartCount()
-    trackProductClick({
-      product_id: props.productInfo.product.id.toString(),
-      sku: props.productInfo.product.master_sku?.sku || '',
-      category: props.productInfo.product.category?.[0]?.name || '',
-      name: props.productInfo.product.name || '',
-      brand: props.productInfo.product.brand_name || '',
-      price: props.productInfo.product.master_sku?.price_format || '',
-      position: 0
-    })
-    showToast.success('Add to cart successfully')
-    return true
-  } else {
-    showToast.error(res.data.msg)
-    return false
-  }
+    const res: any = await userStore.cart.addCart(props.productInfo.product, 1, false)
+    if (res.data.code == 200) {
+        userStore.cart.getCartCount()
+        trackProductClick({
+            product_id: props.productInfo.product.id.toString(),
+            sku: props.productInfo.product.master_sku?.sku || '',
+            category: props.productInfo.product.category?.[0]?.name || '',
+            name: props.productInfo.product.name || '',
+            brand: props.productInfo.product.brand_name || '',
+            price: props.productInfo.product.master_sku?.price_format || '',
+            position: 0
+        })
+        showToast.success('Add to cart successfully')
+        return true
+    } else {
+        showToast.error(res.data.msg)
+        return false
+    }
 }
 
 const Checkout = async () => {
@@ -65,7 +66,7 @@ const Checkout = async () => {
     console.log(res);
     userStore.cart.getCartCount()
     if (res.data.code == 200) {
-        navigateTo('/pay/order')
+        navigateTo(localePath('/pay/order'))
     } else {
         showToast.error(res.data.msg)
     }
@@ -78,6 +79,7 @@ const Checkout = async () => {
 <style lang="scss" scoped>
 :deep(.van-tabbar) {
     padding: 10px 0;
+
     :deep(.van-tabbar-item) {
         .van-tabbar-item__icon {
             img {
@@ -100,7 +102,8 @@ const Checkout = async () => {
     font-weight: 500;
     line-height: 24px;
     margin-left: 40px;
-    img{
+
+    img {
         width: 42px !important;
         height: 42px !important;
     }
@@ -118,7 +121,8 @@ const Checkout = async () => {
     font-weight: 500;
     line-height: 24px;
     margin-left: 55px;
-    img{
+
+    img {
         width: 44px !important;
         height: 44px !important;
     }
@@ -133,7 +137,8 @@ const Checkout = async () => {
     color: #272727;
     margin-left: 52px;
 }
-.buy_btn{
+
+.buy_btn {
     width: 223px;
     height: 75px;
     border-radius: 60px 60px 60px 60px;
