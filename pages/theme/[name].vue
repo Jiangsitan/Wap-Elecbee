@@ -148,7 +148,7 @@ const navTourl = function (url: string) {
                                     <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
                                         button-size="18px" input-width="40px" />
                                     <button type="button" @click="add_cart(value)">{{ $t("add_cart_popup.add_to_cart")
-                                        }}</button>
+                                    }}</button>
                                 </div>
                             </div>
                         </div>
@@ -160,13 +160,11 @@ const navTourl = function (url: string) {
         <div class="design_themes" v-if="checked_1">
             <h2>{{ $t('design.related_themes') }}</h2>
             <div class="themes_swipe">
-                <van-swipe :loop="false" :width="300">
-                    <van-swipe-item class="swipe_slide" v-for="(item, index) in allData?.general?.related_themes"
-                        :key="item.id" @click="navTourl(item.url)">
-                        <div class="themes_img"><img :src="item.image" :alt="item.name"></div>
-                        <p class="themes_tit">{{ item.name }}</p>
-                    </van-swipe-item>
-                </van-swipe>
+                <div class="swipe_slide" v-for="item in allData?.general?.related_themes" :key="item.id"
+                    @click="navTourl(item.url)">
+                    <div class="themes_img"><img :src="item.image" :alt="item.name"></div>
+                    <p class="themes_tit">{{ item.name }}</p>
+                </div>
             </div>
         </div>
     </div>
@@ -188,17 +186,28 @@ const navTourl = function (url: string) {
     }
 
     .themes_swipe {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 16px;
+        overflow-x: auto;
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE and Edge */
+        
+        &::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
         .swipe_slide {
+            width: 429px;
+            height: 422px;
             background-color: #fff;
-        }
-
-        .swipe_slide:nth-child(n+2) {
-            padding: 0px 0px 0px 16px;
-        }
-
-        .themes_img {
-            img {
+            border-radius: 8px;
+            box-shadow: 0px 0px 2px 0px rgba(209, 209, 209, 0.25);
+            flex-shrink: 0;
+            img{
                 width: 100%;
+                height: 289px;
+                border-radius: 8px;
             }
         }
     }

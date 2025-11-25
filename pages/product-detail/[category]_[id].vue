@@ -564,7 +564,7 @@ const previewImage = (currentImg, allImages) => {
                     {{ $t("cart.description") }}
                 </div> -->
                 <div v-if="productDetailData.product?.parameter?.datasheet != ''" @click="peoductDatasheet(1)"
-                    :class="{ active: tableDataactive === 3 }">
+                    :class="{ active: tableDataactive === 1 }">
                     {{ $t("cart.datasheet") }}
                 </div>
                 <div @click="peoductDatasheet(2)" v-if="productData.reviews.length > 0"
