@@ -194,8 +194,7 @@
         <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product.slice(0, 1) || []"
           :key="index">
           <div class="series-slide">
-            <img src="../assets//images/home/wap-home-banner.jpg" :alt="series.name || 'Product'" class="series-bg">
-            <!-- <img :src="series.image" :alt="series.name || 'Product'" class="series-bg"> -->
+            <img :src="series.image" :alt="series.name || 'Product'" class="series-bg">
           </div>
         </van-swipe-item>
         <template #indicator="{ active, total }">
@@ -270,7 +269,7 @@ const seriesAutoplay = 6000
 const seriesProgress = ref(0)
 const homeData = ref<HomeApiResponse | null>(null);
 
-const { data, error } = await useApi('single_home', {}, false)
+const { data, error } = await useApi('single_home', {'model':'2'}, false)
 homeData.value = ((data as any)?.data as HomeApiResponse) || null;
 homeStore.home.homeData = homeData.value
 
