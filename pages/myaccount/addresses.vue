@@ -254,7 +254,7 @@ const add_Form = async function (num: string | number) {
                 </div>
                 <div class="items">
                     <div v-for="(item, index) in tableData.shipping" :key="index">
-                        <div>
+                        <div class="address-item">
                             <span v-if="item.default">({{ $t('account.default') }})</span>
                             <span v-if="item.name">{{ item.name }},</span>
                             <span v-if="item.company">{{ item.company }},</span>
@@ -692,5 +692,16 @@ const add_Form = async function (num: string | number) {
             }
         }
     }
+}
+:deep(.address-item){
+    max-width: 600px;
+    word-wrap: break-word;
+    word-break: break-all;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
 }
 </style>
