@@ -85,7 +85,7 @@ const requests = async (coupon: any) => {
     <div class="layout">
         <div class="header_section">
             <h2 class="coupons_title">{{ $t('coupons.coupons_are_waiting_them_expire') }}</h2>
-            <NuxtLink class="view_coupons" :to="localePath('/myaccount')">
+            <NuxtLink class="view_coupons" :to="localePath('/myaccount/coupons')">
                 <span style="font-size: 14px;">{{ $t('coupons.view_my_coupons') }}</span>
                 <i class="iconfont icon-arrow-double-left ml-1"></i>
             </NuxtLink>
