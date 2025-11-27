@@ -194,7 +194,7 @@
         <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product.slice(0, 1) || []"
           :key="index">
           <div class="series-slide">
-            <img :src="series.image" :alt="series.name || 'Product'" class="series-bg">
+            <img :src="series.image" :alt="series.name || 'Product'" class="series-bg" @click="navigateTo(series.url, { external: true })">
           </div>
         </van-swipe-item>
         <template #indicator="{ active, total }">
