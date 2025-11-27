@@ -53,7 +53,7 @@ const requests = async (coupon: any) => {
         try {
             const { data: claimData, error: claimError } = await useCSRApi(
                 'account_coupon_receive',
-                { code: coupon.id },
+                { code: coupon.code },
                 true
             )
             if (claimError) {
