@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nuxt dev --dotenv .env.test --exec --host 0.0.0.0",
-    "pro": "nuxt dev --dotenv .env.production --exec --host 0.0.0.0",
+    "dev": "nuxt dev --dotenv .env.test --exec --host=localhost",
+    "pro": "nuxt dev --dotenv .env.production --exec --host=localhost",
     "build:test": "nuxt build --dotenv .env.test",
     "build:prod": "nuxt build --dotenv .env.production",
     "generate": "nuxt generate",

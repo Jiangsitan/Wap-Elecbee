@@ -240,8 +240,12 @@ const validateEmail = async (val: string) => {
     if (delivery_form.contact_name === "" && val === "Contact_Name") {
         showNotify({ type: 'danger', message: 'Enter a contact name' })
     }
-    if (delivery_form.phone === "" && val === 'phone') {
-        showNotify({ type: 'danger', message: 'Enter a telephone' })
+    if (val === 'phone') {
+        if (delivery_form.phone === "") {
+            showNotify({ type: 'danger', message: 'Enter a telephone' })
+        } else if (!/^\d+$/.test(delivery_form.phone)) {
+            showNotify({ type: 'danger', message: '请输入手机号' })
+        }
     }
     if (delivery_form.address === "" && val === 'address') {
         showNotify({ type: 'danger', message: 'Enter a address' })
@@ -1005,7 +1009,7 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_phone" v-model="delivery_form.phone" name="phone" placeholder="Phone"
+                    <van-field class="item_phone" v-model="delivery_form.phone" type="digit" name="phone" placeholder="Phone"
                         @blur="validateEmail('phone')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
