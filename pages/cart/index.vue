@@ -368,6 +368,8 @@ if (selectedCount.value > 0) {
     const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
     if (taxItem) {
         taxFee.value = taxItem
+    }else{
+        taxFee.value = {}
     }
 } else {
     orderSummary.value = null
@@ -382,6 +384,8 @@ const fetchOrderSummary = async () => {
     const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
     if (taxItem) {
         taxFee.value = taxItem
+    }else{
+        taxFee.value = {}
     }
 }
 
