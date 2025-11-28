@@ -456,15 +456,6 @@ const loadPayPalScript = () => {
     const paypal_client_id = orderStore.order.paypal_client_id
     const currency = orderStore.common.currencyData.name ?? 'USD'
     if (typeof document === 'undefined') return // 服务端不执行
-    // 检查脚本是否已加载，避免重复加载
-    if (isPayPalScriptLoaded.value) return;
-    // 检查页面中是否已有 PayPal SDK 脚本
-    const existingScript = document.querySelector(`script[src*="paypal.com/sdk/js"]`);
-    if (existingScript) {
-        isPayPalScriptLoaded.value = true;
-        return;
-    }
-
     const script = document.createElement('script');
     script.src = `https://www.paypal.com/sdk/js?client-id=${paypal_client_id}&disable-funding=credit,card&components=buttons&currency=${currency}`;
     script.addEventListener('load', () => {
@@ -525,7 +516,6 @@ const loadPayPalScript = () => {
                 }
             }
         });
-        paypalButtons.value = buttons; // 存储按钮实例
         buttons.render('#paypal-button-container-top');
     });
     document.body.appendChild(script);
