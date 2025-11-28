@@ -341,12 +341,7 @@ const quantityChange = _.debounce(async (product: any) => {
         true, false
     )
     console.log(res);
-    if (res.data.code == 200) {
-        const taxItem = res.data.data.totals.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-        if (taxItem) {
-            taxFee.value = taxItem
-        }
-    }
+   
     cart.value = res.data.data
 
     fetchOrderSummary()
@@ -361,7 +356,11 @@ const quantityChange = _.debounce(async (product: any) => {
         shippingList.value = []
         shippingMethodActive.value = {}
     }
-
+    const checkout_data_update = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code })
+    const taxItem = checkout_data_update?.data?.data?.totals?.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
+    if (taxItem) {
+        taxFee.value = taxItem
+    }
 }, 500);
 
 // 选择逻辑
