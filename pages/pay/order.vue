@@ -197,6 +197,7 @@ const selectCountry = async (item: any, num: number) => {
         orderList_totals.value = res3.data?.data?.totals
         Totaldata.value = res3.data.data
         total.value = res3?.data?.data?.totals[res3?.data?.data?.totals.length - 1].amount_format
+        orderSummary.value = res3?.data?.data?.totals || null
         const youhuiArray: string[] = [];
 
     } else {
@@ -267,6 +268,7 @@ const onShippingMethodChange = async (e: any) => {
     orderList_totals.value = num_res.data?.data?.totals
     Totaldata.value = num_res.data.data
     total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
+    orderSummary.value = num_res?.data?.data?.totals || null;
 }
 const onSubmit = (val: any) => {
 
@@ -733,6 +735,7 @@ const handin = async () => {
                 Totaldata.value = res_meCode?.data?.data
                 show_addreses.value = 0
                 showPopup.value = false
+                orderSummary.value = res_meCode?.data?.data?.totals || null;
             }
 
         } else if (_check.value == "001") {
@@ -863,6 +866,7 @@ if (token.value) {
         ]
 
         orderList_totals.value = res_meCode.data.data.totals
+        orderSummary.value = res_meCode?.data?.data?.totals || null;
         res_meCode?.data?.data.payment_fee.coupons.forEach((item: any) => {
             let youhui = `${item.type == 'F' ? item.discount_format : item.discount}${item.type == 'P' ? '%' : ''} off on merchandise over ${item.total}`
             youhuiArray.push(youhui);
