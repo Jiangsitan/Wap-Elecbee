@@ -867,10 +867,6 @@ loadPayPalScript();
     opacity: 0.5;
 }
 
-:deep(.price-item) {
-    padding-bottom: 16px;
-}
-
 :deep(.shipping-fee-title) {
     width: 100%;
 
