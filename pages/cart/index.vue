@@ -148,23 +148,23 @@
                                 </transition>
                             </div>
                         </div>
-                        <div class="flex justify-between" v-show="taxFee.title">
+                        <div class="flex justify-between" style="border-bottom: 1px solid rgb(0, 0, 0, 0.2);padding-bottom: 10px;" v-show="taxFee.title">
                             <div>{{ taxFee.title }}</div>
                             <div class="tax-text">
                                 {{ taxFee.amount_format }}
                             </div>
                         </div>
-                        <div class="flex justify-between mt-4">
+                        <div class="flex justify-between mt-2">
                             <div class="font-bold total-price">{{ $t('cart.total') }}</div>
                             <div class="font-bold total-price-text text-[#ffc320]">
                                 {{ shippingMethodActive.cart_amount_format }}
                             </div>
                         </div>
 
-                        <div class="mt-2 flex justify-between weight-text">
+                        <!-- <div class="mt-2 flex justify-between weight-text">
                             <span class="text-[#B3B3B3]">{{ $t('cart.weight') }}：</span>
                             <span class=" text-[#232323]">{{ shippingMethodActive.weight }}</span>
-                        </div>
+                        </div> -->
                         <van-button type="primary" class="secure-checkout-btn" @click="checkoutBtn"><i
                                 class="iconfont icon-24gl-lock2"></i>{{ $t('cart.secure_checkout') }}</van-button>
                         <div class="continue-button-cart" style="position: sticky;">
@@ -256,6 +256,10 @@ useHead({
         { name: 'keywords', content: () => t('seo.cart.keywords') }
     ]
 })
+
+
+
+
 const res: any = await useApi('country_ship', {
     country_code: '',
 }, false)
@@ -263,20 +267,12 @@ console.log('res', res);
 shippingList.value = res.data.data
 countryItem.value = res.data.data.length > 0 ? res.data.data[0].country_code || '' : ''
 shippingMethodActive.value = res.data.data[0] || {}
-
 const getCountryList = async () => {
     const res_country: any = await useApi('pay_cart_address')
     countryList.value = res_country.data.data.countries
     countryActive.value = countryList.value.find((c: any) => c.code === countryItem.value) || {}
 }
 getCountryList()
-
-const deleteItem = async (item: any) => {
-    const res: any = await useCSRApi('pay_cart_destroy', { cart_id: item.cart_id }, true, false)
-    cart.value = res.data.data
-    // addCart()
-}
-
 const checkoutBtn = () => {
     const hasSelectedItems = cart.value.carts.some((item: any) => item.selected)
 
@@ -344,7 +340,7 @@ const quantityChange = _.debounce(async (product: any) => {
    
     cart.value = res.data.data
 
-    fetchOrderSummary()
+    
     const res_12: any = await useCSRApi('country_ship', {
         country_code: countryItem.value,
     }, true, false)
@@ -356,11 +352,7 @@ const quantityChange = _.debounce(async (product: any) => {
         shippingList.value = []
         shippingMethodActive.value = {}
     }
-    const checkout_data_update = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code })
-    const taxItem = checkout_data_update?.data?.data?.totals?.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-    if (taxItem) {
-        taxFee.value = taxItem
-    }
+    fetchOrderSummary()
 }, 500);
 
 // 选择逻辑
@@ -381,21 +373,10 @@ if (selectedCount.value > 0) {
     orderSummary.value = null
 }
 
-//订单摘要获取函数
+//购物车右侧价格获取函数
 const fetchOrderSummary = async () => {
-    console.log('fetchOrderSummary 被触发')
-    console.log('selectedCount', selectedCount)
-    console.log('orderStore', orderStore)
     if (selectedCount.value === 0) return // 无选中商品时不请求
-    let shippingMethodCode = 'country_shipping.223.855'; // 默认值
-    if (orderStore.cart.country_ship_list && orderStore.cart.country_ship_list.length > 0) {
-        const firstShipMethod = orderStore.cart.country_ship_list[0];
-        if (firstShipMethod?.shipping_method_code) {
-            shippingMethodCode = firstShipMethod.shipping_method_code;
-        }
-    }
-    // const shippingMethodCode = cartStore.cart.country_ship_list[0].shipping_method_code
-    const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodCode })
+    const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code })
     console.log('pay_checkout_total', checkout_data);
     orderSummary.value = checkout_data?.data?.data?.totals || null;
     const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
@@ -403,6 +384,9 @@ const fetchOrderSummary = async () => {
         taxFee.value = taxItem
     }
 }
+
+
+
 
 const selectAll = computed({
     get() {
@@ -542,13 +526,7 @@ watch(
                 shippingList.value = []
                 shippingMethodActive.value = {}
             }
-            const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: res.data.data[0].shipping_method_code })
-            console.log('checkout_data', checkout_data);
-            const taxItem = checkout_data?.data?.data?.totals.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-            console.log('taxItem', taxItem);
-            if (taxItem) {
-                taxFee.value = taxItem
-            }
+            await fetchOrderSummary()
 
         }
     },
@@ -569,6 +547,8 @@ const handleClickOutside = (event: MouseEvent) => {
 const changeShipping = (item: any) => {
     shippingMethodActive.value = item
     isOpen.value = false;
+    console.log('changeShipping', item);
+    
 
 }
 
@@ -578,7 +558,7 @@ const changeCountry = (country: any) => {
     isCountryOpen.value = false
 }
 
-onMounted(() => {
+onMounted(async() => {
     document.addEventListener('click', handleClickOutside);
     userStore.cart.getCartCount()
     console.log(cart.value);
@@ -598,6 +578,7 @@ onMounted(() => {
         })
     })
     trackCartViewed(productList)
+    await fetchOrderSummary()
 });
 
 onUnmounted(() => {
@@ -887,8 +868,7 @@ loadPayPalScript();
 }
 
 :deep(.price-item) {
-    padding-bottom: 27px;
-    border-bottom: 2px solid rgb(0, 0, 0, 0.2);
+    padding-bottom: 16px;
 }
 
 :deep(.shipping-fee-title) {
@@ -1087,7 +1067,7 @@ loadPayPalScript();
 
 :deep(.tax-text) {
     font-weight: 500;
-    font-size: 33px;
+    font-size: 28px;
     color: #333;
 }
 </style>
