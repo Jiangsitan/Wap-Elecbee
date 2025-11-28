@@ -342,11 +342,10 @@ const quantityChange = _.debounce(async (product: any) => {
     )
     console.log(res);
     if (res.data.code == 200) {
-        const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
+        const taxItem = res.data.data.totals.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
         if (taxItem) {
             taxFee.value = taxItem
         }
-        taxFee.value = res.data.data.tax_fee
     }
     cart.value = res.data.data
 
