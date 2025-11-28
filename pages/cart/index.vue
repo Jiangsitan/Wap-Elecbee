@@ -80,7 +80,7 @@
 
                             <div class="country-select-wrap custom-select" ref="countryRef">
                                 <div class="country-select" @click.stop="isCountryOpen = !isCountryOpen">
-                                    <div class="text-[#232323]">{{ countryActive?.name || 'Select Country' }}</div>
+                                    <div class="text-[#232323] country-select-name">{{ countryActive?.name || 'Select Country' }}</div>
                                     <div class="country-select-icon">
                                         <van-icon name="arrow-down" :class="{ 'arrow-rotate': isCountryOpen }" />
                                     </div>
@@ -972,6 +972,12 @@ loadPayPalScript();
     padding: 0 12px;
     background: #fff;
     font-size: 24px;
+}
+.country-select-name{
+    width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .options-country {
