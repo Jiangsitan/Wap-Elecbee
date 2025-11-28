@@ -375,6 +375,10 @@ if (selectedCount.value > 0) {
     const totals = checkout_data?.data?.data?.totals
     console.log('pay_checkout_total', totals);
     orderSummary.value = totals || null
+    const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
+    if (taxItem) {
+        taxFee.value = taxItem
+    }
 } else {
     orderSummary.value = null
 }
