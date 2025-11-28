@@ -118,7 +118,7 @@
                                         <div class="shipping-fee-icon">
                                             <div class="font-normal flex"> {{ shippingMethodActive.cost_origin_format ?
                                                 shippingMethodActive.cost_origin_format : '##'
-                                                }}</div>
+                                            }}</div>
                                             <van-icon name="arrow-down" :class="{ 'arrow-rotate': isOpen }" size="12px"
                                                 color="#ffc320" />
                                         </div>
@@ -148,12 +148,12 @@
                                 </transition>
                             </div>
                         </div>
-                        <!-- <div class="flex justify-between">
-                            <div>{{ $t('cart.discounts') }}</div>
-                            <div class="discount-text">
-                                {{ cart.amount_format }}
+                        <div class="flex justify-between" v-show="taxFee.title">
+                            <div>{{ taxFee.title }}</div>
+                            <div class="tax-text">
+                                {{ taxFee.amount_format }}
                             </div>
-                        </div> -->
+                        </div>
                         <div class="flex justify-between mt-4">
                             <div class="font-bold total-price">{{ $t('cart.total') }}</div>
                             <div class="font-bold total-price-text text-[#ffc320]">
@@ -235,6 +235,7 @@ const countryList = ref<any>([])
 const shippingList = ref<any>([])
 const cart = ref<any>({})
 const shippingMethodActive = ref<any>([])
+const taxFee = ref<any>({})
 const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
 // 批量全选/取消的进行中标记，避免子项触发多次接口
@@ -340,7 +341,13 @@ const quantityChange = _.debounce(async (product: any) => {
         true, false
     )
     console.log(res);
-
+    if (res.data.code == 200) {
+        const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
+        if (taxItem) {
+            taxFee.value = taxItem
+        }
+        taxFee.value = res.data.data.tax_fee
+    }
     cart.value = res.data.data
 
     fetchOrderSummary()
@@ -389,6 +396,10 @@ const fetchOrderSummary = async () => {
     const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodCode })
     console.log('pay_checkout_total', checkout_data);
     orderSummary.value = checkout_data?.data?.data?.totals || null;
+    const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
+    if (taxItem) {
+        taxFee.value = taxItem
+    }
 }
 
 const selectAll = computed({
@@ -516,6 +527,7 @@ watch(
             const matched = countryList.value.find((c: any) => c.code === countryItem.value || c.id == countryItem.value)
             if (matched) countryActive.value = matched
             console.log(countryItem.value);
+           
 
             const res: any = await useCSRApi('country_ship', {
                 country_code: countryItem.value,
@@ -527,6 +539,13 @@ watch(
             } else {
                 shippingList.value = []
                 shippingMethodActive.value = {}
+            }
+            const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: res.data.data[0].shipping_method_code })
+            console.log('checkout_data', checkout_data);
+            const taxItem = checkout_data?.data?.data?.totals.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
+            console.log('taxItem', taxItem);
+            if (taxItem) {
+                taxFee.value = taxItem
             }
 
         }
@@ -616,7 +635,7 @@ const loadPayPalScript = () => {
                     image: item.image,
                 }))
                 try {
-                    const response:any = await useApi('pay_payment_paypal_create', {
+                    const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
                         amount: orderSummary.value,
                         items: items
@@ -634,7 +653,7 @@ const loadPayPalScript = () => {
             },
             onApprove: async function (data: any, actions: any) {
                 try {
-                    const response:any = await useApi('pay_payment_paypal_capture', {
+                    const response: any = await useApi('pay_payment_paypal_capture', {
                         paypal_order_id: data.orderID,
                         localOrder: userStore.order.localOrder,
                         payment_method: 'paypal express checkout',
@@ -1064,9 +1083,9 @@ loadPayPalScript();
 
 }
 
-:deep(.discount-text) {
+:deep(.tax-text) {
     font-weight: 500;
     font-size: 33px;
-    color: #FFC320;
+    color: #333;
 }
 </style>
