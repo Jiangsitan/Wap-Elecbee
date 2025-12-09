@@ -142,7 +142,13 @@ const navTourl = function (url: string) {
                             <div class="text_flex">
                                 <div>
                                     <span class="sku_model">{{ value.sku }}</span>
-                                    <span class="price_format">{{ value.price_format }}</span>
+                                    <div class="price_format flex">
+                                        <span :class="value.is_special == '1' ? 'text-[red] text-sm font-bold' : 'text-[#333] font-bold text-sm'">{{ value.price_format }}</span>
+                                        <span v-if="value.is_special == '1'" class="origin-price text-[#999] line-through ml-1">
+                                        {{ value.origin_price_format ? value.origin_price_format : '0.00' }}
+                                    </span>
+                                    </div>
+                                   
                                 </div>
                                 <div>
                                     <van-stepper v-model="value.cont" class="addcart_stepper" :integer="true"
@@ -481,5 +487,12 @@ const navTourl = function (url: string) {
         color: #8E8E8E;
         line-height: 1.5;
     }
+}
+.origin-price{
+    font-size: 20px;
+    color: #999;
+    margin-left: 4px;
+    font-weight: 400;
+    transform: translateY(3px);
 }
 </style>

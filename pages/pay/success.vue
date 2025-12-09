@@ -42,7 +42,11 @@
                     <template #tags>
                         <div class="product-desc flex justify-between mb-1">
                             <div style="color: rgba(0,0,0,0.6);">{{ $t('account.unit_price_colon') }}</div>
-                            <div>{{ productItem.price_format }}</div>
+                            <div><span :class="productItem.detail.master_sku.is_special == '1' ? 'text-[#E23500CC] text-sm font-bold' : 'text-[#333] font-bold text-sm'">{{ productItem.detail.master_sku.price_format }}</span>
+                                <span v-if="productItem.detail.master_sku.is_special == '1'" class="origin-price text-[#999] line-through ml-1">
+                                    {{ productItem.detail.master_sku.origin_price_format ? productItem.detail.master_sku.origin_price_format : '0.00' }}
+                                </span>
+                            </div>
                         </div>
                     </template>
                     <template #price>
@@ -52,7 +56,10 @@
                     </template>
                     <template #num>
                         <div class="product-desc flex justify-between mb-1">
-                            <div>{{ productItem.total_format }}</div>
+                                <span :class="productItem.detail.master_sku.is_special == '1' ? 'text-[#E23500CC] text-sm font-bold' : 'text-[#333] font-bold text-sm'">{{ productItem.total_format }}</span>
+                                <span v-if="productItem.detail.master_sku.is_special == '1'" class="origin-price text-[#999] line-through ml-1">
+                                    {{ productItem.detail.master_sku.origin_price_format ? productItem.detail.master_sku.origin_price_format : '0.00' }}
+                                </span>
                         </div>
                     </template>
                 </van-card>

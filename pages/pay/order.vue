@@ -1187,7 +1187,12 @@ onMounted(async () => {
                     <p v-for="(attrItem, attrIndex) in item.sku_detail.current_variants" :key="attrIndex">{{
                         attrItem.name }} / {{ attrItem.value
                         }}</p>
-                    <span>{{ item.price_format }}</span>
+                    <div class="price">
+                       <span :class="item.sku_detail.is_special == '1' ? 'text-[red] text-sm' : 'text-[#333] font-bold text-sm'">{{ item.sku_detail.price_format }}</span>
+                       <span v-if="item.sku_detail.is_special == '1'" class="origin-price text-[#999] line-through ml-1">
+                            {{ item.sku_detail.origin_price_format ? item.sku_detail.origin_price_format : '0.00' }}
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2013,7 +2018,7 @@ onMounted(async () => {
 
             }
 
-            span {
+            div {
                 display: inline-block;
                 font-weight: 600;
                 padding-top: 9px;
@@ -2022,6 +2027,7 @@ onMounted(async () => {
                 color: #000000;
                 width: 100%;
                 margin-top: 47px;
+
             }
         }
     }

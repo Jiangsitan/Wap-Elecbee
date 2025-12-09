@@ -9,6 +9,7 @@ const newarri_Tab = ref(["10/Page", "20/Page", "50/Page", "100/Page"])
 const newarritab = ref({
     country: newarri_Tab.value[1],
 })
+const viewType = ref<'grid' | 'list'>('grid')
 const globalSearch = ref('')
 const resData = ref(null)
 const currentPage = ref<number>(1)
@@ -42,16 +43,11 @@ const handleChange = async function (val: any) {
     resData.value = res?.data?.data as any;
     show.value = false
 }
-const changeLayout = function (val: string) {
-    if (val == "row") {
-        valType.value = "line"
-    } else {
-        valType.value = "row"
-    }
-    // valType.value = valType.value === 'row' ? 'line' : 'row'
+const changeLayout = function (val: 'grid' | 'list') {
+    viewType.value = val
 }
 const handlePageChange = (async (val: number) => {
-    if (val == 0 && resData.value.current_page != 1) {
+    if (val == 0 && resData.value?.current_page != 1) {
         currentPage.value--
     } else if (val == 0 && resData.value.current_page == 1) {
         currentPage.value = 1
@@ -140,13 +136,10 @@ const payAdd = (async (val: any) => {
     <div class="newarri">
         <div class="layout">
             <div class="newarriBanner">
-                <!-- <img src="https://h5.elecbee.com/_nuxt/newarrivals-banner.BF_4iTeB.png" alt=""> -->
-                <img :src="images" alt="">
-                <!-- <div class="newarriBanner_txt">
-                    <p>{{ $t('newarrivals.new_in') }}</p>
-                    <p>{{ $t('newarrivals.ws_connectors') }}</p>
-                    <p>{{ $t('newarrivals.robust_design_for_secure_connections') }}</p>
-                </div> -->
+                <NuxtLink to="/">
+                    <img :src="images" alt="">
+                </NuxtLink>
+                
             </div>
             <!-- list -->
             <div class="newarri_list">
@@ -160,40 +153,15 @@ const payAdd = (async (val: any) => {
                         <span>View:</span>
                         <span class="row">
                             <img src="../.././assets/images/customcables/xpy_ic_pul-sl.png" alt=""
-                                @click="changeLayout('line')" />
+                                @click="changeLayout('grid')" />
                             <img src="../.././assets/images/customcables/xpy_ic_pul-dl.png" alt=""
-                                @click="changeLayout('row')" />
+                                @click="changeLayout('list')" />
                         </span>
                     </div>
                 </div>
                 <div class="arri_list">
-                    <ul :class="'flex_row ' + (valType == 'line' ? 'active' : '')">
-                        <li v-for="(item, index) in resData.data" :key="item.id">
-                            <div @click="navLink(item)"><img :src="item.image" alt=""></div>
-                            <div v-if="valType == 'line'">
-                                <div @click="navLink(item)">
-                                    <h2>{{ item.master_sku.sku }}</h2>
-                                    <p>{{ item.ajax_name }}</p>
-                                </div>
-                                <div>
-                                    <span @click="navLink(item)">{{ item.master_sku.price_format }}</span>
-                                    <i @click="payAdd(item)"><img src="../.././assets/images/customcables/ic_gwc.png"
-                                            alt=""></i>
-                                </div>
-                            </div>
-                            <div v-else>
-                                <div @click="navLink(item)">
-                                    <h2>{{ item.master_sku.sku }}</h2>
-                                    <p>{{ item.ajax_name }}</p>
-                                </div>
-                                <div>
-                                    <span @click="navLink(item)">{{ item.master_sku.price_format }}</span>
-                                    <i @click="payAdd(item)"><img src="../.././assets/images/customcables/ic_gwc.png"
-                                            alt=""></i>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
+                    <CommonProductCard :products="resData.data"
+                    :layout="viewType" containerType="grid"/>
                 </div>
                 <div class="newarri_pagination">
                     <i class="prev" @click="handlePageChange(0)"><img

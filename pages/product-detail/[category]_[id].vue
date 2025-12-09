@@ -454,21 +454,51 @@ const previewImage = (currentImg, allImages) => {
                 <ul class="addcart_row">
                     <li>
                         <p>{{ $t("product.qty") }}</p>
-                        <span>{{ numData }}</span>
+                        <span class="text-[#B3B3B3]">{{ numData }}</span>
                     </li>
                     <li>
                         <p>{{ $t("pay.unit_price") }}</p>
-                        <span><i v-show="shownum == 0">{{ currency }}</i>{{ priceFormat }}</span>
+                        <div class="flex items-center mt-1">
+                            <span
+                                :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red]' : 'text-[#333] font-bold text-sm'"><i
+                                    v-show="shownum == 0">{{ currency }}</i>{{ priceFormat }}</span>
+                            <span v-if="productDetailData.product?.master_sku?.is_special == '1'"
+                                class="origin-price text-[#999] line-through ml-1">
+                                {{ productDetailData.product?.master_sku?.origin_price_format ?
+                                    productDetailData.product?.master_sku?.origin_price_format : '0.00' }}
+                            </span>
+                        </div>
+
                     </li>
                     <li>
                         <p>{{ $t("cart.ext_price") }}</p>
-                        <span><span>{{ currency }}</span>{{ totals }}</span>
+                        <div class="inline-flex items-center flex-nowrap whitespace-nowrap" style="flex-shrink: 0;">
+                            <span
+                                :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red]' : 'text-[#333] font-bold text-sm'"
+                                style="white-space: nowrap;">{{ currency }}{{ totals }}</span>
+                            <span v-if="productDetailData.product?.master_sku?.is_special == '1'"
+                                class="origin-price text-[#999] line-through ml-1" style="white-space: nowrap;">
+                                {{ currency }}<span style="white-space: nowrap;">{{
+                                    (Number(productDetailData.product?.master_sku?.origin_price) *
+                                    Number(numData)).toFixed(2) }}</span>
+                            </span>
+                        </div>
+
                     </li>
                 </ul>
-                <div class="price">
-                    <!-- v-show="shownum > 0" -->
-                    <span>{{ currency }}</span>
-                    <span>{{ totals }}</span>
+                <div class="price flex">
+
+
+                    <div :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red] font-bold' : 'text-[#333] font-bold'"
+                        style="white-space: nowrap;font-size: 20px;">
+                        <span>{{ currency }}</span><span>{{ totals }}</span>
+                    </div>
+                    <span v-if="productDetailData.product?.master_sku?.is_special == '1'"
+                        class="origin-price-total text-[#999] line-through ml-1" style="white-space: nowrap;">
+                        {{ currency }}<span style="white-space: nowrap;" class="line-through">{{
+                            (Number(productDetailData.product?.master_sku?.origin_price) * Number(numData)).toFixed(2)
+                            }}</span>
+                    </span>
                 </div>
                 <div class="addcart_table" v-if="productData.showTier_blo && is_special == 0">
                     <table>
@@ -626,20 +656,22 @@ const previewImage = (currentImg, allImages) => {
                     <div class="certificate_title">Certificates</div>
                     <div class="certificate_list">
                         <div v-for="(item, index) in productDetailData.product?.certificates" :key="index"
-                        class="certificate_item">
-                        <div v-for="(imageItem, imageIndex) in item.images" :key="imageIndex" class="flex flex-col items-center">
-                            <div class="certificate_name"><span>{{ item.name }}</span></div>
-                            <div class="certificate_image"><img :src="imageItem" alt="" style="cursor: pointer;"
-                                    @click="previewImage(imageItem, item.images)"></div>
-                            <div class="pdf_img flex justify-end items-center">
-                                <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
-                                    <img src="../../assets/images/Products/ico_pdf.png" @click="pdfs(pdfImg)" alt="">
+                            class="certificate_item">
+                            <div v-for="(imageItem, imageIndex) in item.images" :key="imageIndex"
+                                class="flex flex-col items-center">
+                                <div class="certificate_name"><span>{{ item.name }}</span></div>
+                                <div class="certificate_image"><img :src="imageItem" alt="" style="cursor: pointer;"
+                                        @click="previewImage(imageItem, item.images)"></div>
+                                <div class="pdf_img flex justify-end items-center">
+                                    <div v-for="(pdfImg, idx) in item.attachment" :key="idx">
+                                        <img src="../../assets/images/Products/ico_pdf.png" @click="pdfs(pdfImg)"
+                                            alt="">
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    </div>
-                    
+
 
                 </div>
             </div>
@@ -1225,22 +1257,26 @@ const previewImage = (currentImg, allImages) => {
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        .certificate_image{
+
+        .certificate_image {
             width: 92px;
             height: 131px;
             margin-top: 10px;
-            img{
+
+            img {
                 width: 100%;
                 height: 100%;
             }
         }
-        .pdf_img{
+
+        .pdf_img {
             display: flex;
             justify-content: flex-end;
             align-items: center;
             margin-top: 6px;
             transform: translateY(4px);
-            img{
+
+            img {
                 width: 16px;
                 height: 16px;
             }
@@ -1259,7 +1295,8 @@ const previewImage = (currentImg, allImages) => {
         align-items: center;
         padding-left: 20px;
     }
-    .certificate_list{
+
+    .certificate_list {
         overflow-x: auto;
         display: flex;
         flex-wrap: wrap;
@@ -1464,8 +1501,6 @@ const previewImage = (currentImg, allImages) => {
 }
 
 .addcart_content .price span {
-    font-size: 46px;
-    font-weight: 700;
     display: inline-block;
     margin-top: 12px;
 }
@@ -1525,9 +1560,7 @@ const previewImage = (currentImg, allImages) => {
 }
 
 .addcart_row li span {
-    color: #B3B3B3;
     font-size: 20px;
-    display: block;
 }
 
 .addcart_table {
@@ -1762,5 +1795,11 @@ const previewImage = (currentImg, allImages) => {
         width: 92px;
         height: 131px;
     }
+}
+
+.origin-price-total {
+    font-size: 24px !important;
+    text-decoration: line-through;
+    transform: translateY(2px);
 }
 </style>
