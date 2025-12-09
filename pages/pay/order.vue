@@ -55,7 +55,9 @@ orderSummary.value = res?.data?.data?.totals
 productDetail.value = res?.data?.data?.carts?.carts
 const delivery_form = reactive({
     discount: "",
-    contact_name: "",
+    name: "",
+    last_name: "",
+    company: "",
     phone: "",
     address: "",
     apartment: "",
@@ -127,6 +129,7 @@ const dataForm = ref({
     "email": "",
     'merchantTaxId': "",
     'name': "",
+    'last_name': "",
     "phone": "",
     "zipcode": "",
     "zone_id": "",
@@ -238,8 +241,11 @@ const switch_focus = (val: number) => {
 }
 
 const validateEmail = async (val: string) => {
-    if (delivery_form.contact_name === "" && val === "Contact_Name") {
-        showNotify({ type: 'danger', message: 'Enter a contact name' })
+    if (delivery_form.name === "" && val === "First_Name") {
+        showNotify({ type: 'danger', message: 'Enter a first name' })
+    }
+    if (delivery_form.last_name === "" && val === "Last_Name") {
+        showNotify({ type: 'danger', message: 'Enter a last name' })
     }
     if (val === 'phone') {
         if (delivery_form.phone === "") {
@@ -276,7 +282,7 @@ const onSubmit = (val: any) => {
 const pay_nowNumber = ref<string | number>(0)
 const togglePayFormsDetails = async (val: number | string) => {
     pay_nowNumber.value = val
-    if (delivery_form.discount == "" || delivery_form.contact_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
+    if (delivery_form.discount == "" || delivery_form.name == "" || delivery_form.last_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
         checked_bol.value = 12
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
     } else if (contact_form.value.value == "") {
@@ -297,10 +303,11 @@ const togglePayFormsDetails = async (val: number | string) => {
         "address_1": delivery_form.address,
         "address_2": delivery_form.apartment,
         "city": delivery_form.city,
-        "company": '',
+        "company": delivery_form.company,
         "country_id": delivery_form.countryIds,
         "email": contact_form.value.value,
-        'name': delivery_form.contact_name,
+        'name': delivery_form.name,
+        'last_name': delivery_form.last_name,
         "phone": delivery_form.phone,
         'merchantTaxId': delivery_form.merchantTaxId,
         "zipcode": delivery_form.code,
@@ -578,7 +585,9 @@ const addressArrayshow = ref(false)
 const addressArrayshow1 = ref(false)
 const changeAddress_form = reactive({
     Company: "",
-    ContactName: "",
+    FirstName: "",
+    LastName: "",
+    CompanyName: "",
     Telephone: "",
     Address: "",
     Apartment_options: "",
@@ -605,6 +614,7 @@ const showObj = ref({
     show5: false,
     show6: false,
     show7: false,
+    show8: false,
 })
 const zones1 = ref<any[]>([])
 const zonesObj = ref<any>({})
@@ -617,11 +627,17 @@ const edit_addresses = async (num: any) => {
     showObj.value.show5 = false
     showObj.value.show6 = false
     showObj.value.show7 = false
+    showObj.value.show8 = false
     show_addreses.value = 1
     if (num.id != "001") {
         addressArray.value = res.data.data.countries
         changeAddress_form.Company = num.country
-        changeAddress_form.ContactName = num.name
+        // 假设 name 字段包含完整姓名，需要拆分
+        const fullName = num.name || ''
+        const nameParts = fullName.trim().split(/\s+/)
+        changeAddress_form.FirstName = nameParts[0] || ''
+        changeAddress_form.LastName = nameParts.slice(1).join(' ') || ''
+        changeAddress_form.CompanyName = num.company || ''
         changeAddress_form.Telephone = num.phone
         changeAddress_form.Address = num.address_1
         changeAddress_form.Apartment_options = num.address_2
@@ -633,7 +649,9 @@ const edit_addresses = async (num: any) => {
     } else {
         addressArray.value = res.data.data.countries
         changeAddress_form.Company = ""
-        changeAddress_form.ContactName = ""
+        changeAddress_form.FirstName = ""
+        changeAddress_form.LastName = ""
+        changeAddress_form.CompanyName = ""
         changeAddress_form.Telephone = ""
         changeAddress_form.Address = ""
         changeAddress_form.Apartment_options = ""
@@ -714,7 +732,12 @@ const handin = async () => {
             })
             if (res_meCode.data.code == 200) {
                 delivery_form.discount = selectedAddress2.country
-                delivery_form.contact_name = selectedAddress2.name
+                // 假设 name 字段包含完整姓名，需要拆分
+                const fullName = selectedAddress2.name || ''
+                const nameParts = fullName.trim().split(/\s+/)
+                delivery_form.name = nameParts[0] || ''
+                delivery_form.last_name = nameParts.slice(1).join(' ') || ''
+                delivery_form.company = selectedAddress2.company || ''
                 delivery_form.phone = selectedAddress2.phone
                 delivery_form.address = selectedAddress2.address_1
                 delivery_form.apartment = selectedAddress2.address_2
@@ -739,10 +762,15 @@ const handin = async () => {
         } else {
             showObj.value.show1 = false
         }
-        if (changeAddress_form.ContactName == "") {
+        if (changeAddress_form.FirstName == "") {
             showObj.value.show2 = true
         } else {
             showObj.value.show2 = false
+        }
+        if (changeAddress_form.LastName == "") {
+            showObj.value.show8 = true
+        } else {
+            showObj.value.show8 = false
         }
         if (changeAddress_form.Telephone == "") {
             showObj.value.show3 = true
@@ -789,10 +817,10 @@ const handin = async () => {
             address_1: changeAddress_form.Address,
             address_2: changeAddress_form.Apartment_options,
             city: changeAddress_form.City,
-            company: "",
+            company: changeAddress_form.CompanyName,
             country_id: numId.id,
             default: 1,
-            name: changeAddress_form.ContactName,
+            name: `${changeAddress_form.FirstName} ${changeAddress_form.LastName}`.trim(),
             phone: changeAddress_form.Telephone,
             type: 1,
             zipcode: changeAddress_form.ZIP_Code,
@@ -826,7 +854,12 @@ if (token.value) {
         const youhuiArray: string[] = [];
         const addresses = Totaldata.value.addresses || [];
         delivery_form.discount = addresses[0]?.country;
-        delivery_form.contact_name = addresses[0]?.name;
+        // 假设 name 字段包含完整姓名，需要拆分
+        const fullName = addresses[0]?.name || ''
+        const nameParts = fullName.trim().split(/\s+/)
+        delivery_form.name = nameParts[0] || ''
+        delivery_form.last_name = nameParts.slice(1).join(' ') || ''
+        delivery_form.company = addresses[0]?.company || '';
         delivery_form.phone = addresses[0]?.phone;
         delivery_form.address = addresses[0]?.address_1;
         delivery_form.apartment = addresses[0]?.address_2;
@@ -997,14 +1030,22 @@ onMounted(async () => {
                         </ul>
                     </div>
                     <!-- 其他输入框 -->
-                    <van-field class="item_name" v-model="delivery_form.contact_name" name="name"
-                        placeholder="Contact Name" @blur="validateEmail('Contact_Name')">
+                    <van-field class="item_company" v-model="delivery_form.company" name="company"
+                        placeholder="Company (optional)" />
+                    <van-field class="item_phone" v-model="delivery_form.phone" type="digit" name="phone" placeholder="Phone"
+                        @blur="validateEmail('phone')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_phone" v-model="delivery_form.phone" type="digit" name="phone" placeholder="Phone"
-                        @blur="validateEmail('phone')">
+                    <van-field class="item_name" v-model="delivery_form.name" name="name"
+                        placeholder="First Name" @blur="validateEmail('First_Name')">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+                    <van-field class="item_name" v-model="delivery_form.last_name" name="last_name"
+                        placeholder="Last Name" @blur="validateEmail('Last_Name')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1298,16 +1339,27 @@ onMounted(async () => {
                                 </ul>
                             </li>
                             <span v-show="showObj.show1" class="showColor">Select a country</span>
-                            <van-field @focus="addressArra1" v-model="changeAddress_form.ContactName" name="ContactName"
-                                placeholder="Contact Name"><template #left-icon>
-                                    <span class="text-red-500">*</span>
-                                </template></van-field>
-                            <span v-show="showObj.show2" class="showColor">Enter a contact name</span>
-                            <van-field @focus="addressArra1" placeholder="Phone" v-model="changeAddress_form.Telephone"
-                                name="Telephone"><template #left-icon>
-                                    <span class="text-red-500">*</span>
-                                </template></van-field>
+                            <div class="form-row">
+                                <van-field @focus="addressArra1" v-model="changeAddress_form.CompanyName" name="CompanyName"
+                                    placeholder="Company (optional)" class="form-field-half" />
+                                <van-field @focus="addressArra1" placeholder="Phone" v-model="changeAddress_form.Telephone"
+                                    name="Telephone" class="form-field-half"><template #left-icon>
+                                        <span class="text-red-500">*</span>
+                                    </template></van-field>
+                            </div>
                             <span v-show="showObj.show3" class="showColor">Enter a telephone</span>
+                            <div class="form-row">
+                                <van-field @focus="addressArra1" v-model="changeAddress_form.FirstName" name="FirstName"
+                                    placeholder="First Name" class="form-field-half"><template #left-icon>
+                                        <span class="text-red-500">*</span>
+                                    </template></van-field>
+                                <van-field @focus="addressArra1" v-model="changeAddress_form.LastName" name="LastName"
+                                    placeholder="Last Name" class="form-field-half"><template #left-icon>
+                                        <span class="text-red-500">*</span>
+                                    </template></van-field>
+                            </div>
+                            <span v-show="showObj.show2" class="showColor">Enter a first name</span>
+                            <span v-show="showObj.show8" class="showColor">Enter a last name</span>
                             <van-field @focus="addressArra1" placeholder="Address" v-model="changeAddress_form.Address"
                                 name="Address">
                                 <template #left-icon>
@@ -1441,6 +1493,18 @@ onMounted(async () => {
         >li.top {
             ul {
                 top: -252%;
+            }
+        }
+
+        .form-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin: 20px 0;
+
+            .form-field-half {
+                flex: 1;
+                width: calc((100% - 20px) / 2);
             }
         }
     }
@@ -2224,7 +2288,8 @@ onMounted(async () => {
     }
 
     .item_name,
-    .item_phone {
+    .item_phone,
+    .item_company {
         width: calc((100% - 20px) /2);
         border: 1px solid #B3B3B3;
         line-height: 56px;

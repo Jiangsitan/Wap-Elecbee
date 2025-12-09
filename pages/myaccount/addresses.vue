@@ -27,7 +27,8 @@ const refBoole = ref(false)
 const refBoole2 = ref(false)
 const addressType = ref<number | string>(0)
 const form_content = ref({
-    username: "",
+    first_name: "",
+    last_name: "",
     mobile: "",
     company_name: "",
     code: "",
@@ -88,9 +89,13 @@ const edit_form = async function (params: any, nums: string | number) {
     const address_zoomes: any = await useApi('account_address_zone', { "id": params.country_id }, false, false)
     array_country.value = address_data.data.data.countries
     array_zoomes.value = address_zoomes.data.data.zones
-    form_content.value.username = params.name,
-        form_content.value.mobile = params.phone,
-        form_content.value.company_name = "",
+    // 假设 name 字段包含完整姓名，需要拆分
+    const fullName = params.name || ''
+    const nameParts = fullName.trim().split(/\s+/)
+    form_content.value.first_name = nameParts[0] || ''
+    form_content.value.last_name = nameParts.slice(1).join(' ') || ''
+    form_content.value.mobile = params.phone,
+        form_content.value.company_name = params.company || "",
         form_content.value.code = params.zipcode,
         form_content.value.country = params.country,
         form_content.value.state = params.zone,
@@ -116,8 +121,11 @@ const refChild = async (val: any) => {
 const numChange = ref<string | number>(0)
 // 表单提交
 const onSubmit = async (val: any) => {
-    if (form_content.value.username == "") {
-        return showNotify({ type: 'danger', message: t("user.enter_a_contact_name") });
+    if (form_content.value.first_name == "") {
+        return showNotify({ type: 'danger', message: t("user.enter_a_first_name") || "Enter a first name" });
+    }
+    if (form_content.value.last_name == "") {
+        return showNotify({ type: 'danger', message: t("user.enter_a_last_name") || "Enter a last name" });
     }
     if (form_content.value.mobile == "") {
         return showNotify({ type: 'danger', message: t("user.please_enter_the_phone_mobile_number") });
@@ -153,7 +161,7 @@ const onSubmit = async (val: any) => {
             defaultBilling: form_content.value.defaultBilling,
             defaultShipping: form_content.value.defaultShipping,
             id: form_content.value.id,
-            name: form_content.value.username,
+            name: `${form_content.value.first_name} ${form_content.value.last_name}`.trim(),
             phone: form_content.value.mobile,
             ttype: numChange.value == 0 ? "shipping" : "billing",
             type: addressType.value == '2' ? 2 : 1,
@@ -186,7 +194,7 @@ const onSubmit = async (val: any) => {
             defaultBilling: form_content.value.defaultBilling,
             defaultShipping: form_content.value.defaultShipping,
             id: 0,
-            name: form_content.value.username,
+            name: `${form_content.value.first_name} ${form_content.value.last_name}`.trim(),
             phone: form_content.value.mobile,
             ttype: numChange.value == 0 ? "shipping" : "billing",
             type: addressType.value == '2' ? 2 : 1,
@@ -220,7 +228,8 @@ const add_Form = async function (num: string | number) {
     distinguish.value = 1
     form_show.value = true
     form_content.value = {
-        username: "",
+        first_name: "",
+        last_name: "",
         mobile: "",
         company_name: "",
         code: "",
@@ -256,7 +265,7 @@ const add_Form = async function (num: string | number) {
                     <div v-for="(item, index) in tableData.shipping" :key="index">
                         <div class="address-item">
                             <span v-if="item.default">({{ $t('account.default') }})</span>
-                            <span v-if="item.name">{{ item.name }},</span>
+                            <span><span v-if="item.first_name">{{ item.first_name }}</span> <span v-if="item.last_name"> {{ item.last_name }}</span></span>
                             <span v-if="item.company">{{ item.company }},</span>
                             <span v-if="item.phone">{{ item.phone }},</span>
                             <span v-if="item.address_1">{{ item.address_1 }},</span>
@@ -334,14 +343,13 @@ const add_Form = async function (num: string | number) {
                             <div class="crossLink" @click="shut_down"><van-icon name="cross" /></div>
                         </div>
                         <van-cell-group inset>
-                            <li>
-                                <van-field v-model="form_content.username" required name="username" :placeholder="$t('user.contact_name')" />
+                            <li class="form-row">
+                                <van-field v-model="form_content.company_name" name="company_name" :placeholder="$t('user.company_name')" class="form-field-half" />
+                                <van-field v-model="form_content.mobile" required name="mobile" :placeholder="$t('user.tel_mobile')" class="form-field-half" />
                             </li>
-                            <li>
-                                <van-field v-model="form_content.mobile" required name="mobile" :placeholder="$t('user.tel_mobile')" />
-                            </li>
-                            <li>
-                                <van-field v-model="form_content.company_name" name="company_name" :placeholder="$t('user.company_name')" />
+                            <li class="form-row">
+                                <van-field v-model="form_content.first_name" required name="first_name" placeholder="First Name" class="form-field-half" />
+                                <van-field v-model="form_content.last_name" required name="last_name" placeholder="Last Name" class="form-field-half" />
                             </li>
                             <li>
                                 <van-field v-model="form_content.code" required name="code" :placeholder="$t('user.postal_code')" />
@@ -533,6 +541,18 @@ const add_Form = async function (num: string | number) {
                 margin-bottom: 10px;
                 font-size: 24px;
                 color: rgba(0, 0, 0, 0.8);
+            }
+
+            &.form-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 20px;
+                margin-top: 20px;
+
+                .form-field-half {
+                    flex: 1;
+                    width: calc((100% - 20px) / 2);
+                }
             }
         }
 
