@@ -101,16 +101,16 @@
                 <van-divider />
                 <div class="section-subtitle">{{ $t('account.billing_address') }}</div>
                 <div class="address-block">
-                    <div>{{ orderInfo.shipping_customer_name }}</div>
-                    <div v-if="orderInfo.shipping_address_2 != ''">{{
-                        orderInfo.shipping_address_2 }}</div>
-                    <div>{{ orderInfo.shipping_address_1 }}</div>
-                    <div>{{ orderInfo.shipping_city }}</div>
-                    <div>{{ orderInfo.shipping_zone }}</div>
-                    <div>{{ orderInfo.shipping_telephone }}</div>
+                    <div>{{ orderInfo.payment_customer_name }}</div>
+                    <div v-if="orderInfo.payment_address_2 != ''">{{
+                        orderInfo.payment_address_2 }}</div>
+                    <div>{{ orderInfo.payment_address_1 }}</div>
+                    <div>{{ orderInfo.payment_city }}</div>
+                    <div>{{ orderInfo.payment_zone }}</div>
+                    <div>{{ orderInfo.payment_telephone }}</div>
                 </div>
                 <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
-                <div class="muted-text">{{ orderInfo.shipping_method_name }}</div>
+                <div class="muted-text">{{ orderInfo.payment_method_name }}</div>
             </div>
 
             <div class="info-card">
