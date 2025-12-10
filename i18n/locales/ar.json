@@ -511,7 +511,7 @@
     "cancel": "إلغاء",
     "edit": "تعديل",
     "no_orders_found": "لا توجد طلبات",
-    "delivery_sava": "احفظ هذه المعلومات للمرة القادمة",
+    "delivery_sava": "استخدم عنوان الشحن كعنوان الفوترة",
     "shipping_method": "طريقة الشحن"
   },
   "product": {

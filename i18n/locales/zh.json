@@ -499,7 +499,8 @@
     "address_list": "地址列表",
     "cancel": "取消",
     "edit": "编辑",
-    "no_orders_found": "未找到订单"
+    "no_orders_found": "未找到订单",
+    "delivery_sava": "使用配送地址作为账单地址"
   },
   "product": {
     "eelcbee": "EELCBEE",

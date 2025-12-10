@@ -511,7 +511,7 @@
         "cancel": "Cancelar",
         "edit": "Editar",
         "no_orders_found": "nenhum pedido encontrado",
-        "delivery_sava": "Salvar estas informações para a próxima vez",
+        "delivery_sava": "Usar endereço de entrega como endereço de cobrança",
         "shipping_method": "Método de Envio"
     },
     "product": {

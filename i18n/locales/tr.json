@@ -511,7 +511,7 @@
         "cancel": "İptal",
         "edit": "Düzenle",
         "no_orders_found": "sipariş bulunamadı",
-        "delivery_sava": "Bir sonraki sefer için bu bilgileri kaydet",
+        "delivery_sava": "Teslimat adresini fatura adresi olarak kullan",
         "shipping_method": "Kargo yöntemi"
     },
     "product": {

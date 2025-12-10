@@ -511,7 +511,7 @@
         "cancel": "취소",
         "edit": "편집",
         "no_orders_found": "주문 내역이 없습니다",
-        "delivery_sava": "다음에 사용할 수 있도록 이 정보를 저장합니다",
+        "delivery_sava": "배송 주소를 청구 주소로 사용",
         "shipping_method": "배송 방법"
     },
     "product": {

@@ -2460,7 +2460,7 @@ onMounted(async () => {
 
         p {
             font-weight: 400;
-            font-size: 17px;
+            font-size: 22px;
             color: #3F3F3F;
             margin-left: 13px;
         }

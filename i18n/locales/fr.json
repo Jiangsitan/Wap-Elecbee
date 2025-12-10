@@ -511,7 +511,7 @@
     "cancel": "Annuler",
     "edit": "Modifier",
     "no_orders_found": "aucune commande trouvée",
-    "delivery_sava": "Enregistrer ces informations pour la prochaine fois",
+    "delivery_sava": "Utiliser l'adresse de livraison comme adresse de facturation",
     "shipping_method": "Mode d'expédition"
   },
   "product": {

@@ -517,7 +517,7 @@
     "cancel": "Cancel",
     "edit": "Edit",
     "no_orders_found": "no orders found",
-    "delivery_sava": "Save this information for next time",
+    "delivery_sava": "Use shipping address as billing address",
     "shipping_method": "Shipping method"
   },
   "product": {

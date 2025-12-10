@@ -511,7 +511,7 @@
         "cancel": "キャンセル",
         "edit": "編集",
         "no_orders_found": "注文が見つかりません",
-        "delivery_sava": "次回のためにこの情報を保存",
+        "delivery_sava": "配送先住所を請求先住所として使用",
         "shipping_method": "配送方法"
     },
     "product": {

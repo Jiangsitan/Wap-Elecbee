@@ -511,7 +511,7 @@
         "cancel": "Abbrechen",
         "edit": "Bearbeiten",
         "no_orders_found": "keine Bestellungen gefunden",
-        "delivery_sava": "Diese Informationen für das nächste Mal speichern",
+        "delivery_sava": "Lieferadresse als Rechnungsadresse verwenden",
         "shipping_method": "Versandart"
     },
     "product": {
