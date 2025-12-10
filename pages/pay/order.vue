@@ -32,6 +32,7 @@ const shippingMethodList = ref<any>([])
 const orderList_totals = ref<any[]>(res?.data?.data?.totals || [])
 const orderList_carts = ref<any>(res?.data?.data?.carts)
 const total = ref<number>(0)
+const delivery_bol = ref(true)
 useHead({
     title: () => t('seo.pay_order.title'),
     meta: [
@@ -68,12 +69,31 @@ const delivery_form = reactive({
     countryIds: "",
     zone_id: ""
 })
+const bilingAddressForm = reactive({
+    discount: "",
+    name: "",
+    last_name: "",
+    company: "",
+    phone: "",
+    address: "",
+    apartment: "",
+    city: "",
+    state: "",
+    code: "",
+    merchantTaxId: "",
+    countryIds: "",
+    zone_id: ""
+})
 const apply_text = ref("")
 const showDropdown = ref(false)
 const showSelect = ref(false)
+const showDropdownBilling = ref(false)
+const showSelectBilling = ref(false)
 const apply_data = ref({})
 const searchEvent = ref("")
+const searchEventBilling = ref("")
 const checked_bol = ref(0)
+const billingSourceList = ref<any>([])
 
 const contact_form = ref({ value: "", cheack: true })
 const selectedShippingMethod = ref<string>('')
@@ -94,7 +114,7 @@ const handleDiscountChange = async (data: any) => {
     console.log('selectedDiscount', selectedDiscount);
     const { data: res01 } = await useCSRApi('coupon_use_code', {
         code: selectedDiscount.code,
-        email:contact_form.value.value
+        email: contact_form.value.value
     }, false, false)
     if (res01.code == 200) {
         const T_data: any = await useApi('pay_checkout', {}, false, false)
@@ -167,7 +187,7 @@ if (res?.data?.data?.payment_fee.coupons.length > 0) {
             selectedDiscount.code = item.code
             const { data: res01 } = await useCSRApi('coupon_use_code', {
                 code: selectedDiscount.code,
-                email:contact_form.value.value
+                email: contact_form.value.value
             }, false, false)
             if (res01.code == 200) {
                 const T_data: any = await useApi('pay_checkout', {}, false, false)
@@ -219,6 +239,42 @@ const showDropdowns = (num: number) => {
     }
 }
 
+const selectCountryBilling = async (item: any, num: number) => {
+    if (num === 0) {
+        bilingAddressForm.discount = item.name
+        showDropdownBilling.value = false
+        bilingAddressForm.countryIds = item.id
+        const res_data: any = await useApi("account_address_zone", { id: item.id }, false)
+        billingSourceList.value = res_data.data?.data?.zones
+    } else {
+        showSelectBilling.value = false
+        bilingAddressForm.state = item.name
+        bilingAddressForm.zone_id = item.id
+    }
+    searchEventBilling.value = ''
+    country_list.value = [...allCountries.value]
+}
+
+const showDropdownsBilling = (num: number) => {
+    if (num === 0) {
+        showDropdownBilling.value = !showDropdownBilling.value
+    } else {
+        showSelectBilling.value = !showSelectBilling.value
+    }
+}
+
+const search_event_billing = () => {
+    const keyword = searchEventBilling.value.trim().toLowerCase()
+
+    if (!keyword) {
+        country_list.value = [...allCountries.value]
+    } else {
+        country_list.value = allCountries.value.filter(item =>
+            item.name.toLowerCase().includes(keyword)
+        )
+    }
+}
+
 const payment_Submit = () => { }
 
 const switchfocus = ref(false)
@@ -267,7 +323,34 @@ const validateEmail = async (val: string) => {
         showNotify({ type: 'danger', message: 'RUT,CPF,NIN, Tax ID etc. is required' })
     }
 }
-const selectedShippingMethod1 = ref('')
+
+const validateBillingEmail = async (val: string) => {
+    if (bilingAddressForm.name === "" && val === "First_Name") {
+        showNotify({ type: 'danger', message: 'Enter a first name' })
+    }
+    if (bilingAddressForm.last_name === "" && val === "Last_Name") {
+        showNotify({ type: 'danger', message: 'Enter a last name' })
+    }
+    if (val === 'phone') {
+        if (bilingAddressForm.phone === "") {
+            showNotify({ type: 'danger', message: 'Enter a telephone' })
+        } else if (!/^\d+$/.test(bilingAddressForm.phone)) {
+            showNotify({ type: 'danger', message: '请输入手机号' })
+        }
+    }
+    if (bilingAddressForm.address === "" && val === 'address') {
+        showNotify({ type: 'danger', message: 'Enter a address' })
+    }
+    if (bilingAddressForm.city === "" && val === 'city') {
+        showNotify({ type: 'danger', message: 'Enter a city' })
+    }
+    if (bilingAddressForm.code === "" && val === 'code') {
+        showNotify({ type: 'danger', message: 'Enter a verification code' })
+    }
+    if (bilingAddressForm.merchantTaxId == "" && val == "merchantTaxId") {
+        showNotify({ type: 'danger', message: 'RUT,CPF,NIN, Tax ID etc. is required' })
+    }
+}
 const onShippingMethodChange = async (e: any) => {
     const datas = shippingMethodList.value.find((item: any) => item.id === e)
     const num_res: any = await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code }, false, false)
@@ -282,22 +365,48 @@ const onSubmit = (val: any) => {
 const pay_nowNumber = ref<string | number>(0)
 const togglePayFormsDetails = async (val: number | string) => {
     pay_nowNumber.value = val
+    
+    // 先验证 delivery 表单
     if (delivery_form.discount == "" || delivery_form.name == "" || delivery_form.last_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
-        checked_bol.value = 12
+        checked_bol.value = 0
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
     } else if (contact_form.value.value == "") {
-        checked_bol.value = 12
+        checked_bol.value = 0
         return showNotify({ type: 'danger', message: 'Please input email address' })
     } else if (delivery_form.discount == 'China' && delivery_form.merchantTaxId == "") {
+        checked_bol.value = 0
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
-    } else if (['138', '43', '30', '160','206'].includes(String(delivery_form.countryIds))) {
-        if(delivery_form.merchantTaxId == ''){
-            checked_bol.value = 12
+    } else if (['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))) {
+        if (delivery_form.merchantTaxId == '') {
+            checked_bol.value = 0
             return showNotify({ type: 'danger', message: 'Please fill in the tax ID' })
         }
-       
     }
-
+    
+    // 只有当 delivery_bol.value 为 false 时，才需要验证 billing 表单
+    // 如果使用 billing 地址（delivery_bol.value === false），需要验证 billing 表单
+    if (!delivery_bol.value) {
+        // 验证 billing 表单必填字段
+        if (bilingAddressForm.discount == "" || bilingAddressForm.name == "" || bilingAddressForm.last_name == "" || bilingAddressForm.phone == "" || bilingAddressForm.address == '' || bilingAddressForm.city == "" || bilingAddressForm.state == "" || bilingAddressForm.code == "") {
+            checked_bol.value = 0
+            return showNotify({ type: 'danger', message: 'Please fill in the billing address' })
+        } 
+        // 验证 China 需要税号
+        else if (bilingAddressForm.discount == 'China' && bilingAddressForm.merchantTaxId == "") {
+            checked_bol.value = 0
+            return showNotify({ type: 'danger', message: 'Please fill in the billing address' })
+        } 
+        // 验证特定国家（138, 43, 30, 160, 206）需要税号
+        else if (['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))) {
+            if (bilingAddressForm.merchantTaxId == '') {
+                checked_bol.value = 0
+                return showNotify({ type: 'danger', message: 'Please fill in the billing tax ID' })
+            }
+        }
+    }
+    
+    // 验证通过后，设置 checked_bol
+    checked_bol.value = val as number
 
     dataForm.value = {
         "address_1": delivery_form.address,
@@ -313,6 +422,23 @@ const togglePayFormsDetails = async (val: number | string) => {
         "zipcode": delivery_form.code,
         "zone_id": delivery_form.zone_id,
     }
+    
+    // 格式化 billing 地址
+    const billingDataForm = !delivery_bol.value ? {
+        "address_1": bilingAddressForm.address,
+        "address_2": bilingAddressForm.apartment,
+        "city": bilingAddressForm.city,
+        "company": bilingAddressForm.company,
+        "country_id": bilingAddressForm.countryIds,
+        "email": contact_form.value.value,
+        'name': bilingAddressForm.name,
+        'last_name': bilingAddressForm.last_name,
+        "phone": bilingAddressForm.phone,
+        'merchantTaxId': bilingAddressForm.merchantTaxId,
+        "zipcode": bilingAddressForm.code,
+        "zone_id": bilingAddressForm.zone_id,
+    } : null
+    
     if (val == 2) {
         handlePayPalStandard()
     }
@@ -323,7 +449,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             const data1: any = await useApi(
                 'pay_checkout_confirm',
                 {
-                    guest_payment_address: dataForm.value,
+                    guest_payment_address: delivery_bol.value ? dataForm.value : billingDataForm,
                     guest_shipping_address: dataForm.value,
                     'method_code': 'payoneer',
                     'method_name': 'Payoneer',
@@ -353,8 +479,8 @@ const togglePayFormsDetails = async (val: number | string) => {
 //派安盈支付
 const initialiseCheckout = async (longId: string) => {
     if (process.client) {
-         console.log('longId', longId);
-         
+        console.log('longId', longId);
+
         const configs = {
             env: config.public.nodeEnv === 'production' ? "live" : "test", // 使用"测试"或"生产"环境
             longId: longId,
@@ -383,7 +509,7 @@ const apply_btn = async () => {
     if (delivery_form.discount == "") {
         const res_data: any = await useCSRApi('coupon_use_code', {
             coupon: apply_text.value,
-            email:contact_form.value.value
+            email: contact_form.value.value
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: 'Apply successfully!' })
@@ -405,7 +531,7 @@ const apply_btn = async () => {
         }
     } else {
         const res_data: any = await useCSRApi('coupon_use_code', {
-            email:contact_form.value.value,
+            email: contact_form.value.value,
             code: apply_text.value,
         }, true, false)
         if (res_data.data.code == 200) {
@@ -529,10 +655,26 @@ const loadPayPalScript = () => {
 };
 
 const handlePayPalStandard = async () => {
+    // 格式化 billing 地址
+    const billingDataForm = !delivery_bol.value ? {
+        "address_1": bilingAddressForm.address,
+        "address_2": bilingAddressForm.apartment,
+        "city": bilingAddressForm.city,
+        "company": bilingAddressForm.company,
+        "country_id": bilingAddressForm.countryIds,
+        "email": contact_form.value.value,
+        'name': bilingAddressForm.name,
+        'last_name': bilingAddressForm.last_name,
+        "phone": bilingAddressForm.phone,
+        'merchantTaxId': bilingAddressForm.merchantTaxId,
+        "zipcode": bilingAddressForm.code,
+        "zone_id": bilingAddressForm.zone_id,
+    } : null
+    
     const data1: any = await useApi(
         'pay_checkout_confirm',
         {
-            guest_payment_address: dataForm.value,
+            guest_payment_address: delivery_bol.value ? dataForm.value : billingDataForm,
             guest_shipping_address: dataForm.value,
             'method_code': 'paypal standard',
             'method_name': 'Paypal Standard',
@@ -898,13 +1040,13 @@ if (token.value) {
         placeholders.value = coupon
             ? `${coupon.type == 'F' ? coupon.discount_format : coupon.discount}${coupon.type == 'P' ? '%' : ''} off on merchandise over ${coupon.total}`
             : '';
-            
+
         options1.value = [notUser.value, ...youhuiArray]
 
         if (res?.data?.data?.payment_fee?.coupons?.length > 0) {
             const data_res01 = await useCSRApi('coupon_use_code', {
                 code: res?.data?.data?.payment_fee?.coupons[0].code,
-                email:contact_form.value.value
+                email: contact_form.value.value
             }, true, false)
         }
 
@@ -923,11 +1065,26 @@ onMounted(async () => {
         const selectEl2 = document.querySelector('.item_discount')
         const wasDropdownOpen = showDropdown.value
         const wasSelectOpen = showSelect.value
+        const wasDropdownBillingOpen = showDropdownBilling.value
+        const wasSelectBillingOpen = showSelectBilling.value
         if (selectEl1 && !selectEl1.contains(target)) {
             showDropdown.value = false
         }
         if (selectEl2 && !selectEl2.contains(target)) {
             showSelect.value = false
+        }
+        // 处理 billing 表单的下拉框（第二个 order_delivery 中的）
+        const allDeliverySections = document.querySelectorAll('.order_delivery')
+        if (allDeliverySections.length > 1) {
+            const billingSection = allDeliverySections[1]
+            const billingSelectEl1 = billingSection.querySelector('.submit_select')
+            const billingSelectEl2 = billingSection.querySelector('.item_discount')
+            if (billingSelectEl1 && !billingSelectEl1.contains(target)) {
+                showDropdownBilling.value = false
+            }
+            if (billingSelectEl2 && !billingSelectEl2.contains(target)) {
+                showSelectBilling.value = false
+            }
         }
         if (wasDropdownOpen && !showDropdown.value && selectEl1 && !selectEl1.contains(target)) {
             if (!delivery_form.discount) {
@@ -936,6 +1093,16 @@ onMounted(async () => {
         }
         if (wasSelectOpen && !showSelect.value && selectEl2 && !selectEl2.contains(target)) {
             if (!delivery_form.state) {
+                showNotify({ type: 'danger', message: 'Enter a state' })
+            }
+        }
+        if (wasDropdownBillingOpen && !showDropdownBilling.value) {
+            if (!bilingAddressForm.discount) {
+                showNotify({ type: 'danger', message: 'Select a country' })
+            }
+        }
+        if (wasSelectBillingOpen && !showSelectBilling.value) {
+            if (!bilingAddressForm.state) {
                 showNotify({ type: 'danger', message: 'Enter a state' })
             }
         }
@@ -1004,7 +1171,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                    }}</button>
+                }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -1032,14 +1199,14 @@ onMounted(async () => {
                     <!-- 其他输入框 -->
                     <van-field class="item_company" v-model="delivery_form.company" name="company"
                         placeholder="Company (optional)" />
-                    <van-field class="item_phone" v-model="delivery_form.phone" type="digit" name="phone" placeholder="Phone"
-                        @blur="validateEmail('phone')">
+                    <van-field class="item_phone" v-model="delivery_form.phone" type="digit" name="phone"
+                        placeholder="Phone" @blur="validateEmail('phone')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_name" v-model="delivery_form.name" name="name"
-                        placeholder="First Name" @blur="validateEmail('First_Name')">
+                    <van-field class="item_name" v-model="delivery_form.name" name="name" placeholder="First Name"
+                        @blur="validateEmail('First_Name')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1082,9 +1249,9 @@ onMounted(async () => {
                         </template>
                     </van-field>
                     <van-field class="item_etc"
-                        v-show="['138', '43', '30', '160','206'].includes(String(delivery_form.countryIds))"
-                        @blur="validateEmail('merchantTaxId')" v-model="delivery_form.merchantTaxId" name="merchantTaxId"
-                        placeholder="RUT,CPF,NIN, Tax ID etc">
+                        v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))"
+                        @blur="validateEmail('merchantTaxId')" v-model="delivery_form.merchantTaxId"
+                        name="merchantTaxId" placeholder="RUT,CPF,NIN, Tax ID etc">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1092,10 +1259,102 @@ onMounted(async () => {
 
                 </van-cell-group>
             </van-form>
-            <!-- <div class="delivery_flex">
+            <div class="delivery_flex">
                 <van-checkbox v-model="delivery_bol" shape="square" icon-size="12"></van-checkbox>
                 <p>{{ $t('order.delivery_sava') }}</p>
-            </div> -->
+            </div>
+        </div>
+        <!-- Billing Details -->
+        <div class="order_delivery" v-show="!delivery_bol">
+            <div>
+                <h2>{{ $t('pay.billing_details') }}</h2>
+            </div>
+            <van-form @submit="onSubmit">
+                <van-cell-group inset class="flex_row">
+                    <div class="submit_select" @click="showDropdownsBilling(0)">
+                        <span class="text-red-500 asterisk-label">*</span>
+                        <input type="text" v-model="bilingAddressForm.discount" placeholder="Country/Region" readonly>
+                        <ul v-show="showDropdownBilling">
+                            <li>
+                                <input type="text" @input="search_event_billing" v-model="searchEventBilling"
+                                    placeholder="Search country..." @click.stop>
+                                <button class="btn" type="button" @click.stop="search_event_billing"><svg data-v-8dad4617=""
+                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+                                        <path fill="currentColor"
+                                            d="m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704">
+                                        </path>
+                                    </svg></button>
+                            </li>
+                            <i class="borders"></i>
+                            <li class="item_texts" v-for="item in country_list" :key="item.id"
+                                @click.stop="selectCountryBilling(item, 0)">{{
+                                    item.name }}
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- 其他输入框 -->
+                    <van-field class="item_company" v-model="bilingAddressForm.company" name="company"
+                        placeholder="Company (optional)" />
+                    <van-field class="item_phone" v-model="bilingAddressForm.phone" type="digit" name="phone"
+                        placeholder="Phone" @blur="validateBillingEmail('phone')">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+                    <van-field class="item_name" v-model="bilingAddressForm.name" name="name" placeholder="First Name"
+                        @blur="validateBillingEmail('First_Name')">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+                    <van-field class="item_name" v-model="bilingAddressForm.last_name" name="last_name"
+                        placeholder="Last Name" @blur="validateBillingEmail('Last_Name')">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+                    <van-field class="item_address" v-model="bilingAddressForm.address" name="address" placeholder="Address"
+                        @blur="validateBillingEmail('address')">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+                    <van-field class="item_apartment" v-model="bilingAddressForm.apartment" name="apartment"
+                        placeholder="Apartment, suite, etc. (optional)" />
+                    <!-- 省份/州下拉 -->
+                    <van-field class="item_city" @blur="validateBillingEmail('city')" v-model="bilingAddressForm.city" name="city"
+                        placeholder="City">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+                    <div class="item_discount" @click="showDropdownsBilling(1)">
+                        <span class="text-red-500 asterisk-label">*</span>
+                        <input type="text" v-model="bilingAddressForm.state" readonly placeholder="State"
+                            class="state-input">
+                        <ul class="discountValue" v-show="showSelectBilling">
+                            <li v-for="item in billingSourceList" :key="item.id" @click.stop="selectCountryBilling(item, 1)">{{
+                                item.name }}
+                            </li>
+                        </ul>
+                    </div>
+                    <van-field class="item_code" @blur="validateBillingEmail('code')" v-model="bilingAddressForm.code" name="code"
+                        placeholder="ZIP code">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+                    <van-field class="item_etc"
+                        v-show="['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))"
+                        @blur="validateBillingEmail('merchantTaxId')" v-model="bilingAddressForm.merchantTaxId"
+                        name="merchantTaxId" placeholder="RUT,CPF,NIN, Tax ID etc">
+                        <template #left-icon>
+                            <span class="text-red-500">*</span>
+                        </template>
+                    </van-field>
+
+                </van-cell-group>
+            </van-form>
         </div>
         <!--  -->
         <div class="order_method" v-show="shippingMethodList?.length">
@@ -1126,7 +1385,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -1156,10 +1415,10 @@ onMounted(async () => {
                                 </div>
                             </div>
                         </div>
-                        <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click="togglePayFormsDetails(2)">
+                        <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click.stop="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -1167,10 +1426,10 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]"
-                            @click.once="togglePayFormsDetails(3)">
+                            @click.stop="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1229,8 +1488,11 @@ onMounted(async () => {
                         attrItem.name }} / {{ attrItem.value
                         }}</p>
                     <div class="price">
-                       <span :class="item.sku_detail.is_special == '1' ? 'text-[red] text-sm' : 'text-[#333] font-bold text-sm'">{{ item.sku_detail.price_format }}</span>
-                       <span v-if="item.sku_detail.is_special == '1'" class="origin-price text-[#999] line-through ml-1">
+                        <span
+                            :class="item.sku_detail.is_special == '1' ? 'text-[red] text-sm' : 'text-[#333] font-bold text-sm'">{{
+                                item.sku_detail.price_format }}</span>
+                        <span v-if="item.sku_detail.is_special == '1'"
+                            class="origin-price text-[#999] line-through ml-1">
                             {{ item.sku_detail.origin_price_format ? item.sku_detail.origin_price_format : '0.00' }}
                         </span>
                     </div>
@@ -1293,7 +1555,8 @@ onMounted(async () => {
                     <van-radio-group v-show="show_addreses == 0" class="horizontal_list" v-model="_check"
                         direction="horizontal">
                         <ul>
-                            <li v-for="(item, index) in changeAddress_data.filter(item => item.id !== '001')" :key="index">
+                            <li v-for="(item, index) in changeAddress_data.filter(item => item.id !== '001')"
+                                :key="index">
                                 <van-radio icon-size="14px" :name="item.id">
                                     <div @click="edit_addresses(item)">
                                         <span>
@@ -1340,10 +1603,11 @@ onMounted(async () => {
                             </li>
                             <span v-show="showObj.show1" class="showColor">Select a country</span>
                             <div class="form-row">
-                                <van-field @focus="addressArra1" v-model="changeAddress_form.CompanyName" name="CompanyName"
-                                    placeholder="Company (optional)" class="form-field-half" />
-                                <van-field @focus="addressArra1" placeholder="Phone" v-model="changeAddress_form.Telephone"
-                                    name="Telephone" class="form-field-half"><template #left-icon>
+                                <van-field @focus="addressArra1" v-model="changeAddress_form.CompanyName"
+                                    name="CompanyName" placeholder="Company (optional)" class="form-field-half" />
+                                <van-field @focus="addressArra1" placeholder="Phone"
+                                    v-model="changeAddress_form.Telephone" name="Telephone"
+                                    class="form-field-half"><template #left-icon>
                                         <span class="text-red-500">*</span>
                                     </template></van-field>
                             </div>

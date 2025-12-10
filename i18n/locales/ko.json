@@ -1053,6 +1053,7 @@
         "contact_information": "연락처 정보",
         "apply": "적용",
         "order_note": "주문 메모",
+        "billing_details": "청구 세부정보",
         "shipping_terms": "배송 조건",
         "all_purchases_destination_custom": "수취지 관세청에서 부과하는 관세 및 세금은 고객이 책임집니다. DDP(관세포함 납품) 문의는 고객 서비스에 문의해 주세요.",
         "when_you_finished_the_order": "주문 완료 시",

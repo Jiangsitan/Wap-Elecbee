@@ -1053,6 +1053,7 @@
         "contact_information": "連絡先情報",
         "apply": "適用",
         "order_note": "注文メモ",
+        "billing_details": "請求詳細",
         "shipping_terms": "配送条件",
         "all_purchases_destination_custom": "宛先国の税関により課される関税や税金は、お客様の責任です。DDP（関税込み）のお問い合わせは、カスタマーサービスまでご連絡ください。",
         "when_you_finished_the_order": "注文完了時。",

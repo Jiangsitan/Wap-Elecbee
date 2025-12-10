@@ -1052,6 +1052,7 @@
     "contact_information": "Coordonnées",
     "apply": "Appliquer",
     "order_note": "Note de commande",
+    "billing_details": "Détails de Facturation",
     "shipping_terms": "Conditions d'expédition",
     "all_purchases_destination_custom": "Les clients sont responsables des droits et taxes imposés par les douanes à destination. Pour toute demande DDP (droits et taxes payés), veuillez contacter notre service client.",
     "when_you_finished_the_order": "lorsque vous aurez terminé la commande.",

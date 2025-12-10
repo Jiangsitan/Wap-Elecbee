@@ -1052,6 +1052,7 @@
         "contact_information": "Kontaktinformationen",
         "apply": "Anwenden",
         "order_note": "Bestellhinweis",
+        "billing_details": "Rechnungsdetails",
         "shipping_terms": "Versandbedingungen",
         "all_purchases_destination_custom": "Der Kunde trägt alle Zölle und Steuern am Bestimmungsort. Bei DDP (Lieferung verzollt) wenden Sie sich bitte an unseren Kundenservice.",
         "when_you_finished_the_order": "nach Abschluss Ihrer Bestellung.",
