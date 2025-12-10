@@ -365,7 +365,7 @@ const onSubmit = (val: any) => {
 const pay_nowNumber = ref<string | number>(0)
 const togglePayFormsDetails = async (val: number | string) => {
     pay_nowNumber.value = val
-    
+
     // 先验证 delivery 表单
     if (delivery_form.discount == "" || delivery_form.name == "" || delivery_form.last_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
         checked_bol.value = 0
@@ -382,7 +382,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             return showNotify({ type: 'danger', message: 'Please fill in the tax ID' })
         }
     }
-    
+
     // 只有当 delivery_bol.value 为 false 时，才需要验证 billing 表单
     // 如果使用 billing 地址（delivery_bol.value === false），需要验证 billing 表单
     if (!delivery_bol.value) {
@@ -390,12 +390,12 @@ const togglePayFormsDetails = async (val: number | string) => {
         if (bilingAddressForm.discount == "" || bilingAddressForm.name == "" || bilingAddressForm.last_name == "" || bilingAddressForm.phone == "" || bilingAddressForm.address == '' || bilingAddressForm.city == "" || bilingAddressForm.state == "" || bilingAddressForm.code == "") {
             checked_bol.value = 0
             return showNotify({ type: 'danger', message: 'Please fill in the billing address' })
-        } 
+        }
         // 验证 China 需要税号
         else if (bilingAddressForm.discount == 'China' && bilingAddressForm.merchantTaxId == "") {
             checked_bol.value = 0
             return showNotify({ type: 'danger', message: 'Please fill in the billing address' })
-        } 
+        }
         // 验证特定国家（138, 43, 30, 160, 206）需要税号
         else if (['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))) {
             if (bilingAddressForm.merchantTaxId == '') {
@@ -404,7 +404,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             }
         }
     }
-    
+
     // 验证通过后，设置 checked_bol
     checked_bol.value = val as number
 
@@ -422,7 +422,7 @@ const togglePayFormsDetails = async (val: number | string) => {
         "zipcode": delivery_form.code,
         "zone_id": delivery_form.zone_id,
     }
-    
+
     // 格式化 billing 地址
     const billingDataForm = !delivery_bol.value ? {
         "address_1": bilingAddressForm.address,
@@ -438,7 +438,7 @@ const togglePayFormsDetails = async (val: number | string) => {
         "zipcode": bilingAddressForm.code,
         "zone_id": bilingAddressForm.zone_id,
     } : null
-    
+
     if (val == 2) {
         handlePayPalStandard()
     }
@@ -455,6 +455,9 @@ const togglePayFormsDetails = async (val: number | string) => {
                     'method_name': 'Payoneer',
                 }
             )
+            if (data1.data.code != 200) {
+                return showNotify({ type: 'danger', message: data1.data.msg })
+            }
             console.log('data1', data1);
             console.log('order_number', data1.data.data.number)
 
@@ -670,7 +673,7 @@ const handlePayPalStandard = async () => {
         "zipcode": bilingAddressForm.code,
         "zone_id": bilingAddressForm.zone_id,
     } : null
-    
+
     const data1: any = await useApi(
         'pay_checkout_confirm',
         {
@@ -680,6 +683,9 @@ const handlePayPalStandard = async () => {
             'method_name': 'Paypal Standard',
         }
     )
+    if (data1.data.code != 200) {
+        return showNotify({ type: 'danger', message: data1.data.msg })
+    }
 
     orderNumber.value = data1.data.data.number
     orderStore.order.order = data1.data.data.order
@@ -1171,7 +1177,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                }}</button>
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -1278,8 +1284,8 @@ onMounted(async () => {
                             <li>
                                 <input type="text" @input="search_event_billing" v-model="searchEventBilling"
                                     placeholder="Search country..." @click.stop>
-                                <button class="btn" type="button" @click.stop="search_event_billing"><svg data-v-8dad4617=""
-                                        xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+                                <button class="btn" type="button" @click.stop="search_event_billing"><svg
+                                        data-v-8dad4617="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
                                         <path fill="currentColor"
                                             d="m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704">
                                         </path>
@@ -1313,8 +1319,8 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_address" v-model="bilingAddressForm.address" name="address" placeholder="Address"
-                        @blur="validateBillingEmail('address')">
+                    <van-field class="item_address" v-model="bilingAddressForm.address" name="address"
+                        placeholder="Address" @blur="validateBillingEmail('address')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1322,8 +1328,8 @@ onMounted(async () => {
                     <van-field class="item_apartment" v-model="bilingAddressForm.apartment" name="apartment"
                         placeholder="Apartment, suite, etc. (optional)" />
                     <!-- 省份/州下拉 -->
-                    <van-field class="item_city" @blur="validateBillingEmail('city')" v-model="bilingAddressForm.city" name="city"
-                        placeholder="City">
+                    <van-field class="item_city" @blur="validateBillingEmail('city')" v-model="bilingAddressForm.city"
+                        name="city" placeholder="City">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1333,13 +1339,14 @@ onMounted(async () => {
                         <input type="text" v-model="bilingAddressForm.state" readonly placeholder="State"
                             class="state-input">
                         <ul class="discountValue" v-show="showSelectBilling">
-                            <li v-for="item in billingSourceList" :key="item.id" @click.stop="selectCountryBilling(item, 1)">{{
-                                item.name }}
+                            <li v-for="item in billingSourceList" :key="item.id"
+                                @click.stop="selectCountryBilling(item, 1)">{{
+                                    item.name }}
                             </li>
                         </ul>
                     </div>
-                    <van-field class="item_code" @blur="validateBillingEmail('code')" v-model="bilingAddressForm.code" name="code"
-                        placeholder="ZIP code">
+                    <van-field class="item_code" @blur="validateBillingEmail('code')" v-model="bilingAddressForm.code"
+                        name="code" placeholder="ZIP code">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1385,7 +1392,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -1415,10 +1422,11 @@ onMounted(async () => {
                                 </div>
                             </div>
                         </div>
-                        <div :class="['pay_paypal', { 'active': checked_bol == 2 }]" @click.stop="togglePayFormsDetails(2)">
+                        <div :class="['pay_paypal', { 'active': checked_bol == 2 }]"
+                            @click.stop="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -1429,7 +1437,7 @@ onMounted(async () => {
                             @click.stop="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
