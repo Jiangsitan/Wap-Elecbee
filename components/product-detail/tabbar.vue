@@ -41,7 +41,7 @@ const userStore = store()
 const active = ref<number>(-1)
 const localePath = useLocalePath()
 const Shopping_CartList = async () => {
-    const res: any = await userStore.cart.addCart(props.productInfo.product, 1, false)
+    const res: any = await userStore.cart.addCart(props.productInfo.product, props.quantity, false)
     if (res.data.code == 200) {
         userStore.cart.getCartCount()
         trackProductClick({
