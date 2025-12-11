@@ -206,17 +206,19 @@ const checkOrderAndRedirect = () => {
 
   // Track order completed with gtag (延迟2秒执行)
   setTimeout(() => {
-    const gtag = (window as any).gtag;
-    if (gtag) {
-      gtag("event", "purchase", {
-        transaction_id: orderInfo.value.number,
-        value: parseFloat(totalValue),
-        tax: parseFloat(taxValue),
-        shipping: parseFloat(shippingValue),
-        currency: 'USD',
-        items: items,
+    window.dataLayer = window.dataLayer || [];
+      dataLayer.push({
+          event: "purchase",
+          ecommerce: {
+              transaction_id: orderInfo.value.number,
+              value: parseFloat(totalValue),
+              tax: parseFloat(taxValue),
+              shipping: parseFloat(shippingValue),
+              currency: 'USD',
+              items: items,
+          }
       });
-    }
+
   }, 2000);
 }
 
