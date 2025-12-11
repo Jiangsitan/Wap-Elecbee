@@ -104,6 +104,8 @@
                     <div>{{ orderInfo.payment_customer_name }}</div>
                     <div v-if="orderInfo.payment_address_2 != ''">{{
                         orderInfo.payment_address_2 }}</div>
+                    <div v-if="orderInfo.payment_company != ''">{{
+                        orderInfo.payment_company }}</div>
                     <div>{{ orderInfo.payment_address_1 }}</div>
                     <div>{{ orderInfo.payment_city }}</div>
                     <div>{{ orderInfo.payment_zone }}</div>
@@ -121,6 +123,8 @@
                     <div>{{ orderInfo.shipping_customer_name }}</div>
                     <div v-if="orderInfo.shipping_address_2 != ''">{{
                         orderInfo.shipping_address_2 }}</div>
+                    <div v-if="orderInfo.shipping_company != ''">{{
+                        orderInfo.shipping_company }}</div>
                     <div>{{ orderInfo.shipping_address_1 }}</div>
                     <div>{{ orderInfo.shipping_city }}</div>
                     <div>{{ orderInfo.shipping_zone }}</div>

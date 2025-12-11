@@ -103,7 +103,7 @@
               </div>
             </div>
           </div>
-          <div class="learn-more" @click="navigateTo(localePath('/deals'))">{{ $t('add_cart_popup.learn_more')
+          <div class="learn-more" @click="navigateTo(localePath('/deals'))" v-if="homeStore.home.homeData?.index_tab_list[1]?.promotion?.status != 2">{{ $t('add_cart_popup.learn_more')
           }}<i class="iconfont icon-arrow-double-left"></i>
           </div>
         </van-tab>

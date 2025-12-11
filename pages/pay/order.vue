@@ -884,7 +884,7 @@ const handin = async () => {
                 const fullName = selectedAddress2.name || ''
                 const nameParts = fullName.trim().split(/\s+/)
                 delivery_form.name = nameParts[0] || ''
-                delivery_form.last_name = nameParts.slice(1).join(' ') || ''
+                delivery_form.last_name = selectedAddress2.last_name || ''
                 delivery_form.company = selectedAddress2.company || ''
                 delivery_form.phone = selectedAddress2.phone
                 delivery_form.address = selectedAddress2.address_1
@@ -897,12 +897,13 @@ const handin = async () => {
                 show_addreses.value = 0
                 showPopup.value = false
                 orderSummary.value = res_meCode?.data?.data?.totals || null;
+                delivery_form.merchantTaxId = res_meCode?.data?.data?.address_relations && res_meCode?.data?.data?.address_relations?.merchantTaxId ? res_meCode?.data?.data?.address_relations?.merchantTaxId : '';
+                console.log(delivery_form.merchantTaxId,'delivery_form.merchantTaxId');
+                
             }
 
         } else if (_check.value == "001") {
             show_addreses.value = 1
-        } else {
-            console.log("")
         }
     } else {
         if (changeAddress_form.Company == "") {
@@ -1006,15 +1007,17 @@ if (token.value) {
         const fullName = addresses[0]?.name || ''
         const nameParts = fullName.trim().split(/\s+/)
         delivery_form.name = nameParts[0] || ''
-        delivery_form.last_name = nameParts.slice(1).join(' ') || ''
+        delivery_form.last_name = addresses[0].last_name || '';
         delivery_form.company = addresses[0]?.company || '';
         delivery_form.phone = addresses[0]?.phone;
         delivery_form.address = addresses[0]?.address_1;
         delivery_form.apartment = addresses[0]?.address_2;
         delivery_form.city = addresses[0]?.city;
         delivery_form.code = addresses[0]?.zipcode;
-        delivery_form.merchantTaxId = addresses[0]?.taxId ?? '';
         delivery_form.countryIds = addresses[0]?.country_id;
+        delivery_form.merchantTaxId = Totaldata.value.address_relations && Totaldata.value.address_relations?.merchant_tax_id
+        ? Totaldata.value.address_relations?.merchant_tax_id
+        : '';  
         const name_addresses = country_list.value.find((v) => {
             addresses[0]?.country === v.name
         })
@@ -1570,6 +1573,8 @@ onMounted(async () => {
                                         <span>
                                             <i v-show="item.default">({{ $t('account.default') }}),</i>
                                             <i v-show="item.name">{{ item.name }}</i>
+                                            <i v-show="item.last_name != ''">{{ item.last_name }},</i>
+                                            <i v-show="item.company != ''">{{ item.company }},</i>
                                             <i v-show="item.phone">,{{ item.phone }},</i>
                                             <i v-show="item.address_1">{{ item.address_1 }},</i>
                                             <i v-show="item.address_2">{{ item.address_2 }},</i>
@@ -1666,13 +1671,6 @@ onMounted(async () => {
                                 v-model="changeAddress_form.ZIP_Code" name="ZIP_Code"><template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template></van-field>
-                            <van-field
-                                v-show="['Norway', 'Chile', 'Brazil', 'taiwan', 'Mexico'].includes(String(changeAddress_form.Company))"
-                                @focus="addressArra1" placeholder="RUT,CPF,NIN, Tax ID etc."
-                                v-model="changeAddress_form.merchantTaxId" name="merchantTaxId"><template #left-icon>
-                                    <span class="text-red-500">*</span>
-                                </template></van-field>
-                            <span v-show="showObj.show7" class="showColor">Enter a tax number</span>
                         </van-cell-group>
                     </van-form>
 
@@ -2127,6 +2125,7 @@ onMounted(async () => {
     width: 100%;
     left: 0;
     box-shadow: 3px 4px 6px 0px rgba(180, 132, 0, 0.12), -3px -4px 6px 0px rgba(180, 132, 0, 0.12);
+    z-index:9999;
 
     .footer_btn {
         background: #FFC320;

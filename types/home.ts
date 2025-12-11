@@ -61,15 +61,22 @@ detail: {
   export interface IndexTabList {
     title:string;
     data:IndexTabData[];
+    promotion: {
+      status: number;
+    };
   }
 
   export interface IndexTabData {
     id:number;
     image: string;
+    
     detail:{
       name: string;
       nuxt_url: string;
       image: string;
+      is_special: number;
+      price_format: string;
+      origin_price_format: string;
     }
     isNew?: boolean;
     
