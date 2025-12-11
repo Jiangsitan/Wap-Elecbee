@@ -74,15 +74,15 @@
             <van-divider />
             <div class="section-subtitle">{{ $t('account.billing_address') }}</div>
             <div class="address-block">
-                <div>{{ orderStore.order.orderDetail.shipping_customer_name }}</div>
-                <div>{{ orderStore.order.orderDetail.shipping_address_2 }}</div>
-                <div>{{ orderStore.order.orderDetail.shipping_address_1 }}</div>
-                <div>{{ orderStore.order.orderDetail.shipping_city }}</div>
-                <div>{{ orderStore.order.orderDetail.shipping_zone }}</div>
-                <div>{{ orderStore.order.orderDetail.shipping_telephone }}</div>
+                <div>{{ orderStore.order.orderDetail.payment_customer_name }}</div>
+                <div>{{ orderStore.order.orderDetail.payment_address_2 }}</div>
+                <div>{{ orderStore.order.orderDetail.payment_address_1 }}</div>
+                <div>{{ orderStore.order.orderDetail.payment_city }}</div>
+                <div>{{ orderStore.order.orderDetail.payment_zone }}</div>
+                <div>{{ orderStore.order.orderDetail.payment_telephone }}</div>
             </div>
             <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
-            <div class="muted-text">{{ orderStore.order.orderDetail.shipping_method_name }}</div>
+            <div class="muted-text">{{ orderStore.order.orderDetail.payment_method_name }}</div>
         </div>
 
         <div class="info-card">

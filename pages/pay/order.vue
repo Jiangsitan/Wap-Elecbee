@@ -946,16 +946,6 @@ const handin = async () => {
         } else {
             showObj.value.show7 = false
         }
-        // 检查特定国家是否需要税号
-        const taxRequiredCountries = ['Norway', 'Chile', 'Brazil', 'taiwan', 'Mexico']
-        if (taxRequiredCountries.includes(changeAddress_form.Company)) {
-            if (changeAddress_form.merchantTaxId == "") {
-                showObj.value.show7 = true
-                return showNotify({ type: 'danger', message: 'Please enter the tax number' })
-            } else {
-                showObj.value.show7 = false
-            }
-        }
         const numId: any = addressArray.value.find((v) => {
             if (changeAddress_form.Company == v.name) return v.id
         })
