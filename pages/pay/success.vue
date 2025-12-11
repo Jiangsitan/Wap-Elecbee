@@ -110,6 +110,7 @@
                     <div>{{ orderInfo.payment_city }}</div>
                     <div>{{ orderInfo.payment_zone }}</div>
                     <div>{{ orderInfo.payment_telephone }}</div>
+                    <div class="email">{{ orderInfo.email }}</div>
                 </div>
                 <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
                 <div class="muted-text">{{ orderInfo.payment_method_name }}</div>
@@ -129,6 +130,7 @@
                     <div>{{ orderInfo.shipping_city }}</div>
                     <div>{{ orderInfo.shipping_zone }}</div>
                     <div>{{ orderInfo.shipping_telephone }}</div>
+                    <div class="email">{{ orderInfo.email }}</div>
                 </div>
                 <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
                 <div class="muted-text">{{ orderInfo.shipping_method_name }}</div>
