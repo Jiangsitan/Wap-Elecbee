@@ -23,17 +23,46 @@ export default defineNuxtConfig({
       ],
       script: [
         {
-          innerHTML:`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-            })(window,document,'script','dataLayer','GTM-TRBGZRL');`
+          src: 'https://www.googletagmanager.com/gtag/js?id=AW-830980214',
+          async: true
         },
-        
+        {
+          innerHTML: `window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'AW-830980214',{'allow_enhanced_conversions':true});`,
+        },
+        {
+          key: 'gtm-bootstrap',
+          innerHTML: "(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TRBGZRL');",
+          type: 'text/javascript',
+          tagPosition: 'head'
+        },
+        {
+          src: 'https://www.googletagmanager.com/gtag/js?id=G-9V41T1BH5Y',
+          async: true
+        },
+        {
+          innerHTML: `window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-9V41T1BH5Y');`
+        },
+        {
+          key: 'clarity',
+          innerHTML: `(function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "k5ns9ptgyl");`,
+          type: 'text/javascript',
+          tagPosition: 'head'
+        }
       ],
       noscript: [
         {
-          innerHTML: '<iframe src="ns" height="0" width="0" style="display:none;visibility:hidden"></iframe>',
+          key: 'gtm-noscript',
+          innerHTML: '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TRBGZRL" height="0" width="0" style="display:none;visibility:hidden"></iframe>',
           tagPosition: 'bodyOpen'
         }
       ]
