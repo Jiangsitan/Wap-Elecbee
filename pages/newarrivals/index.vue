@@ -9,9 +9,10 @@ const newarri_Tab = ref(["10/Page", "20/Page", "50/Page", "100/Page"])
 const newarritab = ref({
     country: newarri_Tab.value[1],
 })
+const localePath = useLocalePath()
 const viewType = ref<'grid' | 'list'>('grid')
 const globalSearch = ref('')
-const resData = ref(null)
+const resData = ref<any>({})
 const currentPage = ref<number>(1)
 const pageSize = ref<number>(20)
 const placeholders = ref("")
@@ -136,7 +137,7 @@ const payAdd = (async (val: any) => {
     <div class="newarri">
         <div class="layout">
             <div class="newarriBanner">
-                <NuxtLink to="/">
+                <NuxtLink :to="localePath(resData?.jump_url)">
                     <img :src="images" alt="">
                 </NuxtLink>
                 
