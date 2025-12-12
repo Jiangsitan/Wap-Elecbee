@@ -738,7 +738,7 @@ const previewImage = (currentImg, allImages) => {
                             <div class="recommended_flex">
                                 <div>
                                     <span>{{ item.price_format }}</span>
-                                    <span>{{ item.skus[0].price_format }}</span>
+                                    <span>{{ item.skus[0].origin_price_format }}</span>
                                 </div>
                                 <div @click="cartAdd(item)">
                                     <img src="../../assets/images/Products/pic_08.png" alt="">

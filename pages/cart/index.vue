@@ -37,11 +37,11 @@
                                         <div class="product-price flex items-center">
                                             <div class="price">
                                                 {{ $t('cart.total') }}：<span
-                                                    :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.sku_detail?.price_symbols }}{{ Number(item.sku_detail?.price_currency) * item.quantity }}</span>
+                                                    :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.sku_detail?.price_symbols }}{{((Number(item.sku_detail?.price_currency) * item.quantity)).toFixed(2) }}</span>
                                                 <span class="text-[#D8D8D8]"
                                                     style="font-size: 10px;text-decoration: line-through;margin-left: 4px;"
                                                     v-if="item.sku_detail?.is_special == 1">{{
-                                                        item.subtotal_format }}</span>
+                                                        (Number(item.sku_detail?.origin_price) * item.quantity).toFixed(2) }}</span>
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />

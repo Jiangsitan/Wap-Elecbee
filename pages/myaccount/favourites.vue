@@ -20,7 +20,10 @@
                         <template #price>
                             <div class="product-price flex justify-between item-center">
                                 <div>
-                                    {{ item.price }}
+                                    <span :class="item.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{ item.price_format }}</span>
+                                    <span v-if="item.is_special == 1" class="origin-price text-[#999] line-through ml-1 font-normal">
+                                        {{ item.origin_price_format ? item.origin_price_format : '0.00' }}
+                                    </span>
                                 </div>
                                 <button class="add-cart" @click.stop.prevent="onAddToCart(item)">
                                     <van-icon name="shopping-cart-o" />
@@ -307,5 +310,8 @@ const goProduct = (item: any) => {
     white-space: normal !important;
     overflow: hidden;
     margin-top: 6px;
+}
+:deep(.origin-price){
+    font-size: 18px;
 }
 </style>
