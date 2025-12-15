@@ -11,6 +11,7 @@ export const useLoginStore = defineStore(
     const accessToken = useCookie('access_token_wrap')
     const refreshToken = useCookie('refresh_token_wrap')
     const config = useRuntimeConfig()
+   
     //登出
     const logout = async () => {
       if(process.client){

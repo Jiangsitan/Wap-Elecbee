@@ -110,6 +110,7 @@
                     <div>{{ orderInfo.payment_city }}</div>
                     <div>{{ orderInfo.payment_zone }}</div>
                     <div>{{ orderInfo.payment_telephone }}</div>
+                    <div class="email">{{ orderInfo.email }}</div>
                 </div>
                 <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
                 <div class="muted-text">{{ orderInfo.payment_method_name }}</div>
@@ -129,6 +130,7 @@
                     <div>{{ orderInfo.shipping_city }}</div>
                     <div>{{ orderInfo.shipping_zone }}</div>
                     <div>{{ orderInfo.shipping_telephone }}</div>
+                    <div class="email">{{ orderInfo.email }}</div>
                 </div>
                 <div class="section-subtitle">{{ $t('account.payment_method') }}</div>
                 <div class="muted-text">{{ orderInfo.shipping_method_name }}</div>
@@ -206,17 +208,19 @@ const checkOrderAndRedirect = () => {
 
   // Track order completed with gtag (延迟2秒执行)
   setTimeout(() => {
-    const gtag = (window as any).gtag;
-    if (gtag) {
-      gtag("event", "purchase", {
-        transaction_id: orderInfo.value.number,
-        value: parseFloat(totalValue),
-        tax: parseFloat(taxValue),
-        shipping: parseFloat(shippingValue),
-        currency: 'USD',
-        items: items,
+    window.dataLayer = window.dataLayer || [];
+      dataLayer.push({
+          event: "purchase",
+          ecommerce: {
+              transaction_id: orderInfo.value.number,
+              value: parseFloat(totalValue),
+              tax: parseFloat(taxValue),
+              shipping: parseFloat(shippingValue),
+              currency: 'USD',
+              items: items,
+          }
       });
-    }
+
   }, 2000);
 }
 

@@ -12,7 +12,7 @@
     <CommonHeader v-if="!route.path.includes('/pay/order')" />
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
-    
+
     <TabBar v-if="!route.path.includes('/pay/order') && !route.path.includes('/product-detail')" />
     <van-number-keyboard safe-area-inset-bottom />
     <CommonBackToTop />
@@ -35,8 +35,10 @@ if (process.server) {
     console.log(data)
     if (data) {
       Bksessionid.value = (data.data as { session_id: string }).session_id
+      commonStore.common.logoImg = (data.data as { logo: string }).logo
+      commonStore.common.logoLoginImg = (data.data as { login_logo: string }).login_logo
     }
-  } catch (e) {}
+  } catch (e) { }
 }
 
 const changeLanguage = async () => {
@@ -48,14 +50,14 @@ const changeLanguage = async () => {
   const { data, error } = await useApi('locale', { locale: selectedLanguage }, false, false)
 }
 if (process.server) {
-  try { await changeLanguage() } catch (e) {}
+  try { await changeLanguage() } catch (e) { }
 }
 
 const changeCurrency = async () => {
   const { data: categoriesResponse, error: categoriesError } = await useApi('currency_change', { code: commonStore.common.currencyData.name }, false, false);
 }
 if (process.server) {
-  try { await changeCurrency() } catch (e) {}
+  try { await changeCurrency() } catch (e) { }
 }
 
 const getGoogleToken = async () => {

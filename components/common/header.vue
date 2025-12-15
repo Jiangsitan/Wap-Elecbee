@@ -4,7 +4,7 @@
             <div class="header-box justify-between w-full">
                 <div class="header-lf flex items-center ">
                     <i class="iconfont icon-nav_cd" @click="showSideMenu"></i>
-                    <img class="logo" src="@/assets/images/logo.png" alt="logo" @click="navigateTo(localePath('/'))">
+                    <img class="logo" :src="commonStore.common.logoImg" alt="logo" @click="navigateTo(localePath('/'))">
                 </div>
 
                 <div class="header-rg flex">

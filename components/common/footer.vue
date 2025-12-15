@@ -103,7 +103,7 @@
                 </van-collapse-item>
             </van-collapse>
 
-            <img src="@/assets/images/logo.png" alt="" class="logo-elecbee">
+            <img :src="commonStore.common.logoImg" alt="" class="logo-elecbee">
             <div class="foreign-media">
                 <NuxtLink to="https://www.facebook.com/Elecbee-104394517656361/"><i class="iconfont icon-Facebook
 "></i>
@@ -125,7 +125,9 @@
 
 <script lang="ts" setup>
 import { ref } from 'vue'
+import store from '~/store'
 import { showToast } from 'vant';
+const commonStore = store()
 const activeNames = ref([''])
 const email = ref('')
 const agreeTerms = ref(true)
