@@ -10,7 +10,7 @@
       </van-swipe-item> -->
       <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.image" :key="index">
         <div class="banner-content">
-          <NuxtLink :to="banner.nuxt_url">
+          <NuxtLink :to="localePath(banner.jump_url)">
             <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
           </NuxtLink>
         </div>
