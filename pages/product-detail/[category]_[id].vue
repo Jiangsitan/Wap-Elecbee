@@ -589,10 +589,10 @@ const previewImage = (currentImg, allImages) => {
                     :class="{ active: tableDataactive === 0 }">
                     {{ $t("user.specification") }}
                 </div>
-                <!-- <div v-if="productData.description != ''" @click="peoductDatasheet(2)"
+                <div v-if="productData.description != ''" @click="peoductDatasheet(2)"
                     :class="{ active: tableDataactive === 1 }">
                     {{ $t("cart.description") }}
-                </div> -->
+                </div>
                 <div v-if="productDetailData.product?.parameter?.datasheet != ''" @click="peoductDatasheet(1)"
                     :class="{ active: tableDataactive === 1 }">
                     {{ $t("cart.datasheet") }}
@@ -636,10 +636,10 @@ const previewImage = (currentImg, allImages) => {
                             checkboxNum
                         }})</span> >></span>
             </div>
-            <!-- <div class="product-desc" v-if="productData.description != ''">
+            <div class="product-desc" v-if="productData.description != ''">
                 <h2>{{ $t("product.description") }}</h2>
                 <div class="product-desc-content" v-html="productData.description"></div>
-            </div> -->
+            </div>
             <div class="datasheet_resources" id="secetion2"
                 v-if="productDetailData.product?.certificates?.length > 0 || productDetailData.product?.parameter?.datasheet">
                 <h2>{{ $t("product.related_resources") }}</h2>
@@ -730,11 +730,13 @@ const previewImage = (currentImg, allImages) => {
                 <div class="recommended_title">{{ $t("product.recommended_for_you") }}</div>
                 <Swiper :slides-per-view="3" :space-between="10" :modules="modules" class="mySwiper">
                     <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
-                        <div @click="productsNavlink(item.nuxt_url)"><img :src="item.image" alt=""></div>
+                        <div @click="productsNavlink(item.nuxt_url)">
+                            <img :src="item.image" alt="" class="product-image-rd">
+                        </div>
                         <div class="recommended_bottom">
                             <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">{{ item.sku
                                 }}</span>
-                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.ajax_name }}</div>
+                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.name_format }}</div>
                             <div class="recommended_flex">
                                 <div>
                                     <span>{{ item.price_format }}</span>
@@ -810,6 +812,9 @@ const previewImage = (currentImg, allImages) => {
 .recommended_skuTit {
     font-weight: 500;
     font-size: 24px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .formBtn {
@@ -1801,5 +1806,9 @@ const previewImage = (currentImg, allImages) => {
     font-size: 24px !important;
     text-decoration: line-through;
     transform: translateY(2px);
+}
+.product-image-rd{
+    width: 220px;
+    height: 220px;
 }
 </style>

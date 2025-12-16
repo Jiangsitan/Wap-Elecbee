@@ -283,11 +283,24 @@ const isValidEmail = (email: string): boolean => {
     return emailRegex.test(email)
 }
 
+// 校验邮箱格式和是否为空
+const validateEmailForPayment = (): boolean => {
+    if (contact_form.value.value === "") {
+        showNotify({ type: 'danger', message: 'Please input email address' })
+        return false
+    } else if (!isValidEmail(contact_form.value.value)) {
+        showNotify({ type: 'danger', message: 'Please input a valid email address' })
+        return false
+    }
+    return true
+}
+
 const switch_focus = (val: number) => {
     if (val === 0) {
         switchfocus.value = true
     } else {
         switchfocus.value = false
+        // 失焦时进行校验
         if (contact_form.value.value === "") {
             showNotify({ type: 'danger', message: 'Please input email address' })
         } else if (!isValidEmail(contact_form.value.value)) {
@@ -370,9 +383,9 @@ const togglePayFormsDetails = async (val: number | string) => {
     if (delivery_form.discount == "" || delivery_form.name == "" || delivery_form.last_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
         checked_bol.value = 0
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
-    } else if (contact_form.value.value == "") {
+    } else if (!validateEmailForPayment()) {
         checked_bol.value = 0
-        return showNotify({ type: 'danger', message: 'Please input email address' })
+        return
     } else if (delivery_form.discount == 'China' && delivery_form.merchantTaxId == "") {
         checked_bol.value = 0
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
@@ -606,6 +619,10 @@ const loadPayPalScript = () => {
                 borderRadius: 40,
             },
             createOrder: async function (data: any, actions: any) {
+                // 校验邮箱
+                if (!validateEmailForPayment()) {
+                    throw new Error('Email validation failed')
+                }
                 const items = productDetail.value.map((item: any) => ({
                     name: item.name,
                     sku: item.sku,
@@ -658,6 +675,10 @@ const loadPayPalScript = () => {
 };
 
 const handlePayPalStandard = async () => {
+    // 校验邮箱
+    if (!validateEmailForPayment()) {
+        return
+    }
     // 格式化 billing 地址
     const billingDataForm = !delivery_bol.value ? {
         "address_1": bilingAddressForm.address,
