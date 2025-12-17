@@ -597,6 +597,7 @@
         "delivery_period_desc7": "EMS: 10–15 Werktage",
         "delivery_period_desc8": "Einschreibenpost: 15–30 Werktage",
         "returning": "Rückgabe",
+        "unit_price":"Einzelpreis",
         "returning_desc": "Rückgaben werden normalerweise akzeptiert, wenn sie innerhalb von 30 Tagen nach Versanddatum abgeschlossen werden. Bitte wenden Sie sich an den Kundendienst, um eine Rückgabegenehmigung zu erhalten. Die Teile sollten unbenutzt und in der Originalverpackung sein. Der Kunde trägt die Kosten für den Versand."
     },
     "user": {

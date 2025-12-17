@@ -597,6 +597,7 @@
     "delivery_period_desc7": "EMS: 10-15 giorni lavorativi",
     "delivery_period_desc8": "Posta Aerea Raccomandata: 15-30 giorni lavorativi",
     "returning": "Reso",
+    "unit_price":"P.Unit.",
     "returning_desc": "I resi sono normalmente accettati se completati entro 30 giorni dalla data di spedizione, si prega di contattare il servizio clienti per ottenere un'autorizzazione al reso. Gli articoli devono essere inutilizzati e nella confezione originale. Il cliente deve sostenere i costi di spedizione."
   },
   "user": {

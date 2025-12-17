@@ -457,7 +457,7 @@ const previewImage = (currentImg, allImages) => {
                         <span class="text-[#B3B3B3]">{{ numData }}</span>
                     </li>
                     <li>
-                        <p>{{ $t("pay.unit_price") }}</p>
+                        <p>{{ $t("product.unit_price") }}</p>
                         <div class="flex items-center mt-1">
                             <span
                                 :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red]' : 'text-[#333] font-bold text-sm'"><i
@@ -505,7 +505,7 @@ const previewImage = (currentImg, allImages) => {
                         <thead>
                             <tr>
                                 <th>{{ $t("product.qty") }}</th>
-                                <th>{{ $t("pay.unit_price") }}</th>
+                                <th>{{ $t("product.unit_price") }}</th>
                                 <th>{{ $t("cart.ext_price") }}</th>
                             </tr>
                         </thead>

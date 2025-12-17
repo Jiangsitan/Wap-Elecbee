@@ -516,8 +516,8 @@
     },
     "product": {
         "eelcbee": "EELCBEE",
-    "related_resources": "Recursos relacionados",
-    "products_specifications": "Especificaciones del producto",
+        "related_resources": "Recursos relacionados",
+        "products_specifications": "Especificaciones del producto",
         "contact_sales": "Contactar con ventas",
         "submit": "ENVIAR",
         "specifications": "Especificaciones",
@@ -597,6 +597,7 @@
         "delivery_period_desc7": "EMS: 10-15 días hábiles",
         "delivery_period_desc8": "Correo Aéreo Registrado: 15-30 días hábiles",
         "returning": "Devoluciones",
+        "unit_price":"P.Unit.",
         "returning_desc": "Normalmente se aceptan devoluciones cuando se completan dentro de los 30 días posteriores a la fecha de envío. Por favor, contacta con el servicio al cliente para obtener una autorización de devolución. Las piezas deben estar sin usar y en su embalaje original. El cliente deberá hacerse cargo del envío."
     },
     "user": {

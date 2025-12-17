@@ -597,6 +597,7 @@
     "delivery_period_desc7": "EMS : 10 à 15 jours ouvrables",
     "delivery_period_desc8": "Courrier aérien recommandé : 15 à 30 jours ouvrables",
     "returning": "Retours",
+    "unit_price":"P. Unitaire",
     "returning_desc": "Les retours sont généralement acceptés dans les 30 jours suivant l'expédition, veuillez contacter le service client pour obtenir une autorisation de retour. Les pièces doivent être neuves et dans leur emballage d'origine. Le client doit prendre en charge les frais d'expédition."
   },
   "user": {

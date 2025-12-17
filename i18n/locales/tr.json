@@ -597,6 +597,7 @@
         "delivery_period_desc7": "EMS: 10-15 iş günü",
         "delivery_period_desc8": "Kayıtlı Hava Postası: 15-30 iş günü",
         "returning": "İade",
+        "unit_price":"Birim Fiyat",
         "returning_desc": "İade, gönderim tarihinden itibaren 30 gün içinde tamamlandığında genellikle kabul edilir, lütfen iade yetkilendirmesi için müşteri hizmetleriyle iletişime geçin. Parçalar kullanılmamış ve orijinal ambalajında olmalıdır. Müşteri gönderim ücretinden sorumludur."
     },
     "user": {

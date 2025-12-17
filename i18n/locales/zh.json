@@ -585,6 +585,7 @@
     "delivery_period_desc7": "EMS：10-15个工作日",
     "delivery_period_desc8": "挂号航空邮件：15-30个工作日",
     "returning": "退货",
+    "unit_price":"单价",
     "shipping_options_desc": "我们提供DHL、FedEx、EMS、顺丰速运和挂号航空邮件国际配送服务。",
     "returning_desc": "通常在发货日期30天内完成退货申请。请联系客服获得退货授权。商品须未使用且保持原包装。运费由客户承担。"
   },

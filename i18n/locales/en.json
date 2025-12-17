@@ -603,6 +603,7 @@
     "delivery_period_desc7": "EMS: 10-15 business days",
     "delivery_period_desc8": "Registered Air Mail: 15-30 business days",
     "returning": "Returning",
+    "unit_price":"Unit Price",
     "returning_desc": "Returns are normally accepted when completed within 30 days from date of shipment, please contact customer service for a return authorization. Parts should be unused and in original packaging. Customer has to take charge for the shipping"
   },
   "user": {

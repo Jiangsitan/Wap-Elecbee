@@ -516,8 +516,8 @@
     },
     "product": {
         "eelcbee": "EELCBEE",
-    "related_resources": "관련 자료",
-    "products_specifications": "제품 사양",
+        "related_resources": "관련 자료",
+        "products_specifications": "제품 사양",
         "contact_sales": "영업팀 문의",
         "submit": "제출",
         "specifications": "사양",
@@ -597,6 +597,7 @@
         "delivery_period_desc7": "EMS: 10-15 영업일",
         "delivery_period_desc8": "등기 항공 우편: 15-30 영업일",
         "returning": "반품",
+        "unit_price":"탄가",
         "returning_desc": "배송일로부터 30일 이내에 반품을 완료하는 경우 일반적으로 반품이 승인됩니다. 반품 승인을 위해 고객 서비스에 문의하세요. 제품은 미사용 상태이며 원래 포장 상태여야 합니다. 고객은 반품 배송비를 부담해야 합니다."
     },
     "user": {
