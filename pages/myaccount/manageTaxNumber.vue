@@ -9,10 +9,10 @@ const breadcrumbItems = ref([
 ])
 const { t } = useI18n()
 useHead({
-    title: () => t('seo.manage_tax_number.title'),
+    title: () => t('seo.manageTaxNumber.title'),
     meta: [
-        { name: 'description', content: () => t('seo.manage_tax_number.description') },
-        { name: 'keywords', content: () => t('seo.manage_tax_number.keywords') }
+        { name: 'description', content: () => t('seo.manageTaxNumber.description') },
+        { name: 'keywords', content: () => t('seo.manageTaxNumber.keywords') }
     ]
 })
 const show = ref(false)
@@ -125,7 +125,7 @@ const closes = function () {
                     alt=""></span>
         </div>
         <div class="list">
-            <div v-for="item, index in taxNumberList" :key="item.id">
+            <div v-for="item in taxNumberList" :key="item.id">
                 <li>
                     <span class="tit">{{ $t('common.merchant_tax_iD') }}</span>
                     <p class="txt">{{ item.merchant_tax_id }}</p>
@@ -159,7 +159,7 @@ const closes = function () {
                 <div>
                     <h2 class="tit">{{ $t("common.tax_iD") }}</h2>
                     <input class="inp_text" type="text" placeholder="YYYYMMDD-XXXX"
-                        v-model="form.rut_cpf_tax_id"></input>
+                        v-model="form.rut_cpf_tax_id" />
                 </div>
                 <div class="btn">
                     <button type="button" @click="confirm">{{ $t('common.cancel') }}</button>
