@@ -7,7 +7,7 @@
         <van-col span="8">
           <div class="flex flex-col bg-white category-side">
             <div class="category-title">
-              {{ $t('faqs.categories') }}
+              <h2>{{ $t('faqs.categories') }}</h2>
             </div>
             <van-sidebar :model-value="-1">
               <van-sidebar-item v-for="category in props.categoryList.children" :key="category.id"

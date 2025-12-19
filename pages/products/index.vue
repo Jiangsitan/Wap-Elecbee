@@ -7,7 +7,7 @@
         <van-col span="8">
           <div class="flex flex-col bg-white category-side">
             <div class="category-title">
-              {{ $t('faqs.categories') }}
+              <h1>{{ $t('faqs.categories') }}</h1>
             </div>
             <van-sidebar v-model="activeCategory" @change="onCategoryChange">
               <van-sidebar-item v-for="category in categoryList" :key="category.id" :title="category.name" />
@@ -19,7 +19,7 @@
           <div class="content-area">
             <div v-if="selectedCategory" class="category-content">
               <div class="category-header">
-                <h3 class="category-name">{{ selectedCategory.name }}</h3>
+                <h2 class="category-name">{{ selectedCategory.name }}</h2>
               </div>
 
 
@@ -30,7 +30,7 @@
                     <NuxtLink :to="`${child.nuxt_url}`" class="flex items-center">
                       <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />
                       <div class="subcategory-info">
-                        <h5 class="subcategory-name ml-4">{{ child.name }}</h5>
+                        <h3 class="subcategory-name ml-4">{{ child.name }}</h3>
                       </div>
                     </NuxtLink>
                   </div>

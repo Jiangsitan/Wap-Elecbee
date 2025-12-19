@@ -84,8 +84,8 @@ const navTourl = function (url: string) {
         <!--  -->
         <div class="design_title">
             <div>
-                <h2>{{ allData.name }}</h2>
-                <p class="tit">{{ allData.general?.summary_title }}</p>
+                <h1>{{ allData.name }}</h1>
+                <h2 class="tit">{{ allData.general?.summary_title }}</h2>
                 <p class="txt">{{ allData.general?.summary }}</p>
             </div>
             <div class="swipers">
@@ -101,7 +101,7 @@ const navTourl = function (url: string) {
                 </div>
             </div>
             <div class="feture">
-                <h3>{{ $t('design.features') }}</h3>
+                <h2>{{ $t('design.features') }}</h2>
                 <ul>
                     <li v-for="feature in allData.general.fetures">
                         <!-- <van-checkbox v-model="checked" icon-size="14" shape="square"></van-checkbox> -->
@@ -330,7 +330,7 @@ const navTourl = function (url: string) {
         padding: 0px 38px;
         margin-top: 31px;
 
-        >h3 {
+        >h2 {
             font-weight: 600;
             font-size: 21px;
             position: relative;
@@ -339,7 +339,7 @@ const navTourl = function (url: string) {
             padding-left: 10px;
         }
 
-        h3::before {
+        h2::before {
             content: "";
             display: block;
             width: 2px;
@@ -458,7 +458,7 @@ const navTourl = function (url: string) {
         }
     }
 
-    h2 {
+    h1 {
         display: block;
         background-color: #232323;
         box-shadow: 0px 0px 2px 0px rgba(209, 209, 209, 0.25);

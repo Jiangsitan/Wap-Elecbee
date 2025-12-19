@@ -4,7 +4,7 @@
 
     <div class="faq-header">
       <img src="https://cdn.elecbee.com/catalog/files/help_bg.9091129.BBv624iF.jpg" alt="faq-banner">
-      <div class="faq-title">{{ $t('faqs.how_can_we_help') }}</div>
+      <div class="faq-title"><h1>{{ $t('faqs.how_can_we_help') }}</h1></div>
       <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')"
         @update:model-value="onSearchInput" @focus="suggestFlag = true" @blur="searchBlur">
         <template #left-icon></template>
@@ -28,7 +28,7 @@
         <van-collapse v-model="activeFaqs">
           <van-collapse-item v-for="(faq, index) in faqData.page_list" :key="faq.id" :name="faq.id">
             <template #title>
-              {{ (index + 1) + '. ' + faq.title }}
+              <h3>{{ (index + 1) + '. ' + faq.title }}</h3>
             </template>
             <div v-html="faq.content"></div>
           </van-collapse-item>
@@ -48,7 +48,7 @@
               <NuxtLink :to="category.nuxt_url" class="w-full">
                 <div
                   :class="['faq-categories-item-title flex justify-between items-center', activeCategory === category.id ? 'active-category' : '']">
-                  <div>{{ category.title }}</div>
+                  <div><h2>{{ category.title }}</h2></div>
                   <van-icon name="arrow-up" />
                 </div>
               </NuxtLink>

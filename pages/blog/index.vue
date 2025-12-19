@@ -3,7 +3,12 @@
         <CommonBreadcrumb :items="breadcrumbItems" />
         <div class="blog-container">
             <van-tabs v-model:active="active" :ellipsis="false" @click-tab="handleTabClick">
-                <van-tab  v-for="category in blogData.category_list.slice(0,4)" :key="category.id" :title="category.name" :name="category.id" @click-tab="handleTabClick"></van-tab>
+                <van-tab v-for="(category, index) in blogData.category_list.slice(0,4)" :key="category.id" :name="category.id" @click-tab="handleTabClick">
+                    <template #title>
+                        <h1 v-if="index === 0" style="margin: 0; font-size: inherit; font-weight: inherit; display: inline;">{{ category.name }}</h1>
+                        <h2 v-else style="margin: 0; font-size: inherit; font-weight: inherit; display: inline;">{{ category.name }}</h2>
+                    </template>
+                </van-tab>
                 <!-- <van-tab name="other" class="dropdown-tab">
                     <template #title>
                         <div class="dropdown-trigger" @click="toggleDropdown">
@@ -37,9 +42,9 @@
                             <img :src="cp.image">
                         </NuxtLink>
                         <div class="card-content">
-                            <h2>
+                            <h3>
                                 <NuxtLink :to="cp.nuxt_url">{{ cp.title }}</NuxtLink>
-                            </h2>
+                            </h3>
                             <div class="entry-excerpt">
                                 <p>{{ cp.summary }}</p>
                             </div>
@@ -268,7 +273,8 @@ const closeDropdown = () => {
                 flex: 1;
                 padding: 27px 32px;
 
-                h2 {
+                h3 {
+                    font-weight: 600;
                     a {
                         font-size: 20px;
                         display: -webkit-box;

@@ -448,7 +448,7 @@ const previewImage = (currentImg, allImages) => {
                         src="../../assets/images/Products/pic_07.png"></img></span>
             </div>
             <div class="addcart_content">
-                <h2>{{ $t("product.in_stock") }} {{ productData.quantity }}</h2>
+                <h1>{{ $t("product.in_stock") }} {{ productData.quantity }}</h1>
                 <van-stepper style="padding: 5px 0;" v-model="numData" class="addcart_stepper" :integer="true"
                     button-size="36px" :max="999" input-width="80px" @change="stepperChange" />
                 <ul class="addcart_row">
@@ -587,19 +587,19 @@ const previewImage = (currentImg, allImages) => {
             <div class="datasheet_flex">
                 <div v-if="productData.specificationData.length" @click="peoductDatasheet(0)"
                     :class="{ active: tableDataactive === 0 }">
-                    {{ $t("user.specification") }}
+                    <h2>{{ $t("user.specification") }}</h2>
                 </div>
                 <div v-if="productData.description != ''" @click="peoductDatasheet(2)"
                     :class="{ active: tableDataactive === 1 }">
-                    {{ $t("cart.description") }}
+                    <h2>{{ $t("cart.description") }}</h2>
                 </div>
                 <div v-if="productDetailData.product?.parameter?.datasheet != ''" @click="peoductDatasheet(1)"
                     :class="{ active: tableDataactive === 1 }">
-                    {{ $t("cart.datasheet") }}
+                    <h2>{{ $t("cart.datasheet") }}</h2>
                 </div>
                 <div @click="peoductDatasheet(2)" v-if="productData.reviews.length > 0"
                     :class="{ active: tableDataactive === 2 }">
-                    {{ $t("product.reviews") }}
+                    <h2>{{ $t("product.reviews") }}</h2>
                 </div>
 
             </div>

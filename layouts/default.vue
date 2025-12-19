@@ -35,11 +35,18 @@ if (process.server) {
     console.log(data)
     if (data) {
       Bksessionid.value = (data.data as { session_id: string }).session_id
-      commonStore.common.logoImg = (data.data as { logo: string }).logo
-      commonStore.common.logoLoginImg = (data.data as { login_logo: string }).login_logo
     }
   } catch (e) { }
 }
+
+const getCommonData = async () => {
+  const { data, error } = await useApi('get_site_data', {}, false, false)
+  if (data?.data) {
+    commonStore.common.logoImg = (data.data as { logo: string }).logo
+    commonStore.common.logoLoginImg = (data.data as { login_logo: string }).login_logo
+  }
+}
+await getCommonData()
 
 const changeLanguage = async () => {
   // 获取完整的路径
