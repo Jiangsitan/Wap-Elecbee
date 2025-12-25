@@ -11,7 +11,7 @@
       <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.image" :key="index">
         <div class="banner-content">
           <NuxtLink :to="localePath(banner.jump_url)">
-            <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
+            <img :src="banner.images_url" :alt="banner.name" class="banner-bg" width="710" height="338" fetchpriority="high" loading="eager">
           </NuxtLink>
         </div>
       </van-swipe-item>
@@ -19,7 +19,7 @@
     <div class="nav-grid">
       <div class="nav-item">
         <div class="nav-icon hot">
-          <img src="@/assets/images/wap-home/home.png" alt="home">
+          <img src="@/assets/images/wap-home/home.png" alt="home" width="40" height="40" loading="lazy">
         </div>
         <span><span class="hot-text">100000+<span style="display: none;">1111</span>
           </span>
@@ -28,7 +28,7 @@
       </div>
       <div class="nav-item">
         <div class="nav-icon new">
-          <img src="@/assets/images/wap-home/box.png" alt="box">
+          <img src="@/assets/images/wap-home/box.png" alt="box" width="40" height="40" loading="lazy">
         </div>
         <h1 class="font-normal"><span class="hot-text">{{ $t('home.full_line') }}</span>
           <div class="hot-text-sm">{{ $t('home.store') }}</div>
@@ -36,7 +36,7 @@
       </div>
       <div class="nav-item">
         <div class="nav-icon stock">
-          <img src="@/assets/images/wap-home/cart.png" alt="cart">
+          <img src="@/assets/images/wap-home/cart.png" alt="cart" width="40" height="40" loading="lazy">
         </div>
         <span><span class="hot-text">30-{{ $t('home.day') }} </span>
           <div class="hot-text-sm">{{ $t('home.return_guarantee') }}</div>
@@ -44,7 +44,7 @@
       </div>
       <div class="nav-item">
         <div class="nav-icon promotion">
-          <img src="@/assets/images/wap-home/setting.png" alt="setting">
+          <img src="@/assets/images/wap-home/setting.png" alt="setting" width="40" height="40" loading="lazy">
         </div>
         <span><span class="hot-text">1-{{ $t('home.year') }}</span>
           <div class="hot-text-sm">{{ $t('home.warranty') }}</div>
@@ -70,7 +70,7 @@
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[0].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
+                :alt="categoryItem.detail.name" width="325" height="290" loading="lazy">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -93,7 +93,7 @@
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[1].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
+                :alt="categoryItem.detail.name" width="325" height="290" loading="lazy">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -128,7 +128,7 @@
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[2].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
+                :alt="categoryItem.detail.name" width="325" height="290" loading="lazy">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -162,7 +162,7 @@
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[3].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
+                :alt="categoryItem.detail.name" width="325" height="290" loading="lazy">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -205,6 +205,7 @@
           :key="index">
           <div class="series-slide">
             <img :src="series.image" :alt="series.name || 'Product'" class="series-bg"
+              width="710" height="198" loading="lazy"
               @click="navigateTo(series.url, { external: true })">
           </div>
         </van-swipe-item>
@@ -239,7 +240,7 @@
         <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index"
           @click="navigateTo(localePath(blog.detail.nuxt_url))">
           <div class="blog-card">
-            <img :src="blog.detail?.image" :alt="blog.detail?.title">
+            <img :src="blog.detail?.image" :alt="blog.detail?.title" width="280" height="180" loading="lazy">
             <div class="blog-info">
 
               <h3>{{ blog.detail?.title || '##' }}</h3>

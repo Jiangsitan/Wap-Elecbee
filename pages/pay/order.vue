@@ -1290,12 +1290,11 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_etc"
-                        v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))"
+                    <van-field class="item_etc" 
                         @blur="validateEmail('merchantTaxId')" v-model="delivery_form.merchantTaxId"
-                        name="merchantTaxId" placeholder="RUT,CPF,NIN, Tax ID etc">
+                        name="merchantTaxId" placeholder="Tax Number">
                         <template #left-icon>
-                            <span class="text-red-500">*</span>
+                            <span v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))" class="text-red-500">*</span>
                         </template>
                     </van-field>
 
@@ -1388,11 +1387,10 @@ onMounted(async () => {
                         </template>
                     </van-field>
                     <van-field class="item_etc"
-                        v-show="['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))"
                         @blur="validateBillingEmail('merchantTaxId')" v-model="bilingAddressForm.merchantTaxId"
-                        name="merchantTaxId" placeholder="RUT,CPF,NIN, Tax ID etc">
+                        name="merchantTaxId" placeholder="Tax Number">
                         <template #left-icon>
-                            <span class="text-red-500">*</span>
+                            <span v-show="['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))" class="text-red-500">*</span>
                         </template>
                     </van-field>
 

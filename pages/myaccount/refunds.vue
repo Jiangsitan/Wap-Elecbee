@@ -4,10 +4,10 @@ import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import store from '@/store'
 useHead({
-    title: () => t('seo.refunds.title'),
+    title: () => $t('seo.refunds.title'),
     meta: [
-        { name: 'description', content: () => t('seo.refunds.description') },
-        { name: 'keywords', content: () => t('seo.refunds.keywords') }
+        { name: 'description', content: () => $t('seo.refunds.description') },
+        { name: 'keywords', content: () => $t('seo.refunds.keywords') }
     ]
 })
 const router = useRouter()
