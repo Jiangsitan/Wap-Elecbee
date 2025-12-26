@@ -73,9 +73,6 @@ useHead(() => {
             { name: 'description', content: t("contact.description") },
             { name: 'keywords', content: t("contact.keywords") }
         ],
-        link: [
-            { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/contact-us' }
-        ]
     }
 })
 </script>

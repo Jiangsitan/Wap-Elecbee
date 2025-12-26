@@ -53,11 +53,6 @@ import { ref, reactive, toRefs, onMounted, toRaw, watch, computed } from 'vue'
 import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
 import { useApi } from '~/composables/useHttp'
 const route = useRoute()
-useHead({
-    link: [
-        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/blog' }
-    ]
-})
 const active = ref<number | string>(0)
 // 添加弹窗控制
 const showCategoryPopup = ref(false)

@@ -12,11 +12,6 @@ const breadcrumbItems = ref([
     }
 ])
 
-useHead({
-    link: [
-        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/design' }
-    ]
-})
 
 const input_value = ref("")
 const category_tabData = ref<(any)>({})

@@ -133,9 +133,6 @@ useHead({
     { name: 'description', content: () => t('seo.register.description') },
     { name: 'keywords', content: () => t('seo.register.keywords') }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/register' }
-  ]
 })
 
 const { data, error } = await useApi('language_login_register', {}, false, false)

@@ -85,11 +85,6 @@ const localePath = useLocalePath()
 const accessToken = useCookie('access_token_wrap')
 const refreshToken = useCookie('refresh_token_wrap')
 
-useHead({
-    link: [
-        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/myaccount' }
-    ]
-})
 
 // 面包屑导航
 const breadcrumbItems = ref([

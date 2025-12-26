@@ -11,11 +11,6 @@ const breadcrumbItems = ref([
         path: ``
     }
 ])
-useHead({
-    link: [
-        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/customcables' }
-    ]
-})
 const slideDemo = (id: string) => {
     const element = document.getElementById(id)
     if (element) {

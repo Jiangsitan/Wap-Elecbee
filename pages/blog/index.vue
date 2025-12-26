@@ -120,9 +120,6 @@ useHead({
         { name: 'description', content: () => t('seo.blog.description') },
         { name: 'keywords', content: () => t('seo.blog.keywords') }
     ],
-    link: [
-        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/blog' }
-    ]
 })
 
 const breadcrumbItems = ref([

@@ -10,9 +10,6 @@ useHead({
         { name: 'description', content: () => $t('seo.coupons.description') },
         { name: 'keywords', content: () => $t('seo.coupons.keywords') }
     ],
-    link: [
-        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/coupons' }
-    ]
 })
 const breadcrumbItems = ref([
     {

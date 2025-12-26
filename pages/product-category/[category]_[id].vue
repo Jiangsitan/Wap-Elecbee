@@ -28,9 +28,6 @@ useHead(() => {
             { name: 'description', content: productsStore.products.productsList.detail.meta_description },
             { name: 'keywords', content: productsStore.products.productsList.detail.meta_keywords }
         ],
-        link: [
-            { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/product-category/' + route.params.category + '_' + route.params.id }
-        ]
     }
 })
 

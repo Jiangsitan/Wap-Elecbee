@@ -132,9 +132,6 @@ useHead(() => {
             { name: 'description', content: productsStore.products.productsList.product.meta_description },
             { name: 'keywords', content: productsStore.products.productsList.product.meta_keywords }
         ],
-        link: [
-            { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/product-detail/' + route.params.category + '_' + route.params.id }
-        ]
     }
 })
 const totals = ref(0)

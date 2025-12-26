@@ -268,9 +268,6 @@ useHead({
     { name: 'description', content: () => $t('seo.home.description') },
     { name: 'keywords', content: () => $t('seo.home.keywords') }
   ],
-  link: [
-    { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value }
-  ]
 })
 
 const homeStore = store()

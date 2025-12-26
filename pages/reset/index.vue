@@ -96,11 +96,6 @@ const form = reactive({
 })
 const togglePwd = ref<boolean>(false)
 
-useHead({
-    link: [
-        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/reset' }
-    ]
-})
 
 const validateConfirmPassword = (val: string) => {
     return val === form.password

@@ -55,9 +55,6 @@ useHead(() => ({
     { name: 'description', content: t('seo.search.description', { query: route.params.keyword }) },
     { name: 'keywords', content: t('seo.search.keywords', { query: route.params.keyword }) },
   ],
-  link: [
-    { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/search/' + route.params.keyword }
-  ],
 })) 
 
 // 搜索关键词
