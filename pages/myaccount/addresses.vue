@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, reactive, nextTick } from 'vue'
+import { ref, reactive, nextTick, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 const breadcrumbItems = ref([
@@ -46,6 +46,7 @@ const form_content = ref({
 const tableData = ref<AddressData>({ shipping: [], bill: [] })
 const array_country = ref<any>([])
 const array_zoomes = ref<any>([])
+const countrySearchKeyword = ref<string>('')
 const getAddress = async () => {
     await nextTick()
     const address_data: any = await useApi('account_address', {}, false, false)
@@ -107,16 +108,30 @@ const edit_form = async function (params: any, nums: string | number) {
 const refBooles = (num: number) => {
     if (num == 0) {
         refBoole.value = !refBoole.value
+        if (refBoole.value) {
+            countrySearchKeyword.value = '' // 打开下拉时清空搜索关键词
+        }
     } else {
         refBoole2.value = !refBoole2.value
     }
 }
+const filteredCountries = computed(() => {
+    if (!countrySearchKeyword.value.trim()) {
+        return array_country.value
+    }
+    const keyword = countrySearchKeyword.value.toLowerCase().trim()
+    return array_country.value.filter((country: any) => 
+        country.name.toLowerCase().includes(keyword)
+    )
+})
+
 const refChild = async (val: any) => {
     country_ids.value = val.id
     form_content.value.country = val.name
     const address_zoomes: any = await useApi('account_address_zone', { "id": val.id }, false, false)
     array_zoomes.value = address_zoomes.data.data.zones
     refBoole.value = false
+    countrySearchKeyword.value = '' // 选择后清空搜索关键词
 }
 const numChange = ref<string | number>(0)
 // 表单提交
@@ -363,11 +378,24 @@ const add_Form = async function (num: string | number) {
                                         {{ item.name }}
                                     </option>
                                 </select> -->
-                                <ul v-if="refBoole" @click.stop>
-                                    <li v-for="item in array_country" :key="item.id" :value="item.id">
-                                        <span @click="refChild(item)">{{ item.name }}</span>
-                                    </li>
-                                </ul>
+                                <div v-if="refBoole" class="country-dropdown-wrapper" @click.stop>
+                                    <div class="search-box-fixed">
+                                        <van-field 
+                                            v-model="countrySearchKeyword" 
+                                            :placeholder="$t('common.search_country')"
+                                            class="country-search-field"
+                                            @click.stop
+                                        />
+                                    </div>
+                                    <ul class="country-list-scrollable">
+                                        <li v-for="item in filteredCountries" :key="item.id" :value="item.id">
+                                            <span @click="refChild(item)">{{ item.name }}</span>
+                                        </li>
+                                        <li v-if="filteredCountries.length === 0" class="no-results">
+                                            <span>{{ $t('common.no_results')  }}</span>
+                                        </li>
+                                    </ul>
+                                </div>
                             </li>
                             <li class="not_selece2">
                                 <van-field :name="form_content.state" required v-model="form_content.state"
@@ -465,23 +493,52 @@ const add_Form = async function (num: string | number) {
             position: relative;
             z-index: 3;
 
-            ul {
+            .country-dropdown-wrapper {
                 position: absolute;
                 top: 108%;
                 left: 0;
                 width: 100%;
-                height: 200px;
-                overflow: auto;
+                height: 300px;
                 background-color: #fff;
-                font-size: 22px;
-                padding: 12px;
                 border: 1px solid #b3b3b3;
                 border-radius: 10px;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
 
-                li {
-                    span {
-                        font-size: 20px;
-                        font-weight: 500;
+                .search-box-fixed {
+                    position: sticky;
+                    top: 0;
+                    z-index: 10;
+                    background-color: #fff;
+                    padding: 12px;
+                    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                    flex-shrink: 0;
+                }
+
+                .country-list-scrollable {
+                    flex: 1;
+                    overflow-y: auto;
+                    padding: 0 12px 12px;
+                    margin: 0;
+                    font-size: 22px;
+
+                    li {
+                        list-style: none;
+                        padding: 8px 0;
+
+                        span {
+                            font-size: 20px;
+                            font-weight: 500;
+                            cursor: pointer;
+                        }
+
+                        &.no-results {
+                            text-align: center;
+                            padding: 12px;
+                            color: rgba(0, 0, 0, 0.5);
+                            font-size: 20px;
+                        }
                     }
                 }
             }
@@ -562,6 +619,19 @@ const add_Form = async function (num: string | number) {
             padding: 8px;
             font-size: 24px;
             color: rgba(0,0,0,0.5);
+        }
+
+        .country-search-field {
+            :deep(.van-cell) {
+                padding: 8px 12px;
+                border: 1px solid rgba(0,0,0,0.1);
+                border-radius: 8px;
+                margin-bottom: 0;
+            }
+
+            :deep(.van-field__control) {
+                font-size: 20px;
+            }
         }
     }
 

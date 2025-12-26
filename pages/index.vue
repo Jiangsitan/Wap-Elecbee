@@ -21,7 +21,7 @@
         <div class="nav-icon hot">
           <img src="@/assets/images/wap-home/home.png" alt="home" width="40" height="40" loading="lazy">
         </div>
-        <span><span class="hot-text">100000+<span style="display: none;">1111</span>
+        <span><span class="hot-text">100000+
           </span>
           <div class="hot-text-sm">{{ $t('home.products') }}</div>
         </span>

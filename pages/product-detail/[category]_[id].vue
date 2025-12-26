@@ -445,7 +445,7 @@ const previewImage = (currentImg, allImages) => {
                     <h2>{{ productData.name_title }}</h2>
                 </div>
                 <span>SKU:{{ productData.sku_info }}<img @click="copiedClick(`${productData.sku_info}`)"
-                        src="../../assets/images/Products/pic_07.png"></img></span>
+                        src="../../assets/images/Products/pic_07.png" /></span>
             </div>
             <div class="addcart_content">
                 <h1>{{ $t("product.in_stock") }} {{ productData.quantity }}</h1>
@@ -589,16 +589,16 @@ const previewImage = (currentImg, allImages) => {
                     :class="{ active: tableDataactive === 0 }">
                     <h2>{{ $t("user.specification") }}</h2>
                 </div>
-                <div v-if="productData.description != ''" @click="peoductDatasheet(2)"
+                <div v-if="productData.description != ''" @click="peoductDatasheet(1)"
                     :class="{ active: tableDataactive === 1 }">
                     <h2>{{ $t("cart.description") }}</h2>
                 </div>
-                <div v-if="productDetailData.product?.parameter?.datasheet != ''" @click="peoductDatasheet(1)"
-                    :class="{ active: tableDataactive === 1 }">
+                <div v-if="productDetailData.product?.parameter?.datasheet != ''" @click="peoductDatasheet(2)"
+                    :class="{ active: tableDataactive === 2 }">
                     <h2>{{ $t("cart.datasheet") }}</h2>
                 </div>
-                <div @click="peoductDatasheet(2)" v-if="productData.reviews.length > 0"
-                    :class="{ active: tableDataactive === 2 }">
+                <div @click="peoductDatasheet(3)" v-if="productData.reviews.length > 0"
+                    :class="{ active: tableDataactive === 3 }">
                     <h2>{{ $t("product.reviews") }}</h2>
                 </div>
 
@@ -636,11 +636,11 @@ const previewImage = (currentImg, allImages) => {
                             checkboxNum
                         }})</span> >></span>
             </div>
-            <div class="product-desc" v-if="productData.description != ''">
+            <div class="product-desc" id="secetion2" v-if="productData.description != ''">
                 <h2>{{ $t("product.description") }}</h2>
                 <div class="product-desc-content" v-html="productData.description"></div>
             </div>
-            <div class="datasheet_resources" id="secetion2"
+            <div class="datasheet_resources" id="secetion3"
                 v-if="productDetailData.product?.certificates?.length > 0 || productDetailData.product?.parameter?.datasheet">
                 <h2>{{ $t("product.related_resources") }}</h2>
                 <div v-if="productDetailData.product?.parameter?.datasheet">
@@ -682,7 +682,7 @@ const previewImage = (currentImg, allImages) => {
                     <iframe style="width: 100%;height: 100%;" frameborder="0" :src="show_pdfImg" alt=""></iframe>
                 </div>
             </van-overlay>
-            <div class="datasheet_evaluate" id="secetion3">
+            <div class="datasheet_evaluate" id="secetion4">
                 <div class="evaluate_tit">{{ $t('product.all') }}<span>({{ productData.reviews.length }})</span></div>
                 <div class="evaluate_content">
                     <div class="left_tit">
