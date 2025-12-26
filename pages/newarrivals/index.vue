@@ -20,6 +20,12 @@ const valType = ref("row")
 const show = ref(false)
 const images = ref("")
 
+useHead({
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/newarrivals' }
+    ]
+})
+
 // 方法
 const { data } = await useApi('newarrivals', { page: currentPage.value, per_page: pageSize.value, keyword: globalSearch.value }, false)
 images.value = data?.data.banner as any;

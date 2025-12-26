@@ -73,10 +73,15 @@ interface Category {
   label: string
   children?: { name: string; label: string }[]
 }
+const route = useRoute()
+useHead({
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/faqs/' + route.params.id }
+    ]
+})
 const suggestFlag = ref(false);
 const activeCategory = ref(null);
 const faqData = ref<any>(null);
-const route = useRoute()
 const activeFaqs = ref<(string | number)[]>([])
 
 const state1 = ref('')

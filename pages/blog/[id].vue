@@ -12,7 +12,7 @@
                                 :class="{ 'rotate-up': showCategoryPopup }" />
                         </div>
                     </template>
-                </van-tab> -->
+</van-tab> -->
             </van-tabs>
 
             <!-- 下拉菜单 -->
@@ -56,7 +56,7 @@
                 <BlogFearureProduct :products="blogData?.recommend_product || []" />
                 <BlogTagCloud :tags="blogData?.featured_parts || []" />
                 <BlogRecentPosts :recent-posts="blogData?.recent_posts || []" />
-                
+
             </div>
             <van-pagination v-model="currentPage" :total-items="totalItems" :items-per-page="20" :show-page-size="5"
                 force-ellipses mode="multi">
@@ -100,6 +100,11 @@ const page = ref(1)
 const currentPage = ref(1)
 const blogData = ref<any>()
 
+useHead({
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/blog/' + category_id.value }
+    ]
+})
 // 设置active tab的函数
 const setActiveTab = async () => {
     if (!blogData.value?.category_list) return

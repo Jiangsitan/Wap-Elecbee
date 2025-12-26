@@ -252,6 +252,9 @@ useHead({
     meta: [
         { name: 'description', content: () => t('seo.cart.description') },
         { name: 'keywords', content: () => t('seo.cart.keywords') }
+    ],
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/cart' }
     ]
 })
 

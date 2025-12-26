@@ -92,6 +92,9 @@ useHead({
   meta: [
     { name: 'description', content: () => $t('seo.login.description') },
     { name: 'keywords', content: () => $t('seo.login.keywords') }
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/login' }
   ]
 })
 const pwdSubmit = async (values: any) => {

@@ -8,6 +8,9 @@ useHead({
     meta: [
         { name: 'description', content: () => t('seo.about.description') },
         { name: 'keywords', content: () => t('seo.about.keywords') }
+    ],
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/about' }
     ]
 })
 </script>

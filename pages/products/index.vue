@@ -62,6 +62,9 @@ useHead({
   meta: [
     { name: 'description', content: () => t('seo.products.description') },
     { name: 'keywords', content: () => t('seo.products.keywords') }
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/products' }
   ]
 })
 const breadcrumbItems = ref([

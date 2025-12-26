@@ -11,7 +11,8 @@
       <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.image" :key="index">
         <div class="banner-content">
           <NuxtLink :to="localePath(banner.jump_url)">
-            <img :src="banner.images_url" :alt="banner.name" class="banner-bg" width="710" height="338" fetchpriority="high" loading="eager">
+            <img :src="banner.images_url" :alt="banner.name" class="banner-bg" width="710" height="338"
+              fetchpriority="high" loading="eager">
           </NuxtLink>
         </div>
       </van-swipe-item>
@@ -204,9 +205,8 @@
         <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product.slice(0, 1) || []"
           :key="index">
           <div class="series-slide">
-            <img :src="series.image" :alt="series.name || 'Product'" class="series-bg"
-              width="710" height="198" loading="lazy"
-              @click="navigateTo(series.url, { external: true })">
+            <img :src="series.image" :alt="series.name || 'Product'" class="series-bg" width="710" height="198"
+              loading="lazy" @click="navigateTo(series.url, { external: true })">
           </div>
         </van-swipe-item>
         <template #indicator="{ active, total }">
@@ -267,6 +267,9 @@ useHead({
   meta: [
     { name: 'description', content: () => $t('seo.home.description') },
     { name: 'keywords', content: () => $t('seo.home.keywords') }
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value }
   ]
 })
 
@@ -582,14 +585,17 @@ watch(
 
       }
 
-      span,h1 {
+      span,
+      h1 {
 
         color: #333;
         text-align: center;
       }
-      h1{
+
+      h1 {
         transform: translateY(8px);
-        .hot-text-sm{
+
+        .hot-text-sm {
           transform: translateY(4px);
         }
       }

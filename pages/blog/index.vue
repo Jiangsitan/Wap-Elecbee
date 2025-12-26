@@ -3,10 +3,14 @@
         <CommonBreadcrumb :items="breadcrumbItems" />
         <div class="blog-container">
             <van-tabs v-model:active="active" :ellipsis="false" @click-tab="handleTabClick">
-                <van-tab v-for="(category, index) in blogData.category_list.slice(0,4)" :key="category.id" :name="category.id" @click-tab="handleTabClick">
+                <van-tab v-for="(category, index) in blogData.category_list.slice(0, 4)" :key="category.id"
+                    :name="category.id" @click-tab="handleTabClick">
                     <template #title>
-                        <h1 v-if="index === 0" style="margin: 0; font-size: inherit; font-weight: inherit; display: inline;">{{ category.name }}</h1>
-                        <h2 v-else style="margin: 0; font-size: inherit; font-weight: inherit; display: inline;">{{ category.name }}</h2>
+                        <h1 v-if="index === 0"
+                            style="margin: 0; font-size: inherit; font-weight: inherit; display: inline;">{{
+                            category.name }}</h1>
+                        <h2 v-else style="margin: 0; font-size: inherit; font-weight: inherit; display: inline;">{{
+                            category.name }}</h2>
                     </template>
                 </van-tab>
                 <!-- <van-tab name="other" class="dropdown-tab">
@@ -17,21 +21,17 @@
                     </template>
                 </van-tab> -->
             </van-tabs>
-            
+
             <!-- 下拉菜单 -->
             <div v-show="showCategoryPopup" class="dropdown-menu" @click.stop>
                 <div class="dropdown-content">
-                    <div 
-                        v-for="category in blogData.category_list.slice(3)" 
-                        :key="category.id"
-                        class="dropdown-item"
-                        @click="selectCategory(category)"
-                    >
+                    <div v-for="category in blogData.category_list.slice(3)" :key="category.id" class="dropdown-item"
+                        @click="selectCategory(category)">
                         {{ category.name }}
                     </div>
                 </div>
             </div>
-            
+
             <!-- 点击遮罩关闭下拉菜单 -->
             <div v-show="showCategoryPopup" class="dropdown-overlay" @click="closeDropdown"></div>
 
@@ -59,7 +59,7 @@
                     </article>
                 </div>
             </section>
-            
+
             <div class="ct-sidebar">
                 <BlogFearureProduct :products="blogData?.featured_parts || []" />
                 <div class="widget_cool_tag_cloud">
@@ -86,7 +86,7 @@
                         </ul>
                     </div>
                 </div>
-                
+
             </div>
             <van-pagination v-model="currentPage" :total-items="totalItems" :items-per-page="20" :show-page-size="5"
                 force-ellipses mode="multi">
@@ -115,12 +115,16 @@ const active = ref(0)
 const localePath = useLocalePath()
 const showCategoryPopup = ref(false)
 useHead({
-        title: () => t('seo.blog.title'),
-        meta: [
-            { name: 'description', content: () => t('seo.blog.description') },
-            { name: 'keywords', content: () => t('seo.blog.keywords') }
-        ]
-    })
+    title: () => t('seo.blog.title'),
+    meta: [
+        { name: 'description', content: () => t('seo.blog.description') },
+        { name: 'keywords', content: () => t('seo.blog.keywords') }
+    ],
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/blog' }
+    ]
+})
+
 const breadcrumbItems = ref([
     {
         title: $t('common.home'),
@@ -131,7 +135,7 @@ const breadcrumbItems = ref([
         path: '/blog'
     }
 ])
-console.log('route',route);
+console.log('route', route);
 
 const category_id: any = route.params.id ? route.params.id : 0
 const page = ref(1)
@@ -179,22 +183,22 @@ const totalItems = computed(() => {
 // tab点击事件处理
 const handleTabClick = (tab: any) => {
     console.log('123123');
-    
+
     // 如果点击的是other tab，阻止默认行为（因为下拉菜单由单独的点击事件处理）
     if (tab.name === 'other') {
         // 阻止tab切换
         return false
     }
-    
+
     // 如果不是第一个tab（索引为0），则进行跳转
     console.log('打印');
     if (tab.name !== 0 && tab.name !== '0') {
         // 获取对应的category数据
         const category = blogData.value?.category_list?.[tab.name]
-        
+
         if (category && category.nuxt_url) {
-           
-            
+
+
             navigateTo(category.nuxt_url)
         }
     }
@@ -205,7 +209,7 @@ const selectCategory = (category: any) => {
     console.log('选择的分类:', category)
     showCategoryPopup.value = false
     // 这里可以添加跳转到对应分类的逻辑
-     return navigateTo(category.nuxt_url)
+    return navigateTo(category.nuxt_url)
 }
 
 // 切换下拉菜单显示状态
@@ -275,6 +279,7 @@ const closeDropdown = () => {
 
                 h3 {
                     font-weight: 600;
+
                     a {
                         font-size: 20px;
                         display: -webkit-box;
@@ -572,25 +577,31 @@ const closeDropdown = () => {
 :deep([class*=van-hairline]:after) {
     border: none !important;
 }
-:deep(.van-tabs__nav){
+
+:deep(.van-tabs__nav) {
     background: transparent !important;
     margin-bottom: 20px;
 }
-:deep(.van-tabs--line .van-tabs__wrap){
+
+:deep(.van-tabs--line .van-tabs__wrap) {
     height: 40px !important;
 }
-:deep(.van-tab){
+
+:deep(.van-tab) {
     font-size: 22px !important;
     color: #232323;
 }
-:deep(.van-tab--active){
+
+:deep(.van-tab--active) {
     font-weight: 400;
-    color:$primary-color;
+    color: $primary-color;
 }
-:deep(.van-tabs__line){
+
+:deep(.van-tabs__line) {
     height: 1px !important;
 }
-:deep(.van-tabs){
+
+:deep(.van-tabs) {
     width: 100% !important;
     margin-bottom: 20px;
 }
@@ -604,10 +615,10 @@ const closeDropdown = () => {
     cursor: pointer;
     display: flex;
     align-items: center;
-    
+
     .van-icon {
         transition: transform 0.3s ease;
-        
+
         &.rotate-up {
             transform: rotate(180deg);
         }
@@ -646,7 +657,7 @@ const closeDropdown = () => {
             color: #8C8C8C;
             cursor: pointer;
             transition: all 0.2s ease;
-            
+
             &:last-child {
                 border-bottom: none;
             }
@@ -669,6 +680,7 @@ const closeDropdown = () => {
         opacity: 0;
         transform: translateY(-10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);

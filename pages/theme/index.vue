@@ -18,6 +18,9 @@ useHead({
     meta: [
         { name: 'description', content: () => t('seo.theme.description') },
         { name: 'keywords', content: () => t('seo.theme.keywords') }
+    ],
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/theme' }
     ]
 })
 const input_value = ref("")

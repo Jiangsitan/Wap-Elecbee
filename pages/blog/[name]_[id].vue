@@ -93,6 +93,9 @@ useHead(() => {
         meta: [
             { name: 'description', content: blogDetail.value.page_detail.meta_description },
             { name: 'keywords', content: blogDetail.value.page_detail.meta_keywords }
+        ],
+        link: [
+            { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/blog/' + route.params.name + '_' + route.params.id }
         ]
     }
 })

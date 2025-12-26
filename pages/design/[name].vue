@@ -31,6 +31,12 @@ const page_data = async () => {
     });
 };
 await page_data()
+
+useHead({
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/design/' + route.params.name }
+    ]
+})
 const swipeRef = ref<SwipeInstance | null>(null);
 const prev = () => {
     if (swipeRef.value && typeof swipeRef.value.prev === 'function') {

@@ -17,6 +17,11 @@ const breadcrumbItems = ref([
         path: `/deals`
     }
 ])
+useHead({
+    link: [
+        { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/deals' }
+    ]
+})
 const commonStore = store()
 const listData = ref<any[]>([])
 const totalCounter = ref(0)

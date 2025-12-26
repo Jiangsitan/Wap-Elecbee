@@ -132,6 +132,9 @@ useHead({
   meta: [
     { name: 'description', content: () => t('seo.register.description') },
     { name: 'keywords', content: () => t('seo.register.keywords') }
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://www.elecbee.com/' + useI18n().locale.value + '/register' }
   ]
 })
 
