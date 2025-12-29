@@ -249,6 +249,13 @@
     "view_text": "المشاهدات:",
     "pay_success": "تم الدفع بنجاح"
   },
+  "couponModal": {
+    "title": "خصومات Cyber Week على الموقع بالكامل",
+    "collect_coupon": "جمع القسيمة",
+    "learn_more": "تعرف على المزيد",
+    "failed_to_collect": "فشل جمع القسيمة",
+    "collected_successfully": "تم جمع القسيمة بنجاح!"
+  },
   "contact": {
     "titles": "اتصل بـ Elecbee - تواصل مع فريقنا",
     "description": "هل تحتاج إلى مساعدة؟ اتصل بخدمة عملاء Elecbee للاستفسار عن الطلبات أو المنتجات أو الشحن أو الشراكات.",
@@ -793,6 +800,7 @@
     "coupons_are_waiting_them_expire": "احصل على خصمك",
     "view_my_coupons": "عرض قسائمي",
     "valid_until": "صالح حتى",
+    "apply_to_over": "ينطبق على الطلبات التي تزيد عن",
     "no_coupons_available_for_the_moment": "لا توجد قسائم متاحة في الوقت الحالي",
     "coupon_terms": "شروط القسيمة",
     "terms_list_1": "تحتفظ Elecbee بالحق في تعديل أو إلغاء أي قسيمة في أي وقت.",

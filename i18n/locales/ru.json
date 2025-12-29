@@ -249,6 +249,13 @@
         "view_text": "Просмотры:",
         "pay_success":"Оплата прошла успешно"
     },
+    "couponModal": {
+        "title": "Скидки Cyber Week на весь сайт",
+        "collect_coupon": "Получить купон",
+        "learn_more": "Узнать больше",
+        "failed_to_collect": "Не удалось получить купон",
+        "collected_successfully": "Купон успешно получен!"
+    },
     "seo": {
         "home": {
             "title": "Elecbee | Полная линейка поставщика электрических разъемов и компонентов",
@@ -791,6 +798,7 @@
         "coupons_are_waiting_them_expire": "Получите скидку",
         "view_my_coupons": "Просмотреть мои купоны",
         "valid_until": "Действует до",
+        "apply_to_over": "Применяется к заказам свыше",
         "no_coupons_available_for_the_moment": "В данный момент купоны недоступны",
         "coupon_terms": "Условия купона",
         "terms_list_1": "Elecbee оставляет за собой право изменять или отменять любой купон в любое время.",

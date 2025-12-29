@@ -249,6 +249,13 @@
         "view_text": "Görüntüleme:",
         "pay_success":"Ödeme başarılı"
     },
+    "couponModal": {
+        "title": "Cyber Week Tüm Sitede İndirimler",
+        "collect_coupon": "Kupon Topla",
+        "learn_more": "Daha fazla bilgi",
+        "failed_to_collect": "Kupon toplama başarısız",
+        "collected_successfully": "Kupon başarıyla toplandı!"
+    },
     "seo": {
         "home": {
             "title": "Elecbee | Tam Seri Elektrik Konnektörleri ve Bileşenleri Tedarikçisi",
@@ -791,6 +798,7 @@
         "coupons_are_waiting_them_expire": "İndirim Kuponunuzu Alın",
         "view_my_coupons": "Kuponlarımı Görüntüle",
         "valid_until": "Geçerlilik Tarihi",
+        "apply_to_over": "Şu tutarın üzerindeki siparişlere uygulanır",
         "no_coupons_available_for_the_moment": "Şu anda kullanılabilir kupon yok",
         "coupon_terms": "Kupon Şartları",
         "terms_list_1": "Elecbee, herhangi bir kuponu her zaman değiştirme veya iptal etme hakkını saklı tutar.",

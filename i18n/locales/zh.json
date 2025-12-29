@@ -241,7 +241,9 @@
   "couponModal": {
     "title": "网络周全场折扣",
     "collect_coupon": "领取优惠券",
-    "learn_more": "了解更多"
+    "learn_more": "了解更多",
+    "failed_to_collect": "领取优惠券失败",
+    "collected_successfully": "优惠券领取成功！"
   },
   "seo": {
         "home": {
@@ -781,6 +783,7 @@
     "coupons_are_waiting_them_expire": "您的优惠券正在等待使用，不要让它们过期！",
     "view_my_coupons": "查看我的优惠券",
     "valid_until": "有效期至",
+    "apply_to_over": "适用于订单满",
     "no_coupons_available_for_the_moment": "目前暂无可用优惠券",
     "coupon_terms": "优惠券条款",
     "terms_list_1": "Elecbee保留随时修改或取消任何优惠券的权利。",

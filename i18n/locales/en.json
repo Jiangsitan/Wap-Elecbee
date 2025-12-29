@@ -252,7 +252,9 @@
   "couponModal": {
     "title": "Cyber Week Sitewide Discounts",
     "collect_coupon": "Collect Coupon",
-    "learn_more": "Learn more"
+    "learn_more": "Learn more",
+    "failed_to_collect": "Failed to collect coupon",
+    "collected_successfully": "Coupon collected successfully!"
   },
   "seo": {
     "freightAccounts": {
@@ -802,6 +804,7 @@
     "coupons_are_waiting_them_expire": "Claim Your Discount",
     "view_my_coupons": "View My Coupons",
     "valid_until": "Valid until",
+    "apply_to_over": "Apply to orders over",
     "no_coupons_available_for_the_moment": "No coupons available for the moment",
     "coupon_terms": "Coupon Terms",
     "terms_list_1": "Elecbee reserves the right to modify or cancel any coupon at any time.",

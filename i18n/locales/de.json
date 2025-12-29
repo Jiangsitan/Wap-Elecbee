@@ -249,6 +249,13 @@
         "view_text": "Ansichten:",
         "pay_success": "Zahlung erfolgreich"
     },
+    "couponModal": {
+        "title": "Cyber Week Siteweite Rabatte",
+        "collect_coupon": "Gutschein sammeln",
+        "learn_more": "Mehr erfahren",
+        "failed_to_collect": "Gutschein konnte nicht gesammelt werden",
+        "collected_successfully": "Gutschein erfolgreich gesammelt!"
+    },
     "seo": {
         "home": {
             "title": "Elecbee | Vollsortiment Elektrische Steckverbinder & Komponenten Lieferant",
@@ -790,6 +797,7 @@
         "coupons_are_waiting_them_expire": "Holen Sie sich Ihren Rabatt",
         "view_my_coupons": "Meine Gutscheine anzeigen",
         "valid_until": "Gültig bis",
+        "apply_to_over": "Gilt für Bestellungen über",
         "no_coupons_available_for_the_moment": "Derzeit sind keine Gutscheine verfügbar",
         "coupon_terms": "Gutscheinbedingungen",
         "terms_list_1": "Elecbee behält sich das Recht vor, jeden Gutschein jederzeit zu ändern oder zu stornieren.",

@@ -249,6 +249,13 @@
         "view_text": "조회수:",
         "pay_success":"결제 성공"
     },
+    "couponModal": {
+        "title": "사이버 위크 사이트 전체 할인",
+        "collect_coupon": "쿠폰 수집",
+        "learn_more": "자세히 알아보기",
+        "failed_to_collect": "쿠폰 수집 실패",
+        "collected_successfully": "쿠폰 수집 성공!"
+    },
     "seo": {
         "home": {
             "title": "Elecbee | 풀라인 전기 커넥터 및 컴포넌트 공급업체",
@@ -791,6 +798,7 @@
         "coupons_are_waiting_them_expire": "할인 혜택을 받으세요",
         "view_my_coupons": "내 쿠폰 보기",
         "valid_until": "사용 기한",
+        "apply_to_over": "주문 금액이 이상인 경우 적용",
         "no_coupons_available_for_the_moment": "현재 사용 가능한 쿠폰이 없습니다",
         "coupon_terms": "쿠폰 이용 약관",
         "terms_list_1": "Elecbee는 언제든지 쿠폰을 수정하거나 취소할 권리가 있습니다.",

@@ -18,20 +18,20 @@
           <div class="coupon-content">
             <div class="coupon-left">
               <div class="coupon-amount">{{ item.type == 'F' ? item.discount_format : item.discount }}<span
-                  v-if="item.type == 'P'">%</span><span class="off-text" v-if="item.type == 'P'">OFF</span></div>
+                  v-if="item.type == 'P'">%</span><span class="off-text" v-if="item.type == 'P'">{{ $t('coupons.off') }}</span></div>
 
             </div>
 
             <div class="coupon-right">
               <div class="coupon-type">{{ item.name }}</div>
-              <div class="coupon-condition">Apply to orders over {{ item.total_format }}</div>
+              <div class="coupon-condition">{{ $t('coupons.apply_to_over') }} {{ item.total_format }}</div>
 
             </div>
           </div>
 
           <van-divider :style="{ color: '#dcd9d9', borderColor: '#dcd9d9' }" />
           <div class="coupon-footer flex items-center justify-between">
-            <div class="coupon-validity">Valid until {{ moment(item.date_end * 1000).format('YYYY/MM/DD') }}</div>
+            <div class="coupon-validity">{{ $t('coupons.valid_until') }} {{ moment(item.date_end * 1000).format('YYYY/MM/DD') }}</div>
             <van-button type="primary" size="small" class="collect-btn" @click="collectCoupon(item)">
               {{ item.has_get == 1 ? $t('coupons.use_now') : $t('coupons.collect_coupon') }}
             </van-button>
@@ -57,6 +57,7 @@ import store from '~/store'
 import moment from 'moment'
 const commonStore = store()
 const localePath = useLocalePath()
+const { t } = useI18n()
 
 const { isVisible, closeModal } = useCouponModal()
 
@@ -71,13 +72,13 @@ const collectCoupon = async (coupon: any) => {
     try {
       const { data, error } = await useCSRApi('account_coupon_receive', { code: coupon.code }, true, false)
       if (error) {
-        showToast.error('Failed to collect coupon')
+        showToast.error(t('couponModal.failed_to_collect'))
       } else {
-        showToast.success('Coupon collected successfully!')
+        showToast.success(t('couponModal.collected_successfully'))
         coupon.has_get = 1
       }
     } catch (error) {
-      showToast.error('Failed to collect coupon')
+      showToast.error(t('couponModal.failed_to_collect'))
     }
   }
 

@@ -249,6 +249,13 @@
         "view_text": "Vistas:",
         "pay_success":"Pago exitoso"
     },
+    "couponModal": {
+        "title": "Descuentos Cyber Week en todo el sitio",
+        "collect_coupon": "Recoger cupón",
+        "learn_more": "Saber más",
+        "failed_to_collect": "Error al recoger el cupón",
+        "collected_successfully": "¡Cupón recogido con éxito!"
+    },
     "seo": {
         "home": {
             "title": "Elecbee | Proveedor completo de conectores eléctricos y componentes",
@@ -791,6 +798,7 @@
         "coupons_are_waiting_them_expire": "Reclame su descuento",
         "view_my_coupons": "Ver mis cupones",
         "valid_until": "Válido hasta",
+        "apply_to_over": "Se aplica a pedidos superiores a",
         "no_coupons_available_for_the_moment": "No hay cupones disponibles en este momento",
         "coupon_terms": "Términos del cupón",
         "terms_list_1": "Elecbee se reserva el derecho de modificar o cancelar cualquier cupón en cualquier momento.",
