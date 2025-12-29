@@ -12,6 +12,7 @@ export const useCommonStore = defineStore(
         const favoritesCount = ref<number>(0)
         const logoImg = ref<string>('')
         const logoLoginImg = ref<string>('')
+        const couponPopupData = ref<any>({})
 
         const setFavoritesCount = async() => {
             const { data, error } = await useCSRApi('account_wish', {}, false, false)
@@ -60,13 +61,13 @@ export const useCommonStore = defineStore(
             searchHistory.value = []
         }
 
-        return { categories, searchHistory, setSearchHistory, logoImg, logoLoginImg, addSearchHistory, clearSearchHistory,currencyData,favoritesCount,setFavoritesCount,encryptPassword }
+        return { categories, searchHistory, setSearchHistory,couponPopupData, logoImg, logoLoginImg, addSearchHistory, clearSearchHistory,currencyData,favoritesCount,setFavoritesCount,encryptPassword }
     },
     {
         persist: {
             key: 'common-wap',
             storage: process.client ? localStorage : undefined,
-            pick: ['searchHistory','currencyData'],
+            pick: ['searchHistory','currencyData','couponPopupData'],
         },
     },
 )

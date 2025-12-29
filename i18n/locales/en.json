@@ -249,6 +249,11 @@
     "view_text": "Views:",
     "pay_success": "Pay Success"
   },
+  "couponModal": {
+    "title": "Cyber Week Sitewide Discounts",
+    "collect_coupon": "Collect Coupon",
+    "learn_more": "Learn more"
+  },
   "seo": {
     "freightAccounts": {
       "title": "Elecbee Freight Accounts - Select and Manage Your Shipping Account",

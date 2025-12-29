@@ -238,6 +238,11 @@
     "please_select_items": "请先选择商品",
     "pay_success": "支付成功"
   },
+  "couponModal": {
+    "title": "网络周全场折扣",
+    "collect_coupon": "领取优惠券",
+    "learn_more": "了解更多"
+  },
   "seo": {
         "home": {
             "title": "Elecbee | 全系列电气连接器和组件供应商",
