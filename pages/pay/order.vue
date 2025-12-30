@@ -619,10 +619,6 @@ const loadPayPalScript = () => {
                 borderRadius: 40,
             },
             createOrder: async function (data: any, actions: any) {
-                // 校验邮箱
-                if (!validateEmailForPayment()) {
-                    throw new Error('Email validation failed')
-                }
                 const items = productDetail.value.map((item: any) => ({
                     name: item.name,
                     sku: item.sku,
