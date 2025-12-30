@@ -4,7 +4,7 @@
             <CommonBreadcrumb :items="breadcrumbItems" />
             <div class="blog-title-rg flex justify-end pr-4 mb-1">
                 <i class="iconfont icon-bk_ic_date"></i> <span>{{ blogDetail?.page_detail?.time }}</span>
-                <van-icon name="manager-o" size="12" color="#FDB91A" class="ml-2"/><span>ELECBEE</span>
+                <van-icon name="manager-o" size="12" color="#FDB91A" class="ml-2" /><span>ELECBEE</span>
                 <van-icon name="eye-o" /> <span>{{ blogDetail?.page_detail?.views }}</span>
             </div>
         </div>
@@ -55,7 +55,7 @@
             <BlogFearureProduct :products="blogDetail?.featured_parts || []" />
             <BlogTagCloud :tags="blogDetail?.tags || []" />
             <BlogRecentPosts :recent-posts="blogDetail?.recent_posts" />
-             
+
         </div>
 
 
@@ -77,8 +77,11 @@ const breadcrumbItems = ref([
 ])
 
 const blogDetail = ref<any>({});
-
-const { data } = await useApi('page_detail', { id: Number(route.params.id), name: route.params.name }, false, false);
+const { locale } = useI18n()
+const { data } = await useApi('page_detail', {
+    id: Number(route.params.id), name: route.params.name, currency_code: useCookie('currency').value || 'USD',
+    locale_name: locale.value || 'en',
+}, false, false);
 console.log('data', data);
 
 blogDetail.value = data?.data;
@@ -312,8 +315,9 @@ useHead(() => {
             }
         }
     }
-    h2{
-        span{
+
+    h2 {
+        span {
             word-wrap: break-word !important;
             line-height: 50px;
             font-size: 24px !important;

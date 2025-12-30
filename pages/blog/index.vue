@@ -137,7 +137,7 @@ console.log('route', route);
 const category_id: any = route.params.id ? route.params.id : 0
 const page = ref(1)
 const currentPage = ref(1)
-
+const { locale } = useI18n()
 const blogData = ref<any>()
 
 // 获取博客数据的函数
@@ -146,7 +146,9 @@ const fetchBlogData = async (pageNum: number = 1) => {
         active.value = category_id
         const data: any = await useApi('page_category', {
             category_id: category_id,
-            page: pageNum
+            page: pageNum,
+            currency_code: useCookie('currency').value || 'USD',
+            locale_name: locale.value || 'en',
         })
         console.log('data', data);
         blogData.value = data.data.data

@@ -2,7 +2,7 @@
   <div class="breadcrumb-container">
     <div class="breadcrumb-items">
       <template v-for="(item, index) in items" :key="index">
-        <NuxtLink :to="item.path">
+        <NuxtLink :to="localePath(item.path)">
           <li class="breadcrumb-item" :class="{ 'active': index === items.length - 1 }" @click="handleClick(item)">
             <van-icon name="wap-home" v-if="item.title.toLowerCase() === $t('common.home').toLowerCase()" />
             <h1 v-if="isCouponsPage && index === items.length - 1">{{ item.title }}</h1>

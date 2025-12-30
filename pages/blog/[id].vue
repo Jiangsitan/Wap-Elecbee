@@ -99,7 +99,7 @@ console.log('category_id:', category_id)
 const page = ref(1)
 const currentPage = ref(1)
 const blogData = ref<any>()
-
+const { locale } = useI18n()
 // 设置active tab的函数
 const setActiveTab = async () => {
     if (!blogData.value?.category_list) return
@@ -142,7 +142,9 @@ const fetchBlogData = async (pageNum: number = 1) => {
     try {
         const data: any = await useApi('page_category', {
             category_id: category_id.value,
-            page: pageNum
+            page: pageNum,
+            currency_code: useCookie('currency').value || 'USD',
+            locale_name: locale.value || 'en',
         })
         console.log('data', data);
         blogData.value = data.data.data
