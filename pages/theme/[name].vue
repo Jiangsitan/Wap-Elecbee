@@ -18,9 +18,6 @@ const breadcrumbItems = ref([
     {
         title: `${$t('common.theme')}`,
         path: `/Theme`
-    }, {
-        title: `${result}`,
-        path: '/design/1'
     }
 ])
 const checked_1 = ref(true)
@@ -41,6 +38,10 @@ const page_data = async () => {
             }
         });
     });
+    breadcrumbItems.value.push({
+        title: allData.value.name,
+        path: '/design/1'
+    })
     if (allData.value?.general?.related_themes.length <= 0) {
         checked_1.value = false
     } else {
