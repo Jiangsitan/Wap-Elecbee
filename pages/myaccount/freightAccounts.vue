@@ -3,9 +3,9 @@ import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 const breadcrumbItems = ref([
-    { title: 'Home', path: '/' },
-    { title: 'My Account', path: '/myaccount' },
-    { title: 'Freight Accounts', path: '' }
+    { title: `${$t("common.home")}`, path: '/' },
+    { title: `${$t("account.my_account")}`, path: '/myaccount' },
+    { title: `${$t("user.freight_accounts")}`, path: '' }
 ])
 const formData = reactive({
     freightAccount: '',
