@@ -365,6 +365,11 @@
             "keywords": "Elecbee, 主题页面, 产品系列, 应用场景, 定制解决方案, 分类页面, 产品类别, 行业解决方案"
         },
         "freightAccounts":{
+            "title":"Elecbee货运账户 - 选择和管理您的运输账户",
+            "description":"通过输入账户号码来选择和管理您的Elecbee货运账户，简化您的运输流程。",
+            "keywords":"Elecbee, 货运账户, 运输账户, 账户号码, 管理货运, 物流"
+        },
+        "manageTaxNumber":{
             "title":"管理税号 – Elecbee商户税号",
             "description":"在Elecbee上轻松输入和管理您的商户税号和税号。",
             "keywords":"商户税号, 税号, Elecbee, 管理税号, 增值税号"

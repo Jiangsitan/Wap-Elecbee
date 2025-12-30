@@ -376,6 +376,11 @@
             "keywords": "Elecbee, páginas temáticas, séries de produtos, cenários de aplicação, soluções sob medida, páginas categorizadas, categorias de produtos, soluções industriais"
         },
         "freightAccounts":{
+            "title":"Contas de Frete Elecbee - Selecione e Gerencie Sua Conta de Envio",
+            "description":"Selecione e gerencie sua conta de frete Elecbee inserindo o número da conta para otimizar seu processo de envio.",
+            "keywords":"Elecbee, contas de frete, conta de envio, número da conta, gerenciar frete, logística"
+        },
+        "manageTaxNumber":{
             "title":"Gerenciar número de imposto – ID de imposto do comerciante Elecbee",
             "description":"Digite e gerencie facilmente seu ID de imposto do comerciante e número de imposto na Elecbee.",
             "keywords":"ID de imposto do comerciante, número de imposto, Elecbee, gerenciar número de imposto, ID de IVA"

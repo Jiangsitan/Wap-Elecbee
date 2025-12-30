@@ -376,6 +376,11 @@
             "keywords": "Elecbee, pagine tematiche, serie di prodotti, scenari di applicazione, soluzioni su misura, pagine categorizzate, categorie di prodotti, soluzioni industriali"
         },
         "freightAccounts":{
+            "title":"Account di Spedizione Elecbee - Seleziona e Gestisci il Tuo Account di Spedizione",
+            "description":"Seleziona e gestisci il tuo account di spedizione Elecbee inserendo il numero di account per semplificare il processo di spedizione.",
+            "keywords":"Elecbee, account di spedizione, account di spedizione, numero di account, gestire spedizione, logistica"
+        },
+        "manageTaxNumber":{
             "title":"Gestisci numero di imposta – ID imposta commerciante Elecbee",
             "description":"Inserisci e gestisci facilmente il tuo ID imposta commerciante e numero di imposta su Elecbee.",
             "keywords":"ID imposta commerciante, numero di imposta, Elecbee, gestisci numero di imposta, ID IVA"

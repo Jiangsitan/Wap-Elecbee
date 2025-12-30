@@ -376,6 +376,11 @@
             "keywords": "Elecbee, pages thématiques, séries de produits, scénarios d'application, solutions sur mesure, pages catégorisées, catégories de produits, solutions industrielles"
         },
         "freightAccounts":{
+            "title":"Comptes de Fret Elecbee - Sélectionnez et Gérez Votre Compte d'Expédition",
+            "description":"Sélectionnez et gérez votre compte de fret Elecbee en saisissant le numéro de compte pour rationaliser votre processus d'expédition.",
+            "keywords":"Elecbee, comptes de fret, compte d'expédition, numéro de compte, gérer le fret, logistique"
+        },
+        "manageTaxNumber":{
             "title":"Gérer le numéro de taxe – ID de taxe du marchand Elecbee",
             "description":"Saisissez et gérez facilement votre ID de taxe du marchand et numéro de taxe sur Elecbee.",
             "keywords":"ID de taxe du marchand, numéro de taxe, Elecbee, gérer numéro de taxe, ID de TVA"

@@ -376,6 +376,11 @@
             "keywords": "Elecbee, tema sayfaları, ürün serileri, uygulama senaryoları, özel çözümler, kategorize edilmiş sayfalar, ürün kategorileri, endüstri çözümleri"
         },
         "freightAccounts":{
+            "title":"Elecbee Kargo Hesapları - Gönderi Hesabınızı Seçin ve Yönetin",
+            "description":"Gönderi sürecinizi kolaylaştırmak için hesap numarasını girerek Elecbee kargo hesabınızı seçin ve yönetin.",
+            "keywords":"Elecbee, kargo hesapları, gönderi hesabı, hesap numarası, kargo yönetimi, lojistik"
+        },
+        "manageTaxNumber":{
             "title":"Vergi Numarası Yönetimi – Elecbee Satıcı Vergi Kimliği",
             "description":"Elecbee'de satıcı vergi kimliğinizi ve vergi numaranızı kolayca girin ve yönetin.",
             "keywords":"satıcı vergi kimliği, vergi numarası, Elecbee, vergi numarası yönetimi, KDV kimliği"

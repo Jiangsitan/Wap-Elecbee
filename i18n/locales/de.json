@@ -376,6 +376,11 @@
             "keywords": "Elecbee, Themen-Seiten, Produktserien, Anwendungsszenarien, maßgeschneiderte Lösungen, kategorisierte Seiten, Produktkategorien, Branchenlösungen"
         },
         "freightAccounts":{
+            "title":"Elecbee Frachtkonten - Wählen und verwalten Sie Ihr Versandkonto",
+            "description":"Wählen und verwalten Sie Ihr Elecbee-Frachtkonto, indem Sie die Kontonummer eingeben, um Ihren Versandprozess zu optimieren.",
+            "keywords":"Elecbee, Frachtkonten, Versandkonto, Kontonummer, Fracht verwalten, Logistik"
+        },
+        "manageTaxNumber":{
             "title":"Steuernummer verwalten – Elecbee Händler-Steuer-ID",
             "description":"Geben Sie Ihre Händler-Steuer-ID und Steuernummer auf Elecbee einfach ein und verwalten Sie sie.",
             "keywords":"Händler-Steuer-ID, Steuernummer, Elecbee, Steuernummer verwalten, Umsatzsteuer-ID"
