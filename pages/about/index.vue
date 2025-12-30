@@ -18,7 +18,7 @@ useHead({
         <div class="bannerImages"><img src="../../assets/images/about/about-us.png" alt=""></div>
         <div class="about_Text">
             <p>{{ $t('about.we_make_it_happen') }}</p>
-            <h1>{{ $t('about.your_global_electronic_components_factory_online') }}</h1>
+            <h2>{{ $t('about.your_global_electronic_components_factory_online') }}</h2>
 
         </div>
     </div>
@@ -282,7 +282,7 @@ img {
     padding-bottom: 6px;
 }
 
-.about_Text h1 {
+.about_Text h2 {
     color: #6D7073;
     font-size: 2vw;
     line-height: 1.8;

@@ -4,7 +4,7 @@
       <div :class="{ 'list-layout': layout === 'list' }">
         <img :src="productItem.image" :alt="productItem.name || 'Product'">
         <div class="product-info">
-          <h4>{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</h4>
+          <div class="product-sku">{{ productItem.sku || productItem.master_sku.sku || 'Product Name' }}</div>
           <div class="product-desc">{{ productItem.name || '' }}</div>
           <div class="price-cart-row">
             <div class="price" >
@@ -109,7 +109,7 @@ const onAddToCart = async (productItem: Product, index: any) => {
   .product-info {
     padding: 0 20px 20px 20px;
 
-    h4 {
+    .product-sku {
       width: 300px;
       font-size: 20px;
       margin: 0 0 8px;

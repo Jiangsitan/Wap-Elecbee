@@ -115,7 +115,7 @@ const navTourl = function (url: string) {
                 </ul>
             </div>
             <div class="typical_application">
-                <h3>{{ $t('design.typical_applications') }}</h3>
+                <h2>{{ $t('design.typical_applications') }}</h2>
                 <ul>
                     <li v-for="item in allData?.general?.typical_applications">
                         <input type="checkbox" checked></input>
@@ -386,7 +386,7 @@ const navTourl = function (url: string) {
         padding: 0px 38px;
         margin-top: 31px;
 
-        >h3 {
+        >h2 {
             font-weight: 600;
             font-size: 21px;
             position: relative;
@@ -395,7 +395,7 @@ const navTourl = function (url: string) {
             padding-left: 10px;
         }
 
-        h3::before {
+        h2::before {
             content: "";
             display: block;
             width: 2px;

@@ -443,13 +443,13 @@ const previewImage = (currentImg, allImages) => {
         <div class="layout">
             <div class="addcart_title">
                 <div>
-                    <h2>{{ productData.name_title }}</h2>
+                    <h1>{{ productData.name_title }}</h1>
                 </div>
                 <span>SKU:{{ productData.sku_info }}<img @click="copiedClick(`${productData.sku_info}`)"
                         src="../../assets/images/Products/pic_07.png" /></span>
             </div>
             <div class="addcart_content">
-                <h1>{{ $t("product.in_stock") }} {{ productData.quantity }}</h1>
+                <div>{{ $t("product.in_stock") }} {{ productData.quantity }}</div>
                 <van-stepper style="padding: 5px 0;" v-model="numData" class="addcart_stepper" :integer="true"
                     button-size="36px" :max="999" input-width="80px" @change="stepperChange" />
                 <ul class="addcart_row">
@@ -1664,7 +1664,7 @@ const previewImage = (currentImg, allImages) => {
     margin-left: 8px;
 }
 
-.addcart_title h2 {
+.addcart_title h1 {
     font-size: 26px;
     font-weight: 700;
     line-height: 1.4;
