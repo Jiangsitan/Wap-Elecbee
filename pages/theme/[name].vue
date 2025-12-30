@@ -29,8 +29,10 @@ const allData = ref<(any)>({})
 const parts = (route.params.name as string).split('_')
 const prefix = parts.slice(0, -1).join('_')
 const suffix = parts[parts.length - 1]
+const { locale } = useI18n() 
 const page_data = async () => {
-    const res: any = await useApi('design_general', { name: prefix, id: suffix }, false, false);
+    const res: any = await useApi('design_general', { name: prefix, id: suffix,currency_code: useCookie('currency').value || 'USD',
+    locale_name: locale.value || 'en', }, false, false);
     allData.value = res?.data?.data;
     allData.value?.general?.product_item.forEach((item: any) => {
         item.products.forEach((product: any) => {
