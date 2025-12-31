@@ -3,9 +3,9 @@ import { ref, reactive, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 const breadcrumbItems = ref([
-    { title: 'Home', path: '/' },
-    { title: 'My Account', path: '/myaccount' },
-    { title: 'Freight Accounts', path: '' }
+    { title: `${$t("common.home")}`, path: '/' },
+    { title: `${$t("account.my_account")}`, path: '/myaccount' },
+    { title: `${$t("user.freight_accounts")}`, path: '' }
 ])
 const formData = reactive({
     freightAccount: '',
@@ -96,7 +96,7 @@ const freightAccount_click = (val: any) => {
                     alt=""></span>
         </div>
         <div class="list">
-            <div v-for="item, index in freightAccountsList" :key="item.id">
+            <div v-for="item in freightAccountsList" :key="item.id">
                 <li>
                     <span class="tit">{{ $t('user.freight_accounts') }}</span>
                     <p class="txt">{{ item.freight_account }}</p>
@@ -136,7 +136,7 @@ const freightAccount_click = (val: any) => {
                 <div>
                     <h2 class="tit">{{ $t("user.account_number") }}</h2>
                     <input class="inp_text" type="text" v-model="formData.accountNumber"
-                        placeholder="Please enter account numb"></input>
+                        placeholder="Please enter account numb" />
                 </div>
                 <div class="btn">
                     <button type="button" @click="cancel">{{ $t('common.cancel') }}</button>

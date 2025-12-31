@@ -438,10 +438,13 @@ const showBoole = () => {
                         </van-checkbox>
                     </div> -->
                     <div>
-                        <van-checkbox @change="handleDiscountFilterChange" checked-color="#FFC320"
-                            v-model="squareDiscount" shape="square" icon-size="15">
-                            {{ $t('deals.discount') }}
-                        </van-checkbox>
+                        <h2>
+                            <van-checkbox @change="handleDiscountFilterChange" checked-color="#FFC320"
+                                v-model="squareDiscount" shape="square" icon-size="15">
+                                {{ $t('deals.discount') }}
+                            </van-checkbox>
+                        </h2>
+
                     </div>
                 </div>
                 <div>
@@ -485,64 +488,68 @@ const showBoole = () => {
 
     <div class="deals_data" v-if="data_List.length">
         <div v-for="item, index in data_List" :key="index">
-            <div class="data_left">
-                <div><img :src="item.image" alt=""></div>
-            </div>
-            <div class="data_right">
-                <h2>
-                    <NuxtLink :to="item.nuxt_url">{{ item.ajax_name }}</NuxtLink>
-                </h2>
-                <div class="data_flex">
-                    <div class="left">
-                        <span>{{ item.sku }}</span>
-                        <div>
-                            <input type="text" v-model="item.number"
-                                @input="calculate_price(item.number, item.price_format, item)">
-                            <button type="button" @click="pay_add(item, item.number)">Add</button>
-                        </div>
-                        <div>
-                            <span>{{ $t('deals.price') }}:</span>
-                            <span>{{ item.totalNumber }}</span>
-                            <span>{{ item.origin_price_format }}</span>
-                        </div>
-                    </div>
-                    <div :class="['right', item.is_hot == 1 ? 'active' : 'tFactive']">
-                        <div class="hot" v-if="item.is_hot == 1" v-for="value, i in item.volume_prices" :key="i">
+                <div class="data_left">
+                    <div><img :src="item.image" alt=""></div>
+                </div>
+                <div class="data_right">
+                    <h2>
+                        <NuxtLink :to="item.nuxt_url">{{ item.ajax_name }}</NuxtLink>
+                    </h2>
+                    <div class="data_flex">
+                        <div class="left">
+                            <span>{{ item.sku }}</span>
                             <div>
-                                <div v-if="value.number == 1"> <span>1 {{ $t('deals.price') }}</span> <span>{{
-                                    value.price_format
-                                        }}</span></div>
-                                <div v-if="value.number >= 1 && value.number < 10"> <span>1 - 10 {{ $t('deals.price')
-                                        }}</span> <span>{{
-                                            value.price_format }}</span></div>
-                                <div v-if="value.number >= 10 && value.number < 20"> <span>10 - 20 {{ $t('deals.price')
-                                        }}</span>
-                                    <span>{{ value.price_format }}</span>
-                                </div>
-                                <div v-if="value.number >= 20 && value.number < 100"> <span>20 - 99 {{ $t('deals.price')
-                                        }}</span>
-                                    <span>{{ value.price_format }}</span>
-                                </div>
-                                <div v-if="value.number >= 100"> <span>100+ {{ $t('deals.price') }}</span> <span>{{
-                                    value.price_format
-                                        }}</span></div>
+                                <input type="text" v-model="item.number"
+                                    @input="calculate_price(item.number, item.price_format, item)">
+                                <button type="button" @click="pay_add(item, item.number)">Add</button>
                             </div>
-                        </div>
-                        <div v-else>
                             <div>
-                                <span>{{ $t('deals.unit_price') }}:</span>
-                                <span>{{ item.price_format }}</span>
+                                <span>{{ $t('deals.price') }}:</span>
+                                <span>{{ item.totalNumber }}</span>
                                 <span>{{ item.origin_price_format }}</span>
                             </div>
-                            <div>
-                                <span>{{ $t("deals.ends_in") }}</span>
-                                <span>{{ 27 }}</span>
-                                <span> days <van-count-down class="deals_time" :time="time" /></span>
+                        </div>
+                        <div :class="['right', item.is_hot == 1 ? 'active' : 'tFactive']">
+                            <div class="hot" v-if="item.is_hot == 1" v-for="value, i in item.volume_prices" :key="i">
+                                <div>
+                                    <div v-if="value.number == 1"> <span>1 {{ $t('deals.price') }}</span> <span>{{
+                                        value.price_format
+                                            }}</span></div>
+                                    <div v-if="value.number >= 1 && value.number < 10"> <span>1 - 10 {{
+                                        $t('deals.price')
+                                            }}</span> <span>{{
+                                                value.price_format }}</span></div>
+                                    <div v-if="value.number >= 10 && value.number < 20"> <span>10 - 20 {{
+                                        $t('deals.price')
+                                            }}</span>
+                                        <span>{{ value.price_format }}</span>
+                                    </div>
+                                    <div v-if="value.number >= 20 && value.number < 100"> <span>20 - 99 {{
+                                        $t('deals.price')
+                                            }}</span>
+                                        <span>{{ value.price_format }}</span>
+                                    </div>
+                                    <div v-if="value.number >= 100"> <span>100+ {{ $t('deals.price') }}</span> <span>{{
+                                        value.price_format
+                                            }}</span></div>
+                                </div>
+                            </div>
+                            <div v-else>
+                                <div>
+                                    <span>{{ $t('deals.unit_price') }}:</span>
+                                    <span>{{ item.price_format }}</span>
+                                    <span>{{ item.origin_price_format }}</span>
+                                </div>
+                                <div>
+                                    <span>{{ $t("deals.ends_in") }}</span>
+                                    <span>{{ 27 }}</span>
+                                    <span> days <van-count-down class="deals_time" :time="time" /></span>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
+
         </div>
     </div>
     <div v-else></div>

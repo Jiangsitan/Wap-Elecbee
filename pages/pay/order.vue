@@ -283,11 +283,24 @@ const isValidEmail = (email: string): boolean => {
     return emailRegex.test(email)
 }
 
+// 校验邮箱格式和是否为空
+const validateEmailForPayment = (): boolean => {
+    if (contact_form.value.value === "") {
+        showNotify({ type: 'danger', message: 'Please input email address' })
+        return false
+    } else if (!isValidEmail(contact_form.value.value)) {
+        showNotify({ type: 'danger', message: 'Please input a valid email address' })
+        return false
+    }
+    return true
+}
+
 const switch_focus = (val: number) => {
     if (val === 0) {
         switchfocus.value = true
     } else {
         switchfocus.value = false
+        // 失焦时进行校验
         if (contact_form.value.value === "") {
             showNotify({ type: 'danger', message: 'Please input email address' })
         } else if (!isValidEmail(contact_form.value.value)) {
@@ -370,9 +383,9 @@ const togglePayFormsDetails = async (val: number | string) => {
     if (delivery_form.discount == "" || delivery_form.name == "" || delivery_form.last_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
         checked_bol.value = 0
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
-    } else if (contact_form.value.value == "") {
+    } else if (!validateEmailForPayment()) {
         checked_bol.value = 0
-        return showNotify({ type: 'danger', message: 'Please input email address' })
+        return
     } else if (delivery_form.discount == 'China' && delivery_form.merchantTaxId == "") {
         checked_bol.value = 0
         return showNotify({ type: 'danger', message: 'Please fill in the address' })
@@ -658,6 +671,10 @@ const loadPayPalScript = () => {
 };
 
 const handlePayPalStandard = async () => {
+    // 校验邮箱
+    if (!validateEmailForPayment()) {
+        return
+    }
     // 格式化 billing 地址
     const billingDataForm = !delivery_bol.value ? {
         "address_1": bilingAddressForm.address,
@@ -729,8 +746,10 @@ const _check = ref<any>(0)
 const changeAddress_data = ref<any[]>([])
 const show_addreses = ref(0)
 const addressArray = ref<any[]>([])
+const addressArrayFiltered = ref<any[]>([])
 const addressArrayshow = ref(false)
 const addressArrayshow1 = ref(false)
+const searchEventChangeAddress = ref("")
 const changeAddress_form = reactive({
     Company: "",
     FirstName: "",
@@ -748,6 +767,10 @@ const addressArrayshows = function (num: number | string) {
     if (num == 0) {
         addressArrayshow.value = !addressArrayshow.value
         addressArrayshow1.value = false
+        if (addressArrayshow.value) {
+            addressArrayFiltered.value = [...addressArray.value]
+            searchEventChangeAddress.value = ''
+        }
     } else {
         addressArrayshow1.value = !addressArrayshow1.value
         addressArrayshow.value = false
@@ -779,6 +802,7 @@ const edit_addresses = async (num: any) => {
     show_addreses.value = 1
     if (num.id != "001") {
         addressArray.value = res.data.data.countries
+        addressArrayFiltered.value = [...res.data.data.countries]
         changeAddress_form.Company = num.country
         // 假设 name 字段包含完整姓名，需要拆分
         const fullName = num.name || ''
@@ -796,6 +820,7 @@ const edit_addresses = async (num: any) => {
         zones1.value = res_zoome?.data?.data?.zones
     } else {
         addressArray.value = res.data.data.countries
+        addressArrayFiltered.value = [...res.data.data.countries]
         changeAddress_form.Company = ""
         changeAddress_form.FirstName = ""
         changeAddress_form.LastName = ""
@@ -814,6 +839,8 @@ const changeEdit_addresses = async (elev: any, num: string | number) => {
     if (num == 0) {
         changeAddress_form.Company = elev.name
         addressArrayshow.value = false
+        searchEventChangeAddress.value = ''
+        addressArrayFiltered.value = [...addressArray.value]
         const res_zoome: any = await useCSRApi('account_address_zone', { "id": elev.id }, false, false)
         zones1.value = res_zoome.data.data.zones
         changeAddress_form.State = ""
@@ -825,6 +852,18 @@ const changeEdit_addresses = async (elev: any, num: string | number) => {
 const addressArra1 = function () {
     addressArrayshow.value = false
     addressArrayshow1.value = false
+}
+
+const search_event_change_address = () => {
+    const keyword = searchEventChangeAddress.value.trim().toLowerCase()
+
+    if (!keyword) {
+        addressArrayFiltered.value = [...addressArray.value]
+    } else {
+        addressArrayFiltered.value = addressArray.value.filter(item =>
+            item.name.toLowerCase().includes(keyword)
+        )
+    }
 }
 const changeAddress = async () => {
     // 确保 "Use a new address" 选项存在
@@ -898,8 +937,8 @@ const handin = async () => {
                 showPopup.value = false
                 orderSummary.value = res_meCode?.data?.data?.totals || null;
                 delivery_form.merchantTaxId = res_meCode?.data?.data?.address_relations && res_meCode?.data?.data?.address_relations?.merchantTaxId ? res_meCode?.data?.data?.address_relations?.merchantTaxId : '';
-                console.log(delivery_form.merchantTaxId,'delivery_form.merchantTaxId');
-                
+                console.log(delivery_form.merchantTaxId, 'delivery_form.merchantTaxId');
+
             }
 
         } else if (_check.value == "001") {
@@ -1006,8 +1045,8 @@ if (token.value) {
         delivery_form.code = addresses[0]?.zipcode;
         delivery_form.countryIds = addresses[0]?.country_id;
         delivery_form.merchantTaxId = Totaldata.value.address_relations && Totaldata.value.address_relations?.merchant_tax_id
-        ? Totaldata.value.address_relations?.merchant_tax_id
-        : '';  
+            ? Totaldata.value.address_relations?.merchant_tax_id
+            : '';
         const name_addresses = country_list.value.find((v) => {
             addresses[0]?.country === v.name
         })
@@ -1170,7 +1209,7 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                    }}</button>
+                }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
@@ -1247,12 +1286,11 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_etc"
-                        v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))"
+                    <van-field class="item_etc" 
                         @blur="validateEmail('merchantTaxId')" v-model="delivery_form.merchantTaxId"
-                        name="merchantTaxId" placeholder="RUT,CPF,NIN, Tax ID etc">
+                        name="merchantTaxId" placeholder="Tax Number">
                         <template #left-icon>
-                            <span class="text-red-500">*</span>
+                            <span v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))" class="text-red-500">*</span>
                         </template>
                     </van-field>
 
@@ -1345,11 +1383,10 @@ onMounted(async () => {
                         </template>
                     </van-field>
                     <van-field class="item_etc"
-                        v-show="['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))"
                         @blur="validateBillingEmail('merchantTaxId')" v-model="bilingAddressForm.merchantTaxId"
-                        name="merchantTaxId" placeholder="RUT,CPF,NIN, Tax ID etc">
+                        name="merchantTaxId" placeholder="Tax Number">
                         <template #left-icon>
-                            <span class="text-red-500">*</span>
+                            <span v-show="['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))" class="text-red-500">*</span>
                         </template>
                     </van-field>
 
@@ -1385,7 +1422,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -1419,7 +1456,7 @@ onMounted(async () => {
                             @click.stop="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
@@ -1430,7 +1467,7 @@ onMounted(async () => {
                             @click.stop="togglePayFormsDetails(3)">
                             <div>
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1598,7 +1635,18 @@ onMounted(async () => {
                                     <van-icon name="arrow-down" />
                                 </div>
                                 <ul class="changeItem" v-show="addressArrayshow">
-                                    <li @click="changeEdit_addresses(item, 0)" v-for="item in addressArray"
+                                    <li>
+                                        <input type="text" @input="search_event_change_address" v-model="searchEventChangeAddress"
+                                            placeholder="Search country..." @click.stop>
+                                        <button class="btn" type="button" @click.stop="search_event_change_address"><svg data-v-8dad4617=""
+                                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+                                                <path fill="currentColor"
+                                                    d="m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704">
+                                                </path>
+                                            </svg></button>
+                                    </li>
+                                    <i class="borders"></i>
+                                    <li @click="changeEdit_addresses(item, 0)" v-for="item in addressArrayFiltered"
                                         :key="item.id">
                                         {{ item.name }}
                                     </li>
@@ -1733,7 +1781,7 @@ onMounted(async () => {
             ul {
                 position: absolute;
                 top: 105%;
-                height: 200px;
+                max-height: 500px;
                 overflow: auto;
                 left: 0;
                 width: 100%;
@@ -1746,6 +1794,45 @@ onMounted(async () => {
                 li {
                     font-size: 22px;
                     margin-top: 10px;
+                    position: relative;
+
+                    input {
+                        width: 100%;
+                        border: 1px solid #B3B3B3;
+                        line-height: 56px;
+                        border-radius: 10px;
+                        padding: 16px 30px;
+                        font-size: 22px;
+                    }
+
+                    .btn {
+                        width: 28px;
+                        height: 28px;
+                        position: absolute;
+                        top: 50%;
+                        right: 20px;
+                        transform: translateY(-50%);
+                        background: transparent;
+                        border: none;
+                        padding: 0;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        svg {
+                            width: 100%;
+                            height: 100%;
+                        }
+                    }
+                }
+
+                .borders {
+                    background-color: #B3B3B3;
+                    display: block;
+                    width: 100%;
+                    height: 2px;
+                    margin: 20px 0px 30px;
                 }
             }
         }
@@ -2002,7 +2089,7 @@ onMounted(async () => {
         .pay_paypal,
         .pay_moneyOrder {
 
-            margin-top: 12px;
+            margin-top: 20px;
 
             >div:nth-child(1) {
                 display: flex;
@@ -2011,9 +2098,10 @@ onMounted(async () => {
                 border: 1px solid #B3B3B3;
                 border-radius: 10px;
                 padding: 17px 28px;
+                height:90px;
 
                 img {
-                    max-width: 108px;
+                    max-width: 136px;
                     height: auto;
                 }
 
@@ -2037,7 +2125,7 @@ onMounted(async () => {
 
                     span {
                         font-weight: 400;
-                        font-size: 22px;
+                        font-size: 28px;
                         color: #B3B3B3;
                         line-height: 1;
                         display: inline-block;
@@ -2115,7 +2203,7 @@ onMounted(async () => {
     width: 100%;
     left: 0;
     box-shadow: 3px 4px 6px 0px rgba(180, 132, 0, 0.12), -3px -4px 6px 0px rgba(180, 132, 0, 0.12);
-    z-index:9999;
+    z-index: 9;
 
     .footer_btn {
         background: #FFC320;

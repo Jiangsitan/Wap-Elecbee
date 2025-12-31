@@ -18,7 +18,7 @@ useHead({
     meta: [
         { name: 'description', content: () => t('seo.theme.description') },
         { name: 'keywords', content: () => t('seo.theme.keywords') }
-    ]
+    ],
 })
 const input_value = ref("")
 const category_tabData = ref<(any)>({})
@@ -27,12 +27,15 @@ const page = ref(1)
 const per_page = ref(20)
 const show_active = ref(false)
 const checked_bloone = ref(false)
+const { locale } = useI18n() 
 const page_Data = async function () {
     const res = await useApi('design_collection', {
         category_id: category_array.value,
         keyword: input_value.value,
         page: page.value,
         per_page: per_page.value,
+        currency_code: useCookie('currency').value || 'USD',
+        locale_name: locale.value || 'en',
     }, false, false);
     if (res?.data?.data) {
         category_tabData.value = res.data.data

@@ -31,6 +31,7 @@ const page_data = async () => {
     });
 };
 await page_data()
+
 const swipeRef = ref<SwipeInstance | null>(null);
 const prev = () => {
     if (swipeRef.value && typeof swipeRef.value.prev === 'function') {

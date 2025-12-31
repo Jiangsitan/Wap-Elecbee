@@ -9,7 +9,7 @@ useHead({
     meta: [
         { name: 'description', content: () => $t('seo.coupons.description') },
         { name: 'keywords', content: () => $t('seo.coupons.keywords') }
-    ]
+    ],
 })
 const breadcrumbItems = ref([
     {
@@ -164,7 +164,7 @@ const requests = async (coupon: any) => {
         </div>
 
         <div class="coupon_terms">
-            <h3>{{ $t('coupons.coupon_terms') }}</h3>
+            <h2>{{ $t('coupons.coupon_terms') }}</h2>
             <ul class="terms_list">
                 <li>{{ $t('coupons.terms_list_1') }}</li>
                 <li>{{ $t('coupons.terms_list_2') }}</li>
@@ -266,7 +266,7 @@ const requests = async (coupon: any) => {
 }
 
 
-.coupon_terms h3 {
+.coupon_terms h2 {
     position: relative;
     font-weight: 600;
     font-size: 24px;
@@ -275,7 +275,7 @@ const requests = async (coupon: any) => {
     line-height: 1;
 }
 
-.coupon_terms h3::before {
+.coupon_terms h2::before {
     content: "";
     display: block;
     width: 8px;

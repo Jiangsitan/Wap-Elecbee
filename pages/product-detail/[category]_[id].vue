@@ -74,7 +74,8 @@ const is_special = ref(0)
 const TotalData = ref()
 const pwdSubmit = async () => {
     try {
-        const res = await useApi('products', { id: route.params.id, name: route.params.category }, false)
+        const res = await useApi('products', { id: route.params.id, name: route.params.category,currency_code: useCookie('currency').value || 'USD',
+        locale_name: locale.value || 'en', }, false)
 
         TotalData.value = res.data.data.product
         productsStore.products.productsList = res.data.data
@@ -125,12 +126,13 @@ const pwdSubmit = async () => {
 }
 await pwdSubmit()
 useHead(() => {
+    const route = useRoute()
     return {
         title: productsStore.products.productsList.product.meta_title,
         meta: [
             { name: 'description', content: productsStore.products.productsList.product.meta_description },
             { name: 'keywords', content: productsStore.products.productsList.product.meta_keywords }
-        ]
+        ],
     }
 })
 const totals = ref(0)
@@ -442,13 +444,13 @@ const previewImage = (currentImg, allImages) => {
         <div class="layout">
             <div class="addcart_title">
                 <div>
-                    <h2>{{ productData.name_title }}</h2>
+                    <h1>{{ productData.name_title }}</h1>
                 </div>
                 <span>SKU:{{ productData.sku_info }}<img @click="copiedClick(`${productData.sku_info}`)"
-                        src="../../assets/images/Products/pic_07.png"></img></span>
+                        src="../../assets/images/Products/pic_07.png" /></span>
             </div>
             <div class="addcart_content">
-                <h2>{{ $t("product.in_stock") }} {{ productData.quantity }}</h2>
+                <div>{{ $t("product.in_stock") }} {{ productData.quantity }}</div>
                 <van-stepper style="padding: 5px 0;" v-model="numData" class="addcart_stepper" :integer="true"
                     button-size="36px" :max="999" input-width="80px" @change="stepperChange" />
                 <ul class="addcart_row">
@@ -457,7 +459,7 @@ const previewImage = (currentImg, allImages) => {
                         <span class="text-[#B3B3B3]">{{ numData }}</span>
                     </li>
                     <li>
-                        <p>{{ $t("pay.unit_price") }}</p>
+                        <p>{{ $t("product.unit_price") }}</p>
                         <div class="flex items-center mt-1">
                             <span
                                 :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red]' : 'text-[#333] font-bold text-sm'"><i
@@ -505,7 +507,7 @@ const previewImage = (currentImg, allImages) => {
                         <thead>
                             <tr>
                                 <th>{{ $t("product.qty") }}</th>
-                                <th>{{ $t("pay.unit_price") }}</th>
+                                <th>{{ $t("product.unit_price") }}</th>
                                 <th>{{ $t("cart.ext_price") }}</th>
                             </tr>
                         </thead>
@@ -587,19 +589,19 @@ const previewImage = (currentImg, allImages) => {
             <div class="datasheet_flex">
                 <div v-if="productData.specificationData.length" @click="peoductDatasheet(0)"
                     :class="{ active: tableDataactive === 0 }">
-                    {{ $t("user.specification") }}
+                    <h2>{{ $t("user.specification") }}</h2>
                 </div>
-                <!-- <div v-if="productData.description != ''" @click="peoductDatasheet(2)"
+                <div v-if="productData.description != ''" @click="peoductDatasheet(1)"
                     :class="{ active: tableDataactive === 1 }">
-                    {{ $t("cart.description") }}
-                </div> -->
-                <div v-if="productDetailData.product?.parameter?.datasheet != ''" @click="peoductDatasheet(1)"
-                    :class="{ active: tableDataactive === 1 }">
-                    {{ $t("cart.datasheet") }}
+                    <h2>{{ $t("cart.description") }}</h2>
                 </div>
-                <div @click="peoductDatasheet(2)" v-if="productData.reviews.length > 0"
+                <div v-if="productDetailData.product?.parameter?.datasheet != ''" @click="peoductDatasheet(2)"
                     :class="{ active: tableDataactive === 2 }">
-                    {{ $t("product.reviews") }}
+                    <h2>{{ $t("cart.datasheet") }}</h2>
+                </div>
+                <div @click="peoductDatasheet(3)" v-if="productData.reviews.length > 0"
+                    :class="{ active: tableDataactive === 3 }">
+                    <h2>{{ $t("product.reviews") }}</h2>
                 </div>
 
             </div>
@@ -636,11 +638,11 @@ const previewImage = (currentImg, allImages) => {
                             checkboxNum
                         }})</span> >></span>
             </div>
-            <!-- <div class="product-desc" v-if="productData.description != ''">
+            <div class="product-desc" id="secetion2" v-if="productData.description != ''">
                 <h2>{{ $t("product.description") }}</h2>
                 <div class="product-desc-content" v-html="productData.description"></div>
-            </div> -->
-            <div class="datasheet_resources" id="secetion2"
+            </div>
+            <div class="datasheet_resources" id="secetion3"
                 v-if="productDetailData.product?.certificates?.length > 0 || productDetailData.product?.parameter?.datasheet">
                 <h2>{{ $t("product.related_resources") }}</h2>
                 <div v-if="productDetailData.product?.parameter?.datasheet">
@@ -682,7 +684,7 @@ const previewImage = (currentImg, allImages) => {
                     <iframe style="width: 100%;height: 100%;" frameborder="0" :src="show_pdfImg" alt=""></iframe>
                 </div>
             </van-overlay>
-            <div class="datasheet_evaluate" id="secetion3">
+            <div class="datasheet_evaluate" id="secetion4">
                 <div class="evaluate_tit">{{ $t('product.all') }}<span>({{ productData.reviews.length }})</span></div>
                 <div class="evaluate_content">
                     <div class="left_tit">
@@ -730,15 +732,17 @@ const previewImage = (currentImg, allImages) => {
                 <div class="recommended_title">{{ $t("product.recommended_for_you") }}</div>
                 <Swiper :slides-per-view="3" :space-between="10" :modules="modules" class="mySwiper">
                     <SwiperSlide v-for="(item, index) in productData.recommend_product" :key="index">
-                        <div @click="productsNavlink(item.nuxt_url)"><img :src="item.image" alt=""></div>
+                        <div @click="productsNavlink(item.nuxt_url)">
+                            <img :src="item.image" alt="" class="product-image-rd">
+                        </div>
                         <div class="recommended_bottom">
                             <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">{{ item.sku
                                 }}</span>
-                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.ajax_name }}</div>
+                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.name_format }}</div>
                             <div class="recommended_flex">
                                 <div>
                                     <span>{{ item.price_format }}</span>
-                                    <span>{{ item.skus[0].origin_price_format }}</span>
+                                    <span v-if="item.skus[0].is_special == 1">{{ item.skus[0].origin_price_format }}</span>
                                 </div>
                                 <div @click="cartAdd(item)">
                                     <img src="../../assets/images/Products/pic_08.png" alt="">
@@ -810,6 +814,9 @@ const previewImage = (currentImg, allImages) => {
 .recommended_skuTit {
     font-weight: 500;
     font-size: 24px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .formBtn {
@@ -1658,7 +1665,7 @@ const previewImage = (currentImg, allImages) => {
     margin-left: 8px;
 }
 
-.addcart_title h2 {
+.addcart_title h1 {
     font-size: 26px;
     font-weight: 700;
     line-height: 1.4;
@@ -1801,5 +1808,9 @@ const previewImage = (currentImg, allImages) => {
     font-size: 24px !important;
     text-decoration: line-through;
     transform: translateY(2px);
+}
+.product-image-rd{
+    width: 220px;
+    height: 220px;
 }
 </style>

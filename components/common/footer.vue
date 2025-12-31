@@ -1,6 +1,7 @@
 <template>
     <div>
         <footer class="footer">
+            <h2 style="display: none;">Elecbee Footer</h2>
             <h3 class="title-exclusive text-center fz-36">
                 {{ $t('common.get_an_exclusive') }} <span class="text-[#ffc320]">{{ $t('common.10_off') }}</span>
             </h3>
@@ -24,7 +25,10 @@
             </div>
             <van-divider />
             <van-collapse v-model="activeNames" :border="false">
-                <van-collapse-item :title="$t('common.support_title')" name="1">
+                <van-collapse-item name="1">
+                    <template #title>
+                        <h3>{{ $t('common.support_title') }}</h3>
+                    </template>
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
@@ -57,7 +61,10 @@
                     </div>
                 </van-collapse-item>
 
-                <van-collapse-item :title="$t('common.account_title')" name="2">
+                <van-collapse-item name="2">
+                    <template #title>
+                        <h3>{{ $t('common.account_title') }}</h3>
+                    </template>
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">
@@ -76,7 +83,10 @@
                     </div>
                 </van-collapse-item>
 
-                <van-collapse-item :title="$t('common.service_title')" name="4">
+                <van-collapse-item name="4">
+                    <template #title>
+                        <h3>{{ $t('common.service_title') }}</h3>
+                    </template>
                     <div class="collapse-content">
                         <van-row>
                             <van-col span="12">

@@ -214,6 +214,7 @@
         "send_me_news_and_special_offers": "Senden Sie mir Neuigkeiten und Sonderangebote. Ich kann mich jederzeit abmelden.",
         "products": "Produkte",
         "search_placeholder": "Nach Produkten suchen...",
+        "search_country": "Land suchen..",
         "track_my_order": "Meine Bestellung verfolgen",
         "frequently_asked_questions": "Häufig gestellte Fragen",
         "international_shipping_info": "Informationen zum internationalen Versand",
@@ -247,6 +248,13 @@
         "please_select_items": "Bitte wählen Sie Artikel aus",
         "view_text": "Ansichten:",
         "pay_success": "Zahlung erfolgreich"
+    },
+    "couponModal": {
+        "title": "Cyber Week Siteweite Rabatte",
+        "collect_coupon": "Gutschein sammeln",
+        "learn_more": "Mehr erfahren",
+        "failed_to_collect": "Gutschein konnte nicht gesammelt werden",
+        "collected_successfully": "Gutschein erfolgreich gesammelt!"
     },
     "seo": {
         "home": {
@@ -368,6 +376,11 @@
             "keywords": "Elecbee, Themen-Seiten, Produktserien, Anwendungsszenarien, maßgeschneiderte Lösungen, kategorisierte Seiten, Produktkategorien, Branchenlösungen"
         },
         "freightAccounts":{
+            "title":"Elecbee Frachtkonten - Wählen und verwalten Sie Ihr Versandkonto",
+            "description":"Wählen und verwalten Sie Ihr Elecbee-Frachtkonto, indem Sie die Kontonummer eingeben, um Ihren Versandprozess zu optimieren.",
+            "keywords":"Elecbee, Frachtkonten, Versandkonto, Kontonummer, Fracht verwalten, Logistik"
+        },
+        "manageTaxNumber":{
             "title":"Steuernummer verwalten – Elecbee Händler-Steuer-ID",
             "description":"Geben Sie Ihre Händler-Steuer-ID und Steuernummer auf Elecbee einfach ein und verwalten Sie sie.",
             "keywords":"Händler-Steuer-ID, Steuernummer, Elecbee, Steuernummer verwalten, Umsatzsteuer-ID"
@@ -597,6 +610,7 @@
         "delivery_period_desc7": "EMS: 10–15 Werktage",
         "delivery_period_desc8": "Einschreibenpost: 15–30 Werktage",
         "returning": "Rückgabe",
+        "unit_price":"Einzelpreis",
         "returning_desc": "Rückgaben werden normalerweise akzeptiert, wenn sie innerhalb von 30 Tagen nach Versanddatum abgeschlossen werden. Bitte wenden Sie sich an den Kundendienst, um eine Rückgabegenehmigung zu erhalten. Die Teile sollten unbenutzt und in der Originalverpackung sein. Der Kunde trägt die Kosten für den Versand."
     },
     "user": {
@@ -788,6 +802,7 @@
         "coupons_are_waiting_them_expire": "Holen Sie sich Ihren Rabatt",
         "view_my_coupons": "Meine Gutscheine anzeigen",
         "valid_until": "Gültig bis",
+        "apply_to_over": "Gilt für Bestellungen über",
         "no_coupons_available_for_the_moment": "Derzeit sind keine Gutscheine verfügbar",
         "coupon_terms": "Gutscheinbedingungen",
         "terms_list_1": "Elecbee behält sich das Recht vor, jeden Gutschein jederzeit zu ändern oder zu stornieren.",

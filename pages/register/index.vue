@@ -132,7 +132,7 @@ useHead({
   meta: [
     { name: 'description', content: () => t('seo.register.description') },
     { name: 'keywords', content: () => t('seo.register.keywords') }
-  ]
+  ],
 })
 
 const { data, error } = await useApi('language_login_register', {}, false, false)

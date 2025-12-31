@@ -252,7 +252,7 @@ useHead({
     meta: [
         { name: 'description', content: () => t('seo.cart.description') },
         { name: 'keywords', content: () => t('seo.cart.keywords') }
-    ]
+    ],
 })
 
 

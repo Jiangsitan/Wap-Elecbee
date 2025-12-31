@@ -214,6 +214,7 @@
         "send_me_news_and_special_offers": "뉴스 및 특별 혜택을 받겠습니다. 언제든지 구독 취소가 가능합니다.",
         "products": "제품",
         "search_placeholder": "제품을 검색하세요...",
+        "search_country": "국가 검색..",
         "track_my_order": "내 주문 조회",
         "frequently_asked_questions": "자주 묻는 질문",
         "international_shipping_info": "국제 배송 정보",
@@ -247,6 +248,13 @@
         "please_select_items": "항목을 선택하세요",
         "view_text": "조회수:",
         "pay_success":"결제 성공"
+    },
+    "couponModal": {
+        "title": "사이버 위크 사이트 전체 할인",
+        "collect_coupon": "쿠폰 수집",
+        "learn_more": "자세히 알아보기",
+        "failed_to_collect": "쿠폰 수집 실패",
+        "collected_successfully": "쿠폰 수집 성공!"
     },
     "seo": {
         "home": {
@@ -368,6 +376,11 @@
             "keywords": "Elecbee, 테마 페이지, 제품 시리즈, 응용 시나리오, 맞춤형 솔루션, 카테고리별 페이지, 제품 카테고리, 업계 솔루션"
         },
         "freightAccounts":{
+            "title":"Elecbee 화물 계정 - 배송 계정 선택 및 관리",
+            "description":"계정 번호를 입력하여 Elecbee 화물 계정을 선택하고 관리하여 배송 프로세스를 간소화하세요.",
+            "keywords":"Elecbee, 화물 계정, 배송 계정, 계정 번호, 화물 관리, 물류"
+        },
+        "manageTaxNumber":{
             "title":"세금 번호 관리 – Elecbee 상인 세금 ID",
             "description":"Elecbee에서 상인 세금 ID와 세금 번호를 쉽게 입력하고 관리하세요.",
             "keywords":"상인 세금 ID, 세금 번호, Elecbee, 세금 번호 관리, VAT ID"
@@ -516,8 +529,8 @@
     },
     "product": {
         "eelcbee": "EELCBEE",
-    "related_resources": "관련 자료",
-    "products_specifications": "제품 사양",
+        "related_resources": "관련 자료",
+        "products_specifications": "제품 사양",
         "contact_sales": "영업팀 문의",
         "submit": "제출",
         "specifications": "사양",
@@ -597,6 +610,7 @@
         "delivery_period_desc7": "EMS: 10-15 영업일",
         "delivery_period_desc8": "등기 항공 우편: 15-30 영업일",
         "returning": "반품",
+        "unit_price":"탄가",
         "returning_desc": "배송일로부터 30일 이내에 반품을 완료하는 경우 일반적으로 반품이 승인됩니다. 반품 승인을 위해 고객 서비스에 문의하세요. 제품은 미사용 상태이며 원래 포장 상태여야 합니다. 고객은 반품 배송비를 부담해야 합니다."
     },
     "user": {
@@ -789,6 +803,7 @@
         "coupons_are_waiting_them_expire": "할인 혜택을 받으세요",
         "view_my_coupons": "내 쿠폰 보기",
         "valid_until": "사용 기한",
+        "apply_to_over": "주문 금액이 이상인 경우 적용",
         "no_coupons_available_for_the_moment": "현재 사용 가능한 쿠폰이 없습니다",
         "coupon_terms": "쿠폰 이용 약관",
         "terms_list_1": "Elecbee는 언제든지 쿠폰을 수정하거나 취소할 권리가 있습니다.",

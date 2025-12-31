@@ -8,7 +8,7 @@ useHead({
     meta: [
         { name: 'description', content: () => t('seo.about.description') },
         { name: 'keywords', content: () => t('seo.about.keywords') }
-    ]
+    ],
 })
 </script>
 
@@ -17,8 +17,8 @@ useHead({
     <div class="about_Banner">
         <div class="bannerImages"><img src="../../assets/images/about/about-us.png" alt=""></div>
         <div class="about_Text">
-            <h2>{{ $t('about.we_make_it_happen') }}</h2>
-            <p>{{ $t('about.your_global_electronic_components_factory_online') }}</p>
+            <p>{{ $t('about.we_make_it_happen') }}</p>
+            <h2>{{ $t('about.your_global_electronic_components_factory_online') }}</h2>
 
         </div>
     </div>
@@ -61,12 +61,12 @@ useHead({
         <div class="OurStrengths_images"><img src="../../assets/images/about/about-stock.Bl55I70z.png" alt=""></div>
         <div class="OurStrengths_text">
             <div>
-                <h2>{{ $t("about.in_stock_inventory") }}</h2>
+                <h3>{{ $t("about.in_stock_inventory") }}</h3>
                 <p class="txt"
                     v-html="$t('about.elecbee_in_stock_inventory').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
             </div>
             <div>
-                <h2> {{ $t("about.quantity_security") }}</h2>
+                <h3> {{ $t("about.quantity_security") }}</h3>
                 <div class="text_images">
                     <img src="../../assets/images/about/about-certificate-1.COwEO1YW.png" alt="">
                     <img src="../../assets/images/about/about-certificate-2.RTbR4vhO.png" alt="">
@@ -78,7 +78,7 @@ useHead({
                 <img src="../../assets/images/about/about-service.BXt1v6yU.png" alt="">
             </div>
             <div>
-                <h2>{{ $t("about.service_team") }}</h2>
+                <h3>{{ $t("about.service_team") }}</h3>
                 <p class="txt"
                     v-html="$t('about.elecbee_service_team').replace('ELECBEE', '<strong>ELECBEE</strong>')" />
             </div>
@@ -130,9 +130,9 @@ img {
     margin-top: 28px;
 }
 
-.OurStrengths_text>div:nth-child(1) h2,
-.OurStrengths_text>div:nth-child(2) h2,
-.OurStrengths_text>div:nth-child(3) h2 {
+.OurStrengths_text>div:nth-child(1) h3,
+.OurStrengths_text>div:nth-child(2) h3,
+.OurStrengths_text>div:nth-child(3) h3 {
     font-weight: 600;
     font-size: 28px;
     color: #333333;
@@ -273,7 +273,7 @@ img {
     width: 50%;
 }
 
-.about_Text h2 {
+.about_Text p {
     color: #232323;
     font-size: 6vw;
     font-weight: 600;
@@ -282,7 +282,7 @@ img {
     padding-bottom: 6px;
 }
 
-.about_Text p {
+.about_Text h2 {
     color: #6D7073;
     font-size: 2vw;
     line-height: 1.8;

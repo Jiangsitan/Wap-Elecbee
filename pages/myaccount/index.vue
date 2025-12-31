@@ -9,7 +9,7 @@
                     <i class="iconfont icon-ac_ic_yh"></i>
                     <span class="greeting-text">{{ $t('account.hi') }},{{ username }}</span>
                 </div>
-                <i class="iconfont icon-ac_ic_sz--" @click="goToSettings"></i>
+                <i :class="'iconfont icon-ac_ic_sz--'" @click="goToSettings"></i>
             </div>
 
 
@@ -84,6 +84,7 @@ const loginStore = useLoginStore()
 const localePath = useLocalePath()
 const accessToken = useCookie('access_token_wrap')
 const refreshToken = useCookie('refresh_token_wrap')
+
 
 // 面包屑导航
 const breadcrumbItems = ref([

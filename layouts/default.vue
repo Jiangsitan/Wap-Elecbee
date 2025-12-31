@@ -7,6 +7,7 @@
     <TabBar v-if="!route.path.includes('/pay/order')" />
     <van-number-keyboard safe-area-inset-bottom />
     <CommonBackToTop />
+    <CouponModal v-if="isHomePage" />
   </div>
   <div class="layout-container" v-else>
     <CommonHeader v-if="!route.path.includes('/pay/order')" />
@@ -16,17 +17,30 @@
     <TabBar v-if="!route.path.includes('/pay/order') && !route.path.includes('/product-detail')" />
     <van-number-keyboard safe-area-inset-bottom />
     <CommonBackToTop />
+    <CouponModal v-if="isHomePage" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, computed } from 'vue'
 import store from '~/store';
 const TabBar = defineAsyncComponent(() => import('~/components/common/TabBar.vue'))
+const CouponModal = defineAsyncComponent(() => import('~/components/common/CouponModal.vue'))
 const route = useRoute()
 const commonStore = store()
 const Bksessionid = useCookie('Bksessionid');
+
+// 规范化路径，移除语言前缀（如 /en 或 /zh_cn），用于判断是否为首页
+const normalizePath = (path: string) => {
+  return path.replace(/^\/(en|zh_cn|zh-cn|zh_tw|zh-tw|ja|ko|fr|de|es|it|pt|ru|ar|tr)(?=\/|$)/, '')
+}
+
+// 判断是否为首页
+const isHomePage = computed(() => {
+  const normalizedPath = normalizePath(route.path)
+  return normalizedPath === '/' || normalizedPath === ''
+})
 let loading = true
 // 仅在服务端执行，避免 SSR + CSR 双次调用
 if (process.server) {
@@ -35,11 +49,19 @@ if (process.server) {
     console.log(data)
     if (data) {
       Bksessionid.value = (data.data as { session_id: string }).session_id
-      commonStore.common.logoImg = (data.data as { logo: string }).logo
-      commonStore.common.logoLoginImg = (data.data as { login_logo: string }).login_logo
     }
   } catch (e) { }
 }
+
+const getCommonData = async () => {
+  const { data, error } = await useApi('get_site_data', {}, false, false)
+  if (data?.data) {
+    commonStore.common.logoImg = (data.data as { logo: string }).logo
+    commonStore.common.logoLoginImg = (data.data as { login_logo: string }).login_logo
+    commonStore.common.couponPopupData = (data.data as { site_popup: any }).site_popup
+  }
+}
+await getCommonData()
 
 const changeLanguage = async () => {
   // 获取完整的路径

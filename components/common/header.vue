@@ -11,7 +11,7 @@
                     <i class="iconfont icon-nav_search" @click="searchShow"></i>
                     <span @click="currencyShow = true" class="currency-code">{{ commonStore.common.currencyData.code
                         }}</span>
-                    <NuxtLink to="/cart">
+                    <NuxtLink :to="localePath('/cart')">
                         <i class="iconfont icon-nav_gwc"></i>
                     </NuxtLink>
                 </div>

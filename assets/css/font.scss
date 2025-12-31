@@ -1,21 +1,46 @@
+/* Regular Font */
+/* 1. 优先加载 Latin 包 (极小体积，覆盖英文/数字/西欧语言) */
 @font-face {
-    font-family: 'MiSans';
-    src:
-      url('https://cdn.elecbee.com/fonts/MiSans-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-    font-display:swap;
-  }
+  font-family: 'MiSans';
+  src: url('@/assets/iconfont/MiSans-Regular-Latin.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  /* 定义该字体包含的字符范围：ASCII + 常用西欧字符 */
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
+/* 2. 遇到 Latin 以外的字符 (日韩俄阿) 时，加载完整包 */
 @font-face {
-    font-family: 'MiSans';
-    src:
-      url('https://cdn.elecbee.com/fonts/MISANS-BOLD.TTF') format('truetype');
-    font-weight: bold;
-    font-style: normal;
-    font-display:swap;
-  }
-   
-  body {
-    font-family: 'MiSans',sans-serif !important;
-  }
+  font-family: 'MiSans';
+  src: url('@/assets/iconfont/MiSans-Regular.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-FFFF; /* 排除基础 Latin 范围 */
+}
+
+/* Bold Font */
+/* 1. Latin Bold */
+@font-face {
+  font-family: 'MiSans';
+  src: url('@/assets/iconfont/MISANS-BOLD-Latin.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 2. Full Bold */
+@font-face {
+  font-family: 'MiSans';
+  src: url('@/assets/iconfont/MISANS-BOLD.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-FFFF;
+}
+ 
+body {
+  font-family: 'MiSans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}

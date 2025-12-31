@@ -143,6 +143,7 @@ import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import store from '@/store'
 import { useEcommerce } from '@/composables/useEcommerce'
+import { OrderListType } from '@/types/order'
 const { trackProductAdd } = useEcommerce()
 
 const router = useRouter()
@@ -242,6 +243,7 @@ const getorder = async () => {
         page: currentPage.value,
         per_page: pageSize.value,
         status: filterSearch.status,
+        type: OrderListType.HISTORY
     }, false, false);
     const ordersData = data?.data as { orders?: any[]; count?: number } || {}
     orderList.value = ordersData.orders || []
@@ -275,6 +277,7 @@ const handleSearch = async () => {
             order_po: searchData.order_po,
             status: searchData.status,
             dateRange: searchData.dateRange,
+            type: OrderListType.HISTORY
         }, true, false);
 
     const ordersData = data?.data as { orders?: any[]; count?: number } || {}
@@ -287,7 +290,8 @@ const handlePageChange = async (page: number) => {
     currentPage.value = page
     const { data, error } = await useApi('account_order_list', {
         page: currentPage.value,
-        per_page: pageSize.value
+        per_page: pageSize.value,
+        type: OrderListType.HISTORY
     }, false, false);
     const ordersData = data?.data as { orders?: any[]; count?: number } || {}
     orderList.value = ordersData.orders || []

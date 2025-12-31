@@ -73,10 +73,10 @@ interface Category {
   label: string
   children?: { name: string; label: string }[]
 }
+const route = useRoute()
 const suggestFlag = ref(false);
 const activeCategory = ref(null);
 const faqData = ref<any>(null);
-const route = useRoute()
 const activeFaqs = ref<(string | number)[]>([])
 
 const state1 = ref('')

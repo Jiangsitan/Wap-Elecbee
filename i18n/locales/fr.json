@@ -214,6 +214,7 @@
     "send_me_news_and_special_offers": "Envoyez-moi des nouvelles et offres spéciales. Je peux me désabonner à tout moment.",
     "products": "Produits",
     "search_placeholder": "Rechercher des produits...",
+    "search_country": "Rechercher un pays..",
     "track_my_order": "Suivre ma commande",
     "frequently_asked_questions": "Questions fréquentes",
     "international_shipping_info": "Informations sur l'expédition internationale",
@@ -247,6 +248,13 @@
     "please_select_items": "Veuillez sélectionner des articles",
     "view_text": "Vues :",
     "pay_success":"Paiement réussi"
+  },
+  "couponModal": {
+    "title": "Réductions Cyber Week sur tout le site",
+    "collect_coupon": "Collecter le coupon",
+    "learn_more": "En savoir plus",
+    "failed_to_collect": "Échec de la collecte du coupon",
+    "collected_successfully": "Coupon collecté avec succès !"
   },
   "seo": {
         "home": {
@@ -368,6 +376,11 @@
             "keywords": "Elecbee, pages thématiques, séries de produits, scénarios d'application, solutions sur mesure, pages catégorisées, catégories de produits, solutions industrielles"
         },
         "freightAccounts":{
+            "title":"Comptes de Fret Elecbee - Sélectionnez et Gérez Votre Compte d'Expédition",
+            "description":"Sélectionnez et gérez votre compte de fret Elecbee en saisissant le numéro de compte pour rationaliser votre processus d'expédition.",
+            "keywords":"Elecbee, comptes de fret, compte d'expédition, numéro de compte, gérer le fret, logistique"
+        },
+        "manageTaxNumber":{
             "title":"Gérer le numéro de taxe – ID de taxe du marchand Elecbee",
             "description":"Saisissez et gérez facilement votre ID de taxe du marchand et numéro de taxe sur Elecbee.",
             "keywords":"ID de taxe du marchand, numéro de taxe, Elecbee, gérer numéro de taxe, ID de TVA"
@@ -597,6 +610,7 @@
     "delivery_period_desc7": "EMS : 10 à 15 jours ouvrables",
     "delivery_period_desc8": "Courrier aérien recommandé : 15 à 30 jours ouvrables",
     "returning": "Retours",
+    "unit_price":"P. Unitaire",
     "returning_desc": "Les retours sont généralement acceptés dans les 30 jours suivant l'expédition, veuillez contacter le service client pour obtenir une autorisation de retour. Les pièces doivent être neuves et dans leur emballage d'origine. Le client doit prendre en charge les frais d'expédition."
   },
   "user": {
@@ -788,6 +802,7 @@
     "coupons_are_waiting_them_expire": "Réclamez votre réduction",
     "view_my_coupons": "Voir mes coupons",
     "valid_until": "Valable jusqu'au",
+    "apply_to_over": "S'applique aux commandes supérieures à",
     "no_coupons_available_for_the_moment": "Aucun coupon disponible pour le moment",
     "coupon_terms": "Conditions des coupons",
     "terms_list_1": "Elecbee se réserve le droit de modifier ou d'annuler tout coupon à tout moment.",

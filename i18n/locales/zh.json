@@ -214,6 +214,7 @@
     "send_me_news_and_special_offers": "发送新闻和特别优惠给我。我可随时取消订阅。",
     "products": "产品",
     "search_placeholder": "搜索产品...",
+    "search_country": "搜索国家..",
     "track_my_order": "我的订单追踪",
     "frequently_asked_questions": "常见问题",
     "international_shipping_info": "国际配送信息",
@@ -236,6 +237,13 @@
     "added_to_cart": "已加入购物车",
     "please_select_items": "请先选择商品",
     "pay_success": "支付成功"
+  },
+  "couponModal": {
+    "title": "网络周全场折扣",
+    "collect_coupon": "领取优惠券",
+    "learn_more": "了解更多",
+    "failed_to_collect": "领取优惠券失败",
+    "collected_successfully": "优惠券领取成功！"
   },
   "seo": {
         "home": {
@@ -357,6 +365,11 @@
             "keywords": "Elecbee, 主题页面, 产品系列, 应用场景, 定制解决方案, 分类页面, 产品类别, 行业解决方案"
         },
         "freightAccounts":{
+            "title":"Elecbee货运账户 - 选择和管理您的运输账户",
+            "description":"通过输入账户号码来选择和管理您的Elecbee货运账户，简化您的运输流程。",
+            "keywords":"Elecbee, 货运账户, 运输账户, 账户号码, 管理货运, 物流"
+        },
+        "manageTaxNumber":{
             "title":"管理税号 – Elecbee商户税号",
             "description":"在Elecbee上轻松输入和管理您的商户税号和税号。",
             "keywords":"商户税号, 税号, Elecbee, 管理税号, 增值税号"
@@ -585,6 +598,7 @@
     "delivery_period_desc7": "EMS：10-15个工作日",
     "delivery_period_desc8": "挂号航空邮件：15-30个工作日",
     "returning": "退货",
+    "unit_price":"单价",
     "shipping_options_desc": "我们提供DHL、FedEx、EMS、顺丰速运和挂号航空邮件国际配送服务。",
     "returning_desc": "通常在发货日期30天内完成退货申请。请联系客服获得退货授权。商品须未使用且保持原包装。运费由客户承担。"
   },
@@ -774,6 +788,7 @@
     "coupons_are_waiting_them_expire": "您的优惠券正在等待使用，不要让它们过期！",
     "view_my_coupons": "查看我的优惠券",
     "valid_until": "有效期至",
+    "apply_to_over": "适用于订单满",
     "no_coupons_available_for_the_moment": "目前暂无可用优惠券",
     "coupon_terms": "优惠券条款",
     "terms_list_1": "Elecbee保留随时修改或取消任何优惠券的权利。",

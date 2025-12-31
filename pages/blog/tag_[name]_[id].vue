@@ -52,7 +52,6 @@
 import { ref, reactive, toRefs, onMounted, toRaw, watch, computed } from 'vue'
 import { useRouter, useRoute, onBeforeRouteUpdate } from "vue-router"
 import { useApi } from '~/composables/useHttp'
-
 const route = useRoute()
 const active = ref<number | string>(0)
 // 添加弹窗控制
@@ -71,7 +70,7 @@ const breadcrumbItems = ref([
 const page = ref(1)
 const currentPage = ref(1)
 const blogData = ref<any>()
-
+const { locale } = useI18n()
 // 获取博客数据的函数
 const fetchBlogData = async (pageNum: number = 1) => {
     try {
@@ -80,6 +79,8 @@ const fetchBlogData = async (pageNum: number = 1) => {
         const data: any = await useApi('tags', {
             name,
             id,
+            currency_code: useCookie('currency').value || 'USD',
+            locale_name: locale.value || 'en',
         })
         console.log('data', data);
         blogData.value = data.data.data

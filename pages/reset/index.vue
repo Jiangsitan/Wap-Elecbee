@@ -96,6 +96,7 @@ const form = reactive({
 })
 const togglePwd = ref<boolean>(false)
 
+
 const validateConfirmPassword = (val: string) => {
     return val === form.password
 }

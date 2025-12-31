@@ -214,6 +214,7 @@
     "send_me_news_and_special_offers": "Inviami novità e offerte speciali. Posso annullare l'iscrizione in qualsiasi momento.",
     "products": "Prodotti",
     "search_placeholder": "Cerca prodotti...",
+    "search_country": "Cerca paese..",
     "track_my_order": "Traccia il Mio Ordine",
     "frequently_asked_questions": "Domande Frequenti",
     "international_shipping_info": "Informazioni Spedizione Internazionale",
@@ -247,6 +248,13 @@
     "please_select_items": "Per favore seleziona gli articoli",
     "view_text": "Visualizzazioni:",
     "pay_success":"Pagamento riuscito"
+  },
+  "couponModal": {
+    "title": "Sconti Cyber Week su tutto il sito",
+    "collect_coupon": "Raccogli coupon",
+    "learn_more": "Scopri di più",
+    "failed_to_collect": "Impossibile raccogliere il coupon",
+    "collected_successfully": "Coupon raccolto con successo!"
   },
   "seo": {
         "home": {
@@ -368,6 +376,11 @@
             "keywords": "Elecbee, pagine tematiche, serie di prodotti, scenari di applicazione, soluzioni su misura, pagine categorizzate, categorie di prodotti, soluzioni industriali"
         },
         "freightAccounts":{
+            "title":"Account di Spedizione Elecbee - Seleziona e Gestisci il Tuo Account di Spedizione",
+            "description":"Seleziona e gestisci il tuo account di spedizione Elecbee inserendo il numero di account per semplificare il processo di spedizione.",
+            "keywords":"Elecbee, account di spedizione, account di spedizione, numero di account, gestire spedizione, logistica"
+        },
+        "manageTaxNumber":{
             "title":"Gestisci numero di imposta – ID imposta commerciante Elecbee",
             "description":"Inserisci e gestisci facilmente il tuo ID imposta commerciante e numero di imposta su Elecbee.",
             "keywords":"ID imposta commerciante, numero di imposta, Elecbee, gestisci numero di imposta, ID IVA"
@@ -597,6 +610,7 @@
     "delivery_period_desc7": "EMS: 10-15 giorni lavorativi",
     "delivery_period_desc8": "Posta Aerea Raccomandata: 15-30 giorni lavorativi",
     "returning": "Reso",
+    "unit_price":"P.Unit.",
     "returning_desc": "I resi sono normalmente accettati se completati entro 30 giorni dalla data di spedizione, si prega di contattare il servizio clienti per ottenere un'autorizzazione al reso. Gli articoli devono essere inutilizzati e nella confezione originale. Il cliente deve sostenere i costi di spedizione."
   },
   "user": {
@@ -788,6 +802,7 @@
     "coupons_are_waiting_them_expire": "Richiedi il tuo sconto",
     "view_my_coupons": "Visualizza i miei coupon",
     "valid_until": "Valido fino al",
+    "apply_to_over": "Si applica agli ordini superiori a",
     "no_coupons_available_for_the_moment": "Nessun coupon disponibile al momento",
     "coupon_terms": "Termini coupon",
     "terms_list_1": "Elecbee si riserva il diritto di modificare o annullare qualsiasi coupon in qualsiasi momento.",

@@ -214,6 +214,7 @@
         "send_me_news_and_special_offers": "Bana haberler ve özel teklifler gönderin. Her zaman abonelikten çıkabilirim.",
         "products": "Ürünler",
         "search_placeholder": "Ürünleri ara...",
+        "search_country": "Ülke ara..",
         "track_my_order": "Siparişimi Takip Et",
         "frequently_asked_questions": "Sıkça Sorulan Sorular",
         "international_shipping_info": "Uluslararası Kargo Bilgisi",
@@ -247,6 +248,13 @@
         "please_select_items": "Lütfen ürünleri seçin",
         "view_text": "Görüntüleme:",
         "pay_success":"Ödeme başarılı"
+    },
+    "couponModal": {
+        "title": "Cyber Week Tüm Sitede İndirimler",
+        "collect_coupon": "Kupon Topla",
+        "learn_more": "Daha fazla bilgi",
+        "failed_to_collect": "Kupon toplama başarısız",
+        "collected_successfully": "Kupon başarıyla toplandı!"
     },
     "seo": {
         "home": {
@@ -368,6 +376,11 @@
             "keywords": "Elecbee, tema sayfaları, ürün serileri, uygulama senaryoları, özel çözümler, kategorize edilmiş sayfalar, ürün kategorileri, endüstri çözümleri"
         },
         "freightAccounts":{
+            "title":"Elecbee Kargo Hesapları - Gönderi Hesabınızı Seçin ve Yönetin",
+            "description":"Gönderi sürecinizi kolaylaştırmak için hesap numarasını girerek Elecbee kargo hesabınızı seçin ve yönetin.",
+            "keywords":"Elecbee, kargo hesapları, gönderi hesabı, hesap numarası, kargo yönetimi, lojistik"
+        },
+        "manageTaxNumber":{
             "title":"Vergi Numarası Yönetimi – Elecbee Satıcı Vergi Kimliği",
             "description":"Elecbee'de satıcı vergi kimliğinizi ve vergi numaranızı kolayca girin ve yönetin.",
             "keywords":"satıcı vergi kimliği, vergi numarası, Elecbee, vergi numarası yönetimi, KDV kimliği"
@@ -597,6 +610,7 @@
         "delivery_period_desc7": "EMS: 10-15 iş günü",
         "delivery_period_desc8": "Kayıtlı Hava Postası: 15-30 iş günü",
         "returning": "İade",
+        "unit_price":"Birim Fiyat",
         "returning_desc": "İade, gönderim tarihinden itibaren 30 gün içinde tamamlandığında genellikle kabul edilir, lütfen iade yetkilendirmesi için müşteri hizmetleriyle iletişime geçin. Parçalar kullanılmamış ve orijinal ambalajında olmalıdır. Müşteri gönderim ücretinden sorumludur."
     },
     "user": {
@@ -789,6 +803,7 @@
         "coupons_are_waiting_them_expire": "İndirim Kuponunuzu Alın",
         "view_my_coupons": "Kuponlarımı Görüntüle",
         "valid_until": "Geçerlilik Tarihi",
+        "apply_to_over": "Şu tutarın üzerindeki siparişlere uygulanır",
         "no_coupons_available_for_the_moment": "Şu anda kullanılabilir kupon yok",
         "coupon_terms": "Kupon Şartları",
         "terms_list_1": "Elecbee, herhangi bir kuponu her zaman değiştirme veya iptal etme hakkını saklı tutar.",

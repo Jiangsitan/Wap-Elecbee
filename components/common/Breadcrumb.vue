@@ -2,10 +2,11 @@
   <div class="breadcrumb-container">
     <div class="breadcrumb-items">
       <template v-for="(item, index) in items" :key="index">
-        <NuxtLink :to="item.path">
+        <NuxtLink :to="localePath(item.path)">
           <li class="breadcrumb-item" :class="{ 'active': index === items.length - 1 }" @click="handleClick(item)">
             <van-icon name="wap-home" v-if="item.title.toLowerCase() === $t('common.home').toLowerCase()" />
-            {{ item.title }}
+            <h1 v-if="isCouponsPage && index === items.length - 1">{{ item.title }}</h1>
+            <template v-else>{{ item.title }}</template>
           </li>
         </NuxtLink>
           <li class="ml-1 mr-1" v-if="index != items.length - 1">/</li>
@@ -16,8 +17,8 @@
 </template>
 
 <script setup lang="ts">
-import { withDefaults, defineProps } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 
 interface BreadcrumbItem {
   title: any
@@ -33,7 +34,13 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const router = useRouter()
+const route = useRoute()
 const localePath = useLocalePath()
+
+const isCouponsPage = computed(() => {
+  return route.path.includes('/coupons')
+})
+
 const handleClick = (item: BreadcrumbItem) => {
   if (item.path) {
     router.push(localePath(item.path))
@@ -68,6 +75,15 @@ const handleClick = (item: BreadcrumbItem) => {
     .van-icon {
       margin-right: 8px;
       font-size: 32px;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 0;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      display: inline;
     }
 
     &:last-of-type {

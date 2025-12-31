@@ -11,7 +11,8 @@
       <van-swipe-item v-for="(banner, index) in homeStore.home.homeData?.banners.image" :key="index">
         <div class="banner-content">
           <NuxtLink :to="localePath(banner.jump_url)">
-            <img :src="banner.images_url" :alt="banner.name" class="banner-bg">
+            <img :src="banner.images_url" :alt="banner.name" class="banner-bg" width="710" height="338"
+              fetchpriority="high" loading="eager">
           </NuxtLink>
         </div>
       </van-swipe-item>
@@ -19,24 +20,24 @@
     <div class="nav-grid">
       <div class="nav-item">
         <div class="nav-icon hot">
-          <img src="@/assets/images/wap-home/home.png" alt="home">
+          <img src="@/assets/images/wap-home/home.png" alt="home" width="40" height="40" loading="lazy">
         </div>
-        <span><span class="hot-text">100000+<span style="display: none;">1111</span>
+        <span><span class="hot-text">100000+
           </span>
           <div class="hot-text-sm">{{ $t('home.products') }}</div>
         </span>
       </div>
       <div class="nav-item">
         <div class="nav-icon new">
-          <img src="@/assets/images/wap-home/box.png" alt="box">
+          <img src="@/assets/images/wap-home/box.png" alt="box" width="40" height="40" loading="lazy">
         </div>
-        <span><span class="hot-text">{{ $t('home.full_line') }}</span>
+        <h1 class="font-normal"><span class="hot-text">{{ $t('home.full_line') }}</span>
           <div class="hot-text-sm">{{ $t('home.store') }}</div>
-        </span>
+        </h1>
       </div>
       <div class="nav-item">
         <div class="nav-icon stock">
-          <img src="@/assets/images/wap-home/cart.png" alt="cart">
+          <img src="@/assets/images/wap-home/cart.png" alt="cart" width="40" height="40" loading="lazy">
         </div>
         <span><span class="hot-text">30-{{ $t('home.day') }} </span>
           <div class="hot-text-sm">{{ $t('home.return_guarantee') }}</div>
@@ -44,7 +45,7 @@
       </div>
       <div class="nav-item">
         <div class="nav-icon promotion">
-          <img src="@/assets/images/wap-home/setting.png" alt="setting">
+          <img src="@/assets/images/wap-home/setting.png" alt="setting" width="40" height="40" loading="lazy">
         </div>
         <span><span class="hot-text">1-{{ $t('home.year') }}</span>
           <div class="hot-text-sm">{{ $t('home.warranty') }}</div>
@@ -57,18 +58,20 @@
       <van-tabs v-model:active="activeTab">
         <van-tab>
           <template #title>
-            <div class="font-bold">
-              {{ $t('home.hot') }}
-            </div>
-            <div class="fz-18">
-              {{ $t('home.categories') }}
-            </div>
+            <h2>
+              <div class="font-bold">
+                {{ $t('home.hot') }}
+              </div>
+              <div class="fz-18">
+                {{ $t('home.categories') }}
+              </div>
+            </h2>
           </template>
           <div class="tab-content">
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[0].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
+                :alt="categoryItem.detail.name" width="325" height="290" loading="lazy">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -78,18 +81,20 @@
         <van-tab>
 
           <template #title>
-            <div class="font-bold">
-              {{ $t('home.promotion') }}
-            </div>
-            <div class="fz-18">
-              {{ $t('home.products') }}
-            </div>
+            <h2>
+              <div class="font-bold">
+                {{ $t('home.promotion') }}
+              </div>
+              <div class="fz-18">
+                {{ $t('home.products') }}
+              </div>
+            </h2>
           </template>
           <div class="tab-content">
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[1].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
+                :alt="categoryItem.detail.name" width="325" height="290" loading="lazy">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -97,31 +102,34 @@
                 <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
                   categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1">{{
                     categoryItem.detail.origin_price_format
-                    }}</span></span>
+                  }}</span></span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
             </div>
           </div>
-          <div class="learn-more" @click="navigateTo(localePath('/deals'))" v-if="homeStore.home.homeData?.index_tab_list[1]?.promotion?.status != 2">{{ $t('add_cart_popup.learn_more')
-          }}<i class="iconfont icon-arrow-double-left"></i>
+          <div class="learn-more" @click="navigateTo(localePath('/deals'))"
+            v-if="homeStore.home.homeData?.index_tab_list[1]?.promotion?.status != 2">{{ $t('add_cart_popup.learn_more')
+            }}<i class="iconfont icon-arrow-double-left"></i>
           </div>
         </van-tab>
         <van-tab>
 
           <template #title>
-            <div class="font-bold">
-              {{ $t('home.new') }}
-            </div>
-            <div class="fz-18">
-              {{ $t('home.arrivals') }}
-            </div>
+            <h2>
+              <div class="font-bold">
+                {{ $t('home.new') }}
+              </div>
+              <div class="fz-18">
+                {{ $t('home.arrivals') }}
+              </div>
+            </h2>
           </template>
           <div class="tab-content">
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[2].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
+                :alt="categoryItem.detail.name" width="325" height="290" loading="lazy">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -129,7 +137,7 @@
                 <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
                   categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1"> {{
                     categoryItem.detail.origin_price_format
-                    }}</span></span>
+                  }}</span></span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
@@ -142,18 +150,20 @@
         <van-tab>
 
           <template #title>
-            <div class="font-bold">
-              {{ $t('home.us') }}
-            </div>
-            <div class="fz-18">
-              {{ $t('home.local_stock') }}
-            </div>
+            <h2>
+              <div class="font-bold">
+                {{ $t('home.us') }}
+              </div>
+              <div class="fz-18">
+                {{ $t('home.local_stock') }}
+              </div>
+            </h2>
           </template>
           <div class="tab-content">
             <div v-for="(categoryItem, itemIndex) in homeStore.home.homeData?.index_tab_list[3].data" :key="itemIndex"
               class="category-item" @click="navigateToCategory(categoryItem)">
               <img :src="categoryItem.image ? categoryItem.image : categoryItem.detail.image"
-                :alt="categoryItem.detail.name">
+                :alt="categoryItem.detail.name" width="325" height="290" loading="lazy">
               <div class="category-overlay">
                 <h3>{{ categoryItem.detail.name }}</h3>
               </div>
@@ -185,7 +195,8 @@
           <div class="space-home mr-2"></div>{{ $t('home.recommendation') }}
         </h2>
         <van-button plain type="primary" class="shop-more" color="#535353"
-          @click="navigateTo(homeStore.home.homeData?.recommend_product[0].url, { external: true })">{{ $t('home.more') }}
+          @click="navigateTo(homeStore.home.homeData?.recommend_product[0].url, { external: true })">{{ $t('home.more')
+          }}
           <i class="iconfont icon-arrow-double-left"></i></van-button>
       </div>
 
@@ -194,7 +205,8 @@
         <van-swipe-item v-for="(series, index) in homeStore.home.homeData?.recommend_product.slice(0, 1) || []"
           :key="index">
           <div class="series-slide">
-            <img :src="series.image" :alt="series.name || 'Product'" class="series-bg" @click="navigateTo(series.url, { external: true })">
+            <img :src="series.image" :alt="series.name || 'Product'" class="series-bg" width="710" height="198"
+              loading="lazy" @click="navigateTo(series.url, { external: true })">
           </div>
         </van-swipe-item>
         <template #indicator="{ active, total }">
@@ -228,7 +240,7 @@
         <van-swipe-item v-for="(blog, index) in homeStore.home.homeData?.recommend_page || []" :key="index"
           @click="navigateTo(localePath(blog.detail.nuxt_url))">
           <div class="blog-card">
-            <img :src="blog.detail?.image" :alt="blog.detail?.title">
+            <img :src="blog.detail?.image" :alt="blog.detail?.title" width="280" height="180" loading="lazy">
             <div class="blog-info">
 
               <h3>{{ blog.detail?.title || '##' }}</h3>
@@ -255,7 +267,7 @@ useHead({
   meta: [
     { name: 'description', content: () => $t('seo.home.description') },
     { name: 'keywords', content: () => $t('seo.home.keywords') }
-  ]
+  ],
 })
 
 const homeStore = store()
@@ -269,7 +281,7 @@ const seriesAutoplay = 6000
 const seriesProgress = ref(0)
 const homeData = ref<HomeApiResponse | null>(null);
 
-const { data, error } = await useApi('single_home', {'model':'2'}, false)
+const { data, error } = await useApi('single_home', { 'model': '2' }, false)
 homeData.value = ((data as any)?.data as HomeApiResponse) || null;
 homeStore.home.homeData = homeData.value
 
@@ -570,10 +582,19 @@ watch(
 
       }
 
-      span {
+      span,
+      h1 {
 
         color: #333;
         text-align: center;
+      }
+
+      h1 {
+        transform: translateY(8px);
+
+        .hot-text-sm {
+          transform: translateY(4px);
+        }
       }
     }
 

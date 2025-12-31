@@ -92,7 +92,7 @@ useHead({
   meta: [
     { name: 'description', content: () => $t('seo.login.description') },
     { name: 'keywords', content: () => $t('seo.login.keywords') }
-  ]
+  ],
 })
 const pwdSubmit = async (values: any) => {
   loading.value = true

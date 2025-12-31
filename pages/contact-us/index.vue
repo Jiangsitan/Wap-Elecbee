@@ -72,7 +72,7 @@ useHead(() => {
         meta: [
             { name: 'description', content: t("contact.description") },
             { name: 'keywords', content: t("contact.keywords") }
-        ]
+        ],
     }
 })
 </script>

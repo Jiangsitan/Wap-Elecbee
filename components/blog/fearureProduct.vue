@@ -3,48 +3,40 @@
     <h2 class="section-title">{{ $t('blog.featured_products') }}</h2>
     <div class="products-container">
       <div class="swipe-wrapper">
-        <button 
-          class="nav-btn prev-btn" 
-          @click="prevSlide"
-          :disabled="currentIndex === 0"
-        >
+        <button class="nav-btn prev-btn" @click="prevSlide" :disabled="currentIndex === 0">
           <span class="arrow-icon">‹</span>
         </button>
-        <van-swipe 
-          ref="swipeRef"
-          :loop="false" 
-          :show-indicators="false" 
-          class="products-swipe"
-          @change="onSwipeChange"
-        >
+        <van-swipe ref="swipeRef" :loop="false" :show-indicators="false" class="products-swipe" @change="onSwipeChange">
           <van-swipe-item v-for="(product, index) in products" :key="index" class="swipe-item">
             <div class="product-card">
               <div class="product-image-wrapper">
-                <img :src="product.image || product.ajax_image || ''" :alt="getProductName(product)" class="product-image" />
+                <img :src="product.image || product.ajax_image || ''" :alt="getProductName(product)"
+                  class="product-image" />
               </div>
               <div class="product-info">
                 <div class="product-id">{{ getProductSku(product) }}</div>
                 <div class="product-desc">{{ truncateText(getProductName(product), 50) }}</div>
-                <div class="price-row">
-                  <div class="price-container">
-                    <span class="current-price">{{ product.master_sku?.price_format }}</span>
-                    <span v-if="product.master_sku?.is_special == 1" class="original-price">
-                     {{ product.master_sku?.origin_price_format }}
-                    </span>
+                <div class="price-row flex items-center justify-between">
+                  <div>
+                    <div class="current-price">{{ product.master_sku?.price_format }}</div>
+                    <div class="original-price" v-if="product.master_sku?.is_special == 1">
+                      {{ product.master_sku?.origin_price_format }}
+                    </div>
                   </div>
                   <button class="add-cart-btn" @click.stop.prevent="onAddToCart(product, index)">
                     <i class="iconfont icon-nav_gwc"></i>
                   </button>
+
+
+                  
                 </div>
+
+
               </div>
             </div>
           </van-swipe-item>
         </van-swipe>
-        <button 
-          class="nav-btn next-btn" 
-          @click="nextSlide"
-          :disabled="currentIndex >= props.products.length - 1"
-        >
+        <button class="nav-btn next-btn" @click="nextSlide" :disabled="currentIndex >= props.products.length - 1">
           <span class="arrow-icon">›</span>
         </button>
       </div>
@@ -302,9 +294,6 @@ const onAddToCart = async (product: Product, index: number) => {
   }
 
   .price-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     margin-top: auto;
   }
 

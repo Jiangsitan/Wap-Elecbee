@@ -12,7 +12,7 @@
                                 :class="{ 'rotate-up': showCategoryPopup }" />
                         </div>
                     </template>
-                </van-tab> -->
+</van-tab> -->
             </van-tabs>
 
             <!-- 下拉菜单 -->
@@ -56,7 +56,7 @@
                 <BlogFearureProduct :products="blogData?.recommend_product || []" />
                 <BlogTagCloud :tags="blogData?.featured_parts || []" />
                 <BlogRecentPosts :recent-posts="blogData?.recent_posts || []" />
-                
+
             </div>
             <van-pagination v-model="currentPage" :total-items="totalItems" :items-per-page="20" :show-page-size="5"
                 force-ellipses mode="multi">
@@ -99,7 +99,7 @@ console.log('category_id:', category_id)
 const page = ref(1)
 const currentPage = ref(1)
 const blogData = ref<any>()
-
+const { locale } = useI18n()
 // 设置active tab的函数
 const setActiveTab = async () => {
     if (!blogData.value?.category_list) return
@@ -142,7 +142,9 @@ const fetchBlogData = async (pageNum: number = 1) => {
     try {
         const data: any = await useApi('page_category', {
             category_id: category_id.value,
-            page: pageNum
+            page: pageNum,
+            currency_code: useCookie('currency').value || 'USD',
+            locale_name: locale.value || 'en',
         })
         console.log('data', data);
         blogData.value = data.data.data

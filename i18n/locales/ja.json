@@ -214,6 +214,7 @@
         "send_me_news_and_special_offers": "ニュースや特別オファーを受信します。いつでも配信停止できます。",
         "products": "製品",
         "search_placeholder": "製品を検索...",
+        "search_country": "国を検索..",
         "track_my_order": "注文を追跡",
         "frequently_asked_questions": "よくあるご質問",
         "international_shipping_info": "国際配送情報",
@@ -247,6 +248,13 @@
         "please_select_items": "アイテムを選択してください",
         "view_text": "閲覧数：",
         "pay_success": "支払いが成功しました"
+    },
+    "couponModal": {
+        "title": "サイバーウィーク全サイト割引",
+        "collect_coupon": "クーポンを集める",
+        "learn_more": "詳細を見る",
+        "failed_to_collect": "クーポンの収集に失敗しました",
+        "collected_successfully": "クーポンの収集に成功しました！"
     },
     "seo": {
         "home": {
@@ -368,6 +376,11 @@
             "keywords": "Elecbee, テーマページ, 製品シリーズ, アプリケーションシナリオ, テーラードソリューション, カテゴリ別ページ, 製品カテゴリ, 業界ソリューション"
         },
         "freightAccounts":{
+            "title":"Elecbee運送業者アカウント - 配送アカウントの選択と管理",
+            "description":"アカウント番号を入力してElecbee運送業者アカウントを選択・管理し、配送プロセスを効率化します。",
+            "keywords":"Elecbee, 運送業者アカウント, 配送アカウント, アカウント番号, 運送管理, 物流"
+        },
+        "manageTaxNumber":{
             "title":"税番号管理 – Elecbeeマーチャント税ID",
             "description":"Elecbeeでマーチャント税IDと税番号を簡単に入力・管理できます。",
             "keywords":"マーチャント税ID, 税番号, Elecbee, 税番号管理, VAT ID"
@@ -597,6 +610,7 @@
         "delivery_period_desc7": "EMS：10〜15営業日",
         "delivery_period_desc8": "Registered Air Mail：15〜30営業日",
         "returning": "返品",
+        "unit_price":"単価",
         "returning_desc": "通常、出荷日から30日以内に返品を受け付けています。返品承認を得るためにカスタマーサービスまでご連絡ください。部品は未使用で、元の包装のままにしてください。送料はお客様負担となります。"
     },
     "user": {
@@ -789,6 +803,7 @@
         "coupons_are_waiting_them_expire": "割引を獲得",
         "view_my_coupons": "私のクーポンを表示",
         "valid_until": "有効期限",
+        "apply_to_over": "注文金額が以上の場合に適用",
         "no_coupons_available_for_the_moment": "現在利用可能なクーポンはありません",
         "coupon_terms": "クーポンの利用規約",
         "terms_list_1": "Elecbeeは、いつでもクーポンを変更またはキャンセルする権利を有します。",
