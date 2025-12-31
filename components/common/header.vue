@@ -233,8 +233,8 @@ export default {
 }
 
 .logo {
-    width: 250px;
-    height: 94px;
+    width: 246px;
+    height: 82px;
     margin-left: 40px;
 }
 
