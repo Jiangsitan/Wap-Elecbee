@@ -1,10 +1,14 @@
 import { ref } from 'vue'
-
+import store from '~/store'
+const commonStore = store()
 const isVisible = ref(false)
 
 export const useCouponModal = () => {
   const showModal = () => {
-    isVisible.value = true
+    if(commonStore.common.couponPopupData.coupons.length > 0){
+      isVisible.value = true
+    }
+    
   }
 
   const closeModal = () => {
