@@ -1,7 +1,7 @@
 <template>
     <div>
         <footer class="footer">
-            <h2 style="display: none;">Elecbee Footer</h2>
+            <h2 style="visibility: hidden;">Elecbee Footer</h2>
             <h3 class="title-exclusive text-center fz-36">
                 {{ $t('common.get_an_exclusive') }} <span class="text-[#ffc320]">{{ $t('common.10_off') }}</span>
             </h3>
