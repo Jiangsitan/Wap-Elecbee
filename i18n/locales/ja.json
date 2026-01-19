@@ -290,6 +290,11 @@
             "description": "Elecbeeの完全なサイトマップをご覧ください。すべての製品カテゴリ、サポートページ、情報セクションへのリンクを素早く見つけることができます。",
             "keywords": "Elecbeeサイトマップ, サイトナビゲーション, ページインデックス, 製品リンク"
         },
+        "tag": {
+            "title": "{tag_name} - {tag_name} をオンラインで購入 | Elecbee",
+            "description": "Elecbee.com で高品質の {tag_name} を低価格と世界配送で購入。Elecbee は電子コネクタとコンポーネントを専門とし、米国、英国、オーストラリア、フランス、ドイツ、イタリア、カナダ、インドなどへ {tag_name} を卸売・小売で提供します。",
+            "keywords": "{tag_name}、安い {tag_name}、高品質 {tag_name}、{tag_name} をオンラインで購入、{tag_name} 供給業者"
+        },
         "register": {
             "title": "Elecbeeに登録 - アカウントを作成",
             "description": "Elecbeeに今すぐ参加して、限定オファー、注文追跡、パーソナライズされたサポートにアクセスしましょう。アカウントを作成して、コネクタとコンポーネントのショッピングを開始してください。",

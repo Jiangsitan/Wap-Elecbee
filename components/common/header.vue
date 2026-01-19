@@ -125,7 +125,7 @@ export default {
 .header {
     position: relative;
     width: 100%;
-    height: 130px;
+    height: calc(130px + var(--notice-bar-height, 0px));
     box-sizing: border-box;
 
     .header-box {
@@ -137,7 +137,7 @@ export default {
         display: flex;
         align-items: center;
         position: fixed;
-        top: 0;
+        top: var(--notice-bar-height, 0px);
         left: 0;
         right: 0;
         z-index: 1000;

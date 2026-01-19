@@ -637,7 +637,7 @@ const loadPayPalScript = () => {
                         orderStore.order.localOrder = (response.data.data as any)?.local_order;
                         return (response.data.data as any)?.paypal_order?.id;
                     } else {
-                        showToast.error(response?.data?.msg)
+                        ebToast.error(response?.data?.msg)
                     }
                 } catch (error) {
                     console.log('Create order error:', error);

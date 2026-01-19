@@ -1,6 +1,7 @@
 <template>
   <div class="loading_show layout-container" v-if="route.path.includes('/pay/order')">
     <van-loading color="#ffc320" class="icon_loading" />
+    <CommonNoticeBar />
     <CommonHeader v-if="!route.path.includes('/pay/order')" />
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
@@ -10,6 +11,7 @@
     <CouponModal v-if="isHomePage" />
   </div>
   <div class="layout-container" v-else>
+    <CommonNoticeBar />
     <CommonHeader v-if="!route.path.includes('/pay/order')" />
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
@@ -55,10 +57,13 @@ if (process.server) {
 
 const getCommonData = async () => {
   const { data, error } = await useApi('get_site_data', {}, false, false)
+  console.log('data',data);
+  
   if (data?.data) {
     commonStore.common.logoImg = (data.data as { logo: string }).logo
     commonStore.common.logoLoginImg = (data.data as { login_logo: string }).login_logo
     commonStore.common.couponPopupData = (data.data as { site_popup: any }).site_popup
+    commonStore.common.site_notice = (data.data as { site_Notice: any }).site_Notice.content
   }
 }
 await getCommonData()

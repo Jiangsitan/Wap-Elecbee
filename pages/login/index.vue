@@ -109,7 +109,7 @@ const pwdSubmit = async (values: any) => {
     console.log(res);
 
     if (res.data.code == 200) {
-      showToast.success('Sign In successfully')
+      ebToast.success('Sign In successfully')
       
       // 先设置cookie（配置相同的选项）
       const userToken = useCookie('access_token_wrap', {
@@ -142,11 +142,11 @@ const pwdSubmit = async (values: any) => {
       }
       router.push(route.query.redirect as string || '/')
     } else {
-      showToast.error(res.data.msg)
+      ebToast.error(res.data.msg)
     }
 
   } catch (error) {
-    showToast.error('Login failed')
+    ebToast.error('Login failed')
   } finally {
     loading.value = false
   }

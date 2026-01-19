@@ -290,6 +290,11 @@
             "description": "Elecbee'nin tam site haritasını görüntüleyin. Web sitemizdeki tüm ürün kategorileri, destek sayfaları ve bilgi bölümlerine hızlıca bağlantılar bulun.",
             "keywords": "Elecbee site haritası, site navigasyonu, sayfa indeksi, ürün bağlantıları"
         },
+        "tag": {
+            "title": "{tag_name} - {tag_name} Çevrimiçi Satın Alın | Elecbee",
+            "description": "Elecbee.com'da uygun fiyatlar ve küresel teslimatla yüksek kaliteli {tag_name} satın alın. Elecbee, elektronik konnektör ve bileşenlerde uzmanlaşmıştır ve {tag_name} ürünlerini ABD, Birleşik Krallık, Avustralya, Fransa, Almanya, İtalya, Kanada, Hindistan ve daha birçok ülkeye toptan ve perakende olarak sunar.",
+            "keywords": "{tag_name}, Ucuz {tag_name}, Yüksek kaliteli {tag_name}, {tag_name} çevrimiçi satın alın, {tag_name} tedarikçisi"
+        },
         "register": {
             "title": "Elecbee'ye Kayıt Olun - Hesabınızı Oluşturun",
             "description": "Özel teklifler, sipariş takibi ve kişiselleştirilmiş destek için bugün Elecbee'ye katılın. Hesabınızı oluşturun ve konnektör ve bileşen alışverişine başlayın.",

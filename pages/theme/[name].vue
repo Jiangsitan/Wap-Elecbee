@@ -70,7 +70,7 @@ const add_cart = async (item: any) => {
     const res: any = await commonStore.cart.addCart(item, item.cont, false)
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
-        showToast.success('Add to cart successfully')
+        ebToast.success('Add to cart successfully')
         return true
     } else {
         return false

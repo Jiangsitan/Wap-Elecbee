@@ -290,6 +290,11 @@
             "description": "Consultez le plan du site complet d'Elecbee. Trouvez rapidement des liens vers toutes les catégories de produits, les pages de support et les sections d'information de notre site web.",
             "keywords": "plan du site Elecbee, navigation du site, index des pages, liens produits"
         },
+        "tag": {
+            "title": "{tag_name} - Acheter {tag_name} en ligne | Elecbee",
+            "description": "Achetez des {tag_name} de haute qualité sur Elecbee.com à petits prix avec livraison mondiale. Elecbee est spécialisé dans les connecteurs et composants électroniques et propose des {tag_name} en gros et au détail vers les États‑Unis, le Royaume‑Uni, l'Australie, la France, l'Allemagne, l'Italie, le Canada, l'Inde, etc.",
+            "keywords": "{tag_name}, {tag_name} pas cher, {tag_name} de haute qualité, Acheter {tag_name} en ligne, Fournisseur de {tag_name}"
+        },
         "register": {
             "title": "S'inscrire chez Elecbee - Créer votre compte",
             "description": "Rejoignez Elecbee aujourd'hui pour accéder à des offres exclusives, au suivi des commandes et à un support personnalisé. Créez votre compte et commencez à acheter des connecteurs et composants.",

@@ -52,7 +52,7 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { useCouponModal } from '~/composables/useCouponModal'
-import showToast from '~/composables/showToast'
+import ebToast from '~/composables/ebToast'
 import store from '~/store'
 import moment from 'moment'
 const commonStore = store()
@@ -72,13 +72,13 @@ const collectCoupon = async (coupon: any) => {
     try {
       const { data, error } = await useCSRApi('account_coupon_receive', { code: coupon.code }, true, false)
       if (error) {
-        showToast.error(t('couponModal.failed_to_collect'))
+        ebToast.error(t('couponModal.failed_to_collect'))
       } else {
-        showToast.success(t('couponModal.collected_successfully'))
+        ebToast.success(t('couponModal.collected_successfully'))
         coupon.has_get = 1
       }
     } catch (error) {
-      showToast.error(t('couponModal.failed_to_collect'))
+      ebToast.error(t('couponModal.failed_to_collect'))
     }
   }
 

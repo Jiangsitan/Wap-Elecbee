@@ -217,7 +217,7 @@ const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
 const isCountryOpen = ref(false);
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const countryRef = ref<HTMLElement | null>(null);
 const countryActive = ref<any>({});
 const token = useCookie('access_token_wrap')
@@ -236,11 +236,13 @@ const shippingMethodActive = ref<any>([])
 const taxFee = ref<any>({})
 const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
+const totalAmount = ref<any>(null)
 // 批量全选/取消的进行中标记，避免子项触发多次接口
 const isBulkToggling = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
+totalAmount.value = data?.data.amount_currency
 console.log('orderStore', orderStore)
 console.log('userStore', userStore)
 cart.value = data?.data ?? { carts: [] }
@@ -275,7 +277,7 @@ const checkoutBtn = () => {
     const hasSelectedItems = cart.value.carts.some((item: any) => item.selected)
 
     if (!hasSelectedItems) {
-        showToast.error('Please select the product you need')
+        ebToast.error('Please select the product you need')
         return
     }
     navigateTo(localePath('/pay/order'))
@@ -288,7 +290,7 @@ const saveFavorite = async (item: any) => {
             item.addedToFavorites = !item.addedToFavorites
             userStore.common.setFavoritesCount()
             timer.value = setTimeout(() => {
-                showToast.success({ message: res.data.msg, forbidClick: true });
+                ebToast.success({ message: res.data.msg, forbidClick: true });
             }, 800);
             console.log(res);
 
@@ -309,7 +311,7 @@ const quantityChange = _.debounce(async (product: any) => {
         // 如果输入的数量小于最小购买数量，设置为最小购买数量
         if (inputQuantity < minBuyNumber) {
             product.quantity = minBuyNumber
-            showToast.error({
+            ebToast.error({
                 message: `${minBuyNumber} modified according to minmum quantity`,
             })
             inputQuantity = minBuyNumber
@@ -323,7 +325,7 @@ const quantityChange = _.debounce(async (product: any) => {
             product.quantity = adjustedQuantity
 
             if (adjustedQuantity !== inputQuantity) {
-                showToast.error({
+                ebToast.error({
                     message: `${minBuyNumber} modified according to multiple`,
                 })
             }
@@ -440,10 +442,10 @@ const onItemSelectChange = async (item: any) => {
                 orderSummary.value = null
             }
         } else {
-            showToast.error(res?.data?.msg || 'Update selection failed')
+            ebToast.error(res?.data?.msg || 'Update selection failed')
         }
     } catch (e: any) {
-        showToast.error(e?.message || 'Update selection failed')
+        ebToast.error(e?.message || 'Update selection failed')
     } finally {
         suppressSelectAllChange.value = false
     }
@@ -480,10 +482,10 @@ const onSelectAllChange = async (val: boolean) => {
                 shippingMethodActive.value = {}
             }
         } else {
-            showToast.error(res?.data?.msg || 'Update selection failed')
+            ebToast.error(res?.data?.msg || 'Update selection failed')
         }
     } catch (e: any) {
-        showToast.error(e?.message || 'Update selection failed')
+        ebToast.error(e?.message || 'Update selection failed')
     } finally {
         // 结束批量切换阶段
         isBulkToggling.value = false
@@ -497,9 +499,9 @@ const deleteSelected = async () => {
     if (data?.code == 200) {
         cart.value = (data.data as any)
         userStore.cart.getCartCount()
-        showToast.success(data?.msg)
+        ebToast.success(data?.msg)
     } else {
-        showToast.error(data?.msg)
+        ebToast.error(data?.msg)
     }
 }
 
@@ -622,7 +624,7 @@ const loadPayPalScript = () => {
                 try {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
-                        amount: orderSummary.value,
+                        amount: totalAmount.value,
                         items: items
                     }, false, true);
                     console.log('paypal_create', response)
@@ -630,7 +632,7 @@ const loadPayPalScript = () => {
                         userStore.order.localOrder = (response.data.data as any)?.local_order;
                         return (response.data.data as any)?.paypal_order?.id;
                     } else {
-                        showToast.error(response?.data?.msg)
+                        ebToast.error(response?.data?.msg)
                     }
                 } catch (error) {
                     console.log('Create order error:', error);

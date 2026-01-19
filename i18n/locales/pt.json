@@ -290,6 +290,11 @@
             "description": "Veja o mapa completo do site da Elecbee. Encontre rapidamente links para todas as categorias de produtos, páginas de suporte e seções de informações em nosso site.",
             "keywords": "mapa do site Elecbee, navegação do site, índice de páginas, links de produtos"
         },
+        "tag": {
+            "title": "{tag_name} - Comprar {tag_name} online | Elecbee",
+            "description": "Compre {tag_name} de alta qualidade na Elecbee.com com preços baixos e entrega global. A Elecbee é especializada em conectores e componentes eletrônicos, oferecendo {tag_name} no atacado e no varejo para os EUA, Reino Unido, Austrália, França, Alemanha, Italia, Espanha, Portugal e mais.",
+            "keywords": "{tag_name}, {tag_name} barato, {tag_name} de alta qualidade, Comprar {tag_name} online, Fornecedor de {tag_name}"
+        },
         "register": {
             "title": "Registre-se na Elecbee - Crie sua conta",
             "description": "Junte-se à Elecbee hoje para acessar ofertas exclusivas, rastreamento de pedidos e suporte personalizado. Crie sua conta e comece a comprar conectores e componentes.",
