@@ -242,7 +242,7 @@ const isBulkToggling = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
-totalAmount.value = data?.data.amount_currency
+
 console.log('orderStore', orderStore)
 console.log('userStore', userStore)
 cart.value = data?.data ?? { carts: [] }
@@ -267,6 +267,7 @@ console.log('res', res);
 shippingList.value = res.data.data
 countryItem.value = res.data.data.length > 0 ? res.data.data[0].country_code || '' : ''
 shippingMethodActive.value = res.data.data[0] || {}
+totalAmount.value = res.data.data[0].cart_amount_format
 const getCountryList = async () => {
     const res_country: any = await useApi('pay_cart_address')
     countryList.value = res_country.data.data.countries
@@ -348,6 +349,7 @@ const quantityChange = _.debounce(async (product: any) => {
     if (res_12.data.data.length > 0) {
         shippingList.value = res_12.data.data
         shippingMethodActive.value = res_12.data.data[0]
+        totalAmount.value = res_12.data.data[0].cart_amount_format
     } else {
         shippingList.value = []
         shippingMethodActive.value = {}
@@ -430,6 +432,7 @@ const onItemSelectChange = async (item: any) => {
             if (res_12.data.data.length > 0) {
                 shippingList.value = res_12.data.data
                 shippingMethodActive.value = res_12.data.data[0]
+                totalAmount.value = res.data.data[0].cart_amount_format
             } else {
                 shippingList.value = []
                 shippingMethodActive.value = {}
@@ -477,6 +480,7 @@ const onSelectAllChange = async (val: boolean) => {
             if (res_12.data.data.length > 0) {
                 shippingList.value = res_12.data.data
                 shippingMethodActive.value = res_12.data.data[0]
+                totalAmount.value = res.data.data[0].cart_amount_format
             } else {
                 shippingList.value = []
                 shippingMethodActive.value = {}
@@ -526,6 +530,7 @@ watch(
             if (res.data.data.length > 0) {
                 shippingList.value = res.data.data
                 shippingMethodActive.value = res.data.data[0]
+                totalAmount.value = res.data.data[0].cart_amount_format
             } else {
                 shippingList.value = []
                 shippingMethodActive.value = {}
