@@ -212,6 +212,8 @@ import _ from 'lodash';
 import { useI18n } from 'vue-i18n'
 import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
+// PayPal SDK 通过动态脚本注入为全局变量，这里声明类型避免 TS 报错
+declare const paypal: any
 const { trackCartViewed, productRemoved } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
@@ -236,7 +238,6 @@ const shippingMethodActive = ref<any>([])
 const taxFee = ref<any>({})
 const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
-const totalAmount = ref<any>(null)
 // 批量全选/取消的进行中标记，避免子项触发多次接口
 const isBulkToggling = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
@@ -267,7 +268,6 @@ console.log('res', res);
 shippingList.value = res.data.data
 countryItem.value = res.data.data.length > 0 ? res.data.data[0].country_code || '' : ''
 shippingMethodActive.value = res.data.data[0] || {}
-totalAmount.value = res.data.data[0].cart_amount_format
 const getCountryList = async () => {
     const res_country: any = await useApi('pay_cart_address')
     countryList.value = res_country.data.data.countries
@@ -349,7 +349,6 @@ const quantityChange = _.debounce(async (product: any) => {
     if (res_12.data.data.length > 0) {
         shippingList.value = res_12.data.data
         shippingMethodActive.value = res_12.data.data[0]
-        totalAmount.value = res_12.data.data[0].cart_amount_format
     } else {
         shippingList.value = []
         shippingMethodActive.value = {}
@@ -362,19 +361,29 @@ const selectedCount = computed(() => {
     if (!cart.value || !Array.isArray(cart.value.carts)) return 0
     return cart.value.carts.filter((i: any) => i.selected).length
 })
-if (selectedCount.value > 0) {
-    const checkout_data = await useApi('pay_checkout', {})
-    const totals = checkout_data?.data?.data?.totals
-    console.log('pay_checkout_total', totals);
-    orderSummary.value = totals || null
-    const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-    if (taxItem) {
-        taxFee.value = taxItem
-    }else{
+
+// 统一 totals -> orderSummary/taxFee 的处理，避免多处重复
+const applyTotals = (totals: any) => {
+    console.log('totals',totals);
+    
+    orderSummary.value = Array.isArray(totals) ? totals : null
+    const list = Array.isArray(orderSummary.value) ? orderSummary.value : []
+    const taxItem = list.find((item: any) => item?.code === 'us_tax' || item?.code === 'eu_tax')
+    taxFee.value = taxItem || {}
+}
+
+// 切换货币后（页面 reload）如果有选中商品，需要调用 pay_checkout 刷新 totals
+const fetchCheckoutTotals = async () => {
+    if (selectedCount.value === 0) {
+        orderSummary.value = null
         taxFee.value = {}
+        return
     }
-} else {
-    orderSummary.value = null
+    const checkout_data = await useCSRApi('pay_checkout', {})
+    const totals = checkout_data?.data?.data?.totals
+    
+    console.log('pay_checkout_total', totals)
+    applyTotals(totals)
 }
 
 //购物车右侧价格获取函数
@@ -382,13 +391,7 @@ const fetchOrderSummary = async () => {
     if (selectedCount.value === 0) return // 无选中商品时不请求
     const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code })
     console.log('pay_checkout_total', checkout_data);
-    orderSummary.value = checkout_data?.data?.data?.totals || null;
-    const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-    if (taxItem) {
-        taxFee.value = taxItem
-    }else{
-        taxFee.value = {}
-    }
+    applyTotals(checkout_data?.data?.data?.totals)
 }
 
 
@@ -432,7 +435,6 @@ const onItemSelectChange = async (item: any) => {
             if (res_12.data.data.length > 0) {
                 shippingList.value = res_12.data.data
                 shippingMethodActive.value = res_12.data.data[0]
-                totalAmount.value = res.data.data[0].cart_amount_format
             } else {
                 shippingList.value = []
                 shippingMethodActive.value = {}
@@ -480,7 +482,6 @@ const onSelectAllChange = async (val: boolean) => {
             if (res_12.data.data.length > 0) {
                 shippingList.value = res_12.data.data
                 shippingMethodActive.value = res_12.data.data[0]
-                totalAmount.value = res.data.data[0].cart_amount_format
             } else {
                 shippingList.value = []
                 shippingMethodActive.value = {}
@@ -530,7 +531,6 @@ watch(
             if (res.data.data.length > 0) {
                 shippingList.value = res.data.data
                 shippingMethodActive.value = res.data.data[0]
-                totalAmount.value = res.data.data[0].cart_amount_format
             } else {
                 shippingList.value = []
                 shippingMethodActive.value = {}
@@ -587,7 +587,8 @@ onMounted(async() => {
         })
     })
     trackCartViewed(productList)
-    await fetchOrderSummary()
+    // 页面首次进入 / 切换货币后 reload：如果有选中商品，按需求调用 pay_checkout
+    await fetchCheckoutTotals()
 });
 
 onUnmounted(() => {
@@ -629,7 +630,7 @@ const loadPayPalScript = () => {
                 try {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
-                        amount: totalAmount.value,
+                        amount: orderSummary.value,
                         items: items
                     }, false, true);
                     console.log('paypal_create', response)
