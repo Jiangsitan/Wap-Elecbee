@@ -15,26 +15,28 @@ import store from '~/store'
 const commonStore = store()
 type Props = {
     cookieKey?: string
-    cookieMaxAge?: number
     background?: string
     color?: string
 }
 
 const props = withDefaults(defineProps<Props>(), {
     cookieKey: 'notice_bar_closed_v1',
-    cookieMaxAge: 60 * 60 * 24 * 7,
     background: '#4a4a4a',
     color: '#ffffff',
 })
 
 const barRef = ref<HTMLElement | null>(null)
-const closedCookie = useCookie<string | null>(props.cookieKey, { maxAge: props.cookieMaxAge })
+const closedCookie = useCookie<string | null>(props.cookieKey)
 
 // 兜底：即便 cookie 写入/读取异常，也保证点击关闭后立即隐藏
 const isClosed = ref(false)
 
+const hydrateClosedFromCookie = () => {
+    // useCookie 在 SSR/CSR 都可用，但这里用一层兜底，确保“已关闭”状态稳定
+    isClosed.value = closedCookie.value === '1'
+}
+
 const visible = computed(() => commonStore.common.site_notice != '' && !isClosed.value)
-console.log('visible',commonStore.common.site_notice,!isClosed.value);
 
 
 
@@ -64,7 +66,14 @@ watch(
     { immediate: true },
 )
 
+watch(
+    () => closedCookie.value,
+    () => hydrateClosedFromCookie(),
+    { immediate: true },
+)
+
 onMounted(() => {
+    hydrateClosedFromCookie()
     syncHeaderOffset()
 })
 
