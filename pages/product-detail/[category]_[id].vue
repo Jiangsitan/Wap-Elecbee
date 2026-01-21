@@ -161,7 +161,7 @@ useAppSeo({
             "ratingValue": productsStore.products.productsList.product.reviews_data?.average_rating,
             "reviewCount": productsStore.products.productsList.product.reviews_data?.total_reviews
           },
-          "review": productsStore.products.productsList.product.reviews.map((review: any) => ({
+          "review": productsStore.products.productsList.product.reviews.map((review) => ({
             "@type": "Review",
             "reviewRating": {
               "@type": "Rating",
