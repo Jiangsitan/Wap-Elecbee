@@ -284,6 +284,11 @@
       "description": "{tagName}，便宜 {tagName}，高质量 {tagName}，在线购买 {tagName}，{tagName} 供应商",
       "keywords": "在 Elecbee.com 购买高质量 {tagName}，价格实惠，全球配送。Elecbee 专注于电子连接器和元件，提供批发和零售服务，覆盖美国、英国、澳大利亚、法国、德国、意大利等地区。"
     },
+    "tag_index": {
+      "title": "电子连接器及元件目录 | 浏览所有标签 – Elecbee",
+      "description": "浏览所有连接器标签，包括应用、特性、系列和技术属性。轻松查找适用于工程、原型设计和零售用途的兼容部件。",
+      "keywords": "连接器标签、标签目录、连接器应用、连接器系列、Elecbee"
+    },
     "register": {
       "title": "注册Elecbee - 创建您的账户",
       "description": "立即加入Elecbee，享受专属优惠、订单跟踪和个性化支持。创建您的账户，开始购买连接器和组件。",

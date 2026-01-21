@@ -295,6 +295,11 @@
             "description": "Acquista {tag_name} di alta qualità su Elecbee.com a prezzi bassi con consegna globale. Elecbee è specializzata in connettori e componenti elettronici, offrendo {tag_name} all'ingrosso e al dettaglio negli Stati Uniti, Regno Unito, Australia, Francia, Germania, Italia, Canada, India e altro.",
             "keywords": "{tag_name}, {tag_name} economico, {tag_name} di alta qualità, Compra {tag_name} online, Fornitore di {tag_name}"
         },
+        "tag_index": {
+            "title": "Elenco dei connettori e componenti elettronici | Sfoglia tutti i tag – Elecbee",
+            "description": "Esplora tutti i tag dei connettori, incluse applicazioni, caratteristiche, serie e attributi tecnici. Individua facilmente i componenti compatibili per l’ingegneria, la prototipazione e la vendita al dettaglio.",
+            "keywords": "tag di connessione, directory dei tag, applicazioni dei connettori, serie di connettori, Elecbee"
+        },
         "register": {
             "title": "Registrati su Elecbee - Crea il tuo account",
             "description": "Unisciti a Elecbee oggi per accedere a offerte esclusive, tracciamento ordini e supporto personalizzato. Crea il tuo account e inizia a fare acquisti di connettori e componenti.",

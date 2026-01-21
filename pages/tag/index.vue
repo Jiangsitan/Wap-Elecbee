@@ -32,12 +32,12 @@
   ])
   
   useHead(() => ({
-    title: t('seo.tag.title', { tagName: route.params.tag_name }),
+    title: t('seo.tag_index.title'),
     meta: [
-        { name: 'description', content: t('seo.tag.description', { tagName: route.params.tag_name }) },
-        { name: 'keywords', content: t('seo.tag.keywords', { tagName: route.params.tag_name }) },
+        { name: 'description', content: t('seo.tag_index.description') },
+        { name: 'keywords', content: t('seo.tag_index.keywords') },
     ]
-  })) 
+}))
 
   const tags = ref<any[]>([])
   const { data } = await useApi('tagslist', {

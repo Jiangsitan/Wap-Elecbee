@@ -295,6 +295,11 @@
             "description": "Elecbee.com'da uygun fiyatlar ve küresel teslimatla yüksek kaliteli {tag_name} satın alın. Elecbee, elektronik konnektör ve bileşenlerde uzmanlaşmıştır ve {tag_name} ürünlerini ABD, Birleşik Krallık, Avustralya, Fransa, Almanya, İtalya, Kanada, Hindistan ve daha birçok ülkeye toptan ve perakende olarak sunar.",
             "keywords": "{tag_name}, Ucuz {tag_name}, Yüksek kaliteli {tag_name}, {tag_name} çevrimiçi satın alın, {tag_name} tedarikçisi"
         },
+        "tag_index": {
+            "title": "Elektronik Konnektörler ve Bileşenler Dizini | Tüm Etiketlere Göz Atın – Elecbee",
+            "description": "Uygulamalar, özellikler, seriler ve teknik nitelikler de dahil olmak üzere tüm bağlantı etiketlerine göz atın. Mühendislik, prototipleme ve perakende kullanımı için uyumlu parçaları kolayca bulun.",
+            "keywords": "bağlantı etiketleri, etiket dizini, bağlantı uygulamaları, bağlantı serisi, Elecbee"
+        },
         "register": {
             "title": "Elecbee'ye Kayıt Olun - Hesabınızı Oluşturun",
             "description": "Özel teklifler, sipariş takibi ve kişiselleştirilmiş destek için bugün Elecbee'ye katılın. Hesabınızı oluşturun ve konnektör ve bileşen alışverişine başlayın.",

@@ -295,6 +295,11 @@
             "description": "Achetez des {tag_name} de haute qualité sur Elecbee.com à petits prix avec livraison mondiale. Elecbee est spécialisé dans les connecteurs et composants électroniques et propose des {tag_name} en gros et au détail vers les États‑Unis, le Royaume‑Uni, l'Australie, la France, l'Allemagne, l'Italie, le Canada, l'Inde, etc.",
             "keywords": "{tag_name}, {tag_name} pas cher, {tag_name} de haute qualité, Acheter {tag_name} en ligne, Fournisseur de {tag_name}"
         },
+        "tag_index": {
+            "title": "Répertoire des connecteurs et composants électroniques | Parcourir toutes les étiquettes – Elecbee",
+            "description": "Parcourez toutes les étiquettes de connecteurs, y compris les applications, les fonctionnalités, les séries et les attributs techniques. Trouvez facilement les pièces compatibles pour l’ingénierie, le prototypage et la vente au détail.",
+            "keywords": "Étiquettes de connecteurs, répertoire d’étiquettes, applications de connecteurs, gamme de connecteurs, Elecbee"
+        },
         "register": {
             "title": "S'inscrire chez Elecbee - Créer votre compte",
             "description": "Rejoignez Elecbee aujourd'hui pour accéder à des offres exclusives, au suivi des commandes et à un support personnalisé. Créez votre compte et commencez à acheter des connecteurs et composants.",

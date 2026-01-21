@@ -295,6 +295,11 @@
             "description": "Kaufen Sie hochwertige {tag_name} zu günstigen Preisen mit weltweitem Versand auf Elecbee.com. Elecbee ist auf elektronische Steckverbinder und Komponenten spezialisiert und bietet {tag_name} im Groß- und Einzelhandel in die USA, UK, Australien, Frankreich, Deutschland, Italien, Kanada, Indien u. a. an.",
             "keywords": "{tag_name}, Günstige {tag_name}, Hochwertige {tag_name}, {tag_name} online kaufen, {tag_name} Anbieter"
         },
+        "tag_index": {
+            "title": "Verzeichnis elektronischer Steckverbinder und Komponenten | Alle Tags durchsuchen – Elecbee",
+            "description": "Durchsuchen Sie alle Steckverbinder-Tags inklusive Anwendungen, Funktionen, Serien und technischen Attributen. Finden Sie schnell und einfach kompatible Teile für Entwicklung, Prototypenbau und Einzelhandel.",
+            "keywords": "Steckverbinder-Tags, Tag-Verzeichnis, Steckverbinder-Anwendungen, Steckverbinder-Serien, Elecbee"
+        },
         "register": {
             "title": "Bei Elecbee registrieren - Konto erstellen",
             "description": "Treten Sie Elecbee heute bei, um exklusive Angebote, Bestellverfolgung und personalisierte Unterstützung zu erhalten. Erstellen Sie Ihr Konto und beginnen Sie mit dem Einkauf von Steckverbindern und Komponenten.",
