@@ -102,7 +102,7 @@
                 <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
                   categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1">{{
                     categoryItem.detail.origin_price_format
-                  }}</span></span>
+                    }}</span></span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
@@ -137,14 +137,14 @@
                 <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
                   categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1"> {{
                     categoryItem.detail.origin_price_format
-                  }}</span></span>
+                    }}</span></span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
             </div>
           </div>
           <div class="learn-more" @click="navigateTo(localePath('/newarrivals'))">{{ $t('add_cart_popup.learn_more')
-          }}<i class="iconfont icon-arrow-double-left"></i>
+            }}<i class="iconfont icon-arrow-double-left"></i>
           </div>
         </van-tab>
         <van-tab>
@@ -261,14 +261,7 @@ import { useEcommerce } from '@/composables/useEcommerce'
 import store from '@/store'
 const { trackProductAdd } = useEcommerce()
 
-// SEO Meta tags for homepage
-useHead({
-  title: () => $t('seo.home.title') + ' | ' + $t('seo.home.title_suffix'),
-  meta: [
-    { name: 'description', content: () => $t('seo.home.description') },
-    { name: 'keywords', content: () => $t('seo.home.keywords') }
-  ],
-})
+
 
 const homeStore = store()
 const searchValue = ref('')
@@ -284,6 +277,46 @@ const homeData = ref<HomeApiResponse | null>(null);
 const { data, error } = await useApi('single_home', { 'model': '2' }, false)
 homeData.value = ((data as any)?.data as HomeApiResponse) || null;
 homeStore.home.homeData = homeData.value
+
+// SEO Meta tags for homepage
+useAppSeo({
+  title: $t('seo.home.title') + ' | ' + $t('seo.home.title_suffix'),
+  meta: [
+    { name: 'description', content: () => $t('seo.home.description') },
+    { name: 'keywords', content: () => $t('seo.home.keywords') }
+  ],
+  structuredData:
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Elecbee",
+        "url": "https://www.elecbee.com",
+        "logo": homeStore.common.logoImg,
+        "description": $t('seo.home.description'),
+        "email": "support@elecbee.com",
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100067038037848#",
+          "https://x.com/elecbee",
+          "https://www.linkedin.com/company/elecbee2021/",
+          "https://www.youtube.com/@elecbee-store",
+          "https://www.instagram.com/elecbee_ins/",
+          "https://www.tiktok.com/@elecbeeconnectors"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Elecbee",
+        "url": "https://www.elecbee.com",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.elecbee.com/search/{search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+})
 
 // 预加载首个视频资源
 if (homeStore.home.homeData?.banners?.video?.[0]) {

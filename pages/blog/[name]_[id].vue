@@ -90,13 +90,42 @@ if (blogDetail?.value.page_detail?.title) {
     breadcrumbItems.value.push({ title: blogDetail?.value.page_detail?.title, path: blogDetail.value.nuxt_url })
 }
 
-useHead(() => {
-    return {
-        title: blogDetail.value.meta_title,
-        meta: [
-            { name: 'description', content: blogDetail.value.page_detail.meta_description },
-            { name: 'keywords', content: blogDetail.value.page_detail.meta_keywords }
+useAppSeo({
+    title: blogDetail.value.meta_title,
+    meta: [
+        { name: 'description', content: blogDetail.value.page_detail.meta_description },
+        { name: 'keywords', content: blogDetail.value.page_detail.meta_keywords }
+    ],
+    structuredData: {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.elecbee.com" + blogDetail.value.page_detail.nuxt_url
+        },
+        "headline": blogDetail.value.page_detail.meta_description,
+        "description": blogDetail.value.page_detail.meta_description,
+        "image": [
+            blogDetail.value.page_detail.image_format
         ],
+        "datePublished": blogDetail.value.page_detail.created_at,
+        "dateModified": blogDetail.value.page_detail.updated_at,
+        "author": {
+            "@type": "Organization",
+            "name": "Elecbee",
+            "url": "https://www.elecbee.com" + blogDetail.value.page_detail.nuxt_url
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Elecbee",
+            "url": "https://www.elecbee.com",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://cdn.elecbee.com/cache/attachment/v2/admin_settings/elecbee-logo.png"
+            }
+        },
+        "inLanguage": "en",
+        "keywords": blogDetail.value.page_detail.meta_keywords
     }
 })
 

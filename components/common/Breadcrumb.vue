@@ -37,6 +37,19 @@ const router = useRouter()
 const route = useRoute()
 const localePath = useLocalePath()
 
+useAppSeo({
+  structuredData: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: props.items.map((crumb:any, index:any) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.title,
+      item: crumb.path ? `https://www.elecbee.com${localePath(crumb.path)}` : undefined,
+    })),
+  },
+})
+
 const isCouponsPage = computed(() => {
   return route.path.includes('/coupons')
 })
