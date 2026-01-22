@@ -204,6 +204,11 @@ onMounted(() => {
     }
 
     .collect-btn {
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
       align-self: flex-end;
       margin-top: 8px;
       background: #333;
@@ -225,7 +230,11 @@ onMounted(() => {
 }
 
 :deep(.van-button) {
-  width: 180px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
   height: 40px;
   font-size: 20px;
   font-weight: 500;

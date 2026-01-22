@@ -1,20 +1,26 @@
 <template>
     <div>
-        <div class="header">
-            <div class="header-box justify-between w-full">
-                <div class="header-lf flex items-center ">
-                    <i class="iconfont icon-nav_cd" @click="showSideMenu"></i>
-                    <img class="logo" :src="commonStore.common.logoImg" alt="logo" @click="navigateTo(localePath('/'))">
+        <div class="header" :style="{ height: headerHeight + 'px' }">
+
+            <div class="header-box justify-between w-full" >
+                <CommonNoticeBar @close="recalcHeight" />
+                <div class="header-title">
+                    <div class="header-lf flex items-center ">
+                        <i class="iconfont icon-nav_cd" @click="showSideMenu"></i>
+                        <img class="logo" :src="commonStore.common.logoImg" alt="logo"
+                            @click="navigateTo(localePath('/'))">
+                    </div>
+
+                    <div class="header-rg flex">
+                        <i class="iconfont icon-nav_search" @click="searchShow"></i>
+                        <span @click="currencyShow = true" class="currency-code">{{ commonStore.common.currencyData.code
+                        }}</span>
+                        <NuxtLink :to="localePath('/cart')">
+                            <i class="iconfont icon-nav_gwc"></i>
+                        </NuxtLink>
+                    </div>
                 </div>
 
-                <div class="header-rg flex">
-                    <i class="iconfont icon-nav_search" @click="searchShow"></i>
-                    <span @click="currencyShow = true" class="currency-code">{{ commonStore.common.currencyData.code
-                        }}</span>
-                    <NuxtLink :to="localePath('/cart')">
-                        <i class="iconfont icon-nav_gwc"></i>
-                    </NuxtLink>
-                </div>
             </div>
 
         </div>
@@ -30,8 +36,8 @@
                     <van-cell v-for="item in currencyList" :key="item.code" clickable @click="selectCurrency(item)">
                         <template #title>
                             <span class="currency-name flex items-center">
-                                <img :src="item.icon" alt="" class="mr-2"
-                                    style="width: 14px; height: 14px;">{{ item.name }} {{ item.code }}</span>
+                                <img :src="item.icon" alt="" class="mr-2" style="width: 14px; height: 14px;">{{
+                                    item.name }} {{ item.code }}</span>
                         </template>
                     </van-cell>
                 </van-cell-group>
@@ -56,7 +62,22 @@ const localePath = useLocalePath()
 
 const currencyShow = ref<boolean>(false)
 const currencyList = ref<any[]>([])
+const headerBoxRef = ref<HTMLElement | null>(null) // 获取 header-box 的 DOM
+const headerHeight = ref(0) // 响应式高度
 
+// 计算高度的方法
+const updateHeaderHeight = () => {
+    headerHeight.value = 70
+}
+
+updateHeaderHeight()
+
+// 当 NoticeBar 关闭时触发
+const recalcHeight = async () => {
+    // 必须等待 Vue 的 DOM 更新完成（即 v-if 将元素移除后）再计算
+    await nextTick()
+    headerHeight.value = 40
+}
 const selectCurrency = async (val: any) => {
     currencyShow.value = false
     const { data: categoriesResponse, error: categoriesError } = await useApi('currency_change', { code: val.name }, false, false);
@@ -67,7 +88,7 @@ const selectCurrency = async (val: any) => {
         window.location.reload()
     }
 }
-if(process.client){
+if (process.client) {
     const { data: categoriesResponse, error: categoriesError } = await useCSRApi('currency_list', {}, false, false);
     currencyList.value = (categoriesResponse?.data as any) || [];
 }
@@ -125,10 +146,19 @@ export default {
 .header {
     position: relative;
     width: 100%;
-    height: calc(130px + var(--notice-bar-height, 0px));
     box-sizing: border-box;
 
     .header-box {
+
+        position: fixed;
+        top: 0px;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+
+    }
+
+    .header-title {
         width: 100%;
         height: 100px;
         background: #272727;
@@ -136,12 +166,7 @@ export default {
         padding: 20px 26px;
         display: flex;
         align-items: center;
-        position: fixed;
-        top: var(--notice-bar-height, 0px);
-        left: 0;
-        right: 0;
-        z-index: 1000;
-
+        justify-content: space-between;
     }
 
     .search-box {
@@ -289,7 +314,8 @@ export default {
 }
 
 .currency-scroll {
-  max-height: 600px; /* 按需调整 */
-  overflow-y: auto;
+    max-height: 600px;
+    /* 按需调整 */
+    overflow-y: auto;
 }
 </style>

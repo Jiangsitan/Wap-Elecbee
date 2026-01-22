@@ -13,6 +13,8 @@
 import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import store from '~/store'
 const commonStore = store()
+// 定义事件
+const emit = defineEmits(['close'])
 type Props = {
     cookieKey?: string
     background?: string
@@ -45,26 +47,11 @@ const barStyle = computed(() => ({
     color: props.color,
 }))
 
-const syncHeaderOffset = async () => {
-    if (!process.client) return
-    await nextTick()
-    const h = visible.value && barRef.value ? Math.ceil(barRef.value.getBoundingClientRect().height) : 0
-    document.documentElement.style.setProperty('--notice-bar-height', `${h}px`)
-}
-
 const close = async () => {
     isClosed.value = true
     closedCookie.value = '1'
-    await syncHeaderOffset()
+    emit('close')
 }
-
-watch(
-    () => visible.value,
-    async () => {
-        await syncHeaderOffset()
-    },
-    { immediate: true },
-)
 
 watch(
     () => closedCookie.value,
@@ -74,24 +61,11 @@ watch(
 
 onMounted(() => {
     hydrateClosedFromCookie()
-    syncHeaderOffset()
-})
-
-onUnmounted(() => {
-    if (!process.client) return
-    document.documentElement.style.removeProperty('--notice-bar-height')
 })
 
 </script>
 
 <style scoped lang="scss">
-.notice-bar-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1002;
-}
 
 .notice-bar-content {
     height: 60px;

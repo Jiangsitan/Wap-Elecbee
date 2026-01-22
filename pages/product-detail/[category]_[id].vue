@@ -503,8 +503,8 @@ const previewImage = (currentImg, allImages) => {
                         <p>{{ $t("product.unit_price") }}</p>
                         <div class="flex items-center mt-1">
                             <span
-                                :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red]' : 'text-[#333] font-bold text-sm'"><i
-                                    v-show="shownum == 0">{{ currency }}</i>{{ priceFormat }}</span>
+                                :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red]' : 'text-[#333] font-bold text-sm'"><span
+                                    v-show="shownum == 0">{{ currency }}</span>{{ priceFormat }}</span>
                             <span v-if="productDetailData.product?.master_sku?.is_special == '1'"
                                 class="origin-price text-[#999] line-through ml-1">
                                 {{ productDetailData.product?.master_sku?.origin_price_format ?

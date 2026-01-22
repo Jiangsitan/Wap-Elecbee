@@ -1,7 +1,7 @@
 <template>
   <div class="loading_show layout-container" v-if="route.path.includes('/pay/order')">
     <van-loading color="#ffc320" class="icon_loading" />
-    <CommonNoticeBar />
+    
     <CommonHeader v-if="!route.path.includes('/pay/order')" />
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
