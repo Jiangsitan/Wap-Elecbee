@@ -331,6 +331,30 @@ if (homeStore.home.homeData?.banners?.video?.[0]) {
     ]
   })
 }
+
+// 异步延迟加载本地弹窗配置（仅首页，且不阻塞 SSR）
+const fetchLocalPopupData = async () => {
+  if (!process.client) return
+
+  try {
+    const res = await fetch('https://cdn.elecbee.com/popup/popup_data_local.json', {
+      cache: 'no-store',
+    })
+
+
+
+    if (!res.ok) return
+
+    const json = await res.json()
+    console.log('json', json)
+    if (json?.is_active && Array.isArray(json.coupons) && json.coupons.length > 0) {
+      // 覆盖后端下发的弹窗配置，CommonCouponPopup 直接复用
+      homeStore.common.couponPopupClosed = json.is_active
+    }
+  } catch (error) {
+    console.error('Failed to fetch local popup data:', error)
+  }
+}
 const redirect_page = (url: any) => {
   navigateTo(url)
 }
@@ -378,6 +402,10 @@ const updateSeriesProgress = (index: number) => {
 
 onMounted(() => {
   updateSeriesProgress(activeSeriesIndex.value || 0)
+  // 延迟 2 秒异步请求弹窗配置，实现懒加载，仅在首页触发
+  setTimeout(() => {
+    fetchLocalPopupData()
+  }, 2000)
 })
 
 watch(
