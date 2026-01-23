@@ -77,6 +77,7 @@ const breadcrumbItems = ref([
 ])
 
 const blogDetail = ref<any>({});
+const localePath = useLocalePath()
 const { locale } = useI18n()
 const { data } = await useApi('page_detail', {
     id: Number(route.params.id), name: route.params.name, currency_code: useCookie('currency').value || 'USD',
@@ -113,7 +114,7 @@ useAppSeo({
         "author": {
             "@type": "Organization",
             "name": "Elecbee",
-            "url": "https://www.elecbee.com" + blogDetail.value.page_detail.nuxt_url
+            "url": "https://www.elecbee.com" +  localePath('/about')
         },
         "publisher": {
             "@type": "Organization",
