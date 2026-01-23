@@ -292,7 +292,7 @@ useAppSeo({
         "@type": "Organization",
         "name": "Elecbee",
         "url": "https://www.elecbee.com",
-        "logo": homeStore.common.logoImg,
+        "logo": "https://cdn.elecbee.com/cache/attachment/v2/admin_settings/elecbee-logo.png",
         "description": $t('seo.home.description'),
         "email": "support@elecbee.com",
         "sameAs": [
