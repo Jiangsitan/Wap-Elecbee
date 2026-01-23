@@ -261,19 +261,21 @@ $primary-color: #ffc320;`,
       redirectOn: 'no prefix',
       alwaysRedirect: false
     },
+    defaultDirection: 'ltr',
     locales: [
-      { code: 'en', name: 'English', file: 'en.json', language:'en',iso:'en' },
-      { code: 'zh_cn', name: '中文', file: 'zh.json', language:'zh',iso: 'zh' },
-      { code: 'ar', name: 'Arabic', file: 'ar.json', language:'ar',iso: 'ar' },
-      { code: 'de', name: 'German', file: 'de.json', language:'de',iso: 'de' },
-      { code: 'es', name: 'Spanish', file: 'es.json', language:'es',iso: 'es' },
-      { code: 'fr', name: 'French', file: 'fr.json', language:'fr',iso: 'fr' },
-      { code: 'it', name: 'Italian', file: 'it.json', language:'it',iso: 'it' },
-      { code: 'ja', name: 'Japanese', file: 'ja.json', language:'ja',iso: 'ja' },
-      { code: 'ko', name: 'Korean', file: 'ko.json', language:'ko',iso: 'ko' },
-      { code: 'tr', name: 'Turkish', file: 'tr.json', language:'tr',iso: 'tr' },
-      { code: 'ru', name: 'Русский(Russian)', file: 'ru.json', language:'ru',iso: 'ru' },
-      { code: 'pt', name: 'Português(Portuguese)', file: 'pt.json', language:'pt',iso: 'pt' }
+      // iso 建议使用 标准格式 (language-REGION)
+      { code: 'en', iso: 'en', name: 'English', file: 'en.json' },
+      { code: 'zh_cn', iso: 'zh-CN', name: '中文', file: 'zh.json' }, // 修改了 iso
+      { code: 'ar', iso: 'ar', name: 'Arabic', file: 'ar.json' },
+      { code: 'de', iso: 'de', name: 'German', file: 'de.json' },
+      { code: 'es', iso: 'es', name: 'Spanish', file: 'es.json' },
+      { code: 'fr', iso: 'fr', name: 'French', file: 'fr.json' },
+      { code: 'it', iso: 'it', name: 'Italian', file: 'it.json' },
+      { code: 'ja', iso: 'ja', name: 'Japanese', file: 'ja.json' },
+      { code: 'ko', iso: 'ko', name: 'Korean', file: 'ko.json' },
+      { code: 'tr', iso: 'tr', name: 'Turkish', file: 'tr.json' },
+      { code: 'ru', iso: 'ru', name: 'Русский', file: 'ru.json' },
+      { code: 'pt', iso: 'pt', name: 'Português', file: 'pt.json' }
     ]
   },
 
