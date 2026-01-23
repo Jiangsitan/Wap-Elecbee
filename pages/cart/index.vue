@@ -570,23 +570,33 @@ const changeCountry = (country: any) => {
 onMounted(async() => {
     document.addEventListener('click', handleClickOutside);
     userStore.cart.getCartCount()
-    console.log(cart.value);
+    console.log('cart.value',cart.value);
 
     const productList: any = []
     cart.value.carts.forEach((item: any, index: any) => {
+        const categoryNames = item.categories.map((cat: any) => cat);
         productList.push({
-            product_id: item.sku,
-            sku: item.sku,
-            category: '',
-            name: item.name,
-            brand: item.brand_name,
-            variant: item.variant_labels,
-            price: item.price,
-            currency: "USD",
+            item_id: item.sku,
+            item_name: item?.en_name || item.name,
+            price: Number(item.price_no_symbol || 0),
+            quantity: Number(item.quantity || 1),
+            product_id: item.product_id,
+            category: categoryNames[0] || '',
+            category2: categoryNames[1] || '',
+            category3: categoryNames[2] || '',
+            category4: categoryNames[3] || '',
+            category5: categoryNames[4] || '',
             position: index + 1,
         })
     })
-    trackCartViewed(productList)
+    const cart_price = Number(cart.value?.subtotal_no_symbol) || 0;
+    // Track cart viewed
+    trackCartViewed({
+      currency: useCookie('currency').value || 'USD',
+      value: cart_price,
+      items: productList
+    })
+
     // 页面首次进入 / 切换货币后 reload：如果有选中商品，按需求调用 pay_checkout
     await fetchCheckoutTotals()
 });

@@ -417,14 +417,26 @@ const specificationLink = async () => {
 onMounted(() => {
     if (TotalData.value) {
         const product = TotalData.value
+        const priceCurrency = Number(product?.skus[0]?.price_currency || 0);
+        const minBuyNumber = Number(product?.parameter?.min_buy_number || 1);
+        const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * minBuyNumber;
+        const categories = product?.category_en_name || [];
+        const categoryNames = categories.map((cat) => cat); 
+        const item = {
+                item_id: product?.skus[0]?.sku || '',
+                item_name: product?.en_name || product?.name,
+                price: priceCurrency,
+                quantity: minBuyNumber,
+                item_category: categoryNames?.[0] || '',
+                item_category1: categoryNames?.[1] || '',
+                item_category2: categoryNames?.[2] || '',
+                item_category3: categoryNames?.[3] || '',
+                item_category4: categoryNames?.[4] || '',
+            };
         trackProductViewed({
-            product_id: product.id.toString(),
-            sku: product.skus[0]?.sku || '',
-            category: product.category?.[0]?.name || '',
-            name: product.name || '',
-            brand: product.brand_name || '',
-            price: Number(product.skus[0]?.price_currency || 0),
-            currency: product.price_symbols || 'USD'
+            currency: useCookie('currency').value || 'USD',
+            value: product_price,
+            items: [item]
         })
     }
 })
