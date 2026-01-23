@@ -31,8 +31,9 @@ function withKey<T extends Record<string, any>>(items: T[], getKey: (item: T) =>
 }
 
 function normalizeI18nLinks(links: any[]): any[] {
-  // 直接保留所有 links，不进行过滤，避免误删两字母语言代码（如 en, ar, de...）的 alternate link
-  return withKey(links || [], (l: any) => l.id || l.hreflang || l.href || l.rel)
+  // 过滤掉 hreflang="zh" 的 link，只保留 hreflang="zh-CN"
+  const filteredLinks = (links || []).filter((l: any) => l.hreflang !== 'zh')
+  return withKey(filteredLinks, (l: any) => l.id || l.hreflang || l.href || l.rel)
 }
 
 function normalizeMeta(meta: any[]): any[] {

@@ -553,7 +553,10 @@ const handleClickOutside = (event: MouseEvent) => {
     }
 };
 
-const changeShipping = (item: any) => {
+const changeShipping = async (item: any) => {
+    const checkout_data = await useCSRApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code },true,false)
+    console.log('pay_checkout_total', checkout_data);
+    applyTotals(checkout_data?.data?.data?.totals)
     shippingMethodActive.value = item
     isOpen.value = false;
     console.log('changeShipping', item);
