@@ -147,7 +147,7 @@ useAppSeo({
           "offers": {
             "@type": "Offer",
             "url": "https://elecbee.com" + productsStore.products.productsList.product.nuxt_url,
-            "price": productsStore.products.productsList.product.master_sku?.price,
+            "price": productsStore.products.productsList.product.master_sku?.price_symbols,
             "priceCurrency": productsStore.products.productsList.product.master_sku?.price_currency,
             "availability": "https://schema.org/InStock",
             "itemCondition": "https://schema.org/NewCondition",
