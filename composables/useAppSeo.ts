@@ -31,13 +31,8 @@ function withKey<T extends Record<string, any>>(items: T[], getKey: (item: T) =>
 }
 
 function normalizeI18nLinks(links: any[]): any[] {
-  // 排除短语言代码的 link（形如 i18n-alt-en），避免生成无意义/重复的 hreflang
-  const filtered = (links || []).filter((item: any) => {
-    const id = item?.id || ''
-    return !/^i18n-alt-[a-z]{2}$/i.test(id)
-  })
-
-  return withKey(filtered, (l: any) => l.id || l.hreflang || l.href || l.rel)
+  // 直接保留所有 links，不进行过滤，避免误删两字母语言代码（如 en, ar, de...）的 alternate link
+  return withKey(links || [], (l: any) => l.id || l.hreflang || l.href || l.rel)
 }
 
 function normalizeMeta(meta: any[]): any[] {
