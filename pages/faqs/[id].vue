@@ -159,6 +159,26 @@ watch(() => route.params.id, async (newVal, oldVal) => {
 
 })
 
+useAppSeo({
+  title: faqData.value.meta_title,
+  meta: [
+    { name: 'description', content: () => faqData.value.meta_description },
+    { name: 'keywords', content: () => faqData.value.meta_keywords }
+  ],
+  // structuredData: {
+  //   "@context": "https://schema.org",
+  //   "@type": "FAQPage",
+  //   "mainEntity": faqData.value.page_list.map((faq: any) => ({
+  //     "@type": "Question",
+  //     "name": faq.title,
+  //     "acceptedAnswer": {
+  //       "@type": "Answer",
+  //       "text": faq.content
+  //     }
+  //   }))
+  // }
+})
+
 const searchBlur = () => {
   setTimeout(() => {
     suggestFlag.value = false;

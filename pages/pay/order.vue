@@ -286,10 +286,10 @@ const isValidEmail = (email: string): boolean => {
 // 校验邮箱格式和是否为空
 const validateEmailForPayment = (): boolean => {
     if (contact_form.value.value === "") {
-        showNotify({ type: 'danger', message: 'Please input email address' })
+        showNotify({ type: 'danger', message: t('pay.please_input_email_address') })
         return false
     } else if (!isValidEmail(contact_form.value.value)) {
-        showNotify({ type: 'danger', message: 'Please input a valid email address' })
+        showNotify({ type: 'danger', message: t('pay.please_input_valid_email_address') })
         return false
     }
     return true
@@ -302,66 +302,66 @@ const switch_focus = (val: number) => {
         switchfocus.value = false
         // 失焦时进行校验
         if (contact_form.value.value === "") {
-            showNotify({ type: 'danger', message: 'Please input email address' })
+            showNotify({ type: 'danger', message: t('pay.please_input_email_address') })
         } else if (!isValidEmail(contact_form.value.value)) {
-            showNotify({ type: 'danger', message: 'Please input a valid email address' })
+            showNotify({ type: 'danger', message: t('pay.please_input_valid_email_address') })
         }
     }
 }
 
 const validateEmail = async (val: string) => {
     if (delivery_form.name === "" && val === "First_Name") {
-        showNotify({ type: 'danger', message: 'Enter a first name' })
+        showNotify({ type: 'danger', message: t('pay.enter_first_name') })
     }
     if (delivery_form.last_name === "" && val === "Last_Name") {
-        showNotify({ type: 'danger', message: 'Enter a last name' })
+        showNotify({ type: 'danger', message: t('pay.enter_last_name') })
     }
     if (val === 'phone') {
         if (delivery_form.phone === "") {
-            showNotify({ type: 'danger', message: 'Enter a telephone' })
+            showNotify({ type: 'danger', message: t('pay.enter_telephone') })
         } else if (!/^\d+$/.test(delivery_form.phone)) {
-            showNotify({ type: 'danger', message: '请输入手机号' })
+            showNotify({ type: 'danger', message: t('pay.enter_phone_number') })
         }
     }
     if (delivery_form.address === "" && val === 'address') {
-        showNotify({ type: 'danger', message: 'Enter a address' })
+        showNotify({ type: 'danger', message: t('pay.enter_address') })
     }
     if (delivery_form.city === "" && val === 'city') {
-        showNotify({ type: 'danger', message: 'Enter a city' })
+        showNotify({ type: 'danger', message: t('pay.enter_city') })
     }
     if (delivery_form.code === "" && val === 'code') {
-        showNotify({ type: 'danger', message: 'Enter a verification code' })
+        showNotify({ type: 'danger', message: t('pay.enter_verification_code') })
     }
     if (delivery_form.merchantTaxId == "" && val == "merchantTaxId") {
-        showNotify({ type: 'danger', message: 'RUT,CPF,NIN, Tax ID etc. is required' })
+        showNotify({ type: 'danger', message: t('pay.tax_id_required') })
     }
 }
 
 const validateBillingEmail = async (val: string) => {
     if (bilingAddressForm.name === "" && val === "First_Name") {
-        showNotify({ type: 'danger', message: 'Enter a first name' })
+        showNotify({ type: 'danger', message: t('pay.enter_first_name') })
     }
     if (bilingAddressForm.last_name === "" && val === "Last_Name") {
-        showNotify({ type: 'danger', message: 'Enter a last name' })
+        showNotify({ type: 'danger', message: t('pay.enter_last_name') })
     }
     if (val === 'phone') {
         if (bilingAddressForm.phone === "") {
-            showNotify({ type: 'danger', message: 'Enter a telephone' })
+            showNotify({ type: 'danger', message: t('pay.enter_telephone') })
         } else if (!/^\d+$/.test(bilingAddressForm.phone)) {
-            showNotify({ type: 'danger', message: '请输入手机号' })
+            showNotify({ type: 'danger', message: t('pay.enter_phone_number') })
         }
     }
     if (bilingAddressForm.address === "" && val === 'address') {
-        showNotify({ type: 'danger', message: 'Enter a address' })
+        showNotify({ type: 'danger', message: t('pay.enter_address') })
     }
     if (bilingAddressForm.city === "" && val === 'city') {
-        showNotify({ type: 'danger', message: 'Enter a city' })
+        showNotify({ type: 'danger', message: t('pay.enter_city') })
     }
     if (bilingAddressForm.code === "" && val === 'code') {
-        showNotify({ type: 'danger', message: 'Enter a verification code' })
+        showNotify({ type: 'danger', message: t('pay.enter_verification_code') })
     }
     if (bilingAddressForm.merchantTaxId == "" && val == "merchantTaxId") {
-        showNotify({ type: 'danger', message: 'RUT,CPF,NIN, Tax ID etc. is required' })
+        showNotify({ type: 'danger', message: t('pay.tax_id_required') })
     }
 }
 const onShippingMethodChange = async (e: any) => {
@@ -382,17 +382,17 @@ const togglePayFormsDetails = async (val: number | string) => {
     // 先验证 delivery 表单
     if (delivery_form.discount == "" || delivery_form.name == "" || delivery_form.last_name == "" || delivery_form.phone == "" || delivery_form.address == '' || delivery_form.city == "" || delivery_form.state == "" || delivery_form.code == "") {
         checked_bol.value = 0
-        return showNotify({ type: 'danger', message: 'Please fill in the address' })
+        return showNotify({ type: 'danger', message: t('pay.please_fill_address') })
     } else if (!validateEmailForPayment()) {
         checked_bol.value = 0
         return
     } else if (delivery_form.discount == 'China' && delivery_form.merchantTaxId == "") {
         checked_bol.value = 0
-        return showNotify({ type: 'danger', message: 'Please fill in the address' })
+        return showNotify({ type: 'danger', message: t('pay.please_fill_address') })
     } else if (['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))) {
         if (delivery_form.merchantTaxId == '') {
             checked_bol.value = 0
-            return showNotify({ type: 'danger', message: 'Please fill in the tax ID' })
+            return showNotify({ type: 'danger', message: t('pay.please_fill_tax_id') })
         }
     }
 
@@ -402,18 +402,18 @@ const togglePayFormsDetails = async (val: number | string) => {
         // 验证 billing 表单必填字段
         if (bilingAddressForm.discount == "" || bilingAddressForm.name == "" || bilingAddressForm.last_name == "" || bilingAddressForm.phone == "" || bilingAddressForm.address == '' || bilingAddressForm.city == "" || bilingAddressForm.state == "" || bilingAddressForm.code == "") {
             checked_bol.value = 0
-            return showNotify({ type: 'danger', message: 'Please fill in the billing address' })
+            return showNotify({ type: 'danger', message: t('pay.please_fill_billing_address') })
         }
         // 验证 China 需要税号
         else if (bilingAddressForm.discount == 'China' && bilingAddressForm.merchantTaxId == "") {
             checked_bol.value = 0
-            return showNotify({ type: 'danger', message: 'Please fill in the billing address' })
+            return showNotify({ type: 'danger', message: t('pay.please_fill_billing_address') })
         }
         // 验证特定国家（138, 43, 30, 160, 206）需要税号
         else if (['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))) {
             if (bilingAddressForm.merchantTaxId == '') {
                 checked_bol.value = 0
-                return showNotify({ type: 'danger', message: 'Please fill in the billing tax ID' })
+                return showNotify({ type: 'danger', message: t('pay.please_fill_billing_tax_id') })
             }
         }
     }
@@ -528,7 +528,7 @@ const apply_btn = async () => {
             email: contact_form.value.value
         }, true, false)
         if (res_data.data.code == 200) {
-            showNotify({ type: 'success', message: 'Apply successfully!' })
+            showNotify({ type: 'success', message: t('pay.apply_successfully') })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
             console.log('调用3');
             orderList_totals.value = orderData.data?.data?.totals
@@ -551,7 +551,7 @@ const apply_btn = async () => {
             code: apply_text.value,
         }, true, false)
         if (res_data.data.code == 200) {
-            showNotify({ type: 'success', message: 'Apply successfully!' })
+            showNotify({ type: 'success', message: t('pay.apply_successfully') })
             const orderData: any = await useApi('pay_checkout', {}, false, false)
             console.log('调用4');
             orderList_totals.value = orderData.data?.data?.totals
@@ -637,7 +637,7 @@ const loadPayPalScript = () => {
                         orderStore.order.localOrder = (response.data.data as any)?.local_order;
                         return (response.data.data as any)?.paypal_order?.id;
                     } else {
-                        showToast.error(response?.data?.msg)
+                        ebToast.error(response?.data?.msg)
                     }
                 } catch (error) {
                     console.log('Create order error:', error);
@@ -1126,22 +1126,22 @@ onMounted(async () => {
         }
         if (wasDropdownOpen && !showDropdown.value && selectEl1 && !selectEl1.contains(target)) {
             if (!delivery_form.discount) {
-                showNotify({ type: 'danger', message: 'Select a country' })
+                showNotify({ type: 'danger', message: t('pay.select_country') })
             }
         }
         if (wasSelectOpen && !showSelect.value && selectEl2 && !selectEl2.contains(target)) {
             if (!delivery_form.state) {
-                showNotify({ type: 'danger', message: 'Enter a state' })
+                showNotify({ type: 'danger', message: t('pay.enter_state') })
             }
         }
         if (wasDropdownBillingOpen && !showDropdownBilling.value) {
             if (!bilingAddressForm.discount) {
-                showNotify({ type: 'danger', message: 'Select a country' })
+                showNotify({ type: 'danger', message: t('pay.select_country') })
             }
         }
         if (wasSelectBillingOpen && !showSelectBilling.value) {
             if (!bilingAddressForm.state) {
-                showNotify({ type: 'danger', message: 'Enter a state' })
+                showNotify({ type: 'danger', message: t('pay.enter_state') })
             }
         }
     }
@@ -1186,7 +1186,7 @@ onMounted(async () => {
             <div>
                 <div :class="['int', switchfocus == true ? 'active' : '']">
                     <van-cell-group inset>
-                        <van-field v-model="contact_form.value" placeholder="Email" @focus="switch_focus(0)"
+                        <van-field v-model="contact_form.value" :placeholder="$t('pay.email')" @focus="switch_focus(0)"
                             @blur="switch_focus(1)">
                             <template #left-icon>
                                 <span class="text-red-500">*</span>
@@ -1215,11 +1215,11 @@ onMounted(async () => {
                 <van-cell-group inset class="flex_row">
                     <div class="submit_select" @click="showDropdowns(0)">
                         <span class="text-red-500 asterisk-label">*</span>
-                        <input type="text" v-model="delivery_form.discount" placeholder="Country/Region" readonly>
+                        <input type="text" v-model="delivery_form.discount" :placeholder="$t('pay.country_region')" readonly>
                         <ul v-show="showDropdown">
                             <li>
                                 <input type="text" @input="search_event" v-model="searchEvent"
-                                    placeholder="Search country..." @click.stop>
+                                    :placeholder="$t('pay.search_country')" @click.stop>
                                 <button class="btn" type="button" @click.stop="search_event"><svg data-v-8dad4617=""
                                         xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
                                         <path fill="currentColor"
@@ -1236,43 +1236,43 @@ onMounted(async () => {
                     </div>
                     <!-- 其他输入框 -->
                     <van-field class="item_company" v-model="delivery_form.company" name="company"
-                        placeholder="Company (optional)" />
+                        :placeholder="$t('pay.company_optional')" />
                     <van-field class="item_phone" v-model="delivery_form.phone" type="digit" name="phone"
-                        placeholder="Phone" @blur="validateEmail('phone')">
+                        :placeholder="$t('pay.phone')" @blur="validateEmail('phone')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_name" v-model="delivery_form.name" name="name" placeholder="First Name"
+                    <van-field class="item_name" v-model="delivery_form.name" name="name" :placeholder="$t('pay.first_name')"
                         @blur="validateEmail('First_Name')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <van-field class="item_name" v-model="delivery_form.last_name" name="last_name"
-                        placeholder="Last Name" @blur="validateEmail('Last_Name')">
+                        :placeholder="$t('pay.last_name')" @blur="validateEmail('Last_Name')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_address" v-model="delivery_form.address" name="address" placeholder="Address"
+                    <van-field class="item_address" v-model="delivery_form.address" name="address" :placeholder="$t('pay.address')"
                         @blur="validateEmail('address')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <van-field class="item_apartment" v-model="delivery_form.apartment" name="apartment"
-                        placeholder="Apartment, suite, etc. (optional)" />
+                        :placeholder="$t('pay.apartment_optional')" />
                     <!-- 省份/州下拉 -->
                     <van-field class="item_city" @blur="validateEmail('city')" v-model="delivery_form.city" name="city"
-                        placeholder="City">
+                        :placeholder="$t('pay.city')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <div class="item_discount" @click="showDropdowns(1)">
                         <span class="text-red-500 asterisk-label">*</span>
-                        <input type="text" v-model="delivery_form.state" readonly placeholder="State"
+                        <input type="text" v-model="delivery_form.state" readonly :placeholder="$t('pay.state')"
                             class="state-input">
                         <ul class="discountValue" v-show="showSelect">
                             <li v-for="item in source_list" :key="item.id" @click.stop="selectCountry(item, 1)">{{
@@ -1281,14 +1281,14 @@ onMounted(async () => {
                         </ul>
                     </div>
                     <van-field class="item_code" @blur="validateEmail('code')" v-model="delivery_form.code" name="code"
-                        placeholder="ZIP code">
+                        :placeholder="$t('pay.zip_code')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <van-field class="item_etc" 
                         @blur="validateEmail('merchantTaxId')" v-model="delivery_form.merchantTaxId"
-                        name="merchantTaxId" placeholder="Tax Number">
+                        name="merchantTaxId" :placeholder="$t('pay.tax_number')">
                         <template #left-icon>
                             <span v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))" class="text-red-500">*</span>
                         </template>
@@ -1310,11 +1310,11 @@ onMounted(async () => {
                 <van-cell-group inset class="flex_row">
                     <div class="submit_select" @click="showDropdownsBilling(0)">
                         <span class="text-red-500 asterisk-label">*</span>
-                        <input type="text" v-model="bilingAddressForm.discount" placeholder="Country/Region" readonly>
+                        <input type="text" v-model="bilingAddressForm.discount" :placeholder="$t('pay.country_region')" readonly>
                         <ul v-show="showDropdownBilling">
                             <li>
                                 <input type="text" @input="search_event_billing" v-model="searchEventBilling"
-                                    placeholder="Search country..." @click.stop>
+                                    :placeholder="$t('pay.search_country')" @click.stop>
                                 <button class="btn" type="button" @click.stop="search_event_billing"><svg
                                         data-v-8dad4617="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
                                         <path fill="currentColor"
@@ -1331,43 +1331,43 @@ onMounted(async () => {
                     </div>
                     <!-- 其他输入框 -->
                     <van-field class="item_company" v-model="bilingAddressForm.company" name="company"
-                        placeholder="Company (optional)" />
+                        :placeholder="$t('pay.company_optional')" />
                     <van-field class="item_phone" v-model="bilingAddressForm.phone" type="digit" name="phone"
-                        placeholder="Phone" @blur="validateBillingEmail('phone')">
+                        :placeholder="$t('pay.phone')" @blur="validateBillingEmail('phone')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_name" v-model="bilingAddressForm.name" name="name" placeholder="First Name"
+                    <van-field class="item_name" v-model="bilingAddressForm.name" name="name" :placeholder="$t('pay.first_name')"
                         @blur="validateBillingEmail('First_Name')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <van-field class="item_name" v-model="bilingAddressForm.last_name" name="last_name"
-                        placeholder="Last Name" @blur="validateBillingEmail('Last_Name')">
+                        :placeholder="$t('pay.last_name')" @blur="validateBillingEmail('Last_Name')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <van-field class="item_address" v-model="bilingAddressForm.address" name="address"
-                        placeholder="Address" @blur="validateBillingEmail('address')">
+                        :placeholder="$t('pay.address')" @blur="validateBillingEmail('address')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <van-field class="item_apartment" v-model="bilingAddressForm.apartment" name="apartment"
-                        placeholder="Apartment, suite, etc. (optional)" />
+                        :placeholder="$t('pay.apartment_optional')" />
                     <!-- 省份/州下拉 -->
                     <van-field class="item_city" @blur="validateBillingEmail('city')" v-model="bilingAddressForm.city"
-                        name="city" placeholder="City">
+                        name="city" :placeholder="$t('pay.city')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <div class="item_discount" @click="showDropdownsBilling(1)">
                         <span class="text-red-500 asterisk-label">*</span>
-                        <input type="text" v-model="bilingAddressForm.state" readonly placeholder="State"
+                        <input type="text" v-model="bilingAddressForm.state" readonly :placeholder="$t('pay.state')"
                             class="state-input">
                         <ul class="discountValue" v-show="showSelectBilling">
                             <li v-for="item in billingSourceList" :key="item.id"
@@ -1377,14 +1377,14 @@ onMounted(async () => {
                         </ul>
                     </div>
                     <van-field class="item_code" @blur="validateBillingEmail('code')" v-model="bilingAddressForm.code"
-                        name="code" placeholder="ZIP code">
+                        name="code" :placeholder="$t('pay.zip_code')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
                     <van-field class="item_etc"
                         @blur="validateBillingEmail('merchantTaxId')" v-model="bilingAddressForm.merchantTaxId"
-                        name="merchantTaxId" placeholder="Tax Number">
+                        name="merchantTaxId" :placeholder="$t('pay.tax_number')">
                         <template #left-icon>
                             <span v-show="['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))" class="text-red-500">*</span>
                         </template>
@@ -1437,13 +1437,13 @@ onMounted(async () => {
                                 <van-form @submit="payment_Submit">
                                     <van-cell-group inset class="flex_row">
                                         <van-field class="num" v-model="payment_form.cardNumber" name="number"
-                                            placeholder="Card number" />
+                                            :placeholder="$t('pay.card_number')" />
                                         <van-field class="mon" v-model="payment_form.expMonth" name="month"
-                                            placeholder="Expiration date (MM /YY)" />
+                                            :placeholder="$t('pay.expiration_date')" />
                                         <van-field class="yea" v-model="payment_form.expYear" name="year"
-                                            placeholder="Security code" />
+                                            :placeholder="$t('pay.name_on_card')" />
                                         <van-field class="ode" v-model="payment_form.securityCode" name="securityCode"
-                                            placeholder="Name on card" />
+                                            :placeholder="$t('pay.security_code')" />
                                     </van-cell-group>
                                 </van-form>
                                 <div class="paymentCheack">
@@ -1464,8 +1464,8 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]"
-                            @click.stop="togglePayFormsDetails(3)">
-                            <div>
+                            >
+                            <div @click.stop="togglePayFormsDetails(3)">
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
                                 }}</span></div>
                                 <div>
@@ -1502,7 +1502,7 @@ onMounted(async () => {
                                         style="border-bottom: 1px solid #DCDCDC;border-radius: 0px 0px 4px 4px;">
                                         <van-skeleton title :loading="true" />
                                     </div>
-                                    <van-button type="primary" class="payoner-pay">Pay</van-button>
+                                    <van-button type="primary" class="payoner-pay">{{ $t('pay.pay') }}</van-button>
 
                                 </div>
                                 <!-- Payoneer支付表单容器 -->
@@ -1539,7 +1539,7 @@ onMounted(async () => {
         </div>
         <!--  -->
         <div class="order_apply">
-            <div class="inp"><input type="text" v-model="apply_text" placeholder="Discojunt code"></div>
+            <div class="inp"><input type="text" v-model="apply_text" :placeholder="$t('pay.discount_code')"></div>
             <div class="btn" @click="apply_btn"><button type="button">{{ $t("pay.apply") }}</button></div>
         </div>
         <!--  -->
@@ -1553,7 +1553,7 @@ onMounted(async () => {
         <!--  -->
         <div class="order_total">
             <h2>{{ $t("pay.order_note") }}</h2>
-            <textarea name="text" class="total_text" placeholder="Add special instructions (optional)"></textarea>
+            <textarea name="text" class="total_text" :placeholder="$t('pay.add_special_instructions')"></textarea>
             <div class="text">
                 <li v-for="item in orderList_totals" :key="item.id">
                     <span>{{ item.title }}</span>
@@ -1628,7 +1628,7 @@ onMounted(async () => {
                         <van-cell-group class="big_form" inset>
                             <li>
                                 <div @click="addressArrayshows(0)">
-                                    <van-field v-model="changeAddress_form.Company" placeholder="Country/Region"
+                                    <van-field v-model="changeAddress_form.Company" :placeholder="$t('pay.country_region')"
                                         name="Company" readonly><template #left-icon>
                                             <span class="text-red-500">*</span>
                                         </template></van-field>
@@ -1637,7 +1637,7 @@ onMounted(async () => {
                                 <ul class="changeItem" v-show="addressArrayshow">
                                     <li>
                                         <input type="text" @input="search_event_change_address" v-model="searchEventChangeAddress"
-                                            placeholder="Search country..." @click.stop>
+                                            :placeholder="$t('pay.search_country')" @click.stop>
                                         <button class="btn" type="button" @click.stop="search_event_change_address"><svg data-v-8dad4617=""
                                                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
                                                 <path fill="currentColor"
@@ -1652,47 +1652,47 @@ onMounted(async () => {
                                     </li>
                                 </ul>
                             </li>
-                            <span v-show="showObj.show1" class="showColor">Select a country</span>
+                            <span v-show="showObj.show1" class="showColor">{{ $t('pay.select_country') }}</span>
                             <div class="form-row">
                                 <van-field @focus="addressArra1" v-model="changeAddress_form.CompanyName"
-                                    name="CompanyName" placeholder="Company (optional)" class="form-field-half" />
-                                <van-field @focus="addressArra1" placeholder="Phone"
+                                    name="CompanyName" :placeholder="$t('pay.company_optional')" class="form-field-half" />
+                                <van-field @focus="addressArra1" :placeholder="$t('pay.phone')"
                                     v-model="changeAddress_form.Telephone" name="Telephone"
                                     class="form-field-half"><template #left-icon>
                                         <span class="text-red-500">*</span>
                                     </template></van-field>
                             </div>
-                            <span v-show="showObj.show3" class="showColor">Enter a telephone</span>
+                            <span v-show="showObj.show3" class="showColor">{{ $t('pay.enter_telephone') }}</span>
                             <div class="form-row">
                                 <van-field @focus="addressArra1" v-model="changeAddress_form.FirstName" name="FirstName"
-                                    placeholder="First Name" class="form-field-half"><template #left-icon>
+                                    :placeholder="$t('pay.first_name')" class="form-field-half"><template #left-icon>
                                         <span class="text-red-500">*</span>
                                     </template></van-field>
                                 <van-field @focus="addressArra1" v-model="changeAddress_form.LastName" name="LastName"
-                                    placeholder="Last Name" class="form-field-half"><template #left-icon>
+                                    :placeholder="$t('pay.last_name')" class="form-field-half"><template #left-icon>
                                         <span class="text-red-500">*</span>
                                     </template></van-field>
                             </div>
-                            <span v-show="showObj.show2" class="showColor">Enter a first name</span>
-                            <span v-show="showObj.show8" class="showColor">Enter a last name</span>
-                            <van-field @focus="addressArra1" placeholder="Address" v-model="changeAddress_form.Address"
+                            <span v-show="showObj.show2" class="showColor">{{ $t('pay.enter_first_name') }}</span>
+                            <span v-show="showObj.show8" class="showColor">{{ $t('pay.enter_last_name') }}</span>
+                            <van-field @focus="addressArra1" :placeholder="$t('pay.address')" v-model="changeAddress_form.Address"
                                 name="Address">
                                 <template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template>
                             </van-field>
-                            <span v-show="showObj.show4" class="showColor">Enter a address</span>
-                            <van-field @focus="addressArra1" placeholder="Apartment, suite, etc. (optional)"
+                            <span v-show="showObj.show4" class="showColor">{{ $t('pay.enter_address') }}</span>
+                            <van-field @focus="addressArra1" :placeholder="$t('pay.apartment_optional')"
                                 v-model="changeAddress_form.Apartment_options" name="Apartment_options"></van-field>
-                            <van-field @focus="addressArra1" placeholder="City" v-model="changeAddress_form.City"
+                            <van-field @focus="addressArra1" :placeholder="$t('pay.city')" v-model="changeAddress_form.City"
                                 name="City">
                                 <template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template></van-field>
-                            <span v-show="showObj.show5" class="showColor">Enter a city</span>
+                            <span v-show="showObj.show5" class="showColor">{{ $t('pay.enter_city') }}</span>
                             <li class="top">
                                 <div @click="addressArrayshows(1)">
-                                    <van-field v-model="changeAddress_form.State" placeholder="State" name="State"
+                                    <van-field v-model="changeAddress_form.State" :placeholder="$t('pay.state')" name="State"
                                         readonly><template #left-icon>
                                             <span class="text-red-500">*</span>
                                         </template></van-field>
@@ -1704,8 +1704,8 @@ onMounted(async () => {
                                     </li>
                                 </ul>
                             </li>
-                            <span v-show="showObj.show6" class="showColor">Enter a state</span>
-                            <van-field @focus="addressArra1" placeholder="ZIP code"
+                            <span v-show="showObj.show6" class="showColor">{{ $t('pay.enter_state') }}</span>
+                            <van-field @focus="addressArra1" :placeholder="$t('pay.zip_code')"
                                 v-model="changeAddress_form.ZIP_Code" name="ZIP_Code"><template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template></van-field>

@@ -1,14 +1,14 @@
-import type showToastType from "~/composables/showToast";
+import type ebToastType from "~/composables/ebToast";
 
 declare module "#app" {
 	interface NuxtApp {
-		$showToast: typeof showToastType;
+		$showToast: typeof ebToastType;
 	}
 }
 
 declare module "vue" {
 	interface ComponentCustomProperties {
-		$showToast: typeof showToastType;
+		$showToast: typeof ebToastType;
 	}
 }
 

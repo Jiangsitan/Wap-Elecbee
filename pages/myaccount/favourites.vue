@@ -52,7 +52,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useCSRApi } from '@/composables/csrApi'
-import showToast from '@/composables/showToast'
+import ebToast from '@/composables/ebToast'
 import store from '~/store'
 const { t } = useI18n()
 useHead({
@@ -94,17 +94,17 @@ const onAddToCart = async (productItem: any) => {
     console.log(res);
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
-        showToast.success('Add to cart successfully')
+        ebToast.success('Add to cart successfully')
         return true
     } else {
-        showToast.error(res.data.msg)
+        ebToast.error(res.data.msg)
         return false
     }
 }
 
 const handleBatchDelete = async () => {
     if (!checkedIds.value.length) {
-        showToast.error(t('common.please_select_items'))
+        ebToast.error(t('common.please_select_items'))
         return
     }
     // 调用后端批量删除收藏接口，按要求传递 id 数组
@@ -114,9 +114,9 @@ const handleBatchDelete = async () => {
         const removed = new Set(checkedIds.value)
         list.value = list.value.filter((i) => !removed.has(i.product_id))
         checkedIds.value = []
-        showToast.success((data as any)?.msg || t('common.props_favourites_false'))
+        ebToast.success((data as any)?.msg || t('common.props_favourites_false'))
     } else {
-        showToast.error((data as any)?.msg || t('common.request_failed'))
+        ebToast.error((data as any)?.msg || t('common.request_failed'))
     }
 }
 

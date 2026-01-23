@@ -153,7 +153,7 @@ import store from '@/store'
 import { useEcommerce } from '@/composables/useEcommerce'
 const { zarazOrderCompleted } = useEcommerce()
 import { useRoute } from 'vue-router'
-import { showToast } from '@/composables/showToast'
+import { ebToast } from '@/composables/ebToast'
 const { t } = useI18n()
 const route = useRoute()
 const breadcrumbItems = [{
@@ -261,7 +261,7 @@ const copyToClipboard = async (text: string) => {
     if (navigator.clipboard && window.isSecureContext) {
       // 使用现代 Clipboard API
       await navigator.clipboard.writeText(text)
-      showToast.success('Copied')
+      ebToast.success('Copied')
     } else {
       // 降级方案：使用传统方法
       const textArea = document.createElement('textarea')
@@ -274,14 +274,14 @@ const copyToClipboard = async (text: string) => {
       textArea.select()
       try {
         document.execCommand('copy')
-        showToast.success('Copied')
+        ebToast.success('Copied')
       } catch (err) {
-        showToast.error('Copy failed')
+        ebToast.error('Copy failed')
       }
       document.body.removeChild(textArea)
     }
   } catch (err) {
-    showToast.error('Copy failed')
+    ebToast.error('Copy failed')
   }
 }
 

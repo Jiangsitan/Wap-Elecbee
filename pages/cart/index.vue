@@ -37,7 +37,7 @@
                                         <div class="product-price flex items-center">
                                             <div class="price">
                                                 {{ $t('cart.total') }}：<span
-                                                    :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.sku_detail?.price_symbols }}{{((Number(item.price) * item.quantity)).toFixed(2) }}</span>
+                                                    :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{item.subtotal_format }}</span>
                                                 <span class="text-[#D8D8D8]"
                                                     style="font-size: 10px;text-decoration: line-through;margin-left: 4px;"
                                                     v-if="item.sku_detail?.is_special == 1">{{
@@ -212,12 +212,14 @@ import _ from 'lodash';
 import { useI18n } from 'vue-i18n'
 import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
+// PayPal SDK 通过动态脚本注入为全局变量，这里声明类型避免 TS 报错
+declare const paypal: any
 const { trackCartViewed, productRemoved } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
 const isCountryOpen = ref(false);
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const countryRef = ref<HTMLElement | null>(null);
 const countryActive = ref<any>({});
 const token = useCookie('access_token_wrap')
@@ -241,6 +243,7 @@ const isBulkToggling = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
+
 console.log('orderStore', orderStore)
 console.log('userStore', userStore)
 cart.value = data?.data ?? { carts: [] }
@@ -275,7 +278,7 @@ const checkoutBtn = () => {
     const hasSelectedItems = cart.value.carts.some((item: any) => item.selected)
 
     if (!hasSelectedItems) {
-        showToast.error('Please select the product you need')
+        ebToast.error('Please select the product you need')
         return
     }
     navigateTo(localePath('/pay/order'))
@@ -288,7 +291,7 @@ const saveFavorite = async (item: any) => {
             item.addedToFavorites = !item.addedToFavorites
             userStore.common.setFavoritesCount()
             timer.value = setTimeout(() => {
-                showToast.success({ message: res.data.msg, forbidClick: true });
+                ebToast.success({ message: res.data.msg, forbidClick: true });
             }, 800);
             console.log(res);
 
@@ -309,7 +312,7 @@ const quantityChange = _.debounce(async (product: any) => {
         // 如果输入的数量小于最小购买数量，设置为最小购买数量
         if (inputQuantity < minBuyNumber) {
             product.quantity = minBuyNumber
-            showToast.error({
+            ebToast.error({
                 message: `${minBuyNumber} modified according to minmum quantity`,
             })
             inputQuantity = minBuyNumber
@@ -323,7 +326,7 @@ const quantityChange = _.debounce(async (product: any) => {
             product.quantity = adjustedQuantity
 
             if (adjustedQuantity !== inputQuantity) {
-                showToast.error({
+                ebToast.error({
                     message: `${minBuyNumber} modified according to multiple`,
                 })
             }
@@ -358,19 +361,29 @@ const selectedCount = computed(() => {
     if (!cart.value || !Array.isArray(cart.value.carts)) return 0
     return cart.value.carts.filter((i: any) => i.selected).length
 })
-if (selectedCount.value > 0) {
-    const checkout_data = await useApi('pay_checkout', {})
-    const totals = checkout_data?.data?.data?.totals
-    console.log('pay_checkout_total', totals);
-    orderSummary.value = totals || null
-    const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-    if (taxItem) {
-        taxFee.value = taxItem
-    }else{
+
+// 统一 totals -> orderSummary/taxFee 的处理，避免多处重复
+const applyTotals = (totals: any) => {
+    console.log('totals',totals);
+    
+    orderSummary.value = Array.isArray(totals) ? totals : null
+    const list = Array.isArray(orderSummary.value) ? orderSummary.value : []
+    const taxItem = list.find((item: any) => item?.code === 'us_tax' || item?.code === 'eu_tax')
+    taxFee.value = taxItem || {}
+}
+
+// 切换货币后（页面 reload）如果有选中商品，需要调用 pay_checkout 刷新 totals
+const fetchCheckoutTotals = async () => {
+    if (selectedCount.value === 0) {
+        orderSummary.value = null
         taxFee.value = {}
+        return
     }
-} else {
-    orderSummary.value = null
+    const checkout_data = await useCSRApi('pay_checkout', {})
+    const totals = checkout_data?.data?.data?.totals
+    
+    console.log('pay_checkout_total', totals)
+    applyTotals(totals)
 }
 
 //购物车右侧价格获取函数
@@ -378,13 +391,7 @@ const fetchOrderSummary = async () => {
     if (selectedCount.value === 0) return // 无选中商品时不请求
     const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code })
     console.log('pay_checkout_total', checkout_data);
-    orderSummary.value = checkout_data?.data?.data?.totals || null;
-    const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-    if (taxItem) {
-        taxFee.value = taxItem
-    }else{
-        taxFee.value = {}
-    }
+    applyTotals(checkout_data?.data?.data?.totals)
 }
 
 
@@ -440,10 +447,10 @@ const onItemSelectChange = async (item: any) => {
                 orderSummary.value = null
             }
         } else {
-            showToast.error(res?.data?.msg || 'Update selection failed')
+            ebToast.error(res?.data?.msg || 'Update selection failed')
         }
     } catch (e: any) {
-        showToast.error(e?.message || 'Update selection failed')
+        ebToast.error(e?.message || 'Update selection failed')
     } finally {
         suppressSelectAllChange.value = false
     }
@@ -480,10 +487,10 @@ const onSelectAllChange = async (val: boolean) => {
                 shippingMethodActive.value = {}
             }
         } else {
-            showToast.error(res?.data?.msg || 'Update selection failed')
+            ebToast.error(res?.data?.msg || 'Update selection failed')
         }
     } catch (e: any) {
-        showToast.error(e?.message || 'Update selection failed')
+        ebToast.error(e?.message || 'Update selection failed')
     } finally {
         // 结束批量切换阶段
         isBulkToggling.value = false
@@ -497,9 +504,9 @@ const deleteSelected = async () => {
     if (data?.code == 200) {
         cart.value = (data.data as any)
         userStore.cart.getCartCount()
-        showToast.success(data?.msg)
+        ebToast.success(data?.msg)
     } else {
-        showToast.error(data?.msg)
+        ebToast.error(data?.msg)
     }
 }
 
@@ -546,7 +553,10 @@ const handleClickOutside = (event: MouseEvent) => {
     }
 };
 
-const changeShipping = (item: any) => {
+const changeShipping = async (item: any) => {
+    const checkout_data = await useCSRApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code },true,false)
+    console.log('pay_checkout_total', checkout_data);
+    applyTotals(checkout_data?.data?.data?.totals)
     shippingMethodActive.value = item
     isOpen.value = false;
     console.log('changeShipping', item);
@@ -563,24 +573,35 @@ const changeCountry = (country: any) => {
 onMounted(async() => {
     document.addEventListener('click', handleClickOutside);
     userStore.cart.getCartCount()
-    console.log(cart.value);
+    console.log('cart.value',cart.value);
 
     const productList: any = []
     cart.value.carts.forEach((item: any, index: any) => {
+        const categoryNames = item.categories.map((cat: any) => cat);
         productList.push({
-            product_id: item.sku,
-            sku: item.sku,
-            category: '',
-            name: item.name,
-            brand: item.brand_name,
-            variant: item.variant_labels,
-            price: item.price,
-            currency: "USD",
+            item_id: item.sku,
+            item_name: item?.en_name || item.name,
+            price: Number(item.price_no_symbol || 0),
+            quantity: Number(item.quantity || 1),
+            product_id: item.product_id,
+            category: categoryNames[0] || '',
+            category2: categoryNames[1] || '',
+            category3: categoryNames[2] || '',
+            category4: categoryNames[3] || '',
+            category5: categoryNames[4] || '',
             position: index + 1,
         })
     })
-    trackCartViewed(productList)
-    await fetchOrderSummary()
+    const cart_price = Number(cart.value?.subtotal_no_symbol) || 0;
+    // Track cart viewed
+    trackCartViewed({
+      currency: useCookie('currency').value || 'USD',
+      value: cart_price,
+      items: productList
+    })
+
+    // 页面首次进入 / 切换货币后 reload：如果有选中商品，按需求调用 pay_checkout
+    await fetchCheckoutTotals()
 });
 
 onUnmounted(() => {
@@ -630,7 +651,7 @@ const loadPayPalScript = () => {
                         userStore.order.localOrder = (response.data.data as any)?.local_order;
                         return (response.data.data as any)?.paypal_order?.id;
                     } else {
-                        showToast.error(response?.data?.msg)
+                        ebToast.error(response?.data?.msg)
                     }
                 } catch (error) {
                     console.log('Create order error:', error);

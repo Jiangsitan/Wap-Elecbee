@@ -74,8 +74,10 @@ const is_special = ref(0)
 const TotalData = ref()
 const pwdSubmit = async () => {
     try {
-        const res = await useApi('products', { id: route.params.id, name: route.params.category,currency_code: useCookie('currency').value || 'USD',
-        locale_name: locale.value || 'en', }, false)
+        const res = await useApi('products', {
+            id: route.params.id, name: route.params.category, currency_code: useCookie('currency').value || 'USD',
+            locale_name: locale.value || 'en',
+        }, false)
 
         TotalData.value = res.data.data.product
         productsStore.products.productsList = res.data.data
@@ -125,20 +127,59 @@ const pwdSubmit = async () => {
     } finally { }
 }
 await pwdSubmit()
-useHead(() => {
-    const route = useRoute()
-    return {
-        title: productsStore.products.productsList.product.meta_title,
-        meta: [
-            { name: 'description', content: productsStore.products.productsList.product.meta_description },
-            { name: 'keywords', content: productsStore.products.productsList.product.meta_keywords }
-        ],
-    }
+useAppSeo({
+    title: productsStore.products.productsList.product.meta_title,
+    meta: [
+        { name: 'description', content: productsStore.products.productsList.product.meta_description },
+        { name: 'keywords', content: productsStore.products.productsList.product.meta_keywords }
+    ],
+    // structuredData: {
+    //       "@context": "https://schema.org",
+    //       "@type": "Product",
+    //       "name": productsStore.products.productsList.product.name,
+    //       "description": productsStore.products.productsList.product.meta_description,
+    //       "sku": productsStore.products.productsList.product.master_sku?.sku,
+    //       "image": productsStore.products.productsList.product.images[0].popup,
+    //       "brand": {
+    //         "@type": "Brand",
+    //         "name": "Elecbee"
+    //       },
+    //       "offers": {
+    //         "@type": "Offer",
+    //         "url": "https://elecbee.com" + productsStore.products.productsList.product.nuxt_url,
+    //         "price": productsStore.products.productsList.product.master_sku?.price_symbols,
+    //         "priceCurrency": productsStore.products.productsList.product.master_sku?.price_currency,
+    //         "availability": "https://schema.org/InStock",
+    //         "itemCondition": "https://schema.org/NewCondition",
+    //         "seller": {
+    //           "@type": "Organization",
+    //           "name": "Elecbee"
+    //         }
+    //       },
+    //       "aggregateRating": {
+    //         "@type": "AggregateRating",
+    //         "ratingValue": productsStore.products.productsList.product.reviews_data?.average_rating,
+    //         "reviewCount": productsStore.products.productsList.product.reviews_data?.total_reviews
+    //       },
+    //       "review": productsStore.products.productsList.product.reviews.map((review) => ({
+    //         "@type": "Review",
+    //         "reviewRating": {
+    //           "@type": "Rating",
+    //           "ratingValue": review.star
+    //         },
+    //         "author": {
+    //           "@type": "Person",
+    //           "name": review.name
+    //         },
+    //         "datePublished": review.created_at,
+    //         "reviewBody": review.content
+    //       }))
+    //     }
 })
 const totals = ref(0)
 const priceFormat = ref(0)
 const currency = ref("")
-currency.value = productData.originSku.origin_price_format.match(/[^0-9.\s]/)?.[0] || ''
+currency.value = productDetailData.value.product.price_symbols
 priceFormat.value = productData.originSku.price_currency
 totals.value = productData.originSku.price_currency
 const shownum = ref(0)
@@ -376,14 +417,26 @@ const specificationLink = async () => {
 onMounted(() => {
     if (TotalData.value) {
         const product = TotalData.value
+        const priceCurrency = Number(product?.skus[0]?.price_currency || 0);
+        const minBuyNumber = Number(product?.parameter?.min_buy_number || 1);
+        const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * minBuyNumber;
+        const categories = product?.category_en_name || [];
+        const categoryNames = categories.map((cat) => cat); 
+        const item = {
+                item_id: product?.skus[0]?.sku || '',
+                item_name: product?.en_name || product?.name,
+                price: priceCurrency,
+                quantity: minBuyNumber,
+                item_category: categoryNames?.[0] || '',
+                item_category1: categoryNames?.[1] || '',
+                item_category2: categoryNames?.[2] || '',
+                item_category3: categoryNames?.[3] || '',
+                item_category4: categoryNames?.[4] || '',
+            };
         trackProductViewed({
-            product_id: product.id.toString(),
-            sku: product.skus[0]?.sku || '',
-            category: product.category?.[0]?.name || '',
-            name: product.name || '',
-            brand: product.brand_name || '',
-            price: Number(product.skus[0]?.price_currency || 0),
-            currency: product.price_symbols || 'USD'
+            currency: useCookie('currency').value || 'USD',
+            value: product_price,
+            items: [item]
         })
     }
 })
@@ -462,8 +515,8 @@ const previewImage = (currentImg, allImages) => {
                         <p>{{ $t("product.unit_price") }}</p>
                         <div class="flex items-center mt-1">
                             <span
-                                :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red]' : 'text-[#333] font-bold text-sm'"><i
-                                    v-show="shownum == 0">{{ currency }}</i>{{ priceFormat }}</span>
+                                :class="productDetailData.product?.master_sku?.is_special == '1' ? 'text-[red]' : 'text-[#333] font-bold text-sm'"><span
+                                    v-show="shownum == 0">{{ currency }}</span>{{ priceFormat }}</span>
                             <span v-if="productDetailData.product?.master_sku?.is_special == '1'"
                                 class="origin-price text-[#999] line-through ml-1">
                                 {{ productDetailData.product?.master_sku?.origin_price_format ?
@@ -482,7 +535,7 @@ const previewImage = (currentImg, allImages) => {
                                 class="origin-price text-[#999] line-through ml-1" style="white-space: nowrap;">
                                 {{ currency }}<span style="white-space: nowrap;">{{
                                     (Number(productDetailData.product?.master_sku?.origin_price) *
-                                    Number(numData)).toFixed(2) }}</span>
+                                        Number(numData)).toFixed(2) }}</span>
                             </span>
                         </div>
 
@@ -738,11 +791,13 @@ const previewImage = (currentImg, allImages) => {
                         <div class="recommended_bottom">
                             <span class="recommended_skuTit" @click="productsNavlink(item.nuxt_url)">{{ item.sku
                                 }}</span>
-                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.name_format }}</div>
+                            <div class="product_tit" @click="productsNavlink(item.nuxt_url)">{{ item.name_format }}
+                            </div>
                             <div class="recommended_flex">
                                 <div>
                                     <span>{{ item.price_format }}</span>
-                                    <span v-if="item.skus[0].is_special == 1">{{ item.skus[0].origin_price_format }}</span>
+                                    <span v-if="item.skus[0].is_special == 1">{{ item.skus[0].origin_price_format
+                                    }}</span>
                                 </div>
                                 <div @click="cartAdd(item)">
                                     <img src="../../assets/images/Products/pic_08.png" alt="">
@@ -1809,7 +1864,8 @@ const previewImage = (currentImg, allImages) => {
     text-decoration: line-through;
     transform: translateY(2px);
 }
-.product-image-rd{
+
+.product-image-rd {
     width: 220px;
     height: 220px;
 }

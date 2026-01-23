@@ -102,7 +102,7 @@
                 <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
                   categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1">{{
                     categoryItem.detail.origin_price_format
-                  }}</span></span>
+                    }}</span></span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
@@ -137,14 +137,14 @@
                 <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
                   categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1"> {{
                     categoryItem.detail.origin_price_format
-                  }}</span></span>
+                    }}</span></span>
                 <button type="button" @click="add_pay(categoryItem.detail)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
             </div>
           </div>
           <div class="learn-more" @click="navigateTo(localePath('/newarrivals'))">{{ $t('add_cart_popup.learn_more')
-          }}<i class="iconfont icon-arrow-double-left"></i>
+            }}<i class="iconfont icon-arrow-double-left"></i>
           </div>
         </van-tab>
         <van-tab>
@@ -261,14 +261,7 @@ import { useEcommerce } from '@/composables/useEcommerce'
 import store from '@/store'
 const { trackProductAdd } = useEcommerce()
 
-// SEO Meta tags for homepage
-useHead({
-  title: () => $t('seo.home.title') + ' | ' + $t('seo.home.title_suffix'),
-  meta: [
-    { name: 'description', content: () => $t('seo.home.description') },
-    { name: 'keywords', content: () => $t('seo.home.keywords') }
-  ],
-})
+
 
 const homeStore = store()
 const searchValue = ref('')
@@ -285,6 +278,46 @@ const { data, error } = await useApi('single_home', { 'model': '2' }, false)
 homeData.value = ((data as any)?.data as HomeApiResponse) || null;
 homeStore.home.homeData = homeData.value
 
+// SEO Meta tags for homepage
+useAppSeo({
+  title: $t('seo.home.title') + ' | ' + $t('seo.home.title_suffix'),
+  meta: [
+    { name: 'description', content: () => $t('seo.home.description') },
+    { name: 'keywords', content: () => $t('seo.home.keywords') }
+  ],
+  structuredData:
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Elecbee",
+        "url": "https://www.elecbee.com",
+        "logo": "https://cdn.elecbee.com/cache/attachment/v2/admin_settings/elecbee-logo.png",
+        "description": $t('seo.home.description'),
+        "email": "support@elecbee.com",
+        "sameAs": [
+          "https://www.facebook.com/profile.php?id=100067038037848#",
+          "https://x.com/elecbee",
+          "https://www.linkedin.com/company/elecbee2021/",
+          "https://www.youtube.com/@elecbee-store",
+          "https://www.instagram.com/elecbee_ins/",
+          "https://www.tiktok.com/@elecbeeconnectors"
+        ]
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Elecbee",
+        "url": "https://www.elecbee.com",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.elecbee.com/search/{search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+})
+
 // 预加载首个视频资源
 if (homeStore.home.homeData?.banners?.video?.[0]) {
   useHead({
@@ -298,6 +331,30 @@ if (homeStore.home.homeData?.banners?.video?.[0]) {
     ]
   })
 }
+
+// 异步延迟加载本地弹窗配置（仅首页，且不阻塞 SSR）
+const fetchLocalPopupData = async () => {
+  if (!process.client) return
+
+  try {
+    const res = await fetch('https://cdn.elecbee.com/popup/popup_data_local.json', {
+      cache: 'no-store',
+    })
+
+
+
+    if (!res.ok) return
+
+    const json = await res.json()
+    console.log('json', json)
+    if (json?.is_active && Array.isArray(json.coupons) && json.coupons.length > 0) {
+      // 覆盖后端下发的弹窗配置，CommonCouponPopup 直接复用
+      homeStore.common.couponPopupClosed = json.is_active
+    }
+  } catch (error) {
+    console.error('Failed to fetch local popup data:', error)
+  }
+}
 const redirect_page = (url: any) => {
   navigateTo(url)
 }
@@ -305,7 +362,7 @@ const add_pay = async (val: any) => {
   const res: any = await homeStore.cart.addCart(val, 1, false)
   if (res.data.code == 200) {
     homeStore.cart.getCartCount()
-    showToast.success('Add to cart successfully')
+    ebToast.success('Add to cart successfully')
     return true
   } else {
     return false
@@ -345,6 +402,10 @@ const updateSeriesProgress = (index: number) => {
 
 onMounted(() => {
   updateSeriesProgress(activeSeriesIndex.value || 0)
+  // 延迟 2 秒异步请求弹窗配置，实现懒加载，仅在首页触发
+  setTimeout(() => {
+    fetchLocalPopupData()
+  }, 2000)
 })
 
 watch(

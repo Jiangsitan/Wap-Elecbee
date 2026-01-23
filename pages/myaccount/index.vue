@@ -145,7 +145,7 @@ const navigateTo = (route: string) => {
 // 切换账户
 const switchAccounts = () => {
     // 这里可以实现多账户切换功能
-    showToast.success(t('account.switch_accounts'))
+    ebToast.success(t('account.switch_accounts'))
 }
 
 // 退出登录
@@ -154,7 +154,7 @@ const handleLogout = async () => {
         // 调用登出方法
         const result = await loginStore.logout()
 
-        showToast.success(t('account.logout_success'))
+        ebToast.success(t('account.logout_success'))
 
         if(process.client){
             // 跳转到登录页

@@ -9,7 +9,8 @@
 </template>
 <script lang="ts" setup>
 import { computed } from 'vue'
-
+// 全局 SEO 配置
+useAppSeo()
 const nuxtApp = useNuxtApp()
 const route = useRoute()
 const pageKey = computed(() => route.fullPath)

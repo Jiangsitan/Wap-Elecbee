@@ -111,7 +111,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import store from '@/store'
-import showToast from '~/composables/showToast'
+import ebToast from '~/composables/ebToast'
 const orderStore = store()
 const breadcrumbItems = ref([
     { title: $t('common.home'), text: $t('common.home'), link: '/' },
@@ -136,9 +136,9 @@ const copyOrderNumber = async () => {
             document.execCommand('copy')
             document.body.removeChild(textarea)
         }
-        showToast.success($t('coupons.copy_to_you'))
+        ebToast.success($t('coupons.copy_to_you'))
     } catch (e) {
-        showToast.error('Copy failed')
+        ebToast.error('Copy failed')
     }
 }
 
@@ -173,7 +173,7 @@ const openInvoice = async (orderNo: string) => {
       }
     } catch (error) {
       // 可以在这里添加用户提示，比如使用 toast 或 alert
-      showToast.error('File download failed, please try again or contact the administrator');
+      ebToast.error('File download failed, please try again or contact the administrator');
     }
   } else {
     try {
@@ -206,7 +206,7 @@ const openInvoice = async (orderNo: string) => {
       }
     } catch (error) {
       // 可以在这里添加用户提示，比如使用 toast 或 alert
-      showToast.error('File download failed, please try again or contact the administrator');
+      ebToast.error('File download failed, please try again or contact the administrator');
     }
   }
 };
