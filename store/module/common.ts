@@ -69,7 +69,7 @@ export const useCommonStore = defineStore(
         persist: {
             key: 'common-wap',
             storage: process.client ? localStorage : undefined,
-            pick: ['searchHistory','currencyData','couponPopupData','site_notice'],
+            pick: ['searchHistory','currencyData','site_notice'],
         },
     },
 )

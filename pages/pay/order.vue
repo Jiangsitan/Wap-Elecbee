@@ -1464,8 +1464,8 @@ onMounted(async () => {
                             </div>
                         </div>
                         <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]"
-                            @click.stop="togglePayFormsDetails(3)">
-                            <div>
+                            >
+                            <div @click.stop="togglePayFormsDetails(3)">
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
                                 }}</span></div>
                                 <div>
