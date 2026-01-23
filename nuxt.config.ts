@@ -262,18 +262,18 @@ $primary-color: #ffc320;`,
       alwaysRedirect: false
     },
     locales: [
-      { code: 'en', name: 'English', file: 'en.json', language:'en' },
-      { code: 'zh_cn', name: '中文', file: 'zh.json', language:'zh' },
-      { code: 'ar', name: 'Arabic', file: 'ar.json', language:'ar' },
-      { code: 'de', name: 'German', file: 'de.json', language:'de' },
-      { code: 'es', name: 'Spanish', file: 'es.json', language:'es' },
-      { code: 'fr', name: 'French', file: 'fr.json', language:'fr' },
-      { code: 'it', name: 'Italian', file: 'it.json', language:'it' },
-      { code: 'ja', name: 'Japanese', file: 'ja.json', language:'ja' },
-      { code: 'ko', name: 'Korean', file: 'ko.json', language:'ko' },
-      { code: 'tr', name: 'Turkish', file: 'tr.json', language:'tr' },
-      { code: 'ru', name: 'Русский(Russian)', file: 'ru.json', language:'ru' },
-      { code: 'pt', name: 'Português(Portuguese)', file: 'pt.json', language:'pt' }
+      { code: 'en', name: 'English', file: 'en.json', language:'en',iso:'en' },
+      { code: 'zh_cn', name: '中文', file: 'zh.json', language:'zh',iso: 'zh' },
+      { code: 'ar', name: 'Arabic', file: 'ar.json', language:'ar',iso: 'ar' },
+      { code: 'de', name: 'German', file: 'de.json', language:'de',iso: 'de' },
+      { code: 'es', name: 'Spanish', file: 'es.json', language:'es',iso: 'es' },
+      { code: 'fr', name: 'French', file: 'fr.json', language:'fr',iso: 'fr' },
+      { code: 'it', name: 'Italian', file: 'it.json', language:'it',iso: 'it' },
+      { code: 'ja', name: 'Japanese', file: 'ja.json', language:'ja',iso: 'ja' },
+      { code: 'ko', name: 'Korean', file: 'ko.json', language:'ko',iso: 'ko' },
+      { code: 'tr', name: 'Turkish', file: 'tr.json', language:'tr',iso: 'tr' },
+      { code: 'ru', name: 'Русский(Russian)', file: 'ru.json', language:'ru',iso: 'ru' },
+      { code: 'pt', name: 'Português(Portuguese)', file: 'pt.json', language:'pt',iso: 'pt' }
     ]
   },
 
