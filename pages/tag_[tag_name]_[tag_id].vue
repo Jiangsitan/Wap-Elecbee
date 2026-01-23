@@ -39,7 +39,11 @@
     {
       title: 'Home',
       path: '/'
-    }
+    },
+    {
+      title: t('blog.tags'),
+      path: '/tag'
+    },
   ])
   
   useHead(() => ({
@@ -56,8 +60,9 @@
   const viewType = ref<'grid' | 'list'>('grid')
   const currentPage = ref<number>(1)
   const pageSize = ref<number>(20)
+    
   const searchForm = ref<any>({
-    id: route.params.tagid,
+    id: route.params.tag_id,
     page: 1,
     per_page: 20,
     currency_code: useCookie('currency').value || 'USD',
