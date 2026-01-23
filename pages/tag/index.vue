@@ -26,7 +26,7 @@
       path: '/'
     },
     {
-        title: 'Site Map',
+        title: t('blog.tags'),
         path: '/tag'
     }
   ])
