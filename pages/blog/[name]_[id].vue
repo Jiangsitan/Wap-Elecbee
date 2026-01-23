@@ -125,7 +125,7 @@ useAppSeo({
                 "url": "https://cdn.elecbee.com/cache/attachment/v2/admin_settings/elecbee-logo.png"
             }
         },
-        "inLanguage": "en",
+        "inLanguage": locale.value || 'en',
         "keywords": blogDetail.value.page_detail.meta_keywords
     }
 })
