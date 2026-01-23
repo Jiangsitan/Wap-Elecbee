@@ -264,18 +264,18 @@ $primary-color: #ffc320;`,
     defaultDirection: 'ltr',
     locales: [
       // iso 建议使用 标准格式 (language-REGION)
-      { code: 'en', iso: 'en', name: 'English', file: 'en.json' },
-      { code: 'zh_cn', iso: 'zh-CN', name: '中文', file: 'zh.json' }, // 修改了 iso
-      { code: 'ar', iso: 'ar', name: 'Arabic', file: 'ar.json' },
-      { code: 'de', iso: 'de', name: 'German', file: 'de.json' },
-      { code: 'es', iso: 'es', name: 'Spanish', file: 'es.json' },
-      { code: 'fr', iso: 'fr', name: 'French', file: 'fr.json' },
-      { code: 'it', iso: 'it', name: 'Italian', file: 'it.json' },
-      { code: 'ja', iso: 'ja', name: 'Japanese', file: 'ja.json' },
-      { code: 'ko', iso: 'ko', name: 'Korean', file: 'ko.json' },
-      { code: 'tr', iso: 'tr', name: 'Turkish', file: 'tr.json' },
-      { code: 'ru', iso: 'ru', name: 'Русский', file: 'ru.json' },
-      { code: 'pt', iso: 'pt', name: 'Português', file: 'pt.json' }
+      { code: 'en', iso: 'en', name: 'English', file: 'en.json',language: 'en' },
+      { code: 'zh_cn', iso: 'zh-CN', name: '中文', file: 'zh.json',language: 'zh-CN' }, // 修改了 iso
+      { code: 'ar', iso: 'ar', name: 'Arabic', file: 'ar.json',language: 'ar' },
+      { code: 'de', iso: 'de', name: 'German', file: 'de.json',language: 'de' },
+      { code: 'es', iso: 'es', name: 'Spanish', file: 'es.json',language: 'es' },
+      { code: 'fr', iso: 'fr', name: 'French', file: 'fr.json',language: 'fr' },
+      { code: 'it', iso: 'it', name: 'Italian', file: 'it.json',language: 'it' },
+      { code: 'ja', iso: 'ja', name: 'Japanese', file: 'ja.json',language: 'ja' },
+      { code: 'ko', iso: 'ko', name: 'Korean', file: 'ko.json',language: 'ko' },
+      { code: 'tr', iso: 'tr', name: 'Turkish', file: 'tr.json',language: 'tr' },
+      { code: 'ru', iso: 'ru', name: 'Русский', file: 'ru.json',language: 'ru' },
+      { code: 'pt', iso: 'pt', name: 'Português', file: 'pt.json',language: 'pt' }
     ]
   },
 
