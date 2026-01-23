@@ -3,7 +3,7 @@
       <CommonBreadcrumb :items="breadcrumbItems" />
       <div class="results-header">
         <div class="view-toggle">
-          Views:
+          {{ t('common.view_text') }}
           <i class="iconfont icon-fenlei1" @click="viewType = 'grid'"
             :style="{ color: viewType === 'grid' ? '#ffc320' : '#333' }"></i>
           <i class="iconfont icon-liebiaoshipailie" @click="viewType = 'list'"
@@ -37,7 +37,7 @@
   
   const breadcrumbItems = ref([
     {
-      title: 'Home',
+      title: t('nav.home'),
       path: '/'
     },
     {
