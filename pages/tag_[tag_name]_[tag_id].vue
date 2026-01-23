@@ -11,9 +11,9 @@
   
         </div>
       </div>
-  
+   
       <CommonProductCard :products="searchData.products.data" :layout="viewType" containerType="grid" />
-      <van-pagination v-model="currentPage" :total-items="searchData.total" :items-per-page="pageSize" :show-page-size="5"
+      <van-pagination v-model="searchForm.page" :total-items="searchData.products.total" :items-per-page="pageSize" :show-page-size="5"
         class="mt-4 mb-2" @change="handlePageChange">
         <template #prev-text>
           <van-icon name="arrow-left" />
