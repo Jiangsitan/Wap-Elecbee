@@ -4,10 +4,10 @@ const commonStore = store()
 const STORAGE_KEY = 'coupon_popup_closed_wap'
 export const useCouponModal = () => {
   const showModal = () => {
-    if(checkShouldShow()){
-      commonStore.common.couponPopupClosed = true
-      return
-    }
+    // if(checkShouldShow()){
+    //   commonStore.common.couponPopupClosed = true
+    //   return
+    // }
     if(commonStore.common.couponPopupClosed){
       return
     }
@@ -24,14 +24,18 @@ export const useCouponModal = () => {
 
   const checkShouldShow = () => {
     if (process.client) {
+      if(!commonStore.common.couponPopupClosed){
+        return false;
+      }else{
         const closed = localStorage.getItem(STORAGE_KEY)
         // 如果localStorage中有值，则不显示弹窗
         if (closed) {
             return false
+        }else{
+          return true
         }
+      }
     }
-    // 如果localStorage中没有值，返回true，继续检查其他条件
-    return true
 }
 
   
