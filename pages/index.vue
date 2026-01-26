@@ -352,6 +352,8 @@ const fetchLocalPopupData = async () => {
     console.error('Failed to fetch local popup data:', error)
   }
 }
+
+fetchLocalPopupData()
 const redirect_page = (url: any) => {
   navigateTo(url)
 }
@@ -399,10 +401,6 @@ const updateSeriesProgress = (index: number) => {
 
 onMounted(() => {
   updateSeriesProgress(activeSeriesIndex.value || 0)
-  // 延迟 2 秒异步请求弹窗配置，实现懒加载，仅在首页触发
-  setTimeout(() => {
-    fetchLocalPopupData()
-  }, 2000)
 })
 
 watch(
