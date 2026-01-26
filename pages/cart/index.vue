@@ -563,8 +563,8 @@ const changeShipping = async (item: any) => {
     console.log('changeShipping', item);
     const checkout_data = await useCSRApi('pay_checkout_update', { shipping_method_code: item.shipping_method_code },true,false)
     console.log('pay_checkout_total', checkout_data);
-    applyTotals(checkout_data?.data?.data?.totals)
     shippingMethodActive.value = item
+    applyTotals(checkout_data?.data?.data?.totals)
     isOpen.value = false;
     console.log('changeShipping', item);
 }
