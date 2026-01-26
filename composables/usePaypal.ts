@@ -212,6 +212,7 @@ interface PayPalExpressConfig {
     quantity: number;
     price: number | string;
     image?: string;
+    price_currency: string;
   }>;
   /** 订单总金额 */
   orderSummary: number | string;
@@ -277,6 +278,7 @@ export function loadPayPalExpressCheckout(config: PayPalExpressConfig): void {
             quantity: item.quantity,
             price: item.price,
             image: item.image,
+            price_currency: item.subtotal_no_symbol,
           }));
 
           const response = await useApi('pay_payment_paypal_create', {
