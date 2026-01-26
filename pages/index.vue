@@ -342,9 +342,6 @@ const fetchLocalPopupData = async () => {
     })
 
 
-
-    if (!res.ok) return
-
     const json = await res.json()
     console.log('json', json)
     homeStore.common.couponPopupClosed = json.is_active
