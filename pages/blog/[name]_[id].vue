@@ -91,30 +91,26 @@ if (blogDetail?.value.page_detail?.title) {
     breadcrumbItems.value.push({ title: blogDetail?.value.page_detail?.title, path: blogDetail.value.nuxt_url })
 }
 
-useAppSeo({
-    title: blogDetail.value.meta_title,
-    meta: [
-        { name: 'description', content: blogDetail.value.page_detail.meta_description },
-        { name: 'keywords', content: blogDetail.value.page_detail.meta_keywords }
-    ],
-    structuredData: {
+const detail = blogDetail.value?.page_detail || {};
+let structuredData: any = [
+    {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": "https://www.elecbee.com" + blogDetail.value.page_detail.nuxt_url
+            "@id": "https://www.elecbee.com" + detail.nuxt_url
         },
-        "headline": blogDetail.value.page_detail.meta_description,
-        "description": blogDetail.value.page_detail.meta_description,
+        "headline": detail.meta_description,
+        "description": detail.meta_description,
         "image": [
-            blogDetail.value.page_detail.image_format
+            detail.image_format
         ],
-        "datePublished": blogDetail.value.page_detail.created_at,
-        // "dateModified": blogDetail.value.page_detail.updated_at,
+        "datePublished": detail.created_at,
+        // "dateModified": detail.updated_at,
         "author": {
             "@type": "Organization",
             "name": "Elecbee",
-            "url": "https://www.elecbee.com" +  localePath('/about')
+            "url": "https://www.elecbee.com" + localePath('/about')
         },
         "publisher": {
             "@type": "Organization",
@@ -126,8 +122,22 @@ useAppSeo({
             }
         },
         "inLanguage": locale.value || 'en',
-        "keywords": blogDetail.value.page_detail.meta_keywords
+        "keywords": detail.meta_keywords
     }
+];
+
+const responseData = blogDetail.value;
+if (responseData?.page_detail?.video_schema_data?.video_status) {
+    structuredData.push(responseData?.page_detail?.video_schema_data?.schema_data);
+}
+
+useAppSeo({
+    title: detail.meta_title,
+    meta: [
+        { name: 'description', content: detail.meta_description },
+        { name: 'keywords', content: detail.meta_keywords }
+    ],
+    structuredData: structuredData
 })
 
 </script>

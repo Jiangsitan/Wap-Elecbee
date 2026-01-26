@@ -347,14 +347,13 @@ const fetchLocalPopupData = async () => {
 
     const json = await res.json()
     console.log('json', json)
-    if (json?.is_active && Array.isArray(json.coupons) && json.coupons.length > 0) {
-      // 覆盖后端下发的弹窗配置，CommonCouponPopup 直接复用
-      homeStore.common.couponPopupClosed = json.is_active
-    }
+    homeStore.common.couponPopupClosed = json.is_active
   } catch (error) {
     console.error('Failed to fetch local popup data:', error)
   }
 }
+
+fetchLocalPopupData()
 const redirect_page = (url: any) => {
   navigateTo(url)
 }
@@ -402,10 +401,6 @@ const updateSeriesProgress = (index: number) => {
 
 onMounted(() => {
   updateSeriesProgress(activeSeriesIndex.value || 0)
-  // 延迟 2 秒异步请求弹窗配置，实现懒加载，仅在首页触发
-  setTimeout(() => {
-    fetchLocalPopupData()
-  }, 2000)
 })
 
 watch(

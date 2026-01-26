@@ -113,11 +113,20 @@ import { ref } from 'vue'
 import store from '@/store'
 import ebToast from '~/composables/ebToast'
 const orderStore = store()
+const { locale } = useI18n()
 const breadcrumbItems = ref([
     { title: $t('common.home'), text: $t('common.home'), link: '/' },
     { title: $t('common.account_title'), text: $t('common.account_title'), link: '/myaccount' },
     { title: $t('user.order_status_history'), text: $t('user.order_status_history'), link: '/myaccount/order-status-history' }
 ])
+
+// 由于中间件已经确保了order_no存在，这里可以直接调用API
+const res: any = await useCSRApi('account_order_invoice', { order_no: orderStore.order.orderDetail.number, locale_name: locale.value || 'en', currency_code:useCookie('currency').value || 'USD' }, false, false)
+console.log(res);
+if (res.data && res.data.data) {
+  orderStore.order.orderDetail = res.data.data.order
+}
+console.log(orderStore.order.orderDetail);
 
 const copyOrderNumber = async () => {
     try {
