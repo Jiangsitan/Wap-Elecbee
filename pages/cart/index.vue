@@ -373,9 +373,9 @@ const applyTotals = (totals: any) => {
     const orderTotal = list.find((item: any) => item.code === 'order_total');
     console.log('orderTotal',orderTotal);
     if(orderTotal){
-        shippingMethodActive.cart_amount_format = orderTotal.amount_format;
+        shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
     }
-    console.log('shippingMethodActive.cart_amount_format',shippingMethodActive.cart_amount_format)
+    console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
 }
 
 // 切换货币后（页面 reload）如果有选中商品，需要调用 pay_checkout 刷新 totals
