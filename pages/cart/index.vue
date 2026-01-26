@@ -370,6 +370,10 @@ const applyTotals = (totals: any) => {
     const list = Array.isArray(orderSummary.value) ? orderSummary.value : []
     const taxItem = list.find((item: any) => item?.code === 'us_tax' || item?.code === 'eu_tax')
     taxFee.value = taxItem || {}
+    const orderTotal = list.find((item: any) => item.code === 'order_total');
+    if(orderTotal){
+        shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
+    }
 }
 
 // 切换货币后（页面 reload）如果有选中商品，需要调用 pay_checkout 刷新 totals
