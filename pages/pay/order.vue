@@ -638,7 +638,7 @@ const loadPayPalScript = () => {
                     quantity: item.quantity,
                     price: item.price,
                     image: item.image,
-                    price_currency: item.origin_price_format,
+                    price_currency: item.subtotal_no_symbol,
                 }))
                 try {
                     const response: any = await useApi('pay_payment_paypal_create', {
