@@ -4,10 +4,10 @@ const commonStore = store()
 const STORAGE_KEY = 'coupon_popup_closed_wap'
 export const useCouponModal = () => {
   const showModal = () => {
-    // if(checkShouldShow()){
-    //   commonStore.common.couponPopupClosed = true
-    //   return
-    // }
+    if(checkShouldShow()){
+      commonStore.common.couponPopupClosed = true
+      return
+    }
     if(commonStore.common.couponPopupClosed){
       return
     }
