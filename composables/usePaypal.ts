@@ -278,7 +278,7 @@ export function loadPayPalExpressCheckout(config: PayPalExpressConfig): void {
             quantity: item.quantity,
             price: item.price,
             image: item.image,
-            price_currency: item.subtotal_no_symbol,
+            price_currency: item.price_no_symbol,
           }));
 
           const response = await useApi('pay_payment_paypal_create', {
