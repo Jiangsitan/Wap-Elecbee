@@ -48,10 +48,10 @@
 import { ref, computed } from 'vue'
 import store from '~/store'
 import { useEcommerce } from '@/composables/useEcommerce'
-
+import { useListName } from '@/composables/useListName';
 const { trackProductClick } = useEcommerce()
 const commonStore = store()
-
+const { getListName } = useListName()
 interface Product {
   id?: number | string
   image?: string
@@ -71,6 +71,7 @@ interface Product {
 
 interface Props {
   products?: Product[]
+  title?:string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -120,7 +121,7 @@ const truncateText = (text: string, maxLength: number): string => {
 // 添加到购物车
 const onAddToCart = async (product: Product, index: number) => {
   try {
-    const res: any = await commonStore.cart.addCart(product, 1, false)
+    const res: any = await commonStore.cart.addCart(product, 1, false,'blog_' + props.title,getListName())
     if (res.data.code == 200) {
       commonStore.cart.getCartCount()
       showToast.success('Add to cart successfully')

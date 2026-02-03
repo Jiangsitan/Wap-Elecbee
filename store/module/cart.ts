@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, reactive, watch, onMounted, toRefs } from 'vue'
 import { useCSRApi } from '@/composables/csrApi'
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackProductAdd } = useEcommerce()
 interface CartItem {
   cart_id: number | string
   product_id: number | string
@@ -55,7 +57,7 @@ export const useCartStore = defineStore(
     const countryItem = ref('')
     const country_ship_list = ref<any[]>([])
 
-    const addCart = async(product:any, quantity: number = 1,buy_now: boolean) => {
+    const addCart = async(product:any, quantity: number,buy_now: boolean,list_name:string,action_source?: string) => {
       if(process.client){
         const res = await useCSRApi(
           'pay_cart_add',
@@ -66,6 +68,30 @@ export const useCartStore = defineStore(
           },
           true
         )
+         
+        if(res.data.code == 200){
+          console.log('addCart_product',product);
+          const price = Number(
+            product?.skus?.[0]?.price_currency ?? 
+            product?.master_sku?.price_currency ?? 
+            product?.price_currency ??
+            0
+          )
+          const zarazValue = price * quantity
+          trackProductAdd({
+            currency: useCookie('elecbee_currency_wap').value || 'USD',
+            value: zarazValue,
+            action_source: action_source || '',
+            items: [{
+                item_id: product.sku || product.master_sku.sku,
+                item_name: product.en_name,
+                price: price,
+                quantity: quantity,
+                item_list_name: list_name,
+            }]
+        })
+          
+        }
         return res
       }
       

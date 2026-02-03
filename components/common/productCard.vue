@@ -29,6 +29,10 @@
 <script setup lang="ts">
 import store from '~/store'
 import { useEcommerce } from '@/composables/useEcommerce'
+import { useListName } from '@/composables/useListName';
+import { useRoute } from 'vue-router';
+const route = useRoute()
+const { getListName } = useListName()
 const { trackProductClick } = useEcommerce()
 interface Product {
   image?: string
@@ -66,7 +70,7 @@ const emit = defineEmits<Emits>()
 const localePath = useLocalePath()
 const commonStore = store()
 const onAddToCart = async (productItem: Product, index: any) => {
-  const res: any = await commonStore.cart.addCart(productItem, 1, false)
+  const res: any = await commonStore.cart.addCart(productItem, 1, false,getListName(),route.meta.name == 'home' ? 'homepage' : 'plp')
   if (res.data.code == 200) {
     commonStore.cart.getCartCount()
     showToast.success('Add to cart successfully')

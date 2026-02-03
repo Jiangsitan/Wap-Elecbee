@@ -4,7 +4,9 @@ import { useApi } from '../../composables/useHttp'
 import { useRoute } from 'vue-router';
 import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
 import store from '@/store'
+import { useListName } from '@/composables/useListName';
 const route = useRoute();
+const { getListName } = useListName()
 const commonStore = store();
 const parts1 = route.fullPath.split('/');
 const lastPart = parts1[parts1.length - 1];
@@ -28,7 +30,7 @@ const prefix = parts.slice(0, -1).join('_')
 const suffix = parts[parts.length - 1]
 const { locale } = useI18n() 
 const page_data = async () => {
-    const res: any = await useApi('design_general', { name: prefix, id: suffix,currency_code: useCookie('currency').value || 'USD',
+    const res: any = await useApi('design_general', { name: prefix, id: suffix,currency_code: useCookie('elecbee_currency_wap').value || 'USD',
     locale_name: locale.value || 'en', }, false, false);
     allData.value = res?.data?.data;
     allData.value?.general?.product_item.forEach((item: any) => {
@@ -67,7 +69,7 @@ const next = () => {
     }
 }
 const add_cart = async (item: any) => {
-    const res: any = await commonStore.cart.addCart(item, item.cont, false)
+    const res: any = await commonStore.cart.addCart(item, item.cont, false,'theme_' + allData.value.general?.summary_title,getListName())
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
         showToast.success('Add to cart successfully')

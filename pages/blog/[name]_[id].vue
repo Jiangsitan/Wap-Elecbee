@@ -52,7 +52,7 @@
                     </div>
                 </div>
             </div>
-            <BlogFearureProduct :products="blogDetail?.featured_parts || []" />
+            <BlogFearureProduct :products="blogDetail?.featured_parts || []" :title="blogDetail?.page_detail?.title"/>
             <BlogTagCloud :tags="blogDetail?.tags || []" />
             <BlogRecentPosts :recent-posts="blogDetail?.recent_posts" />
 
@@ -79,7 +79,7 @@ const breadcrumbItems = ref([
 const blogDetail = ref<any>({});
 const { locale } = useI18n()
 const { data } = await useApi('page_detail', {
-    id: Number(route.params.id), name: route.params.name, currency_code: useCookie('currency').value || 'USD',
+    id: Number(route.params.id), name: route.params.name, currency_code: useCookie('elecbee_currency_wap').value || 'USD',
     locale_name: locale.value || 'en',
 }, false, false);
 console.log('data', data);

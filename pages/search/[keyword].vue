@@ -34,6 +34,8 @@ import { useRoute } from 'vue-router';
 import debounce from 'lodash/debounce'
 import { watch } from 'vue'
 import { useI18n } from 'vue-i18n';
+import { useEcommerce } from '@/composables/useEcommerce'
+const { trackProductSearched } = useEcommerce()
 
 const { t } = useI18n();
 const route = useRoute();
@@ -93,6 +95,12 @@ const handlePageChange = async (page: number) => {
   }
 
 }
+
+onMounted(() => {
+    trackProductSearched({
+      search_term: route.params.keyword as string
+    })
+})
 </script>
 
 <style scoped lang="scss">

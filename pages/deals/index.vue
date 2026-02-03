@@ -6,7 +6,9 @@ import { useRoute } from 'vue-router';
 import store from '@/store'
 import { useI18n } from 'vue-i18n'
 import type { Category } from '../../types/products'
+import { useListName } from '@/composables/useListName';
 const { t, locale } = useI18n()
+const { getListName } = useListName()
 const breadcrumbItems = ref([
     {
         title: t("common.home"),
@@ -88,7 +90,7 @@ const square_link = (async (id: string) => {
     })
 })
 const pay_add = async (item: any, num: any) => {
-    const res: any = await commonStore.cart.addCart(item, num, false)
+    const res: any = await commonStore.cart.addCart(item, num, false,getListName(),'deals')
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
         showToast.success('Add to cart successfully')

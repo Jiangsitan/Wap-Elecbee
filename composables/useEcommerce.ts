@@ -1,5 +1,6 @@
 import { ref, onMounted, onBeforeUnmount, onServerPrefetch } from 'vue'
 import store from '@/store';
+declare const zaraz: any;
 function shouldTrack() {
     const baseUrl = import.meta.env.VITE_BASE_URL;
     return window.location.origin === baseUrl;
@@ -24,12 +25,7 @@ function trackProductListViewed(products: Array<{ products: any; }>) {
 }
 
 function trackProductSearched(products: {
-    product_id: string;
-    sku: string;
-    price: number;
-    name: string;
-    variant: any;
-    query: string;
+    search_term: string;
 }) {
     const zarazStore = store();
     if (shouldTrack()) {
@@ -40,17 +36,21 @@ function trackProductSearched(products: {
 }
 
 function trackProductAdd(products: {
-    product_id: string;
-    sku: string;
-    category: string;
-    name: string;
-    brand: string;
-    price: number;
-    quantity: number;
+    currency: string;
+    value: number;
+    action_source: string;
+    items: Array<{
+      item_id: string;
+      item_list_name: string;
+      item_name: string;
+      price: number;
+      quantity: number;
+    }>
 }) {
     const zarazStore = store();
+    console.log(zarazStore.zaraz.zarazsData.add_to_cart, products);
     if (shouldTrack()) {
-        console.log(zarazStore.zaraz.zarazsData.add_to_cart, products);
+        
 
         zaraz.ecommerce(zarazStore.zaraz.zarazsData.add_to_cart, products);
     }

@@ -4,6 +4,7 @@ import { Swipe, SwipeItem, Image as VanImage, Icon, Toast, Stepper, Button, Chec
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import store from '~/store'
 import { Pagination, Navigation } from 'swiper/modules'
+import { useListName } from '@/composables/useListName';
 import 'swiper/css'
 import { useI18n } from 'vue-i18n'
 import 'swiper/css/pagination'
@@ -17,6 +18,7 @@ const route = useRoute();
 const { t, locale } = useI18n()
 const cartStore = useCartStore()
 const modules = [Pagination, Navigation]
+const { getListName } = useListName()
 const breadcrumbItems = ref([
     {
         title: `${$t("common.home")}`,
@@ -74,7 +76,7 @@ const is_special = ref(0)
 const TotalData = ref()
 const pwdSubmit = async () => {
     try {
-        const res = await useApi('products', { id: route.params.id, name: route.params.category,currency_code: useCookie('currency').value || 'USD',
+        const res = await useApi('products', { id: route.params.id, name: route.params.category,currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value || 'en', }, false)
 
         TotalData.value = res.data.data.product
@@ -305,7 +307,7 @@ const showFromLink = () => {
     showFrom.value = true
 }
 const cartAdd = async (val) => {
-    const res = await productsStore.cart.addCart(val, 1, false)
+    const res = await productsStore.cart.addCart(val, 1, false,getListName(),'recommended')
     if (res.data.code == 200) {
         productsStore.cart.getCartCount()
         return true
