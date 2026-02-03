@@ -238,15 +238,7 @@ const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
 // 批量全选/取消的进行中标记，避免子项触发多次接口
 const isBulkToggling = ref(false)
-const { data, error, pending } = await useApi('pay_cart', {}, false, false);
-console.log('pay_cart', data);
-orderStore.order.paypal_client_id = data?.data.paypal_client_id
-console.log('orderStore', orderStore)
-console.log('userStore', userStore)
-cart.value = data?.data ?? { carts: [] }
-cart.value.carts.forEach((item: any) => {
-    item.selected = Boolean(item.selected)
-})
+
 useHead({
     title: () => t('seo.cart.title'),
     meta: [
@@ -257,7 +249,15 @@ useHead({
 
 
 
-
+const getCart = async () => {
+    const { data, error, pending } = await useApi('pay_cart', {}, false, false);
+    console.log('pay_cart', data);
+    orderStore.order.paypal_client_id = data?.data.paypal_client_id
+    console.log('orderStore', orderStore)
+    console.log('userStore', userStore)
+    cart.value = data?.data ?? { carts: [] }
+}
+await getCart()
 const res: any = await useApi('country_ship', {
     country_code: '',
 }, false)
@@ -561,6 +561,7 @@ const changeCountry = (country: any) => {
 }
 
 onMounted(async() => {
+
     document.addEventListener('click', handleClickOutside);
     userStore.cart.getCartCount()
     console.log(cart.value);
