@@ -15,7 +15,7 @@ const { trackProductAdd } = useEcommerce();
 const categoryList = ref<any>([]);
 const { locale } = useI18n()
 
-const { data, error } = await useApi('categories', { id: route.params.id, category_name: route.params.category,currency_code: useCookie('currency').value || 'USD',
+const { data, error } = await useApi('categories', { id: route.params.id, category_name: route.params.category,currency_code: useCookie('elecbee_currency_wap').value || 'USD',
     locale_name: locale.value || 'en', }, false, false);
 // product_count
 categoryList.value = data?.data;

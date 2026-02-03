@@ -1,7 +1,7 @@
 import { ref } from 'vue'
 import store from '~/store'
+import { STORAGE_KEY } from '@/constants/common'
 const commonStore = store()
-const STORAGE_KEY = 'coupon_popup_closed_wap'
 export const useCouponModal = () => {
   const showModal = () => {
     if(checkShouldShow()){
@@ -23,27 +23,49 @@ export const useCouponModal = () => {
   }
 
   const checkShouldShow = () => {
-    if (process.client) {
-      if(!commonStore.common.couponPopupClosed){
-        return false;
-      }else{
-        const closed = localStorage.getItem(STORAGE_KEY)
-        // 如果localStorage中有值，则不显示弹窗
-        if (closed) {
-            return false
-        }else{
-          return true
-        }
-      }
-    }
+    return false
 }
 
-  
+  // 异步延迟加载本地弹窗配置（仅客户端，且不阻塞 SSR）
+  const fetchLocalPopupData = async () => {
+    if (!process.client) return
+
+    try {
+      const res = await fetch('https://cdn.elecbee.com/popup/popup_data_local.json', {
+        cache: 'no-store',
+      })
+
+      const json = await res.json()
+      console.log('json', json)
+      if (json?.is_active) {
+        const closed = localStorage.getItem(STORAGE_KEY)
+        if(closed){
+          if(commonStore.common.couponPopupData.coupons.length > 0){
+            commonStore.common.couponPopupClosed = true
+          }else{
+            commonStore.common.couponPopupClosed = false
+          }
+        }else{
+          if(commonStore.common.couponPopupData.coupons.length > 0){
+            commonStore.common.couponPopupClosed = true
+          }else{
+            commonStore.common.couponPopupClosed = false
+          }
+        }
+      }else{
+   
+        commonStore.common.couponPopupClosed = false
+      }
+    } catch (error) {
+      console.error('Failed to fetch local popup data:', error)
+    }
+  }
 
   return {
     showModal,
     closeModal,
     checkShouldShow,
+    fetchLocalPopupData,
   }
 }
 

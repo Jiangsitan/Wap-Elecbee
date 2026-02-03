@@ -75,7 +75,7 @@ const TotalData = ref()
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', {
-            id: route.params.id, name: route.params.category, currency_code: useCookie('currency').value || 'USD',
+            id: route.params.id, name: route.params.category, currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en',
         }, false)
 
@@ -133,48 +133,49 @@ useAppSeo({
         { name: 'description', content: productsStore.products.productsList.product.meta_description },
         { name: 'keywords', content: productsStore.products.productsList.product.meta_keywords }
     ],
-    // structuredData: {
-    //       "@context": "https://schema.org",
-    //       "@type": "Product",
-    //       "name": productsStore.products.productsList.product.name,
-    //       "description": productsStore.products.productsList.product.meta_description,
-    //       "sku": productsStore.products.productsList.product.master_sku?.sku,
-    //       "image": productsStore.products.productsList.product.images[0].popup,
-    //       "brand": {
-    //         "@type": "Brand",
-    //         "name": "Elecbee"
-    //       },
-    //       "offers": {
-    //         "@type": "Offer",
-    //         "url": "https://elecbee.com" + productsStore.products.productsList.product.nuxt_url,
-    //         "price": productsStore.products.productsList.product.master_sku?.price_symbols,
-    //         "priceCurrency": productsStore.products.productsList.product.master_sku?.price_currency,
-    //         "availability": "https://schema.org/InStock",
-    //         "itemCondition": "https://schema.org/NewCondition",
-    //         "seller": {
-    //           "@type": "Organization",
-    //           "name": "Elecbee"
-    //         }
-    //       },
-    //       "aggregateRating": {
-    //         "@type": "AggregateRating",
-    //         "ratingValue": productsStore.products.productsList.product.reviews_data?.average_rating,
-    //         "reviewCount": productsStore.products.productsList.product.reviews_data?.total_reviews
-    //       },
-    //       "review": productsStore.products.productsList.product.reviews.map((review) => ({
-    //         "@type": "Review",
-    //         "reviewRating": {
-    //           "@type": "Rating",
-    //           "ratingValue": review.star
-    //         },
-    //         "author": {
-    //           "@type": "Person",
-    //           "name": review.name
-    //         },
-    //         "datePublished": review.created_at,
-    //         "reviewBody": review.content
-    //       }))
-    //     }
+    structuredData: {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": productsStore.products.productsList.product.name,
+          "description": productsStore.products.productsList.product.meta_description,
+          "sku": productsStore.products.productsList.product.master_sku?.sku,
+          "image": productsStore.products.productsList.product.images[0].popup,
+          "brand": {
+            "@type": "Brand",
+            "name": "Elecbee"
+          },
+          "offers": {
+            "@type": "Offer",
+            "url": "https://elecbee.com" + productsStore.products.productsList.product.nuxt_url,
+            "price": productsStore.products.productsList.product.master_sku?.price_symbols,
+            "priceCurrency": useCookie('elecbee_currency_wap').value,
+            "availability": "https://schema.org/InStock",
+            "itemCondition": "https://schema.org/NewCondition",
+            "seller": {
+              "@type": "Organization",
+              "name": "Elecbee"
+            }
+          },
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": productsStore.products.productsList.product.reviews_data?.average_rating,
+            "reviewCount": productsStore.products.productsList.product.reviews_data?.total_reviews
+          },
+          "review": productsStore.products.productsList.product.reviews.map((review) => ({
+            "@type": "Review",
+            "reviewRating": {
+              "@type": "Rating",
+              "ratingValue": review.star
+            },
+            "author": {
+              "@type": "Person",
+              "name": review.name
+            },
+            "datePublished": review.created_at,
+            "reviewBody": review.content
+          }))
+        }
+    
 })
 const totals = ref(0)
 const priceFormat = ref(0)
@@ -434,7 +435,7 @@ onMounted(() => {
                 item_category4: categoryNames?.[4] || '',
             };
         trackProductViewed({
-            currency: useCookie('currency').value || 'USD',
+            currency: useCookie('elecbee_currency_wap').value || 'USD',
             value: product_price,
             items: [item]
         })

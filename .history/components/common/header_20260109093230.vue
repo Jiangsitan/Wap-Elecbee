@@ -63,7 +63,7 @@ const selectCurrency = async (val: any) => {
     if (categoriesResponse?.code == 200) {
         commonStore.common.currencyData.code = val.code
         commonStore.common.currencyData.name = val.name
-        useCookie('currency').value = val.code
+        useCookie('elecbee_currency_wap').value = val.code
         window.location.reload()
     }
 }

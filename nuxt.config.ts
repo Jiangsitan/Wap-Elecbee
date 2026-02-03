@@ -255,12 +255,6 @@ $primary-color: #ffc320;`,
     defaultLocale: 'en',
     strategy: 'prefix', // 强制所有语言添加前缀（包括默认语言）
     langDir: 'locales/',
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'no prefix',
-      alwaysRedirect: false
-    },
     defaultDirection: 'ltr',
     locales: [
       // iso 建议使用 标准格式 (language-REGION)

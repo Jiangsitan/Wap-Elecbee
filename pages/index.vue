@@ -259,7 +259,6 @@ import { ref, nextTick, onMounted, watch, type ComponentPublicInstance } from 'v
 import type { HomeApiResponse } from '@/types/home';
 import { useEcommerce } from '@/composables/useEcommerce'
 import store from '@/store'
-const { trackProductAdd } = useEcommerce()
 
 
 
@@ -332,25 +331,6 @@ if (homeStore.home.homeData?.banners?.video?.[0]) {
   })
 }
 
-// 异步延迟加载本地弹窗配置（仅首页，且不阻塞 SSR）
-const fetchLocalPopupData = async () => {
-  if (!process.client) return
-
-  try {
-    const res = await fetch('https://cdn.elecbee.com/popup/popup_data_local.json', {
-      cache: 'no-store',
-    })
-
-
-    const json = await res.json()
-    console.log('json', json)
-    homeStore.common.couponPopupClosed = json.is_active
-  } catch (error) {
-    console.error('Failed to fetch local popup data:', error)
-  }
-}
-
-fetchLocalPopupData()
 const redirect_page = (url: any) => {
   navigateTo(url)
 }

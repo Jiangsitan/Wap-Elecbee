@@ -34,7 +34,7 @@ const page_Data = async function () {
         keyword: input_value.value,
         page: page.value,
         per_page: per_page.value,
-        currency_code: useCookie('currency').value || 'USD',
+        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value || 'en',
     }, false, false);
     if (res?.data?.data) {

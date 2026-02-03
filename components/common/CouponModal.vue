@@ -61,7 +61,7 @@ const commonStore = store()
 const localePath = useLocalePath()
 const { t } = useI18n()
 
-const { closeModal, checkShouldShow, showModal } = useCouponModal()
+const { closeModal, checkShouldShow, showModal, fetchLocalPopupData } = useCouponModal()
 
 const handleClose = () => {
   closeModal()
@@ -95,12 +95,10 @@ const handleLearnMore = () => {
 onMounted(() => {
   // 初始化时检查是否应该显示（仅在客户端）
   if (process.client) {
-    // 延迟显示，提升用户体验
+    // 延迟获取本地弹窗配置并显示，提升用户体验
     setTimeout(() => {
-      if (checkShouldShow()) {
-        showModal()
-      }
-    }, 2000) // 2秒后显示
+      fetchLocalPopupData()
+    }, 2000) // 2秒后获取配置并显示
   }
 })
 </script>

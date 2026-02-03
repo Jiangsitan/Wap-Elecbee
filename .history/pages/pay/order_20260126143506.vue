@@ -14,7 +14,7 @@ const orderNumber = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
 const config = useRuntimeConfig()
 const getOrderData = async () => {
-    const res: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+    const res: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
     console.log('调用1');
     return res
 }
@@ -115,11 +115,11 @@ const handleDiscountChange = async (data: any) => {
     const { data: res01 } = await useCSRApi('coupon_use_code', {
         code: selectedDiscount.code,
         email: contact_form.value.value,
-        currency_code: useCookie('currency').value || 'USD',
+        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value || 'en'
     }, false, false)
     if (res01.code == 200) {
-        const T_data: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const T_data: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         console.log('调用2');
         orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
@@ -190,11 +190,11 @@ if (res?.data?.data?.payment_fee.coupons.length > 0) {
             const { data: res01 } = await useCSRApi('coupon_use_code', {
                 code: selectedDiscount.code,
                 email: contact_form.value.value,
-                currency_code: useCookie('currency').value || 'USD',
+                currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                 locale_name: locale.value || 'en'
             }, false, false)
             if (res01.code == 200) {
-                const T_data: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+                const T_data: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
                 console.log('调用2');
                 orderList_totals.value = T_data.data?.data?.totals
                 Totaldata.value = T_data.data.data
@@ -214,13 +214,13 @@ const selectCountry = async (item: any, num: number) => {
         delivery_form.discount = item.name
         showDropdown.value = false
         delivery_form.countryIds = item.id
-        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false)
+        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false)
         source_list.value = res_data.data?.data?.zones
-        const res_item: any = await useApi('country_ship', { country_id: item.id,currency_code: useCookie('currency').value || 'USD',
+        const res_item: any = await useApi('country_ship', { country_id: item.id,currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value || 'en' }, false, false)
         shippingMethodList.value = res_item.data.data
         selectedShippingMethod.value = shippingMethodList.value[0].id
-        const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         apply_data.value = res3.data.data
         orderList_totals.value = res3.data?.data?.totals
         Totaldata.value = res3.data.data
@@ -249,7 +249,7 @@ const selectCountryBilling = async (item: any, num: number) => {
         bilingAddressForm.discount = item.name
         showDropdownBilling.value = false
         bilingAddressForm.countryIds = item.id
-        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false)
+        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false)
         billingSourceList.value = res_data.data?.data?.zones
     } else {
         showSelectBilling.value = false
@@ -371,7 +371,7 @@ const validateBillingEmail = async (val: string) => {
 }
 const onShippingMethodChange = async (e: any) => {
     const datas = shippingMethodList.value.find((item: any) => item.id === e)
-    const num_res: any = await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+    const num_res: any = await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
     orderList_totals.value = num_res.data?.data?.totals
     Totaldata.value = num_res.data.data
     total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
@@ -471,7 +471,7 @@ const togglePayFormsDetails = async (val: number | string) => {
                     guest_shipping_address: dataForm.value,
                     'method_code': 'payoneer',
                     'method_name': 'Payoneer',
-                    currency_code: useCookie('currency').value || 'USD',
+                    currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                     locale_name: locale.value || 'en'
                 }
             )
@@ -490,7 +490,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             'pay_payment_payoneer_new',
             {
                 order_number: orderNumber.value,
-                currency_code: useCookie('currency').value || 'USD',
+                currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                 locale_name: locale.value || 'en'
             }
         )
@@ -535,12 +535,12 @@ const apply_btn = async () => {
         const res_data: any = await useCSRApi('coupon_use_code', {
             coupon: apply_text.value,
             email: contact_form.value.value,
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en'
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: t('pay.apply_successfully') })
-            const orderData: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+            const orderData: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
             console.log('调用3');
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
@@ -560,12 +560,12 @@ const apply_btn = async () => {
         const res_data: any = await useCSRApi('coupon_use_code', {
             email: contact_form.value.value,
             code: apply_text.value,
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en'
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: t('pay.apply_successfully') })
-            const orderData: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+            const orderData: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
             console.log('调用4');
             orderList_totals.value = orderData.data?.data?.totals
             total.value = orderData.data?.data?.totals[orderData.data?.data?.totals.length - 1].amount_format
@@ -644,7 +644,7 @@ const loadPayPalScript = () => {
                         currency: currency,
                         amount: orderSummary.value,
                         items: items,
-                        currency_code: useCookie('currency').value || 'USD',
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                         locale_name: locale.value || 'en'
                     }, false, true);
                     console.log('paypal_create', response)
@@ -664,7 +664,7 @@ const loadPayPalScript = () => {
                         paypal_order_id: data.orderID,
                         localOrder: orderStore.order.localOrder,
                         payment_method: 'paypal express checkout',
-                        currency_code: useCookie('currency').value || 'USD',
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                         locale_name: locale.value || 'en'
                     }, false, true);
                     console.log('pay_payment_paypal_capture', response);
@@ -715,7 +715,7 @@ const handlePayPalStandard = async () => {
             guest_shipping_address: dataForm.value,
             'method_code': 'paypal standard',
             'method_name': 'Paypal Standard',
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en'
         }
     )
@@ -733,7 +733,7 @@ const handlePayPalStandard = async () => {
         'pay_payment_paypal_standard',
         {
             order_number: data1.data.data.number,
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en'
         }
     );
@@ -837,7 +837,7 @@ const edit_addresses = async (num: any) => {
         changeAddress_form.City = num.city
         changeAddress_form.State = num.zone
         changeAddress_form.ZIP_Code = num.zipcode
-        const res_zoome: any = await useCSRApi('account_address_zone', { "id": num.country_id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": num.country_id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         zones1.value = res_zoome?.data?.data?.zones
     } else {
         addressArray.value = res.data.data.countries
@@ -1073,7 +1073,7 @@ if (token.value) {
         })
         const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id }, false, false)
         const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id }, false, false)
-        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code,currency_code: useCookie('currency').value || 'USD',
+        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code,currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value }, false, false)
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data

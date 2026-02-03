@@ -1,0 +1,1 @@
+export const STORAGE_KEY = 'coupon_popup_closed_wap' as const

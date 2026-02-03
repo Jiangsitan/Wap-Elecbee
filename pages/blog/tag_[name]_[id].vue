@@ -79,7 +79,7 @@ const fetchBlogData = async (pageNum: number = 1) => {
         const data: any = await useApi('tags', {
             name,
             id,
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en',
         })
         console.log('data', data);

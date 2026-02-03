@@ -147,7 +147,7 @@ const fetchBlogData = async (pageNum: number = 1) => {
         const data: any = await useApi('page_category', {
             category_id: category_id,
             page: pageNum,
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en',
         })
         console.log('data', data);

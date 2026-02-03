@@ -40,8 +40,9 @@
                                                     :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{item.subtotal_format }}</span>
                                                 <span class="text-[#D8D8D8]"
                                                     style="font-size: 10px;text-decoration: line-through;margin-left: 4px;"
-                                                    v-if="item.sku_detail?.is_special == 1">{{
-                                                        (Number(item.origin_price) * item.quantity).toFixed(2) }}</span>
+                                                    v-if="item.sku_detail?.is_special == 1">
+                                                    {{ item.price_symbol || '$' }} {{ (Number(item.origin_price) * item.quantity).toFixed(2) }}
+                                                </span>
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />
@@ -600,7 +601,7 @@ onMounted(async() => {
     const cart_price = Number(cart.value?.subtotal_no_symbol) || 0;
     // Track cart viewed
     trackCartViewed({
-      currency: useCookie('currency').value || 'USD',
+      currency: useCookie('elecbee_currency_wap').value || 'USD',
       value: cart_price,
       items: productList
     })

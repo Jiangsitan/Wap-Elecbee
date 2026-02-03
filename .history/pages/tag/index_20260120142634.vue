@@ -39,7 +39,7 @@
   const { data } = await useCSRApi('tags', {
     page: 1,
     per_page: 20,
-    currency_code: useCookie('currency').value || 'USD',
+    currency_code: useCookie('elecbee_currency_wap').value || 'USD',
     locale_name: locale.value || 'en',
   })
   tags.value = data?.data

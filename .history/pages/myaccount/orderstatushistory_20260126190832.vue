@@ -121,7 +121,7 @@ const breadcrumbItems = ref([
 ])
 
 // 由于中间件已经确保了order_no存在，这里可以直接调用API
-const res: any = await useCSRApi('account_order_invoice', { order_no: orderStore.order.number, locale_name: locale.value || 'en', currency_code:useCookie('currency').value || 'USD' }, false, false)
+const res: any = await useCSRApi('account_order_invoice', { order_no: orderStore.order.number, locale_name: locale.value || 'en', currency_code:useCookie('elecbee_currency_wap').value || 'USD' }, false, false)
 console.log(res);
 if (res.data && res.data.data) {
 //   orderStore.order.orderDetail = res.data.data.order
