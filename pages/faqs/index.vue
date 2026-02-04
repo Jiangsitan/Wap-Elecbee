@@ -482,6 +482,11 @@ watch(() => route.params.id, async (newVal, oldVal) => {
   line-height: 26px;
   padding: 0 34px !important;
   color: #333;
+  }
+  a{
+    color:#3b82f6;
+    text-decoration: underline;
+  }
 
   p {
     margin: 10px 0;

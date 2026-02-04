@@ -5,8 +5,8 @@
     <div class="faq-header">
       <img src="https://cdn.elecbee.com/catalog/files/help_bg.9091129.BBv624iF.jpg" alt="faq-banner">
       <div class="faq-title">{{ $t('faqs.how_can_we_help') }}</div>
-      <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')" @update:model-value="onSearchInput"
-        @focus="suggestFlag = true" @blur="searchBlur">
+      <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')"
+        @update:model-value="onSearchInput" @focus="suggestFlag = true" @blur="searchBlur">
         <template #left-icon></template>
         <template #right-icon>
           <van-icon name="search" />
@@ -120,9 +120,9 @@ if (route.params.id) {
   faqData.value = data?.data;
   activeCategory.value = faqData.value?.category_list?.filter((item: any) => item.id == faqData.value?.category_detail?.id)[0]?.id || null;
   //右边展开对应内容
-  if(route.query.page_id){
+  if (route.query.page_id) {
     activeFaqs.value = [Number(route.query.page_id)]
-  }else{
+  } else {
     activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
   }
   breadcrumbItems.value.push({ title: faqData.value?.category_detail?.title, path: faqData.value?.category_detail?.nuxt_url })
@@ -132,9 +132,9 @@ if (route.params.id) {
   faqData.value = data?.data;
   activeCategory.value = faqData.value?.category_list?.filter((item: any) => item.id == faqData.value?.category_detail?.id)[0]?.id || null;
   //右边默认展开第一个
-  if(route.query.page_id){
+  if (route.query.page_id) {
     activeFaqs.value = [Number(route.query.page_id)]
-  }else{
+  } else {
     activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
   }
   breadcrumbItems.value.push({ title: faqData.value?.category_detail?.title, path: faqData.value?.category_detail?.nuxt_url })
@@ -218,6 +218,7 @@ const searchBlur = () => {
     overflow-y: auto;
     margin: 0 20px 0 30px;
     border-bottom: 0.8px solid #ebedf0;
+
     &:last-of-type {
       border-bottom: none;
     }
@@ -449,7 +450,8 @@ const searchBlur = () => {
   font-size: 20px;
   width: 419px;
 }
-:deep(.van-search__content){
+
+:deep(.van-search__content) {
   background: #fff !important;
   border-radius: 30px;
   height: 42px;
@@ -493,6 +495,11 @@ const searchBlur = () => {
 
   p strong {
     margin: 10px 0;
+  }
+
+  a {
+    color: #3b82f6;
+    text-decoration: underline;
   }
 
   table {
