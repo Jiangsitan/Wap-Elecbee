@@ -479,6 +479,10 @@ watch(() => route.params.id, async (newVal, oldVal) => {
   p strong {
     margin: 10px 0;
   }
+  a{
+    color:#3b82f6;
+    text-decoration: underline;
+  }
 
   table {
     width: 100%;

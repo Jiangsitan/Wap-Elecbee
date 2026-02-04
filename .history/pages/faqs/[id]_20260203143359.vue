@@ -4,9 +4,9 @@
 
     <div class="faq-header">
       <img src="https://cdn.elecbee.com/catalog/files/help_bg.9091129.BBv624iF.jpg" alt="faq-banner">
-      <div class="faq-title"><h1>{{ $t('faqs.how_can_we_help') }}</h1></div>
-      <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')"
-        @update:model-value="onSearchInput" @focus="suggestFlag = true" @blur="searchBlur">
+      <div class="faq-title">{{ $t('faqs.how_can_we_help') }}</div>
+      <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')" @update:model-value="onSearchInput"
+        @focus="suggestFlag = true" @blur="searchBlur">
         <template #left-icon></template>
         <template #right-icon>
           <van-icon name="search" />
@@ -38,8 +38,8 @@
       <!-- 左侧分类菜单 -->
       <div class="faq-categories">
         <!-- <div class="faq-categories-title">
-          <div class="faq-categories-title-text">{{ $t('faqs.categories') }}</div>
-        </div> -->
+            <div class="faq-categories-title-text">{{ $t('faqs.categories') }}</div>
+          </div> -->
         <div class="categories-list">
           <div class="faq-categories-item" v-for="category in faqData.category_list" :key="category.id"
             :class="{ 'active-category': activeCategory === category.id }" @click="activeCategory = category.id">
@@ -73,13 +73,12 @@ interface Category {
   label: string
   children?: { name: string; label: string }[]
 }
-
-
+const route = useRoute()
+const suggestFlag = ref(false);
 const activeCategory = ref(null);
 const faqData = ref<any>(null);
-const route = useRoute()
-const activeFaqs = ref<string[]>([])
-const suggestFlag = ref(false);
+const activeFaqs = ref<(string | number)[]>([])
+
 const state1 = ref('')
 const router = useRouter()
 const breadcrumbItems = ref([
@@ -117,37 +116,29 @@ if (route.params.id) {
   const name = str.substring(0, lastUnderscoreIndex);
   const id = str.substring(lastUnderscoreIndex + 1);
   const { data, error } = await useApi('faqs', { category_id: id }, false, false);
-  console.log(data, '009');
+  console.log(data);
   faqData.value = data?.data;
   activeCategory.value = faqData.value?.category_list?.filter((item: any) => item.id == faqData.value?.category_detail?.id)[0]?.id || null;
-  //右边默认展开第一个
-  activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
+  //右边展开对应内容
+  if(route.query.page_id){
+    activeFaqs.value = [Number(route.query.page_id)]
+  }else{
+    activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
+  }
   breadcrumbItems.value.push({ title: faqData.value?.category_detail?.title, path: faqData.value?.category_detail?.nuxt_url })
 } else {
   const { data, error } = await useApi('faqs', { category_id: 0 }, false, false);
-  console.log(data, '008');
+  console.log(data);
   faqData.value = data?.data;
   activeCategory.value = faqData.value?.category_list?.filter((item: any) => item.id == faqData.value?.category_detail?.id)[0]?.id || null;
   //右边默认展开第一个
-  activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
+  if(route.query.page_id){
+    activeFaqs.value = [Number(route.query.page_id)]
+  }else{
+    activeFaqs.value = [faqData.value?.page_list?.[0]?.id]
+  }
   breadcrumbItems.value.push({ title: faqData.value?.category_detail?.title, path: faqData.value?.category_detail?.nuxt_url })
 }
-useHead(() => {
-  return {
-    title: faqData.value.category_detail.meta_title,
-    meta: [
-      { name: 'description', content: faqData.value.category_detail.meta_description },
-      { name: 'keywords', content: faqData.value.category_detail.meta_keywords }
-    ]
-  }
-})
-
-const searchBlur = () => {
-  setTimeout(() => {
-    suggestFlag.value = false;
-  }, 500)
-}
-
 
 watch(() => route.params.id, async (newVal, oldVal) => {
   console.log(route.params.id);
@@ -167,6 +158,12 @@ watch(() => route.params.id, async (newVal, oldVal) => {
 
 
 })
+
+const searchBlur = () => {
+  setTimeout(() => {
+    suggestFlag.value = false;
+  }, 500)
+}
 </script>
 
 <style scoped lang="scss">
@@ -201,7 +198,6 @@ watch(() => route.params.id, async (newVal, oldVal) => {
     overflow-y: auto;
     margin: 0 20px 0 30px;
     border-bottom: 0.8px solid #ebedf0;
-
     &:last-of-type {
       border-bottom: none;
     }
@@ -223,7 +219,6 @@ watch(() => route.params.id, async (newVal, oldVal) => {
       display: flex;
       justify-content: space-between;
       align-items: center;
-
 
       .van-icon {
         color: #232323;
@@ -434,8 +429,7 @@ watch(() => route.params.id, async (newVal, oldVal) => {
   font-size: 20px;
   width: 419px;
 }
-
-:deep(.van-search__content) {
+:deep(.van-search__content){
   background: #fff !important;
   border-radius: 30px;
   height: 42px;
