@@ -4,7 +4,9 @@
 
     <div class="faq-header">
       <img src="https://cdn.elecbee.com/catalog/files/help_bg.9091129.BBv624iF.jpg" alt="faq-banner">
-      <div class="faq-title"><h1>{{ $t('faqs.how_can_we_help') }}</h1></div>
+      <div class="faq-title">
+        <h1>{{ $t('faqs.how_can_we_help') }}</h1>
+      </div>
       <van-search v-model="state1" class="faq-search mt-2" :placeholder="$t('faqs.search_help')"
         @update:model-value="onSearchInput" @focus="suggestFlag = true" @blur="searchBlur">
         <template #left-icon></template>
@@ -48,7 +50,9 @@
               <NuxtLink :to="category.nuxt_url" class="w-full">
                 <div
                   :class="['faq-categories-item-title flex justify-between items-center', activeCategory === category.id ? 'active-category' : '']">
-                  <div><h2>{{ category.title }}</h2></div>
+                  <div>
+                    <h2>{{ category.title }}</h2>
+                  </div>
                   <van-icon name="arrow-up" />
                 </div>
               </NuxtLink>
@@ -482,166 +486,166 @@ watch(() => route.params.id, async (newVal, oldVal) => {
   line-height: 26px;
   padding: 0 34px !important;
   color: #333;
-  }
-  a{
-    color:#3b82f6;
-    text-decoration: underline;
-  }
+}
 
-  p {
-    margin: 10px 0;
-  }
+a {
+  color: #3b82f6;
+  text-decoration: underline;
+}
 
-  p strong {
-    margin: 10px 0;
-  }
+p {
+  margin: 10px 0;
+}
 
-  table {
-    width: 100%;
-    border-collapse: collapse;
+p strong {
+  margin: 10px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #ccc;
+  margin: 10px 0;
+  font-size: 20px;
+
+  tr {
     border: 1px solid #ccc;
-    margin: 10px 0;
-    font-size: 20px;
 
-    tr {
+    td {
       border: 1px solid #ccc;
+      padding: 10px;
 
-      td {
-        border: 1px solid #ccc;
-        padding: 10px;
+      span {
+        font-size: 20px !important;
+      }
 
-        span {
-          font-size: 20px !important;
-        }
-
-        p {
-          width: 100% !important;
-        }
+      p {
+        width: 100% !important;
       }
     }
   }
+}
 
-  ul {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-    list-style: disc;
-    margin-left: 10px;
-    padding-left: 10px;
+ul {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+  list-style: disc;
+  margin-left: 10px;
+  padding-left: 10px;
 
-    li {
-      font-family: 'MiSans', sans-serif !important;
-      font-size: 20px !important;
-      // width: 880px;
-    }
-  }
-
-  div {
+  li {
     font-family: 'MiSans', sans-serif !important;
     font-size: 20px !important;
     // width: 880px;
   }
+}
 
-  p {
+div {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
+
+p {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+
+}
+
+ol {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+  list-style: disc;
+  margin-left: 10px;
+  padding-left: 10px;
+
+  li {
     font-family: 'MiSans', sans-serif !important;
     font-size: 20px !important;
     // width: 880px;
 
   }
+}
 
-  ol {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-    list-style: disc;
-    margin-left: 10px;
-    padding-left: 10px;
+h1 {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-    li {
-      font-family: 'MiSans', sans-serif !important;
-      font-size: 20px !important;
-      // width: 880px;
+h2 {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-    }
-  }
+h3 {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-  h1 {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
+h4 {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-  h2 {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
+h5 {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-  h3 {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
+h6 {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-  h4 {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
+strong {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-  h5 {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
+em {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-  h6 {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
+:deep(span) {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+}
 
-  strong {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
-
-  em {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
+:deep(a) {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
+  color: #3b82f6;
+  text-decoration: underline;
 
   :deep(span) {
-    font-family: 'MiSans', sans-serif !important;
     font-size: 20px !important;
-    // width: 880px;
   }
+}
 
-  :deep(a) {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-    color: #3b82f6;
-    text-decoration: underline;
+img {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  margin: 20px auto;
+}
 
-    :deep(span) {
-      font-size: 20px !important;
-    }
-  }
-
-  img {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    margin: 20px auto;
-  }
-
-  table {
-    font-family: 'MiSans', sans-serif !important;
-    font-size: 20px !important;
-    // width: 880px;
-  }
+table {
+  font-family: 'MiSans', sans-serif !important;
+  font-size: 20px !important;
+  // width: 880px;
 }
 
 :deep(.van-collapse-item__wrapper) {
