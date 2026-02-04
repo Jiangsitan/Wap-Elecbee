@@ -78,7 +78,7 @@
 
                             <div class="country-select-wrap custom-select" ref="countryRef">
                                 <div class="country-select" @click.stop="isCountryOpen = !isCountryOpen">
-                                    <div class="text-[#232323] country-select-name">{{ countryActive?.name || 'Select Country' }}</div>
+                                    <div class="text-[#232323] country-select-name">{{ countryActive?.name || $t('common.select_country') }}</div>
                                     <div class="country-select-icon">
                                         <van-icon name="arrow-down" :class="{ 'arrow-rotate': isCountryOpen }" />
                                     </div>
@@ -206,7 +206,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onUnmounted, onMounted } from 'vue';
+import { ref, watch, onUnmounted, onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import _ from 'lodash';
 import { useI18n } from 'vue-i18n'
@@ -221,9 +221,9 @@ const { t } = useI18n()
 const countryRef = ref<HTMLElement | null>(null);
 const countryActive = ref<any>({});
 const token = useCookie('access_token_wrap')
-const breadcrumbItems = ref([
-    { title: 'Home', path: '/' },
-    { title: 'Shopping Cart', path: '' },
+const breadcrumbItems = computed(() => [
+    { title: t('common.home'), path: '/' },
+    { title: t('cart.shopping_cart'), path: '' },
 ])
 const userStore = store()
 const orderStore = store()
@@ -275,7 +275,7 @@ const checkoutBtn = () => {
     const hasSelectedItems = cart.value.carts.some((item: any) => item.selected)
 
     if (!hasSelectedItems) {
-        showToast.error('Please select the product you need')
+        showToast.error(t('common.please_select_items'))
         return
     }
     navigateTo(localePath('/pay/order'))
@@ -310,7 +310,7 @@ const quantityChange = _.debounce(async (product: any) => {
         if (inputQuantity < minBuyNumber) {
             product.quantity = minBuyNumber
             showToast.error({
-                message: `${minBuyNumber} modified according to minmum quantity`,
+                message: t('cart.min_quantity_adjusted', { min: minBuyNumber }),
             })
             inputQuantity = minBuyNumber
         }
@@ -324,7 +324,7 @@ const quantityChange = _.debounce(async (product: any) => {
 
             if (adjustedQuantity !== inputQuantity) {
                 showToast.error({
-                    message: `${minBuyNumber} modified according to multiple`,
+                    message: t('cart.multiple_quantity_adjusted', { multiple: multiples }),
                 })
             }
         }
@@ -440,10 +440,10 @@ const onItemSelectChange = async (item: any) => {
                 orderSummary.value = null
             }
         } else {
-            showToast.error(res?.data?.msg || 'Update selection failed')
+            showToast.error(res?.data?.msg || t('cart.update_selection_failed'))
         }
     } catch (e: any) {
-        showToast.error(e?.message || 'Update selection failed')
+        showToast.error(e?.message || t('cart.update_selection_failed'))
     } finally {
         suppressSelectAllChange.value = false
     }
@@ -480,10 +480,10 @@ const onSelectAllChange = async (val: boolean) => {
                 shippingMethodActive.value = {}
             }
         } else {
-            showToast.error(res?.data?.msg || 'Update selection failed')
+            showToast.error(res?.data?.msg || t('cart.update_selection_failed'))
         }
     } catch (e: any) {
-        showToast.error(e?.message || 'Update selection failed')
+        showToast.error(e?.message || t('cart.update_selection_failed'))
     } finally {
         // 结束批量切换阶段
         isBulkToggling.value = false
