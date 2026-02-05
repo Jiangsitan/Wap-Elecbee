@@ -8,7 +8,7 @@
         </button>
         <van-swipe ref="swipeRef" :loop="false" :show-indicators="false" class="products-swipe" @change="onSwipeChange">
           <van-swipe-item v-for="(product, index) in products" :key="index" class="swipe-item">
-            <div class="product-card">
+            <div class="product-card" @click="navigateTo(product.nuxt_url)">
               <div class="product-image-wrapper">
                 <img :src="product.image || product.ajax_image || ''" :alt="getProductName(product)"
                   class="product-image" />
@@ -167,8 +167,8 @@ const onAddToCart = async (product: Product, index: number) => {
   }
 
   .products-swipe {
-    padding: 0;
-    flex: 1;
+    padding: 0 60px;
+    width: 640px;
   }
 
   .nav-btn {
@@ -212,15 +212,15 @@ const onAddToCart = async (product: Product, index: number) => {
   }
 
   .prev-btn {
-    left: 10px;
+    left: 0;
   }
 
   .next-btn {
-    right: 10px;
+    right: 0;
   }
 
   :deep(.swipe-item) {
-    width: 240px !important;
+    width: 280px !important;
     padding-right: 16px;
   }
 
