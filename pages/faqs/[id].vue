@@ -165,18 +165,18 @@ useAppSeo({
     { name: 'description', content: () => faqData.value.meta_description },
     { name: 'keywords', content: () => faqData.value.meta_keywords }
   ],
-  // structuredData: {
-  //   "@context": "https://schema.org",
-  //   "@type": "FAQPage",
-  //   "mainEntity": faqData.value.page_list.map((faq: any) => ({
-  //     "@type": "Question",
-  //     "name": faq.title,
-  //     "acceptedAnswer": {
-  //       "@type": "Answer",
-  //       "text": faq.content
-  //     }
-  //   }))
-  // }
+  structuredData: {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqData.value.page_list.map((faq: any) => ({
+      "@type": "Question",
+      "name": faq.title,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.content_text
+      }
+    }))
+  }
 })
 
 const searchBlur = () => {
