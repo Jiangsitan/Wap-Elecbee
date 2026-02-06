@@ -1588,7 +1588,7 @@ onMounted(async () => {
         <!--  -->
         <div class="order_total">
             <h2>{{ $t("pay.order_note") }}</h2>
-            <van-field v-model="orderNote" rows="1" autosize label="留言" type="textarea" class="total_text" :placeholder="$t('pay.add_special_instructions')" />
+            <van-field v-model="orderNote" rows="1" autosize type="textarea" class="total_text" :placeholder="$t('pay.add_special_instructions')" />
             <div class="text">
                 <li v-for="item in orderList_totals" :key="item.id">
                     <span>{{ item.title }}</span>
