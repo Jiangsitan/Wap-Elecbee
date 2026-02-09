@@ -83,9 +83,9 @@ export const useCartStore = defineStore(
             currency: useCookie('currency').value || 'USD',
             value: product_price,
             action_source: action_source || '',
-            items: [{
+            products: [{
                 item_id: product.sku || product.master_sku.sku,
-                item_name: product.en_name,
+                name: product.en_name,
                 price: priceCurrency, 
                 quantity: quantity,
                 product_id: product.id || '',

@@ -216,7 +216,7 @@ const checkOrderAndRedirect = () => {
               value: parseFloat(totalValue),
               tax: parseFloat(taxValue),
               shipping: parseFloat(shippingValue),
-              currency: 'USD',
+              currency: useCookie('currency').value || 'USD',
               items: items,
           }
       });

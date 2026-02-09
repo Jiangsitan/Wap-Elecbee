@@ -57,11 +57,11 @@ function trackProductAdd(products: {
     currency: string;
     value: number;
     action_source: string;
-    items: Array<{
+    products: Array<{
         item_id: string;
         product_id: string; 
         item_list_name: string;
-        item_name: string;
+        name: string;
         price: number;
         quantity: number;
     }>
