@@ -640,6 +640,22 @@ const loadPayPalScript = () => {
                     image: item.image,
                     price_currency: item.price_no_symbol,
                 }))
+
+                const trackingItems = productDetail.value.map((item: any) => ({
+                    item_id: item.sku,
+                    item_name: item.en_name ?? item.name,
+                    quantity: Number(item.quantity || 1),
+                    price: Number(item.price_currency || 0),
+                }))
+                const orderTotalItem = orderSummary.value.find((item: any) => item.code === 'order_total')
+                const orderTotal = orderTotalItem ? orderTotalItem.amount_currency : 0
+                trackCheckoutStarted({
+                    currency: useCookie('currency').value || 'USD',
+                    value: Number(orderTotal) || 0,
+                    action_source: 'cart_paypal',
+                    items: trackingItems
+                })
+
                 try {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
