@@ -1170,19 +1170,19 @@ onMounted(async () => {
             }
         }
     }
-    const productList1: any = []
+    // const productList1: any = []
 
-    dataList?.carts.forEach((item: any, index: any) => {
-        productList1.push({
-            sku: item.sku,
-            name: item.name,
-            brand: item.brand_name,
-            price: item.price,
-            position: index + 1,
-            quantity: item.quantity
-        })
-    })
-    trackCheckoutStarted(productList1)
+    // dataList?.carts.forEach((item: any, index: any) => {
+    //     productList1.push({
+    //         sku: item.sku,
+    //         name: item.name,
+    //         brand: item.brand_name,
+    //         price: item.price,
+    //         position: index + 1,
+    //         quantity: item.quantity
+    //     })
+    // })
+    // trackCheckoutStarted(productList1)
     document.addEventListener('mousedown', handleOutside)
     onUnmounted(() => {
         // 组件卸载时销毁 PayPal 按钮实例

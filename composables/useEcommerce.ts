@@ -54,14 +54,19 @@ function trackProductSearched(products: {
 }
 
 function trackProductAdd(products: {
-    product_id: string;
-    sku: string;
-    category: string;
-    name: string;
-    brand: string;
-    price: number;
-    quantity: number;
+    currency: string;
+    value: number;
+    action_source: string;
+    items: Array<{
+        item_id: string;
+        product_id: string; 
+        item_list_name: string;
+        item_name: string;
+        price: number;
+        quantity: number;
+    }>
 }) {
+    console.log('add_to_cart',products);
     const zarazStore = store();
     if (shouldTrack()) {
         console.log(zarazStore.zaraz.zarazsData.add_to_cart, products);

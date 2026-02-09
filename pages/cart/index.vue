@@ -214,7 +214,7 @@ import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
 // PayPal SDK 通过动态脚本注入为全局变量，这里声明类型避免 TS 报错
 declare const paypal: any
-const { trackCartViewed, productRemoved, trackProductWishlist } = useEcommerce()
+const { trackCartViewed, productRemoved, trackProductWishlist, trackCheckoutStarted } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -281,6 +281,26 @@ const checkoutBtn = () => {
         ebToast.error('Please select the product you need')
         return
     }
+
+    const productList: any = []
+    cart.value.carts.forEach((item: CartItem, index: number) => {
+        if(item.selected){
+        productList.push({
+            item_id: item.sku,
+            item_name: item.name,
+            price: Number(item.price_currency || 0),
+            quantity: Number(item.quantity || 1),
+        })
+        }
+    })
+    console.log('cartTotalAmount', cart.value.cartTotalCurrency);
+    trackCheckoutStarted({
+        currency: useCookie('currency').value || 'USD',
+        value: Number(cart.value.cartTotalCurrency || cart.value.cartData.amount_currency),
+        action_source: 'cart_checkout',
+        items: productList
+    })
+
     navigateTo(localePath('/pay/order'))
 }
 
@@ -664,6 +684,22 @@ const loadPayPalScript = () => {
                     image: item.image,
                     price_currency: item.price_no_symbol,
                 }))
+
+                const trackingItems = selectedItems.map((item: any) => ({
+                    item_id: item.sku,
+                    item_name: item.en_name ?? item.name,
+                    quantity: Number(item.quantity || 1),
+                    price: Number(item.price_currency || 0),
+                }))
+                const orderTotal = cart.value.cartTotalCurrency || 0
+                trackCheckoutStarted({
+                    currency: useCookie('currency').value || 'USD',
+                    value: Number(orderTotal) || 0,
+                    action_source: 'cart_paypal',
+                    items: trackingItems
+                })
+
+
                 try {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
