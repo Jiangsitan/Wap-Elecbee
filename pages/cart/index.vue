@@ -214,7 +214,7 @@ import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
 // PayPal SDK 通过动态脚本注入为全局变量，这里声明类型避免 TS 报错
 declare const paypal: any
-const { trackCartViewed, productRemoved } = useEcommerce()
+const { trackCartViewed, productRemoved, trackProductWishlist } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -285,16 +285,33 @@ const checkoutBtn = () => {
 }
 
 const saveFavorite = async (item: any) => {
+    console.log('item', item)
     try {
         const res = await useCSRApi(item.addedToFavorites ? 'account_wish_remove' : 'account_wish_add', { product_id: item.cart_id }, true, false);
-        if (res.data) {
+
+        if (res.data?.code === 200) {
             item.addedToFavorites = !item.addedToFavorites
             userStore.common.setFavoritesCount()
             timer.value = setTimeout(() => {
                 ebToast.success({ message: res.data.msg, forbidClick: true });
             }, 800);
-            console.log(res);
 
+            if(item.addedToFavorites){
+                const priceCurrency = Number(item?.price_currency || 0);
+                const minBuyNumber = Number(item?.min_buy_number || 1);
+                const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * minBuyNumber;
+                const trackingItem  = {
+                    item_id: item.sku ?? item.master_sku.sku,
+                    item_name: item?.en_name || '',
+                    price: product_price,
+                    quantity: minBuyNumber,
+                };
+                trackProductWishlist({
+                    currency: useCookie('currency').value || 'USD',
+                    value: product_price,
+                    items: [trackingItem]
+                })
+            }
         }
     } catch (error) {
         console.error('Error adding to favorites:', error);
@@ -374,6 +391,7 @@ const applyTotals = (totals: any) => {
     console.log('orderTotal',orderTotal);
     if(orderTotal){
         shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
+        cart.value.cartTotalCurrency = orderTotal.amount_currency;
     }
     console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
 }
@@ -576,6 +594,9 @@ const changeCountry = (country: any) => {
 }
 
 onMounted(async() => {
+    // 页面首次进入 / 切换货币后 reload：如果有选中商品，按需求调用 pay_checkout
+    await fetchCheckoutTotals()
+
     document.addEventListener('click', handleClickOutside);
     userStore.cart.getCartCount()
     console.log('cart.value',cart.value);
@@ -597,16 +618,13 @@ onMounted(async() => {
             position: index + 1,
         })
     })
-    const cart_price = Number(cart.value?.subtotal_no_symbol) || 0;
+    const cart_price = Number(cart.value?.cartTotalCurrency) || 0;
     // Track cart viewed
     trackCartViewed({
       currency: useCookie('currency').value || 'USD',
       value: cart_price,
       items: productList
     })
-
-    // 页面首次进入 / 切换货币后 reload：如果有选中商品，按需求调用 pay_checkout
-    await fetchCheckoutTotals()
 });
 
 onUnmounted(() => {
