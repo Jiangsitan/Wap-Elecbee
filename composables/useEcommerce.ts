@@ -42,13 +42,9 @@ function trackProductListViewed(products: Array<{ products: any; }>) {
 }
 
 function trackProductSearched(products: {
-    product_id: string;
-    sku: string;
-    price: number;
-    name: string;
-    variant: any;
-    query: string;
+    search_term: string;
 }) {
+    console.log('view_search_results',products);
     const zarazStore = store();
     if (shouldTrack()) {
         console.log(zarazStore.zaraz.zarazsData.search_item, products);

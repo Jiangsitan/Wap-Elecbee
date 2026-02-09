@@ -37,6 +37,7 @@ import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 const route = useRoute();
+const { trackProductClick, trackProductSearched } = useEcommerce()
 
 const breadcrumbItems = ref([
   {
@@ -93,6 +94,13 @@ const handlePageChange = async (page: number) => {
   }
 
 }
+
+onMounted(() => {
+    trackProductSearched({
+      search_term: route.params.keyword as string
+    })
+})
+
 </script>
 
 <style scoped lang="scss">
