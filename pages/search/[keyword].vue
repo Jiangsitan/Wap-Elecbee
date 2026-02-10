@@ -35,7 +35,6 @@ import debounce from 'lodash/debounce'
 import { watch } from 'vue'
 import { useI18n } from 'vue-i18n';
 import { useEcommerce } from '@/composables/useEcommerce'
-const { trackProductSearched } = useEcommerce()
 
 const { t } = useI18n();
 const route = useRoute();
