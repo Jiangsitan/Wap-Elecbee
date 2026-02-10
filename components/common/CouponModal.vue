@@ -1,5 +1,5 @@
 <template>
-  <van-popup v-model:show="isVisible" position="center" :close-on-click-overlay="false"
+  <van-popup v-model:show="commonStore.common.couponPopupClosed" position="center" :close-on-click-overlay="false"
     :style="{ width: '90%', maxWidth: '600px', borderRadius: '16px', overflow: 'hidden', background: '#ffc320' }"
     @close="handleClose">
     <div class="coupon-modal">
@@ -18,7 +18,8 @@
           <div class="coupon-content">
             <div class="coupon-left">
               <div class="coupon-amount">{{ item.type == 'F' ? item.discount_format : item.discount }}<span
-                  v-if="item.type == 'P'">%</span><span class="off-text" v-if="item.type == 'P'">{{ $t('coupons.off') }}</span></div>
+                  v-if="item.type == 'P'">%</span><span class="off-text" v-if="item.type == 'P'">{{ $t('coupons.off')
+                  }}</span></div>
 
             </div>
 
@@ -31,7 +32,8 @@
 
           <van-divider :style="{ color: '#dcd9d9', borderColor: '#dcd9d9' }" />
           <div class="coupon-footer flex items-center justify-between">
-            <div class="coupon-validity">{{ $t('coupons.valid_until') }} {{ moment(item.date_end * 1000).format('YYYY/MM/DD') }}</div>
+            <div class="coupon-validity">{{ $t('coupons.valid_until') }} {{ moment(item.date_end *
+              1000).format('YYYY/MM/DD') }}</div>
             <van-button type="primary" size="small" class="collect-btn" @click="collectCoupon(item)">
               {{ item.has_get == 1 ? $t('coupons.use_now') : $t('coupons.collect_coupon') }}
             </van-button>
@@ -52,14 +54,14 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { useCouponModal } from '~/composables/useCouponModal'
-import showToast from '~/composables/showToast'
+import ebToast from '~/composables/ebToast'
 import store from '~/store'
 import moment from 'moment'
 const commonStore = store()
 const localePath = useLocalePath()
 const { t } = useI18n()
 
-const { isVisible, closeModal } = useCouponModal()
+const { closeModal, checkShouldShow, showModal } = useCouponModal()
 
 const handleClose = () => {
   closeModal()
@@ -72,13 +74,13 @@ const collectCoupon = async (coupon: any) => {
     try {
       const { data, error } = await useCSRApi('account_coupon_receive', { code: coupon.code }, true, false)
       if (error) {
-        showToast.error(t('couponModal.failed_to_collect'))
+        ebToast.error(t('couponModal.failed_to_collect'))
       } else {
-        showToast.success(t('couponModal.collected_successfully'))
+        ebToast.success(t('couponModal.collected_successfully'))
         coupon.has_get = 1
       }
     } catch (error) {
-      showToast.error(t('couponModal.failed_to_collect'))
+      ebToast.error(t('couponModal.failed_to_collect'))
     }
   }
 
@@ -89,6 +91,18 @@ const handleLearnMore = () => {
   navigateTo(localePath('/coupons'))
   closeModal()
 }
+
+onMounted(() => {
+  // 初始化时检查是否应该显示（仅在客户端）
+  if (process.client) {
+    // 延迟显示，提升用户体验
+    setTimeout(() => {
+      if (checkShouldShow()) {
+        showModal()
+      }
+    }, 2000) // 2秒后显示
+  }
+})
 </script>
 
 <style scoped lang="scss">
@@ -190,6 +204,11 @@ const handleLearnMore = () => {
     }
 
     .collect-btn {
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: center;
       align-self: flex-end;
       margin-top: 8px;
       background: #333;
@@ -211,7 +230,11 @@ const handleLearnMore = () => {
 }
 
 :deep(.van-button) {
-  width: 180px;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
   height: 40px;
   font-size: 20px;
   font-weight: 500;

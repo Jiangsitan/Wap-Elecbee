@@ -290,6 +290,16 @@
             "description": "Elecbeeの完全なサイトマップをご覧ください。すべての製品カテゴリ、サポートページ、情報セクションへのリンクを素早く見つけることができます。",
             "keywords": "Elecbeeサイトマップ, サイトナビゲーション, ページインデックス, 製品リンク"
         },
+        "tag": {
+            "title": "{tag_name} - {tag_name} をオンラインで購入 | Elecbee",
+            "description": "Elecbee.com で高品質の {tag_name} を低価格と世界配送で購入。Elecbee は電子コネクタとコンポーネントを専門とし、米国、英国、オーストラリア、フランス、ドイツ、イタリア、カナダ、インドなどへ {tag_name} を卸売・小売で提供します。",
+            "keywords": "{tag_name}、安い {tag_name}、高品質 {tag_name}、{tag_name} をオンラインで購入、{tag_name} 供給業者"
+        },
+        "tag_index": {
+            "title": "電子コネクタ＆コンポーネントディレクトリ | すべてのタグを参照 – Elecbee",
+            "description": "アプリケーション、機能、シリーズ、技術属性など、すべてのコネクタタグを参照できます。エンジニアリング、プロトタイピング、小売用途に適合する部品を簡単に見つけられます。",
+            "keywords": "コネクタタグ, タグディレクトリ, コネクタアプリケーション, コネクタシリーズ, Elecbee"
+        },
         "register": {
             "title": "Elecbeeに登録 - アカウントを作成",
             "description": "Elecbeeに今すぐ参加して、限定オファー、注文追跡、パーソナライズされたサポートにアクセスしましょう。アカウントを作成して、コネクタとコンポーネントのショッピングを開始してください。",
@@ -1099,7 +1109,40 @@
         "kind_reminder": "ご注意",
         "payment_successful": "支払い成功！",
         "thank_you_for_your_order": "ありがとうございます。24時間以内にお届けします。",
-        "pay_success": "支払いが成功しました"
+        "pay_success": "支払いが成功しました",
+        "email": "メール",
+        "please_input_email_address": "メールアドレスを入力してください",
+        "please_input_valid_email_address": "有効なメールアドレスを入力してください",
+        "enter_first_name": "名を入力してください",
+        "enter_last_name": "姓を入力してください",
+        "enter_telephone": "電話番号を入力してください",
+        "enter_phone_number": "携帯電話番号を入力してください",
+        "enter_address": "住所を入力してください",
+        "enter_city": "都市を入力してください",
+        "enter_verification_code": "確認コードを入力してください",
+        "tax_id_required": "RUT、CPF、NIN、税務IDなどが必要です",
+        "please_fill_address": "住所を入力してください",
+        "please_fill_tax_id": "税務IDを入力してください",
+        "please_fill_billing_address": "請求先住所を入力してください",
+        "please_fill_billing_tax_id": "請求先税務IDを入力してください",
+        "select_country": "国を選択してください",
+        "enter_state": "州を入力してください",
+        "country_region": "国/地域",
+        "company_optional": "会社（任意）",
+        "phone": "電話",
+        "first_name": "名",
+        "last_name": "姓",
+        "address": "住所",
+        "apartment_optional": "アパート、スイートなど（任意）",
+        "city": "都市",
+        "state": "州",
+        "zip_code": "郵便番号",
+        "tax_number": "税務番号",
+        "discount_code": "割引コード",
+        "add_special_instructions": "特別な指示を追加（任意）",
+        "search_country": "国を検索...",
+        "apply_successfully": "正常に適用されました！",
+        "pay": "支払う"
     },
     "reset": {
         "reset_your_password": "パスワードをリセット",

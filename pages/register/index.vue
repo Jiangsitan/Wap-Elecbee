@@ -154,7 +154,7 @@ const onSubmit = async (values: any) => {
     )
 
     if (res?.data?.code === 200) {
-      showToast.success(t('register.registration_successful'))
+      ebToast.success(t('register.registration_successful'))
       // 兼容不同字段名的 token 返回格式
       const newAccessToken = res.data.data.access_token || res.data.data.access_token_wrap || res.data.data.token
       const newRefreshToken = res.data.data.refresh_token || res.data.data.refresh_token_wrap
@@ -172,10 +172,10 @@ const onSubmit = async (values: any) => {
       }
       router.push('/')
     } else {
-      showToast.error(t('register.registration_failed_with_reason', { reason: res?.data?.msg }))
+      ebToast.error(t('register.registration_failed_with_reason', { reason: res?.data?.msg }))
     }
   } catch (error) {
-    showToast.error(t('register.registration_failed'))
+    ebToast.error(t('register.registration_failed'))
   } finally {
     loading.value = false
   }
@@ -183,7 +183,7 @@ const onSubmit = async (values: any) => {
 
 const onSendCode = async () => {
   if (!form.email) {
-    showToast.error(t('register.please_enter_email_first'))
+    ebToast.error(t('register.please_enter_email_first'))
     return
   }
 
@@ -195,7 +195,7 @@ const onSendCode = async () => {
     )
 
     if (res.data.code === 200) {
-      showToast.success(res.data.msg)
+      ebToast.success(res.data.msg)
       counting.value = 60
       const timer = setInterval(() => {
         counting.value--
@@ -205,7 +205,7 @@ const onSendCode = async () => {
       }, 1000)
     }
   } catch (error) {
-    showToast.error(t('register.send_code_failed'))
+    ebToast.error(t('register.send_code_failed'))
   }
 }
 

@@ -6,13 +6,30 @@ function shouldTrack() {
     return window.location.origin === baseUrl;
 }
 
-function trackProductViewed(product: { product_id: string; sku: string; category: string; name: string; brand: string; price: number; currency: string; }) {
-    const zarazStore = store();
-    if (shouldTrack()) {
-        console.log(zarazStore.zaraz.zarazsData.view_item, product);
+function trackProductViewed(
+    product: { 
+        currency: string; 
+        value: number;
+        items: Array<{
+            item_id: string; 
+            item_name: string;
+            product_id: string;
+            category: string; 
+            category2: string; 
+            category3: string; 
+            category4: string; 
+            category5: string; 
+            price: number;
+            quantity: number;
+        }>
+    }) {
+        console.log('view_item',product);
+        const zarazStore = store();
+        if (shouldTrack()) {
+            console.log(zarazStore.zaraz.zarazsData.view_item, product);
 
-        zaraz.ecommerce(zarazStore.zaraz.zarazsData.view_item, product);
-    }
+            zaraz.ecommerce(zarazStore.zaraz.zarazsData.view_item, product);
+        }
 }
 
 function trackProductListViewed(products: Array<{ products: any; }>) {
@@ -27,6 +44,7 @@ function trackProductListViewed(products: Array<{ products: any; }>) {
 function trackProductSearched(products: {
     search_term: string;
 }) {
+    console.log('view_search_results',products);
     const zarazStore = store();
     if (shouldTrack()) {
         console.log(zarazStore.zaraz.zarazsData.search_item, products);
@@ -39,14 +57,16 @@ function trackProductAdd(products: {
     currency: string;
     value: number;
     action_source: string;
-    items: Array<{
-      item_id: string;
-      item_list_name: string;
-      item_name: string;
-      price: number;
-      quantity: number;
+    products: Array<{
+        item_id: string;
+        product_id: string; 
+        item_list_name: string;
+        name: string;
+        price: number;
+        quantity: number;
     }>
 }) {
+    console.log('add_to_cart',products);
     const zarazStore = store();
     console.log(zarazStore.zaraz.zarazsData.add_to_cart, products);
     if (shouldTrack()) {
@@ -95,13 +115,17 @@ function zarazOrderCompleted(products: {
 }
 
 function trackProductWishlist(products: {
-    product_id: string;
-    sku: string;
-    category: string;
-    name: string;
-    brand: string;
-    price: string;
+    currency: string;
+    value: number;
+    items: Array<{
+        item_id: string; 
+        item_name: string;
+        product_id: string;
+        price: number;
+        quantity: number;
+    }>
 }) {
+    console.log('add_to_wishlist',products);
     const zarazStore = store();
     if (shouldTrack()) {
         console.log(zarazStore.zaraz.zarazsData.add_to_wishlist, products);
@@ -111,6 +135,7 @@ function trackProductWishlist(products: {
 }
 
 function trackCartViewed(products: any) {
+    console.log('view_cart',products);
     const zarazStore = store();
     if (shouldTrack()) {
         console.log(zarazStore.zaraz.zarazsData.view_cart, products);
@@ -119,7 +144,18 @@ function trackCartViewed(products: any) {
     }
 }
 
-function trackCheckoutStarted(products: any) {
+function trackCheckoutStarted(products: {
+    currency: string;
+    value: string;
+    action_source: string;
+    items: Array<{
+      item_id: string; 
+      item_name: string;
+      price: number;
+      quantity: number;
+    }>
+  }) {
+    console.log('begin_checkout',products);
     const zarazStore = store();
     if (shouldTrack()) {
         console.log(zarazStore.zaraz.zarazsData.begin_checkout, products);

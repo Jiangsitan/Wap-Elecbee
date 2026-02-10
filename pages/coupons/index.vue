@@ -28,9 +28,12 @@ const loadingStates = ref<Record<number, boolean>>({})
 const token = useCookie('access_token_wrap')
 const newCoupons = ref<any>([])
 const expiringSoonCoupons = ref<any>([])
-
+const { locale } = useI18n()
 const coupons_list = async () => {
-    const res: any = await useApi('coupons', {}, false, false)
+    const res: any = await useApi('coupons', {
+        currency_code: useCookie('currency').value,
+        locale_name: locale.value || 'en'
+    }, false, false)
     coupons_data.value = res?.data?.data
     newCoupons.value = coupons_data.value.new_coupons
     expiringSoonCoupons.value = coupons_data.value.customize_coupons

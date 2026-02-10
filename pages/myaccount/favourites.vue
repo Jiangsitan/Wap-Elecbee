@@ -99,14 +99,14 @@ const onAddToCart = async (productItem: any) => {
         showToast.success(res.data.msg || t('common.add_to_cart_success'))
         return true
     } else {
-        showToast.error(res.data.msg)
+        ebToast.error(res.data.msg)
         return false
     }
 }
 
 const handleBatchDelete = async () => {
     if (!checkedIds.value.length) {
-        showToast.error(t('common.please_select_items'))
+        ebToast.error(t('common.please_select_items'))
         return
     }
     // 调用后端批量删除收藏接口，按要求传递 id 数组
@@ -116,9 +116,9 @@ const handleBatchDelete = async () => {
         const removed = new Set(checkedIds.value)
         list.value = list.value.filter((i) => !removed.has(i.product_id))
         checkedIds.value = []
-        showToast.success((data as any)?.msg || t('common.props_favourites_false'))
+        ebToast.success((data as any)?.msg || t('common.props_favourites_false'))
     } else {
-        showToast.error((data as any)?.msg || t('common.request_failed'))
+        ebToast.error((data as any)?.msg || t('common.request_failed'))
     }
 }
 
