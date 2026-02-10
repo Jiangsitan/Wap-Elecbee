@@ -58,7 +58,7 @@
                         <div class="product-desc flex justify-between mb-1">
                                 <span :class="productItem.detail.master_sku.is_special == '1' ? 'text-[#E23500CC] text-sm font-bold' : 'text-[#333] font-bold text-sm'">{{ productItem.total_format }}</span>
                                 <span v-if="productItem.detail.master_sku.is_special == '1'" class="origin-price text-[#999] line-through ml-1">
-                                    {{ productItem.detail.master_sku.origin_price_format ? (Number(productItem.detail.master_sku.origin_price_format) * productItem.quantity).toFixed(2) : '0.00' }}
+                                    {{ productItem.detail.master_sku.origin_price_format ?? (Number(productItem.detail.master_sku.origin_price_format) * productItem.quantity).toFixed(2) : '0.00' }}
 
                                 </span>
                         </div>
