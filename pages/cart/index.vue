@@ -244,7 +244,7 @@ const isBulkToggling = ref(false)
 const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
-
+orderStore.order.paypal_currency_format_allow = data?.data.paypal_currency_format_allow
 console.log('orderStore', orderStore)
 console.log('userStore', userStore)
 cart.value = data?.data ?? { carts: [] }
@@ -622,7 +622,13 @@ onUnmounted(() => {
 // 添加 PayPal 脚本动态加载
 const loadPayPalScript = () => {
     const paypal_client_id = orderStore.order.paypal_client_id
-    const currency = userStore.common.currencyData.name ?? 'USD'
+    const paypal_currency_format_allow = orderStore.order.paypal_currency_format_allow
+    let currency: string
+    if (!paypal_currency_format_allow) {
+        currency = 'USD'
+    } else {
+        currency = userStore.common.currencyData.name ?? 'USD'
+    }
     if (typeof document === 'undefined') return // 服务端不执行
     const script = document.createElement('script');
     script.src = `https://www.paypal.com/sdk/js?client-id=${paypal_client_id}&disable-funding=credit,card&components=buttons&currency=${currency}`;
@@ -651,7 +657,8 @@ const loadPayPalScript = () => {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
                         amount: orderSummary.value,
-                        items: items
+                        items: items,
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                     }, false, true);
                     console.log('paypal_create', response)
                     if (response?.data?.code === 200) {
@@ -670,6 +677,7 @@ const loadPayPalScript = () => {
                         paypal_order_id: data.orderID,
                         localOrder: userStore.order.localOrder,
                         payment_method: 'paypal express checkout',
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                     }, false, true);
                     console.log('pay_payment_paypal_capture', response);
                     console.log('pay_payment_paypal_capture status', response.data.data.status);
