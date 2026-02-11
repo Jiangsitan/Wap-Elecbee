@@ -307,7 +307,7 @@ const checkoutBtn = () => {
     console.log('cartTotalAmount', cart.value.cartTotalCurrency);
     trackCheckoutStarted({
         currency: useCookie('elecbee_currency_wap').value || 'USD',
-        value: Number(cart.value.cartTotalCurrency || cart.value.cartData.amount_currency || 0),
+        value: Number(cart.value?.cartTotalCurrency || cart.value?.cartData?.amount_currency || 0),
         action_source: 'cart_checkout',
         items: productList
     })
