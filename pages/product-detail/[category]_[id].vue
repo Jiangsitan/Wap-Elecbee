@@ -185,6 +185,8 @@ priceFormat.value = productData.originSku.price_currency
 totals.value = productData.originSku.price_currency
 const shownum = ref(0)
 const stepperChange = ((val) => {
+console.log('价格');
+
     productsStore.products.numData = val
     shownum.value = 1
     let total = 0
@@ -194,8 +196,8 @@ const stepperChange = ((val) => {
         finalPrice = productData.originSku.price_currency
     } else if (productData.originSku.volume_prices && productData.originSku.volume_prices.length > 0) {
         //促销产品不走阶梯价格
-        if (productsStore.products.productsList.product.is_special == 1) {
-            finalPrice = Number(productData.originSku.price_currency) * val
+        if (productData.originSku.is_special == 1) {
+        return totals.value  = Number(productData.originSku.price_currency) * val
         } else {
             const matchedPrice = [...productData.originSku.volume_prices]
                 .sort((a, b) => b.number - a.number)
