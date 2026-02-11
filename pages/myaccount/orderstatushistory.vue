@@ -115,9 +115,9 @@ import ebToast from '~/composables/ebToast'
 const orderStore = store()
 const { locale } = useI18n()
 const breadcrumbItems = ref([
-    { title: $t('common.home'), text: $t('common.home'), link: '/' },
-    { title: $t('common.account_title'), text: $t('common.account_title'), link: '/myaccount' },
-    { title: $t('user.order_status_history'), text: $t('user.order_status_history'), link: '/myaccount/order-status-history' }
+    { title: $t('common.home'), text: $t('common.home'), path: '/' },
+    { title: $t('common.account_title'), text: $t('common.account_title'), path: '/myaccount' },
+    { title: $t('user.order_status_history'), text: $t('user.order_status_history'), path: '/myaccount/order-status-history' }
 ])
 
 // 由于中间件已经确保了order_no存在，这里可以直接调用API
