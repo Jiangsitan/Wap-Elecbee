@@ -215,7 +215,7 @@ import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
 // PayPal SDK 通过动态脚本注入为全局变量，这里声明类型避免 TS 报错
 declare const paypal: any
-const { trackCartViewed, productRemoved } = useEcommerce()
+const { trackCartViewed, trackCheckoutStarted } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()

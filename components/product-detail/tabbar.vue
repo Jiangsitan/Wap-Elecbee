@@ -31,7 +31,7 @@ import { ref } from 'vue'
 import store from '~/store'
 import { showToast } from '@/composables/showToast'
 import { useEcommerce } from '@/composables/useEcommerce'
-const { trackProductClick } = useEcommerce()
+const { trackProductClick,trackCheckoutStarted } = useEcommerce()
 const props = defineProps<{
     productInfo: any;
     quantity: number;
