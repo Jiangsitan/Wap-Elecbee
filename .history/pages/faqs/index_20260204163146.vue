@@ -28,7 +28,7 @@
         <van-collapse v-model="activeFaqs">
           <van-collapse-item v-for="(faq, index) in faqData.page_list" :key="faq.id" :name="faq.id">
             <template #title>
-              {{ (index + 1) + '. ' + faq.title }}
+              <h3>{{ (index + 1) + '. ' + faq.title }}</h3>
             </template>
             <div v-html="faq.content"></div>
           </van-collapse-item>
@@ -73,7 +73,6 @@ interface Category {
   label: string
   children?: { name: string; label: string }[]
 }
-
 
 const activeCategory = ref(null);
 const faqData = ref<any>(null);
@@ -479,6 +478,10 @@ watch(() => route.params.id, async (newVal, oldVal) => {
 
   p strong {
     margin: 10px 0;
+  }
+  a{
+    color:#3b82f6;
+    text-decoration: underline;
   }
 
   table {

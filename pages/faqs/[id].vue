@@ -496,6 +496,10 @@ const searchBlur = () => {
   p strong {
     margin: 10px 0;
   }
+  a{
+    color:#3b82f6;
+    text-decoration: underline;
+  }
 
   a {
     color: #3b82f6;

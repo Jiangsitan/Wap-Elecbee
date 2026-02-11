@@ -79,7 +79,7 @@
 
                             <div class="country-select-wrap custom-select" ref="countryRef">
                                 <div class="country-select" @click.stop="isCountryOpen = !isCountryOpen">
-                                    <div class="text-[#232323] country-select-name">{{ countryActive?.name || 'Select Country' }}</div>
+                                    <div class="text-[#232323] country-select-name">{{ countryActive?.name || $t('common.select_country') }}</div>
                                     <div class="country-select-icon">
                                         <van-icon name="arrow-down" :class="{ 'arrow-rotate': isCountryOpen }" />
                                     </div>
@@ -207,7 +207,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onUnmounted, onMounted } from 'vue';
+import { ref, watch, onUnmounted, onMounted, computed } from 'vue';
 import { useRoute } from 'vue-router';
 import _ from 'lodash';
 import { useI18n } from 'vue-i18n'
@@ -215,7 +215,7 @@ import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
 // PayPal SDK 通过动态脚本注入为全局变量，这里声明类型避免 TS 报错
 declare const paypal: any
-const { trackCartViewed, trackCheckoutStarted } = useEcommerce()
+const { trackCartViewed, trackCheckoutStarted, trackProductWishlist } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -224,9 +224,9 @@ const { t, locale } = useI18n()
 const countryRef = ref<HTMLElement | null>(null);
 const countryActive = ref<any>({});
 const token = useCookie('access_token_wrap')
-const breadcrumbItems = ref([
-    { title: 'Home', path: '/' },
-    { title: 'Shopping Cart', path: '' },
+const breadcrumbItems = computed(() => [
+    { title: t('common.home'), path: '/' },
+    { title: t('cart.shopping_cart'), path: '' },
 ])
 const userStore = store()
 const orderStore = store()
@@ -245,6 +245,7 @@ const { data, error, pending } = await useApi('pay_cart', {}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
 orderStore.order.paypal_currency_format_allow = data?.data.paypal_currency_format_allow
+
 console.log('orderStore', orderStore)
 console.log('userStore', userStore)
 cart.value = data?.data ?? { carts: [] }
@@ -261,7 +262,15 @@ useHead({
 
 
 
-
+const getCart = async () => {
+    const { data, error, pending } = await useApi('pay_cart', {}, false, false);
+    console.log('pay_cart', data);
+    orderStore.order.paypal_client_id = data?.data.paypal_client_id
+    console.log('orderStore', orderStore)
+    console.log('userStore', userStore)
+    cart.value = data?.data ?? { carts: [] }
+}
+await getCart()
 const res: any = await useApi('country_ship', {
     country_code: '',
 }, false)
@@ -279,7 +288,7 @@ const checkoutBtn = () => {
     const hasSelectedItems = cart.value.carts.some((item: any) => item.selected)
 
     if (!hasSelectedItems) {
-        ebToast.error('Please select the product you need')
+        showToast.error('Please select the product you need')
         return
     }
 
@@ -306,13 +315,15 @@ const checkoutBtn = () => {
 }
 
 const saveFavorite = async (item: any) => {
+    console.log('item', item)
     try {
         const res = await useCSRApi(item.addedToFavorites ? 'account_wish_remove' : 'account_wish_add', { product_id: item.cart_id }, true, false);
-        if (res.data) {
+
+        if (res.data?.code === 200) {
             item.addedToFavorites = !item.addedToFavorites
             userStore.common.setFavoritesCount()
             timer.value = setTimeout(() => {
-                ebToast.success({ message: res.data.msg, forbidClick: true });
+                showToast.success({ message: res.data.msg, forbidClick: true });
             }, 800);
 
             if(item.addedToFavorites){
@@ -348,8 +359,8 @@ const quantityChange = _.debounce(async (product: any) => {
         // 如果输入的数量小于最小购买数量，设置为最小购买数量
         if (inputQuantity < minBuyNumber) {
             product.quantity = minBuyNumber
-            ebToast.error({
-                message: `${minBuyNumber} modified according to minmum quantity`,
+            showToast.error({
+                message: t('cart.min_quantity_adjusted', { min: minBuyNumber }),
             })
             inputQuantity = minBuyNumber
         }
@@ -362,7 +373,7 @@ const quantityChange = _.debounce(async (product: any) => {
             product.quantity = adjustedQuantity
 
             if (adjustedQuantity !== inputQuantity) {
-                ebToast.error({
+                showToast.error({
                     message: `${minBuyNumber} modified according to multiple`,
                 })
             }
@@ -410,6 +421,7 @@ const applyTotals = (totals: any) => {
     console.log('orderTotal',orderTotal);
     if(orderTotal){
         shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
+        cart.value.cartTotalCurrency = orderTotal.amount_currency;
     }
     console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
 }
@@ -489,10 +501,10 @@ const onItemSelectChange = async (item: any) => {
                 orderSummary.value = null
             }
         } else {
-            ebToast.error(res?.data?.msg || 'Update selection failed')
+            showToast.error(res?.data?.msg || t('cart.update_selection_failed'))
         }
     } catch (e: any) {
-        ebToast.error(e?.message || 'Update selection failed')
+        showToast.error(e?.message || t('cart.update_selection_failed'))
     } finally {
         suppressSelectAllChange.value = false
     }
@@ -529,10 +541,10 @@ const onSelectAllChange = async (val: boolean) => {
                 shippingMethodActive.value = {}
             }
         } else {
-            ebToast.error(res?.data?.msg || 'Update selection failed')
+            showToast.error(res?.data?.msg || t('cart.update_selection_failed'))
         }
     } catch (e: any) {
-        ebToast.error(e?.message || 'Update selection failed')
+        showToast.error(e?.message || t('cart.update_selection_failed'))
     } finally {
         // 结束批量切换阶段
         isBulkToggling.value = false
@@ -546,9 +558,9 @@ const deleteSelected = async () => {
     if (data?.code == 200) {
         cart.value = (data.data as any)
         userStore.cart.getCartCount()
-        ebToast.success(data?.msg)
+        showToast.success(data?.msg)
     } else {
-        ebToast.error(data?.msg)
+        showToast.error(data?.msg)
     }
 }
 
@@ -612,6 +624,9 @@ const changeCountry = (country: any) => {
 }
 
 onMounted(async() => {
+    // 页面首次进入 / 切换货币后 reload：如果有选中商品，按需求调用 pay_checkout
+    await fetchCheckoutTotals()
+
     document.addEventListener('click', handleClickOutside);
     userStore.cart.getCartCount()
     console.log('cart.value',cart.value);
@@ -633,16 +648,13 @@ onMounted(async() => {
             position: index + 1,
         })
     })
-    const cart_price = Number(cart.value?.subtotal_no_symbol) || 0;
+    const cart_price = Number(cart.value?.cartTotalCurrency) || 0;
     // Track cart viewed
     trackCartViewed({
       currency: useCookie('elecbee_currency_wap').value || 'USD',
       value: cart_price,
       items: productList
     })
-
-    // 页面首次进入 / 切换货币后 reload：如果有选中商品，按需求调用 pay_checkout
-    await fetchCheckoutTotals()
 });
 
 onUnmounted(() => {
@@ -660,10 +672,11 @@ const loadPayPalScript = () => {
     const paypal_currency_format_allow = orderStore.order.paypal_currency_format_allow
     let currency: string
     if (!paypal_currency_format_allow) {
-        currency = 'USD'
+    currency = 'USD'
     } else {
-        currency = orderStore.common.currencyData.name ?? 'USD'
+    currency = orderStore.common.currencyData.name ?? 'USD'
     }
+    console.log('paypal currency', currency)
     if (typeof document === 'undefined') return // 服务端不执行
     const script = document.createElement('script');
     script.src = `https://www.paypal.com/sdk/js?client-id=${paypal_client_id}&disable-funding=credit,card&components=buttons&currency=${currency}`;
@@ -716,7 +729,7 @@ const loadPayPalScript = () => {
                         userStore.order.localOrder = (response.data.data as any)?.local_order;
                         return (response.data.data as any)?.paypal_order?.id;
                     } else {
-                        ebToast.error(response?.data?.msg)
+                        showToast.error(response?.data?.msg)
                     }
                 } catch (error) {
                     console.log('Create order error:', error);

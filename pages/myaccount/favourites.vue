@@ -52,9 +52,11 @@ import { ref, computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useCSRApi } from '@/composables/csrApi'
-import ebToast from '@/composables/ebToast'
+import showToast from '@/composables/showToast'
+import { useListName } from '@/composables/useListName';
 import store from '~/store'
 const { t } = useI18n()
+const { getListName } = useListName()
 useHead({
     title: () => t('seo.favourites.title'),
     meta: [
@@ -90,11 +92,11 @@ const fetchList = async () => {
 fetchList()
 
 const onAddToCart = async (productItem: any) => {
-    const res: any = await commonStore.cart.addCart(productItem, 1, false)
+    const res: any = await commonStore.cart.addCart(productItem, 1, false,getListName(),'favourite')
     console.log(res);
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
-        ebToast.success('Add to cart successfully')
+        showToast.success(res.data.msg || t('common.add_to_cart_success'))
         return true
     } else {
         ebToast.error(res.data.msg)

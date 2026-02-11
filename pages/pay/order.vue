@@ -626,10 +626,11 @@ const loadPayPalScript = () => {
     const paypal_currency_format_allow = orderStore.order.paypal_currency_format_allow
     let currency: string
     if (!paypal_currency_format_allow) {
-        currency = 'USD'
+    currency = 'USD'
     } else {
-        currency = orderStore.common.currencyData.name ?? 'USD'
+    currency = orderStore.common.currencyData.name ?? 'USD'
     }
+    console.log('paypal currency', currency)
     if (typeof document === 'undefined') return // 服务端不执行
     const script = document.createElement('script');
     script.src = `https://www.paypal.com/sdk/js?client-id=${paypal_client_id}&disable-funding=credit,card&components=buttons&currency=${currency}`;
@@ -1202,19 +1203,19 @@ onMounted(async () => {
             }
         }
     }
-    const productList1: any = []
+    // const productList1: any = []
 
-    dataList?.carts.forEach((item: any, index: any) => {
-        productList1.push({
-            sku: item.sku,
-            name: item.name,
-            brand: item.brand_name,
-            price: item.price,
-            position: index + 1,
-            quantity: item.quantity
-        })
-    })
-    trackCheckoutStarted(productList1)
+    // dataList?.carts.forEach((item: any, index: any) => {
+    //     productList1.push({
+    //         sku: item.sku,
+    //         name: item.name,
+    //         brand: item.brand_name,
+    //         price: item.price,
+    //         position: index + 1,
+    //         quantity: item.quantity
+    //     })
+    // })
+    // trackCheckoutStarted(productList1)
     document.addEventListener('mousedown', handleOutside)
     onUnmounted(() => {
         // 组件卸载时销毁 PayPal 按钮实例

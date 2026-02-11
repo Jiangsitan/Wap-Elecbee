@@ -192,20 +192,20 @@ const checkOrderAndRedirect = () => {
   orderInfo.value.order_products.forEach((item: any, index: any) => {
     items.push({
       item_id: item.product_sku,
-      item_name: item.name,
+      item_name: item.detail?.en_name || item.detail?.name || item.name || '',
       index: index,
-      price: parseFloat(item.price),
-      quantity: parseInt(item.quantity),
+      price: Number(item.price_currency || item.detail?.master_sku?.price_currency || item.detail?.skus?.[0]?.price_currency || 0),
+      quantity: Number(item.quantity),
     })
   })
 
   // 获取订单总额、运费和税费
   const orderTotals = orderInfo.value.order_totals
   if (!orderTotals || orderTotals.length === 0) return
-
-  const totalValue = orderTotals[orderTotals.length - 1].value
-  const shippingValue = orderTotals.find((total: any) => total.title.includes('Shipping') || total.title.includes('Shipping'))?.value || 0
-  const taxValue = orderTotals.find((total: any) => total.title.includes('US Tax') || total.title.includes('US Tax'))?.value || 0
+  console.log('orderTotals', orderTotals);
+  const totalValue = orderTotals[orderTotals.length - 1].currency_value
+  const shippingValue = orderTotals.find((total: any) => total.title.includes('Shipping') || total.title.includes('Shipping'))?.currency_value || 0
+  const taxValue = orderTotals.find((total: any) => total.title.includes('US Tax') || total.title.includes('US Tax'))?.currency_value || 0
 
   // Track order completed with gtag (延迟2秒执行)
   setTimeout(() => {

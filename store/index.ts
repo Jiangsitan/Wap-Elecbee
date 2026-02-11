@@ -6,6 +6,7 @@ import { useProductsStore } from './module/products'
 import { useLoginStore } from './module/login'
 import { useCartStore } from './module/cart'
 import { useOrderStore } from './module/order'
+import { useZarazStore } from './module/zaraz'
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
 
@@ -17,5 +18,6 @@ export default function store() {
     login:useLoginStore(),
     cart:useCartStore(),
     order:useOrderStore(),
+    zaraz:useZarazStore(),
   } 
 }

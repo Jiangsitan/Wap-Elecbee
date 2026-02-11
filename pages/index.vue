@@ -102,8 +102,8 @@
                 <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
                   categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1">{{
                     categoryItem.detail.origin_price_format
-                    }}</span></span>
-                <button type="button" @click="add_pay(categoryItem.detail)"><img
+                  }}</span></span>
+                <button type="button" @click="add_pay(categoryItem.detail,2)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
             </div>
@@ -137,8 +137,8 @@
                 <span :class="categoryItem.detail.is_special == 1 ? 'text-[red]' : 'text-[#333] font-bold'">{{
                   categoryItem.detail.price_format }} <span v-if="categoryItem.detail.is_special == 1"> {{
                     categoryItem.detail.origin_price_format
-                    }}</span></span>
-                <button type="button" @click="add_pay(categoryItem.detail)"><img
+                  }}</span></span>
+                <button type="button" @click="add_pay(categoryItem.detail,3)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
             </div>
@@ -174,7 +174,7 @@
                     {{ categoryItem.detail.origin_price_format }}
                   </span>
                 </span>
-                <button type="button" @click="add_pay(categoryItem.detail)"><img
+                <button type="button" @click="add_pay(categoryItem.detail,4)"><img
                     src="../assets/images/customcables/ic_gwc.png" alt=""></button>
               </div>
             </div>
@@ -254,7 +254,9 @@
 </template>
 
 <script setup lang="ts">
-
+definePageMeta({
+  name: 'home'
+})
 import { ref, nextTick, onMounted, watch, type ComponentPublicInstance } from 'vue'
 import type { HomeApiResponse } from '@/types/home';
 import { useEcommerce } from '@/composables/useEcommerce'
@@ -334,8 +336,8 @@ if (homeStore.home.homeData?.banners?.video?.[0]) {
 const redirect_page = (url: any) => {
   navigateTo(url)
 }
-const add_pay = async (val: any) => {
-  const res: any = await homeStore.cart.addCart(val, 1, false)
+const add_pay = async (val: any,index:number) => {
+  const res: any = await homeStore.cart.addCart(val, 1, false,'homepage_tab' + index,'homepage')
   if (res.data.code == 200) {
     homeStore.cart.getCartCount()
     ebToast.success('Add to cart successfully')

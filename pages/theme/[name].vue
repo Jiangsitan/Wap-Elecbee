@@ -4,7 +4,9 @@ import { useApi } from '../../composables/useHttp'
 import { useRoute } from 'vue-router';
 import { Swipe as VanSwipe, type SwipeInstance } from 'vant';
 import store from '@/store'
+import { useListName } from '@/composables/useListName';
 const route = useRoute();
+const { getListName } = useListName()
 const commonStore = store();
 const parts1 = route.fullPath.split('/');
 const lastPart = parts1[parts1.length - 1];
@@ -67,7 +69,7 @@ const next = () => {
     }
 }
 const add_cart = async (item: any) => {
-    const res: any = await commonStore.cart.addCart(item, item.cont, false)
+    const res: any = await commonStore.cart.addCart(item, item.cont, false,'theme_' + allData.value.general?.summary_title,getListName())
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
         ebToast.success('Add to cart successfully')

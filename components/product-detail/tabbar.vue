@@ -26,7 +26,7 @@
 </template>
 
 <script setup lang="ts">
-
+import { useListName } from '@/composables/useListName';
 import { ref } from 'vue'
 import store from '~/store'
 import { showToast } from '@/composables/showToast'
@@ -36,12 +36,12 @@ const props = defineProps<{
     productInfo: any;
     quantity: number;
 }>()
-
+const { getListName } = useListName()
 const userStore = store()
 const active = ref<number>(-1)
 const localePath = useLocalePath()
 const Shopping_CartList = async () => {
-    const res: any = await userStore.cart.addCart(props.productInfo.product, props.quantity, false)
+    const res: any = await userStore.cart.addCart(props.productInfo.product, props.quantity, false,getListName(),'pdp')
     if (res.data.code == 200) {
         userStore.cart.getCartCount()
         trackProductClick({
@@ -62,7 +62,7 @@ const Shopping_CartList = async () => {
 }
 
 const Checkout = async () => {
-    const res: any = await userStore.cart.addCart(props.productInfo.product, props.quantity, false)
+    const res: any = await userStore.cart.addCart(props.productInfo.product, props.quantity, false,'pdp','pdp')
     console.log(res);
     userStore.cart.getCartCount()
     if (res.data.code == 200) {
@@ -87,6 +87,8 @@ const Checkout = async () => {
     } else {
         showToast.error(res.data.msg)
     }
+
+
 }
 
 

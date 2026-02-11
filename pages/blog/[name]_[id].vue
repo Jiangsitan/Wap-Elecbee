@@ -52,7 +52,7 @@
                     </div>
                 </div>
             </div>
-            <BlogFearureProduct :products="blogDetail?.featured_parts || []" />
+            <BlogFearureProduct :products="blogDetail?.featured_parts || []" :title="blogDetail?.page_detail?.title"/>
             <BlogTagCloud :tags="blogDetail?.tags || []" />
             <BlogRecentPosts :recent-posts="blogDetail?.recent_posts" />
 

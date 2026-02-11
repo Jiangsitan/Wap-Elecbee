@@ -96,7 +96,11 @@
     "to_add_items": "to add items",
     "log_in": "Log in",
     "discounts": "Discounts",
-    "select_all": "Select All"
+    "select_all": "Select All",
+    "select_country": "Select Country",
+    "min_quantity_adjusted": "Quantity has been adjusted to the minimum purchase quantity of {min}.",
+    "multiple_quantity_adjusted": "Quantity has been adjusted to match the required multiple of {multiple}.",
+    "update_selection_failed": "Update selection failed"
   },
   "category": {
     "results": "Results",
