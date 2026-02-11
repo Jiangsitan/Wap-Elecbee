@@ -137,7 +137,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     apiSecret: "123",
     public: {
-      baseURL: process.env.VITE_BASE_API,
+      baseURL: process.env.VITE_BASE_API || 'https://data.elecbee.com',
       baseApi: process.env.VITE_BASE_API || '/api',
       nodeEnv: process.env.VITE_NODE_ENV || 'development',
       wapUrl: process.env.VITE_WAP_URL || '',

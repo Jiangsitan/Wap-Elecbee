@@ -105,7 +105,7 @@
                     <div v-if="orderInfo.payment_address_2 != ''">{{
                         orderInfo.payment_address_2 }}</div>
                     <div v-if="orderInfo.order_last_name.payment_company != ''">{{
-                        orderInfo.payment_company }}</div>
+                        orderInfo.order_last_name.payment_company }}</div>
                     <div>{{ orderInfo.payment_address_1 }}</div>
                     <div>{{ orderInfo.payment_city }}</div>
                     <div>{{ orderInfo.payment_zone }}</div>
@@ -124,8 +124,8 @@
                     <div>{{ orderInfo.shipping_customer_name }}</div>
                     <div v-if="orderInfo.shipping_address_2 != ''">{{
                         orderInfo.shipping_address_2 }}</div>
-                    <div v-if="orderInfo.shipping_company != ''">{{
-                        orderInfo.shipping_company }}</div>
+                    <div v-if="orderInfo.order_last_name.shipping_company != ''">{{
+                        orderInfo.order_last_name.shipping_company }}</div>
                     <div>{{ orderInfo.shipping_address_1 }}</div>
                     <div>{{ orderInfo.shipping_city }}</div>
                     <div>{{ orderInfo.shipping_zone }}</div>
@@ -153,7 +153,7 @@ import store from '@/store'
 import { useEcommerce } from '@/composables/useEcommerce'
 const { zarazOrderCompleted } = useEcommerce()
 import { useRoute } from 'vue-router'
-import { showToast } from '@/composables/showToast'
+import { ebToast } from '@/composables/ebToast'
 const { t } = useI18n()
 const route = useRoute()
 const breadcrumbItems = [{
@@ -191,20 +191,20 @@ const checkOrderAndRedirect = () => {
   orderInfo.value.order_products.forEach((item: any, index: any) => {
     items.push({
       item_id: item.product_sku,
-      item_name: item.name,
+      item_name: item.detail?.en_name || item.detail?.name || item.name || '',
       index: index,
-      price: parseFloat(item.price),
-      quantity: parseInt(item.quantity),
+      price: Number(item.price_currency || item.detail?.master_sku?.price_currency || item.detail?.skus?.[0]?.price_currency || 0),
+      quantity: Number(item.quantity),
     })
   })
 
   // 获取订单总额、运费和税费
   const orderTotals = orderInfo.value.order_totals
   if (!orderTotals || orderTotals.length === 0) return
-
-  const totalValue = orderTotals[orderTotals.length - 1].value
-  const shippingValue = orderTotals.find((total: any) => total.title.includes('Shipping') || total.title.includes('Shipping'))?.value || 0
-  const taxValue = orderTotals.find((total: any) => total.title.includes('US Tax') || total.title.includes('US Tax'))?.value || 0
+  console.log('orderTotals', orderTotals);
+  const totalValue = orderTotals[orderTotals.length - 1].currency_value
+  const shippingValue = orderTotals.find((total: any) => total.title.includes('Shipping') || total.title.includes('Shipping'))?.currency_value || 0
+  const taxValue = orderTotals.find((total: any) => total.title.includes('US Tax') || total.title.includes('US Tax'))?.currency_value || 0
 
   // Track order completed with gtag (延迟2秒执行)
   setTimeout(() => {
@@ -216,12 +216,21 @@ const checkOrderAndRedirect = () => {
               value: parseFloat(totalValue),
               tax: parseFloat(taxValue),
               shipping: parseFloat(shippingValue),
-              currency: 'USD',
+              currency: useCookie('elecbee_currency_wap').value || 'USD',
               items: items,
           }
       });
 
   }, 2000);
+  console.log('purchase ecommerce', {
+              transaction_id: orderInfo.value.number,
+              value: parseFloat(totalValue),
+              tax: parseFloat(taxValue),
+              shipping: parseFloat(shippingValue),
+              currency: useCookie('elecbee_currency_wap').value || 'USD',
+              items: items,
+          });
+
 }
 
 // 页面挂载时检查订单信息
@@ -261,7 +270,7 @@ const copyToClipboard = async (text: string) => {
     if (navigator.clipboard && window.isSecureContext) {
       // 使用现代 Clipboard API
       await navigator.clipboard.writeText(text)
-      showToast.success('Copied')
+      ebToast.success('Copied')
     } else {
       // 降级方案：使用传统方法
       const textArea = document.createElement('textarea')
@@ -274,14 +283,14 @@ const copyToClipboard = async (text: string) => {
       textArea.select()
       try {
         document.execCommand('copy')
-        showToast.success('Copied')
+        ebToast.success('Copied')
       } catch (err) {
-        showToast.error('Copy failed')
+        ebToast.error('Copy failed')
       }
       document.body.removeChild(textArea)
     }
   } catch (err) {
-    showToast.error('Copy failed')
+    ebToast.error('Copy failed')
   }
 }
 

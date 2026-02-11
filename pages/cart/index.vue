@@ -282,6 +282,26 @@ const checkoutBtn = () => {
         ebToast.error('Please select the product you need')
         return
     }
+
+    const productList: any = []
+    cart.value.carts.forEach((item: CartItem, index: number) => {
+        if(item.selected){
+        productList.push({
+            item_id: item.sku,
+            item_name: item.name,
+            price: Number(item.price_currency || 0),
+            quantity: Number(item.quantity || 1),
+        })
+        }
+    })
+    console.log('cartTotalAmount', cart.value.cartTotalCurrency);
+    trackCheckoutStarted({
+        currency: useCookie('elecbee_currency_wap').value || 'USD',
+        value: Number(cart.value.cartTotalCurrency || cart.value.cartData.amount_currency),
+        action_source: 'cart_checkout',
+        items: productList
+    })
+
     navigateTo(localePath('/pay/order'))
 }
 
@@ -294,8 +314,23 @@ const saveFavorite = async (item: any) => {
             timer.value = setTimeout(() => {
                 ebToast.success({ message: res.data.msg, forbidClick: true });
             }, 800);
-            console.log(res);
 
+            if(item.addedToFavorites){
+                const priceCurrency = Number(item?.price_currency || 0);
+                const minBuyNumber = Number(item?.min_buy_number || 1);
+                const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * minBuyNumber;
+                const trackingItem  = {
+                    item_id: item.sku ?? item.master_sku.sku,
+                    item_name: item?.en_name || '',
+                    price: product_price,
+                    quantity: minBuyNumber,
+                };
+                trackProductWishlist({
+                    currency: useCookie('elecbee_currency_wap').value || 'USD',
+                    value: product_price,
+                    items: [trackingItem]
+                })
+            }
         }
     } catch (error) {
         console.error('Error adding to favorites:', error);
@@ -653,6 +688,22 @@ const loadPayPalScript = () => {
                     image: item.image,
                     price_currency: item.price_no_symbol,
                 }))
+
+                const trackingItems = selectedItems.map((item: any) => ({
+                    item_id: item.sku,
+                    item_name: item.en_name ?? item.name,
+                    quantity: Number(item.quantity || 1),
+                    price: Number(item.price_currency || 0),
+                }))
+                const orderTotal = cart.value.cartTotalCurrency || 0
+                trackCheckoutStarted({
+                    currency: useCookie('elecbee_currency_wap').value || 'USD',
+                    value: Number(orderTotal) || 0,
+                    action_source: 'cart_paypal',
+                    items: trackingItems
+                })
+
+
                 try {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,

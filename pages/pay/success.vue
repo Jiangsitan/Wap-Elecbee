@@ -217,12 +217,21 @@ const checkOrderAndRedirect = () => {
               value: parseFloat(totalValue),
               tax: parseFloat(taxValue),
               shipping: parseFloat(shippingValue),
-              currency: 'USD',
+              currency: useCookie('elecbee_currency_wap').value || 'USD',
               items: items,
           }
       });
 
   }, 2000);
+  console.log('purchase ecommerce', {
+              transaction_id: orderInfo.value.number,
+              value: parseFloat(totalValue),
+              tax: parseFloat(taxValue),
+              shipping: parseFloat(shippingValue),
+              currency: useCookie('elecbee_currency_wap').value || 'USD',
+              items: items,
+          });
+
 }
 
 // 页面挂载时检查订单信息

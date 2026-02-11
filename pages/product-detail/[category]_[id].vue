@@ -72,6 +72,7 @@ const show = ref(false);
 const showFrom = ref(false)
 const is_special = ref(0)
 const TotalData = ref()
+const elecbeeCurrencyCookie = useCookie('elecbee_currency_wap')
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', {
@@ -134,48 +135,47 @@ useAppSeo({
         { name: 'keywords', content: productsStore.products.productsList.product.meta_keywords }
     ],
     structuredData: {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": productsStore.products.productsList.product.name,
-        "description": productsStore.products.productsList.product.meta_description,
-        "sku": productsStore.products.productsList.product.master_sku?.sku,
-        "image": productsStore.products.productsList.product.images[0].popup,
-        "brand": {
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": productsStore.products.productsList.product.name,
+          "description": productsStore.products.productsList.product.meta_description,
+          "sku": productsStore.products.productsList.product.master_sku?.sku,
+          "image": productsStore.products.productsList.product.images[0].popup,
+          "brand": {
             "@type": "Brand",
             "name": "Elecbee"
-        },
-        "offers": {
+          },
+          "offers": {
             "@type": "Offer",
-            "url": "https://elecbee.com" + productsStore.products.productsList.product.nuxt_url,
-            "price": productsStore.products.productsList.product.master_sku?.price_currency,
-            "priceCurrency": useCookie('elecbee_currency_wap').value || 'USD',
-            "availability": productData.quantity > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            "url": "https://www.elecbee.com" + productsStore.products.productsList.product.nuxt_url,
+            "price": productsStore.products.productsList.product.master_sku?.price_symbols,
+            "priceCurrency": elecbeeCurrencyCookie.value || 'USD',
+            "availability": productData.originSku.quantity > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
             "itemCondition": "https://schema.org/NewCondition",
             "seller": {
-                "@type": "Organization",
-                "name": "Elecbee"
+              "@type": "Organization",
+              "name": "Elecbee"
             }
-        },
-        "aggregateRating": {
+          },
+          "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": productsStore.products.productsList.product.reviews_data?.average_rating,
             "reviewCount": productsStore.products.productsList.product.reviews_data?.total_reviews
-        },
-        "review": productsStore.products.productsList.product.reviews.map((review) => ({
+          },
+          "review": productsStore.products.productsList.product.reviews.map((review) => ({
             "@type": "Review",
             "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": review.star
+              "@type": "Rating",
+              "ratingValue": review.star
             },
             "author": {
-                "@type": "Person",
-                "name": review.name
+              "@type": "Person",
+              "name": review.name
             },
             "datePublished": review.created_at,
             "reviewBody": review.content
-        }))
-    }
-
+          }))
+        }
 })
 const totals = ref(0)
 const priceFormat = ref(0)

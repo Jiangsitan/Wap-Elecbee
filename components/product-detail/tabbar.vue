@@ -66,6 +66,23 @@ const Checkout = async () => {
     console.log(res);
     userStore.cart.getCartCount()
     if (res.data.code == 200) {
+        console.log('props', props);
+        const priceCurrency = Number(props?.productInfo?.product?.skus?.[0]?.price_currency || 
+                                props?.productInfo?.product?.master_sku?.price_currency || 0);
+        const minBuyNumber = Number(props?.productInfo?.product?.min_buy_number || 1);
+        const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * minBuyNumber;
+        trackCheckoutStarted({
+            currency: useCookie('elecbee_currency_wap').value || 'USD',
+            value: product_price ,
+            action_source: 'pdp_buynow',
+            items: [{
+                item_id: props?.productInfo?.product?.master_sku.sku,
+                item_name: props?.productInfo?.product?.en_name,
+                price: priceCurrency,
+                quantity: minBuyNumber,
+            }]
+        })
+
         navigateTo(localePath('/pay/order'))
     } else {
         showToast.error(res.data.msg)

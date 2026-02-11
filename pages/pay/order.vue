@@ -16,6 +16,7 @@ const payoneerPaymentView = ref<HTMLElement | null>(null)
 const config = useRuntimeConfig()
 const getOrderData = async () => {
     const res: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+    const res: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
     console.log('调用1');
     return res
 }
@@ -217,6 +218,7 @@ const selectCountry = async (item: any, num: number) => {
         showDropdown.value = false
         delivery_form.countryIds = item.id
         const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false)
+        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false)
         source_list.value = res_data.data?.data?.zones
         const res_item: any = await useApi('country_ship', {
             country_id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD',
@@ -224,6 +226,7 @@ const selectCountry = async (item: any, num: number) => {
         }, false, false)
         shippingMethodList.value = res_item.data.data
         selectedShippingMethod.value = shippingMethodList.value[0].id
+        const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         apply_data.value = res3.data.data
         orderList_totals.value = res3.data?.data?.totals
@@ -651,6 +654,22 @@ const loadPayPalScript = () => {
                     image: item.image,
                     price_currency: item.price_no_symbol,
                 }))
+
+                const trackingItems = productDetail.value.map((item: any) => ({
+                    item_id: item.sku,
+                    item_name: item.en_name ?? item.name,
+                    quantity: Number(item.quantity || 1),
+                    price: Number(item.price_currency || 0),
+                }))
+                const orderTotalItem = orderSummary.value.find((item: any) => item.code === 'order_total')
+                const orderTotal = orderTotalItem ? orderTotalItem.amount_currency : 0
+                trackCheckoutStarted({
+                    currency: useCookie('elecbee_currency_wap').value || 'USD',
+                    value: Number(orderTotal) || 0,
+                    action_source: 'cart_paypal',
+                    items: trackingItems
+                })
+
                 try {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
@@ -727,7 +746,7 @@ const handlePayPalStandard = async () => {
             guest_shipping_address: dataForm.value,
             'method_code': 'paypal standard',
             'method_name': 'Paypal Standard',
-            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
+            currency_code: useCookie('elecbee_elecbee_currency_wap_wap').value || 'USD',
             locale_name: locale.value || 'en',
             notes: orderNote.value,
         }
@@ -1084,10 +1103,10 @@ if (token.value) {
         const name_addresses = country_list.value.find((v) => {
             addresses[0]?.country === v.name
         })
-        const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
-        const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id, currency_code: useCookie('elecbee_elecbee_currency_wap_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id, currency_code: useCookie('elecbee_elecbee_currency_wap_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         const res_meCode: any = await useApi('pay_checkout_update', {
-            "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD',
+            "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code, currency_code: useCookie('elecbee_elecbee_currency_wap_wap').value || 'USD',
             locale_name: locale.value || 'en'
         }, false, false)
         source_list.value = res_zoome?.data?.data?.zones
