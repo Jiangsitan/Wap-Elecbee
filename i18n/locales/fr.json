@@ -290,6 +290,16 @@
             "description": "Consultez le plan du site complet d'Elecbee. Trouvez rapidement des liens vers toutes les catégories de produits, les pages de support et les sections d'information de notre site web.",
             "keywords": "plan du site Elecbee, navigation du site, index des pages, liens produits"
         },
+        "tag": {
+            "title": "{tag_name} - Acheter {tag_name} en ligne | Elecbee",
+            "description": "Achetez des {tag_name} de haute qualité sur Elecbee.com à petits prix avec livraison mondiale. Elecbee est spécialisé dans les connecteurs et composants électroniques et propose des {tag_name} en gros et au détail vers les États‑Unis, le Royaume‑Uni, l'Australie, la France, l'Allemagne, l'Italie, le Canada, l'Inde, etc.",
+            "keywords": "{tag_name}, {tag_name} pas cher, {tag_name} de haute qualité, Acheter {tag_name} en ligne, Fournisseur de {tag_name}"
+        },
+        "tag_index": {
+            "title": "Répertoire des connecteurs et composants électroniques | Parcourir toutes les étiquettes – Elecbee",
+            "description": "Parcourez toutes les étiquettes de connecteurs, y compris les applications, les fonctionnalités, les séries et les attributs techniques. Trouvez facilement les pièces compatibles pour l’ingénierie, le prototypage et la vente au détail.",
+            "keywords": "Étiquettes de connecteurs, répertoire d’étiquettes, applications de connecteurs, gamme de connecteurs, Elecbee"
+        },
         "register": {
             "title": "S'inscrire chez Elecbee - Créer votre compte",
             "description": "Rejoignez Elecbee aujourd'hui pour accéder à des offres exclusives, au suivi des commandes et à un support personnalisé. Créez votre compte et commencez à acheter des connecteurs et composants.",
@@ -1098,7 +1108,40 @@
     "kind_reminder": "Rappel",
     "payment_successful": "Paiement réussi !",
     "thank_you_for_your_order": "Merci pour votre commande, nous vous enverrons en 24 heures.",
-    "pay_success": "Paiement réussi"
+    "pay_success": "Paiement réussi",
+    "email": "E-mail",
+    "please_input_email_address": "Veuillez saisir l'adresse e-mail",
+    "please_input_valid_email_address": "Veuillez saisir une adresse e-mail valide",
+    "enter_first_name": "Entrez un prénom",
+    "enter_last_name": "Entrez un nom",
+    "enter_telephone": "Entrez un téléphone",
+    "enter_phone_number": "Veuillez entrer le numéro de téléphone portable",
+    "enter_address": "Entrez une adresse",
+    "enter_city": "Entrez une ville",
+    "enter_verification_code": "Entrez un code de vérification",
+    "tax_id_required": "RUT, CPF, NIN, numéro d'identification fiscale, etc. est requis",
+    "please_fill_address": "Veuillez remplir l'adresse",
+    "please_fill_tax_id": "Veuillez remplir le numéro d'identification fiscale",
+    "please_fill_billing_address": "Veuillez remplir l'adresse de facturation",
+    "please_fill_billing_tax_id": "Veuillez remplir le numéro d'identification fiscale de facturation",
+    "select_country": "Sélectionnez un pays",
+    "enter_state": "Entrez un état",
+    "country_region": "Pays/Région",
+    "company_optional": "Entreprise (optionnel)",
+    "phone": "Téléphone",
+    "first_name": "Prénom",
+    "last_name": "Nom",
+    "address": "Adresse",
+    "apartment_optional": "Appartement, suite, etc. (optionnel)",
+    "city": "Ville",
+    "state": "État",
+    "zip_code": "Code postal",
+    "tax_number": "Numéro d'identification fiscale",
+    "discount_code": "Code de réduction",
+    "add_special_instructions": "Ajouter des instructions spéciales (optionnel)",
+    "search_country": "Rechercher un pays...",
+    "apply_successfully": "Appliqué avec succès !",
+    "pay": "Payer"
   },
   "reset": {
     "reset_your_password": "Réinitialiser votre mot de passe",

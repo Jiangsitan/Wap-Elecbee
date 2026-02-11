@@ -124,7 +124,7 @@ const encryptPassword = (val: any) => {
 
 const onSendCode = async () => {
     if (!form.email) {
-        showToast.error('Please enter email first')
+        ebToast.error('Please enter email first')
         return
     }
 
@@ -135,7 +135,7 @@ const onSendCode = async () => {
             false, true
         )
         if (res.data.code == 200) {
-            showToast.success(res.data.msg)
+            ebToast.success(res.data.msg)
             counting.value = 60
             const timer = setInterval(() => {
                 counting.value--
@@ -145,7 +145,7 @@ const onSendCode = async () => {
             }, 1000)
         }
     } catch (error) {
-        showToast.error('Failed to send verification code')
+        ebToast.error('Failed to send verification code')
     }
 }
 
@@ -180,13 +180,13 @@ const onSubmit = async () => {
         }
         togglePwd.value = true
     } else {
-        showToast('Reset Your Password failed: ' + res.message)
+        ebToast('Reset Your Password failed: ' + res.message)
     }
 }
 
 const submitPwd = async () => {
     if (form.password !== form.confirmPassword) {
-        showToast.error('Passwords do not match')
+        ebToast.error('Passwords do not match')
         return
     }
     loadingPwd.value = true
@@ -200,7 +200,7 @@ const submitPwd = async () => {
         false, true
     )
     console.log(res)
-    showToast.success('Change Password Successfully!')
+    ebToast.success('Change Password Successfully!')
     router.push('/')
 }
 </script>

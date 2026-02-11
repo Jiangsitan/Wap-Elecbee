@@ -39,6 +39,7 @@ const { trackProductSearched } = useEcommerce()
 
 const { t } = useI18n();
 const route = useRoute();
+const { trackProductClick, trackProductSearched } = useEcommerce()
 
 const breadcrumbItems = ref([
   {

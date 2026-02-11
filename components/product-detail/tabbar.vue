@@ -31,7 +31,7 @@ import { ref } from 'vue'
 import store from '~/store'
 import { showToast } from '@/composables/showToast'
 import { useEcommerce } from '@/composables/useEcommerce'
-const { trackProductClick } = useEcommerce()
+const { trackProductClick, trackCheckoutStarted } = useEcommerce()
 const props = defineProps<{
     productInfo: any;
     quantity: number;
@@ -62,14 +62,33 @@ const Shopping_CartList = async () => {
 }
 
 const Checkout = async () => {
-    const res: any = await userStore.cart.addCart(props.productInfo.product, props.quantity, false,)
+    const res: any = await userStore.cart.addCart(props.productInfo.product, props.quantity, false,'pdp','pdp')
     console.log(res);
     userStore.cart.getCartCount()
     if (res.data.code == 200) {
+        console.log('props', props);
+        const priceCurrency = Number(props?.productInfo?.product?.skus?.[0]?.price_currency || 
+                                props?.productInfo?.product?.master_sku?.price_currency || 0);
+        const minBuyNumber = Number(props?.productInfo?.product?.min_buy_number || 1);
+        const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * minBuyNumber;
+        trackCheckoutStarted({
+            currency: useCookie('currency').value || 'USD',
+            value: product_price ,
+            action_source: 'pdp_buynow',
+            items: [{
+                item_id: props?.productInfo?.product?.master_sku.sku,
+                item_name: props?.productInfo?.product?.en_name,
+                price: priceCurrency,
+                quantity: minBuyNumber,
+            }]
+        })
+
         navigateTo(localePath('/pay/order'))
     } else {
         showToast.error(res.data.msg)
     }
+
+
 }
 
 

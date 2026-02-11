@@ -1,6 +1,7 @@
 <template>
   <div class="loading_show layout-container" v-if="route.path.includes('/pay/order')">
     <van-loading color="#ffc320" class="icon_loading" />
+    
     <CommonHeader v-if="!route.path.includes('/pay/order')" />
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
@@ -10,6 +11,7 @@
     <CouponModal v-if="isHomePage" />
   </div>
   <div class="layout-container" v-else>
+    <CommonNoticeBar />
     <CommonHeader v-if="!route.path.includes('/pay/order')" />
     <slot />
     <CommonFooter v-if="!route.path.includes('/pay/order')" />
@@ -25,6 +27,7 @@
 import { useRoute } from 'vue-router'
 import { defineAsyncComponent, computed } from 'vue'
 import store from '~/store';
+const { locale, t } = useI18n()
 const TabBar = defineAsyncComponent(() => import('~/components/common/TabBar.vue'))
 const CouponModal = defineAsyncComponent(() => import('~/components/common/CouponModal.vue'))
 const route = useRoute()
@@ -54,14 +57,22 @@ if (process.server) {
 }
 
 const getCommonData = async () => {
-  const { data, error } = await useApi('get_site_data', {}, false, false)
-  if (data?.data) {
+  const { data, error } = await useApi('get_site_data', {
+    currency_code: useCookie('currency').value || 'USD',
+    locale_name: locale.value || 'en'
+  }, false, false)
+  console.log('data', data);
+
+  if (data?.code == 200) {
     commonStore.common.logoImg = (data.data as { logo: string }).logo
     commonStore.common.logoLoginImg = (data.data as { login_logo: string }).login_logo
     commonStore.common.couponPopupData = (data.data as { site_popup: any }).site_popup
+    commonStore.common.site_notice = (data.data as { site_Notice: any }).site_Notice.content
   }
 }
-await getCommonData()
+if (process.server) {
+  try { await getCommonData() } catch (e) { }
+}
 
 const changeLanguage = async () => {
   // 获取完整的路径

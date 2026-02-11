@@ -37,7 +37,7 @@
                                         <div class="product-price flex items-center">
                                             <div class="price">
                                                 {{ $t('cart.total') }}：<span
-                                                    :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{ item.sku_detail?.price_symbols }}{{((Number(item.price) * item.quantity)).toFixed(2) }}</span>
+                                                    :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{item.subtotal_format }}</span>
                                                 <span class="text-[#D8D8D8]"
                                                     style="font-size: 10px;text-decoration: line-through;margin-left: 4px;"
                                                     v-if="item.sku_detail?.is_special == 1">{{
@@ -212,12 +212,14 @@ import _ from 'lodash';
 import { useI18n } from 'vue-i18n'
 import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
-const { trackCartViewed, productRemoved } = useEcommerce()
+// PayPal SDK 通过动态脚本注入为全局变量，这里声明类型避免 TS 报错
+declare const paypal: any
+const { trackCartViewed, productRemoved, trackProductWishlist, trackCheckoutStarted } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
 const isCountryOpen = ref(false);
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const countryRef = ref<HTMLElement | null>(null);
 const countryActive = ref<any>({});
 const token = useCookie('access_token_wrap')
@@ -238,7 +240,17 @@ const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
 // 批量全选/取消的进行中标记，避免子项触发多次接口
 const isBulkToggling = ref(false)
+const { data, error, pending } = await useApi('pay_cart', {}, false, false);
+console.log('pay_cart', data);
+orderStore.order.paypal_client_id = data?.data.paypal_client_id
+orderStore.order.paypal_currency_format_allow = data?.data.paypal_currency_format_allow
 
+console.log('orderStore', orderStore)
+console.log('userStore', userStore)
+cart.value = data?.data ?? { carts: [] }
+cart.value.carts.forEach((item: any) => {
+    item.selected = Boolean(item.selected)
+})
 useHead({
     title: () => t('seo.cart.title'),
     meta: [
@@ -275,23 +287,60 @@ const checkoutBtn = () => {
     const hasSelectedItems = cart.value.carts.some((item: any) => item.selected)
 
     if (!hasSelectedItems) {
-        showToast.error(t('common.please_select_items'))
+        showToast.error('Please select the product you need')
         return
     }
+
+    const productList: any = []
+    cart.value.carts.forEach((item: CartItem, index: number) => {
+        if(item.selected){
+        productList.push({
+            item_id: item.sku,
+            item_name: item.name,
+            price: Number(item.price_currency || 0),
+            quantity: Number(item.quantity || 1),
+        })
+        }
+    })
+    console.log('cartTotalAmount', cart.value.cartTotalCurrency);
+    trackCheckoutStarted({
+        currency: useCookie('currency').value || 'USD',
+        value: Number(cart.value.cartTotalCurrency || cart.value.cartData.amount_currency),
+        action_source: 'cart_checkout',
+        items: productList
+    })
+
     navigateTo(localePath('/pay/order'))
 }
 
 const saveFavorite = async (item: any) => {
+    console.log('item', item)
     try {
         const res = await useCSRApi(item.addedToFavorites ? 'account_wish_remove' : 'account_wish_add', { product_id: item.cart_id }, true, false);
-        if (res.data) {
+
+        if (res.data?.code === 200) {
             item.addedToFavorites = !item.addedToFavorites
             userStore.common.setFavoritesCount()
             timer.value = setTimeout(() => {
                 showToast.success({ message: res.data.msg, forbidClick: true });
             }, 800);
-            console.log(res);
 
+            if(item.addedToFavorites){
+                const priceCurrency = Number(item?.price_currency || 0);
+                const minBuyNumber = Number(item?.min_buy_number || 1);
+                const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * minBuyNumber;
+                const trackingItem  = {
+                    item_id: item.sku ?? item.master_sku.sku,
+                    item_name: item?.en_name || '',
+                    price: product_price,
+                    quantity: minBuyNumber,
+                };
+                trackProductWishlist({
+                    currency: useCookie('currency').value || 'USD',
+                    value: product_price,
+                    items: [trackingItem]
+                })
+            }
         }
     } catch (error) {
         console.error('Error adding to favorites:', error);
@@ -324,7 +373,7 @@ const quantityChange = _.debounce(async (product: any) => {
 
             if (adjustedQuantity !== inputQuantity) {
                 showToast.error({
-                    message: t('cart.multiple_quantity_adjusted', { multiple: multiples }),
+                    message: `${minBuyNumber} modified according to multiple`,
                 })
             }
         }
@@ -358,19 +407,36 @@ const selectedCount = computed(() => {
     if (!cart.value || !Array.isArray(cart.value.carts)) return 0
     return cart.value.carts.filter((i: any) => i.selected).length
 })
-if (selectedCount.value > 0) {
-    const checkout_data = await useApi('pay_checkout', {})
-    const totals = checkout_data?.data?.data?.totals
-    console.log('pay_checkout_total', totals);
-    orderSummary.value = totals || null
-    const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-    if (taxItem) {
-        taxFee.value = taxItem
-    }else{
-        taxFee.value = {}
+
+// 统一 totals -> orderSummary/taxFee 的处理，避免多处重复
+const applyTotals = (totals: any) => {
+    console.log('totals',totals);
+    
+    orderSummary.value = Array.isArray(totals) ? totals : null
+    const list = Array.isArray(orderSummary.value) ? orderSummary.value : []
+    const taxItem = list.find((item: any) => item?.code === 'us_tax' || item?.code === 'eu_tax')
+    taxFee.value = taxItem || {}
+    const orderTotal = list.find((item: any) => item.code === 'order_total');
+    console.log('orderTotal',orderTotal);
+    if(orderTotal){
+        shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
+        cart.value.cartTotalCurrency = orderTotal.amount_currency;
     }
-} else {
-    orderSummary.value = null
+    console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
+}
+
+// 切换货币后（页面 reload）如果有选中商品，需要调用 pay_checkout 刷新 totals
+const fetchCheckoutTotals = async () => {
+    if (selectedCount.value === 0) {
+        orderSummary.value = null
+        taxFee.value = {}
+        return
+    }
+    const checkout_data = await useCSRApi('pay_checkout', {})
+    const totals = checkout_data?.data?.data?.totals
+    
+    console.log('pay_checkout_total', totals)
+    applyTotals(totals)
 }
 
 //购物车右侧价格获取函数
@@ -378,13 +444,7 @@ const fetchOrderSummary = async () => {
     if (selectedCount.value === 0) return // 无选中商品时不请求
     const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code })
     console.log('pay_checkout_total', checkout_data);
-    orderSummary.value = checkout_data?.data?.data?.totals || null;
-    const taxItem = orderSummary.value.find((item: any) => item.code === 'us_tax' || item.code === 'eu_tax')
-    if (taxItem) {
-        taxFee.value = taxItem
-    }else{
-        taxFee.value = {}
-    }
+    applyTotals(checkout_data?.data?.data?.totals)
 }
 
 
@@ -546,12 +606,14 @@ const handleClickOutside = (event: MouseEvent) => {
     }
 };
 
-const changeShipping = (item: any) => {
+const changeShipping = async (item: any) => {
+    console.log('changeShipping', item);
+    const checkout_data = await useCSRApi('pay_checkout_update', { shipping_method_code: item.shipping_method_code },true,false)
+    console.log('pay_checkout_total', checkout_data);
     shippingMethodActive.value = item
+    applyTotals(checkout_data?.data?.data?.totals)
     isOpen.value = false;
     console.log('changeShipping', item);
-    
-
 }
 
 const changeCountry = (country: any) => {
@@ -561,27 +623,37 @@ const changeCountry = (country: any) => {
 }
 
 onMounted(async() => {
+    // 页面首次进入 / 切换货币后 reload：如果有选中商品，按需求调用 pay_checkout
+    await fetchCheckoutTotals()
 
     document.addEventListener('click', handleClickOutside);
     userStore.cart.getCartCount()
-    console.log(cart.value);
+    console.log('cart.value',cart.value);
 
     const productList: any = []
     cart.value.carts.forEach((item: any, index: any) => {
+        const categoryNames = item.categories.map((cat: any) => cat);
         productList.push({
-            product_id: item.sku,
-            sku: item.sku,
-            category: '',
-            name: item.name,
-            brand: item.brand_name,
-            variant: item.variant_labels,
-            price: item.price,
-            currency: "USD",
+            item_id: item.sku,
+            item_name: item?.en_name || item.name,
+            price: Number(item.price_no_symbol || 0),
+            quantity: Number(item.quantity || 1),
+            product_id: item.product_id,
+            category: categoryNames[0] || '',
+            category2: categoryNames[1] || '',
+            category3: categoryNames[2] || '',
+            category4: categoryNames[3] || '',
+            category5: categoryNames[4] || '',
             position: index + 1,
         })
     })
-    trackCartViewed(productList)
-    await fetchOrderSummary()
+    const cart_price = Number(cart.value?.cartTotalCurrency) || 0;
+    // Track cart viewed
+    trackCartViewed({
+      currency: useCookie('currency').value || 'USD',
+      value: cart_price,
+      items: productList
+    })
 });
 
 onUnmounted(() => {
@@ -596,7 +668,14 @@ onUnmounted(() => {
 // 添加 PayPal 脚本动态加载
 const loadPayPalScript = () => {
     const paypal_client_id = orderStore.order.paypal_client_id
-    const currency = userStore.common.currencyData.name ?? 'USD'
+    const paypal_currency_format_allow = orderStore.order.paypal_currency_format_allow
+    let currency: string
+    if (!paypal_currency_format_allow) {
+    currency = 'USD'
+    } else {
+    currency = orderStore.common.currencyData.name ?? 'USD'
+    }
+    console.log('paypal currency', currency)
     if (typeof document === 'undefined') return // 服务端不执行
     const script = document.createElement('script');
     script.src = `https://www.paypal.com/sdk/js?client-id=${paypal_client_id}&disable-funding=credit,card&components=buttons&currency=${currency}`;
@@ -619,7 +698,24 @@ const loadPayPalScript = () => {
                     quantity: item.quantity,
                     price: item.price,
                     image: item.image,
+                    price_currency: item.price_no_symbol,
                 }))
+
+                const trackingItems = selectedItems.map((item: any) => ({
+                    item_id: item.sku,
+                    item_name: item.en_name ?? item.name,
+                    quantity: Number(item.quantity || 1),
+                    price: Number(item.price_currency || 0),
+                }))
+                const orderTotal = cart.value.cartTotalCurrency || 0
+                trackCheckoutStarted({
+                    currency: useCookie('currency').value || 'USD',
+                    value: Number(orderTotal) || 0,
+                    action_source: 'cart_paypal',
+                    items: trackingItems
+                })
+
+
                 try {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
@@ -643,6 +739,7 @@ const loadPayPalScript = () => {
                         paypal_order_id: data.orderID,
                         localOrder: userStore.order.localOrder,
                         payment_method: 'paypal express checkout',
+                        currency_code: currency,
                     }, false, true);
                     console.log('pay_payment_paypal_capture', response);
                     console.log('pay_payment_paypal_capture status', response.data.data.status);

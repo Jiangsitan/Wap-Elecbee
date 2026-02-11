@@ -31,7 +31,10 @@ const newCoupons = ref<any>([])
 const expiringSoonCoupons = ref<any>([])
 const localePath = useLocalePath()
 const dataList = async function () {
-    const res: any = await useApi('account_coupon_list', {}, false, false)
+    const res: any = await useApi('account_coupon_list', {
+        currency_code: useCookie('currency').value,
+        locale_name: locale.value || 'en'
+    }, false, false)
     request_list.value = res.data.data
     newCoupons.value = request_list.value.new_coupons
     expiringSoonCoupons.value = request_list.value.customize_coupons

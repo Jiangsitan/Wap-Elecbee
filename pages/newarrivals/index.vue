@@ -125,7 +125,7 @@ const payAdd = (async (val: any) => {
     const res: any = await commonStore.cart.addCart(val, 1, false)
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
-        showToast.success('Add to cart successfully')
+        ebToast.success('Add to cart successfully')
         return true
     } else {
         return false

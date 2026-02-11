@@ -77,6 +77,7 @@ const breadcrumbItems = ref([
 ])
 
 const blogDetail = ref<any>({});
+const localePath = useLocalePath()
 const { locale } = useI18n()
 const { data } = await useApi('page_detail', {
     id: Number(route.params.id), name: route.params.name, currency_code: useCookie('elecbee_currency_wap').value || 'USD',
@@ -90,14 +91,53 @@ if (blogDetail?.value.page_detail?.title) {
     breadcrumbItems.value.push({ title: blogDetail?.value.page_detail?.title, path: blogDetail.value.nuxt_url })
 }
 
-useHead(() => {
-    return {
-        title: blogDetail.value.meta_title,
-        meta: [
-            { name: 'description', content: blogDetail.value.page_detail.meta_description },
-            { name: 'keywords', content: blogDetail.value.page_detail.meta_keywords }
+const detail = blogDetail.value?.page_detail || {};
+let structuredData: any = [
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://www.elecbee.com" + detail.nuxt_url
+        },
+        "headline": detail.meta_description,
+        "description": detail.meta_description,
+        "image": [
+            detail.image_format
         ],
+        "datePublished": detail.created_at,
+        // "dateModified": detail.updated_at,
+        "author": {
+            "@type": "Organization",
+            "name": "Elecbee",
+            "url": "https://www.elecbee.com" + localePath('/about')
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "Elecbee",
+            "url": "https://www.elecbee.com",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://cdn.elecbee.com/cache/attachment/v2/admin_settings/elecbee-logo.png"
+            }
+        },
+        "inLanguage": locale.value || 'en',
+        "keywords": detail.meta_keywords
     }
+];
+
+const responseData = blogDetail.value;
+if (responseData?.page_detail?.video_schema_data?.video_status) {
+    structuredData.push(responseData?.page_detail?.video_schema_data?.schema_data);
+}
+
+useAppSeo({
+    title: detail.meta_title,
+    meta: [
+        { name: 'description', content: detail.meta_description },
+        { name: 'keywords', content: detail.meta_keywords }
+    ],
+    structuredData: structuredData
 })
 
 </script>

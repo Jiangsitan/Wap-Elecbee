@@ -111,13 +111,22 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import store from '@/store'
-import showToast from '~/composables/showToast'
+import ebToast from '~/composables/ebToast'
 const orderStore = store()
+const { locale } = useI18n()
 const breadcrumbItems = ref([
     { title: $t('common.home'), text: $t('common.home'), link: '/' },
     { title: $t('common.account_title'), text: $t('common.account_title'), link: '/myaccount' },
     { title: $t('user.order_status_history'), text: $t('user.order_status_history'), link: '/myaccount/order-status-history' }
 ])
+
+// 由于中间件已经确保了order_no存在，这里可以直接调用API
+const res: any = await useCSRApi('account_order_invoice', { order_no: orderStore.order.orderDetail.number, locale_name: locale.value || 'en', currency_code:useCookie('currency').value || 'USD' }, false, false)
+console.log(res);
+if (res.data && res.data.data) {
+  orderStore.order.orderDetail = res.data.data.order
+}
+console.log(orderStore.order.orderDetail);
 
 const copyOrderNumber = async () => {
     try {
@@ -136,9 +145,9 @@ const copyOrderNumber = async () => {
             document.execCommand('copy')
             document.body.removeChild(textarea)
         }
-        showToast.success($t('coupons.copy_to_you'))
+        ebToast.success($t('coupons.copy_to_you'))
     } catch (e) {
-        showToast.error('Copy failed')
+        ebToast.error('Copy failed')
     }
 }
 
@@ -173,7 +182,7 @@ const openInvoice = async (orderNo: string) => {
       }
     } catch (error) {
       // 可以在这里添加用户提示，比如使用 toast 或 alert
-      showToast.error('File download failed, please try again or contact the administrator');
+      ebToast.error('File download failed, please try again or contact the administrator');
     }
   } else {
     try {
@@ -206,7 +215,7 @@ const openInvoice = async (orderNo: string) => {
       }
     } catch (error) {
       // 可以在这里添加用户提示，比如使用 toast 或 alert
-      showToast.error('File download failed, please try again or contact the administrator');
+      ebToast.error('File download failed, please try again or contact the administrator');
     }
   }
 };

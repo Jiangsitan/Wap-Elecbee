@@ -290,6 +290,16 @@
             "description": "Elecbee의 전체 사이트맵을 확인하세요. 모든 제품 카테고리, 지원 페이지 및 정보 섹션에 대한 링크를 빠르게 찾을 수 있습니다.",
             "keywords": "Elecbee 사이트맵, 사이트 내비게이션, 페이지 인덱스, 제품 링크"
         },
+        "tag": {
+            "title": "{tag_name} - 온라인에서 {tag_name} 구매 | Elecbee",
+            "description": "Elecbee.com에서 저렴한 가격과 전세계 배송으로 고품질 {tag_name}를 구매하세요. Elecbee는 전자 커넥터 및 부품을 전문으로 하며, 미국, 영국, 호주, 프랑스, 독일, 이탈리아, 캐나다, 인도 등으로 {tag_name}를 도매 및 소매로 제공합니다.",
+            "keywords": "{tag_name}, 저렴한 {tag_name}, 고품질 {tag_name}, {tag_name} 온라인 구매, {tag_name} 공급업체"
+        },
+        "tag_index": {
+            "title": "전자 커넥터 및 부품 디렉토리 | 모든 태그 찾아보기 – Elecbee",
+            "description": "적용 분야, 기능, 시리즈 및 기술 속성을 포함한 모든 커넥터 태그를 찾아보세요. 엔지니어링, 프로토타이핑 및 소매용으로 호환되는 부품을 쉽게 찾을 수 있습니다.",
+            "keywords": "커넥터 태그, 태그 디렉토리, 커넥터 응용 분야, 커넥터 시리즈, Elecbee"
+        },
         "register": {
             "title": "Elecbee 등록 - 계정 만들기",
             "description": "오늘 Elecbee에 가입하여 독점 혜택, 주문 추적 및 개인화된 지원에 액세스하세요. 계정을 만들고 커넥터와 컴포넌트 쇼핑을 시작하세요.",
@@ -1099,7 +1109,40 @@
         "kind_reminder": "친절한 안내",
         "payment_successful": "결제 성공!",
         "thank_you_for_your_order": "감사합니다. 24시간 이내에 배송됩니다.",
-        "pay_success": "결제 성공"
+        "pay_success": "결제 성공",
+        "email": "이메일",
+        "please_input_email_address": "이메일 주소를 입력하세요",
+        "please_input_valid_email_address": "유효한 이메일 주소를 입력하세요",
+        "enter_first_name": "이름을 입력하세요",
+        "enter_last_name": "성을 입력하세요",
+        "enter_telephone": "전화번호를 입력하세요",
+        "enter_phone_number": "휴대폰 번호를 입력하세요",
+        "enter_address": "주소를 입력하세요",
+        "enter_city": "도시를 입력하세요",
+        "enter_verification_code": "인증 코드를 입력하세요",
+        "tax_id_required": "RUT, CPF, NIN, 세금 ID 등이 필요합니다",
+        "please_fill_address": "주소를 입력하세요",
+        "please_fill_tax_id": "세금 ID를 입력하세요",
+        "please_fill_billing_address": "청구 주소를 입력하세요",
+        "please_fill_billing_tax_id": "청구 세금 ID를 입력하세요",
+        "select_country": "국가를 선택하세요",
+        "enter_state": "주/도를 입력하세요",
+        "country_region": "국가/지역",
+        "company_optional": "회사 (선택사항)",
+        "phone": "전화",
+        "first_name": "이름",
+        "last_name": "성",
+        "address": "주소",
+        "apartment_optional": "아파트, 스위트 등 (선택사항)",
+        "city": "도시",
+        "state": "주/도",
+        "zip_code": "우편번호",
+        "tax_number": "세금 번호",
+        "discount_code": "할인 코드",
+        "add_special_instructions": "특별 지시사항 추가 (선택사항)",
+        "search_country": "국가 검색...",
+        "apply_successfully": "성공적으로 적용되었습니다!",
+        "pay": "결제"
     },
     "reset": {
         "reset_your_password": "비밀번호 재설정",

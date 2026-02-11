@@ -290,6 +290,16 @@
             "description": "Elecbee'nin tam site haritasını görüntüleyin. Web sitemizdeki tüm ürün kategorileri, destek sayfaları ve bilgi bölümlerine hızlıca bağlantılar bulun.",
             "keywords": "Elecbee site haritası, site navigasyonu, sayfa indeksi, ürün bağlantıları"
         },
+        "tag": {
+            "title": "{tag_name} - {tag_name} Çevrimiçi Satın Alın | Elecbee",
+            "description": "Elecbee.com'da uygun fiyatlar ve küresel teslimatla yüksek kaliteli {tag_name} satın alın. Elecbee, elektronik konnektör ve bileşenlerde uzmanlaşmıştır ve {tag_name} ürünlerini ABD, Birleşik Krallık, Avustralya, Fransa, Almanya, İtalya, Kanada, Hindistan ve daha birçok ülkeye toptan ve perakende olarak sunar.",
+            "keywords": "{tag_name}, Ucuz {tag_name}, Yüksek kaliteli {tag_name}, {tag_name} çevrimiçi satın alın, {tag_name} tedarikçisi"
+        },
+        "tag_index": {
+            "title": "Elektronik Konnektörler ve Bileşenler Dizini | Tüm Etiketlere Göz Atın – Elecbee",
+            "description": "Uygulamalar, özellikler, seriler ve teknik nitelikler de dahil olmak üzere tüm bağlantı etiketlerine göz atın. Mühendislik, prototipleme ve perakende kullanımı için uyumlu parçaları kolayca bulun.",
+            "keywords": "bağlantı etiketleri, etiket dizini, bağlantı uygulamaları, bağlantı serisi, Elecbee"
+        },
         "register": {
             "title": "Elecbee'ye Kayıt Olun - Hesabınızı Oluşturun",
             "description": "Özel teklifler, sipariş takibi ve kişiselleştirilmiş destek için bugün Elecbee'ye katılın. Hesabınızı oluşturun ve konnektör ve bileşen alışverişine başlayın.",
@@ -1099,7 +1109,40 @@
         "kind_reminder": "Nazik Hatırlatma",
         "payment_successful": "Başarılı Ödeme!",
         "thank_you_for_your_order": "Teşekkürler. 24 saat içinde gönderilecektir.",
-        "pay_success": "Ödeme başarılı"
+        "pay_success": "Ödeme başarılı",
+        "email": "E-posta",
+        "please_input_email_address": "Lütfen e-posta adresini girin",
+        "please_input_valid_email_address": "Lütfen geçerli bir e-posta adresi girin",
+        "enter_first_name": "Bir ad girin",
+        "enter_last_name": "Bir soyad girin",
+        "enter_telephone": "Bir telefon numarası girin",
+        "enter_phone_number": "Lütfen cep telefonu numarasını girin",
+        "enter_address": "Bir adres girin",
+        "enter_city": "Bir şehir girin",
+        "enter_verification_code": "Bir doğrulama kodu girin",
+        "tax_id_required": "RUT, CPF, NIN, Vergi Kimliği vb. gereklidir",
+        "please_fill_address": "Lütfen adresi doldurun",
+        "please_fill_tax_id": "Lütfen vergi kimliğini doldurun",
+        "please_fill_billing_address": "Lütfen fatura adresini doldurun",
+        "please_fill_billing_tax_id": "Lütfen fatura vergi kimliğini doldurun",
+        "select_country": "Bir ülke seçin",
+        "enter_state": "Bir eyalet girin",
+        "country_region": "Ülke/Bölge",
+        "company_optional": "Şirket (isteğe bağlı)",
+        "phone": "Telefon",
+        "first_name": "Ad",
+        "last_name": "Soyad",
+        "address": "Adres",
+        "apartment_optional": "Daire, suit vb. (isteğe bağlı)",
+        "city": "Şehir",
+        "state": "Eyalet",
+        "zip_code": "Posta kodu",
+        "tax_number": "Vergi numarası",
+        "discount_code": "İndirim kodu",
+        "add_special_instructions": "Özel talimatlar ekle (isteğe bağlı)",
+        "search_country": "Ülke ara...",
+        "apply_successfully": "Başarıyla uygulandı!",
+        "pay": "Öde"
     },
     "reset": {
         "reset_your_password": "Şifrenizi Sıfırlayın",

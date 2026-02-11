@@ -57,7 +57,7 @@ export const useCartStore = defineStore(
     const countryItem = ref('')
     const country_ship_list = ref<any[]>([])
 
-    const addCart = async(product:any, quantity: number,buy_now: boolean,list_name:string,action_source?: string) => {
+    const addCart = async(product:any, quantity: number = 1,buy_now: boolean,list_name:string,action_source?: string) => {
       if(process.client){
         const res = await useCSRApi(
           'pay_cart_add',
@@ -68,30 +68,33 @@ export const useCartStore = defineStore(
           },
           true
         )
-         
+        console.log('addCart_res',res);
         if(res.data.code == 200){
           console.log('addCart_product',product);
-          const price = Number(
+          const priceCurrency = Number(
             product?.skus?.[0]?.price_currency ?? 
             product?.master_sku?.price_currency ?? 
             product?.price_currency ??
             0
-          )
-          const zarazValue = price * quantity
+          );
+          console.log('priceCurrency', priceCurrency);
+          const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * quantity;
           trackProductAdd({
             currency: useCookie('elecbee_currency_wap').value || 'USD',
-            value: zarazValue,
+            value: product_price,
             action_source: action_source || '',
-            items: [{
+            products: [{
                 item_id: product.sku || product.master_sku.sku,
-                item_name: product.en_name,
-                price: price,
+                name: product.en_name,
+                price: priceCurrency, 
                 quantity: quantity,
+                product_id: product.id || '',
                 item_list_name: list_name,
             }]
-        })
-          
+          })
         }
+
+
         return res
       }
       
