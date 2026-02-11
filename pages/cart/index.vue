@@ -627,7 +627,7 @@ const loadPayPalScript = () => {
     if (!paypal_currency_format_allow) {
         currency = 'USD'
     } else {
-        currency = userStore.common.currencyData.name ?? 'USD'
+        currency = orderStore.common.currencyData.name ?? 'USD'
     }
     if (typeof document === 'undefined') return // 服务端不执行
     const script = document.createElement('script');
