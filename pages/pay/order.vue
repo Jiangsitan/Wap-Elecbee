@@ -16,7 +16,6 @@ const payoneerPaymentView = ref<HTMLElement | null>(null)
 const config = useRuntimeConfig()
 const getOrderData = async () => {
     const res: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
-    const res: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
     console.log('调用1');
     return res
 }
