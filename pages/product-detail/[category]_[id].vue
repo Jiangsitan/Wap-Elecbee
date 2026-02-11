@@ -197,7 +197,7 @@ console.log('价格');
     } else if (productData.originSku.volume_prices && productData.originSku.volume_prices.length > 0) {
         //促销产品不走阶梯价格
         if (productData.originSku.is_special == 1) {
-        return totals.value  = Number(productData.originSku.price_currency) * val
+        return totals.value  = (Number(productData.originSku.price_currency) * val).toFixed(2)
         } else {
             const matchedPrice = [...productData.originSku.volume_prices]
                 .sort((a, b) => b.number - a.number)
