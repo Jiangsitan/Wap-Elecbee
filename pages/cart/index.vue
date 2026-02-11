@@ -410,6 +410,7 @@ const applyTotals = (totals: any) => {
     console.log('orderTotal',orderTotal);
     if(orderTotal){
         shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
+        cart.value.cartData.amount_currency = orderTotal.amount_currency;
     }
     console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
 }
