@@ -651,7 +651,8 @@ const loadPayPalScript = () => {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
                         amount: orderSummary.value,
-                        items: items
+                        items: items,
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                     }, false, true);
                     console.log('paypal_create', response)
                     if (response?.data?.code === 200) {
@@ -670,6 +671,7 @@ const loadPayPalScript = () => {
                         paypal_order_id: data.orderID,
                         localOrder: userStore.order.localOrder,
                         payment_method: 'paypal express checkout',
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                     }, false, true);
                     console.log('pay_payment_paypal_capture', response);
                     console.log('pay_payment_paypal_capture status', response.data.data.status);
