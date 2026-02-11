@@ -252,6 +252,7 @@ $primary-color: #ffc320;`,
     },
   },
   i18n: {
+    baseUrl: process.env.VITE_BASE_URL || 'https://www.elecbee.com',
     defaultLocale: 'en',
     strategy: 'prefix', // 强制所有语言添加前缀（包括默认语言）
     langDir: 'locales/',
