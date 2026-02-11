@@ -217,7 +217,7 @@ const selectCountry = async (item: any, num: number) => {
         showDropdown.value = false
         delivery_form.countryIds = item.id
         const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false)
-        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false)
+        
         source_list.value = res_data.data?.data?.zones
         const res_item: any = await useApi('country_ship', {
             country_id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD',
@@ -226,7 +226,7 @@ const selectCountry = async (item: any, num: number) => {
         shippingMethodList.value = res_item.data.data
         selectedShippingMethod.value = shippingMethodList.value[0].id
         const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
-        const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+       
         apply_data.value = res3.data.data
         orderList_totals.value = res3.data?.data?.totals
         Totaldata.value = res3.data.data
