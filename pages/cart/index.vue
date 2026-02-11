@@ -307,7 +307,7 @@ const checkoutBtn = () => {
     console.log('cartTotalAmount', cart.value.cartTotalCurrency);
     trackCheckoutStarted({
         currency: useCookie('elecbee_currency_wap').value || 'USD',
-        value: Number(cart.value?.cartTotalCurrency || cart.value?.cartData?.amount_currency || 0),
+        value: Number(cart.value?.cartTotalCurrency || cart.value?.cartTotalCurrency || 0),
         action_source: 'cart_checkout',
         items: productList
     })
@@ -423,7 +423,6 @@ const applyTotals = (totals: any) => {
     if(orderTotal){
         shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
         cart.value.cartTotalCurrency = orderTotal?.amount_currency || 0;
-        cart.value.cartData.amount_currency = orderTotal?.amount_currency || 0;
     }
     console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
 }
