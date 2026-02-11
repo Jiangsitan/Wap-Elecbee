@@ -76,15 +76,8 @@ const is_special = ref(0)
 const TotalData = ref()
 const pwdSubmit = async () => {
     try {
-<<<<<<< HEAD
         const res = await useApi('products', { id: route.params.id, name: route.params.category,currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value || 'en', }, false)
-=======
-        const res = await useApi('products', {
-            id: route.params.id, name: route.params.category, currency_code: useCookie('currency').value || 'USD',
-            locale_name: locale.value || 'en',
-        }, false)
->>>>>>> master
 
         TotalData.value = res.data.data.product
         productsStore.products.productsList = res.data.data

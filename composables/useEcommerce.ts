@@ -3,6 +3,10 @@ import store from '@/store';
 declare const zaraz: any;
 function shouldTrack() {
     const baseUrl = import.meta.env.VITE_BASE_URL;
+
+    console.log('baseUrl',baseUrl)
+    console.log('window.location.origin',window.location.origin + '/')
+
     return window.location.origin === baseUrl;
 }
 
@@ -68,10 +72,8 @@ function trackProductAdd(products: {
 }) {
     console.log('add_to_cart',products);
     const zarazStore = store();
-    console.log(zarazStore.zaraz.zarazsData.add_to_cart, products);
     if (shouldTrack()) {
         
-
         zaraz.ecommerce(zarazStore.zaraz.zarazsData.add_to_cart, products);
     }
 }
