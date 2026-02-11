@@ -422,8 +422,8 @@ const applyTotals = (totals: any) => {
     console.log('orderTotal',orderTotal);
     if(orderTotal){
         shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
-        cart.value.cartTotalCurrency = orderTotal.amount_currency;
-        cart.value.cartData.amount_currency = orderTotal.amount_currency;
+        cart.value.cartTotalCurrency = orderTotal?.amount_currency || 0;
+        cart.value.cartData.amount_currency = orderTotal?.amount_currency || 0;
     }
     console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
 }
