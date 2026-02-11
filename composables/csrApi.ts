@@ -74,6 +74,10 @@ export async function useCSRApi<T = any>(
     let requestBody: any;
     let headers: Record<string, string> = {};
 
+    // 统一追加币种参数，默认 USD
+    const currencyCookie = useCookie('elecbee_currency_wap');
+    const currencyCode = currencyCookie.value || 'USD';
+
     // 添加token认证头（优先使用 cookie 中的最新 token，其次使用 Pinia 中的 token）
     const userStore = store();
     const accessTokenCookie = useCookie('access_token_wrap');
@@ -117,12 +121,18 @@ export async function useCSRApi<T = any>(
           formData.append(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
         }
       });
-      
+
+      // 文件上传模式也追加币种
+      formData.append('currency_code', currencyCode);
+
       requestBody = formData;
     } else {
-      // 普通 JSON 模式
+      // 普通 JSON 模式，统一在 body 中追加 currency_code
       headers['Content-Type'] = 'application/json';
-      requestBody = payload;
+      requestBody = {
+        ...payload,
+        currency_code: currencyCode
+      };
     }
 
     // 只写 /api/xxx，走代理
@@ -145,14 +155,19 @@ export async function useCSRApi<T = any>(
           if (Bksessionid.value) retryHeaders['Bksessionid'] = Bksessionid.value;
           if (!isFileUpload) retryHeaders['Content-Type'] = 'application/json';
 
-          const retryBody = isFileUpload ? requestBody : payload;
+          const retryBody = isFileUpload
+            ? requestBody
+            : {
+                ...payload,
+                currency_code: currencyCode
+              };
           const retryResponse = await $fetch<T>(`/api/${endpoint}` as any, {
             method: 'POST',
             body: retryBody,
             headers: retryHeaders,
             credentials: 'include',
           });
-          return { data: retryResponse, error: null };
+          return { data: retryResponse as any, error: null };
         } catch (retryError: any) {
           showToast({ type: 'fail', message: retryError?.data?.message || retryError?.message || '请求失败' });
           return { data: null, error: retryError };
@@ -165,7 +180,7 @@ export async function useCSRApi<T = any>(
         return { data: null, error: new Error('Unauthorized') };
       }
     }
-    return { data: response, error: null };
+    return { data: response as any, error: null };
   } catch (error: any) {
     // 处理401错误，尝试刷新token
     if (error?.status === 401 || error?.data?.code === 401) {
@@ -206,10 +221,21 @@ export async function useCSRApi<T = any>(
                 formData.append(key, typeof value === 'object' ? JSON.stringify(value) : String(value));
               }
             });
+
+            // 重试时的文件上传也追加币种
+            const retryCurrencyCookie = useCookie('elecbee_currency_wap');
+            const retryCurrencyCode = retryCurrencyCookie.value || 'USD';
+            formData.append('currency_code', retryCurrencyCode);
+
             retryBody = formData;
           } else {
             retryHeaders['Content-Type'] = 'application/json';
-            retryBody = payload;
+            const retryCurrencyCookie = useCookie('elecbee_currency_wap');
+            const retryCurrencyCode = retryCurrencyCookie.value || 'USD';
+            retryBody = {
+              ...payload,
+              currency_code: retryCurrencyCode
+            };
           }
           
           const retryResponse = await $fetch<T>(`/api/${endpoint}` as any, {
@@ -218,7 +244,7 @@ export async function useCSRApi<T = any>(
             headers: retryHeaders,
             credentials: 'include',
           });
-          return { data: retryResponse, error: null };
+          return { data: retryResponse as any, error: null };
         } catch (retryError: any) {
           showToast.error(error?.data?.message || error?.message || '请求失败');
           return { data: null, error: retryError };
@@ -258,6 +284,10 @@ export async function useCSRUpload<T = any>(
     }
 
     const formData = new FormData();
+
+    // 统一追加币种参数，默认 USD
+    const uploadCurrencyCookie = useCookie('elecbee_currency_wap');
+    const uploadCurrencyCode = uploadCurrencyCookie.value || 'USD';
     
     // 处理文件
     if (Array.isArray(files)) {
@@ -272,6 +302,9 @@ export async function useCSRUpload<T = any>(
     Object.keys(additionalData).forEach(key => {
       formData.append(key, additionalData[key]);
     });
+
+    // 文件上传统一追加币种
+    formData.append('currency_code', uploadCurrencyCode);
 
     // 添加token认证头
     const headers: Record<string, string> = {};
@@ -314,6 +347,11 @@ export async function useCSRUpload<T = any>(
           Object.keys(additionalData).forEach(key => {
             retryFormData.append(key, additionalData[key]);
           });
+
+          // 重试时也追加币种
+          const retryCurrencyCookie = useCookie('elecbee_currency_wap');
+          const retryCurrencyCode = retryCurrencyCookie.value || 'USD';
+          retryFormData.append('currency_code', retryCurrencyCode);
 
           const retryResponse = await $fetch<T>(`/api/${endpoint}` as any, {
             method: 'POST',
@@ -365,6 +403,11 @@ export async function useCSRUpload<T = any>(
           Object.keys(additionalData).forEach(key => {
             retryFormData.append(key, additionalData[key]);
           });
+
+          // 重试时也追加币种
+          const retryCurrencyCookie2 = useCookie('elecbee_currency_wap');
+          const retryCurrencyCode2 = retryCurrencyCookie2.value || 'USD';
+          retryFormData.append('currency_code', retryCurrencyCode2);
           
           const retryResponse = await $fetch<T>(`/api/${endpoint}` as any, {
             method: 'POST',
