@@ -72,8 +72,8 @@ export const useCartStore = defineStore(
         if(res.data.code == 200){
           console.log('addCart_product',product);
           const priceCurrency = Number(
-            product?.skus?.[0]?.price_currency ?? 
             product?.master_sku?.price_currency ?? 
+            product?.skus?.[0]?.price_currency ?? 
             product?.price_currency ??
             0
           );
