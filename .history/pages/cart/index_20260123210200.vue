@@ -593,7 +593,7 @@ onMounted(async() => {
     const cart_price = Number(cart.value?.subtotal_no_symbol) || 0;
     // Track cart viewed
     trackCartViewed({
-      currency: useCookie('currency').value || 'USD',
+      currency: useCookie('elecbee_currency_wap').value || 'USD',
       value: cart_price,
       items: productList
     })

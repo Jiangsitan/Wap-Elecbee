@@ -40,8 +40,9 @@
                                                     :class="item.sku_detail?.is_special == 1 ? 'text-[red]' : ''">{{item.subtotal_format }}</span>
                                                 <span class="text-[#D8D8D8]"
                                                     style="font-size: 10px;text-decoration: line-through;margin-left: 4px;"
-                                                    v-if="item.sku_detail?.is_special == 1">{{
-                                                        (Number(item.origin_price) * item.quantity).toFixed(2) }}</span>
+                                                    v-if="item.sku_detail?.is_special == 1">
+                                                    {{ item.price_symbol || '$' }} {{ (Number(item.origin_price_currency) * item.quantity).toFixed(2) }}
+                                                </span>
                                             </div>
                                             <van-stepper v-model="item.quantity" theme="round" button-size="22"
                                                 disable-input @change="quantityChange(item)" />
@@ -214,7 +215,7 @@ import store from '~/store';
 import { useEcommerce } from '@/composables/useEcommerce'
 // PayPal SDK 通过动态脚本注入为全局变量，这里声明类型避免 TS 报错
 declare const paypal: any
-const { trackCartViewed, productRemoved, trackProductWishlist, trackCheckoutStarted } = useEcommerce()
+const { trackCartViewed, trackCheckoutStarted, trackProductWishlist } = useEcommerce()
 const isOpen = ref(false);
 const selectRef = ref<HTMLElement | null>(null);
 const localePath = useLocalePath()
@@ -240,7 +241,7 @@ const orderSummary = ref<any>([])
 const suppressSelectAllChange = ref(false)
 // 批量全选/取消的进行中标记，避免子项触发多次接口
 const isBulkToggling = ref(false)
-const { data, error, pending } = await useApi('pay_cart', {}, false, false);
+const { data, error, pending } = await useApi('pay_cart', {currency_code: useCookie('elecbee_currency_wap').value || 'USD'}, false, false);
 console.log('pay_cart', data);
 orderStore.order.paypal_client_id = data?.data.paypal_client_id
 orderStore.order.paypal_currency_format_allow = data?.data.paypal_currency_format_allow
@@ -262,7 +263,7 @@ useHead({
 
 
 const getCart = async () => {
-    const { data, error, pending } = await useApi('pay_cart', {}, false, false);
+    const { data, error, pending } = await useApi('pay_cart', {currency_code: useCookie('elecbee_currency_wap').value || 'USD'}, false, false);
     console.log('pay_cart', data);
     orderStore.order.paypal_client_id = data?.data.paypal_client_id
     console.log('orderStore', orderStore)
@@ -272,6 +273,7 @@ const getCart = async () => {
 await getCart()
 const res: any = await useApi('country_ship', {
     country_code: '',
+    currency_code: useCookie('elecbee_currency_wap').value || 'USD',
 }, false)
 console.log('res', res);
 shippingList.value = res.data.data
@@ -304,8 +306,8 @@ const checkoutBtn = () => {
     })
     console.log('cartTotalAmount', cart.value.cartTotalCurrency);
     trackCheckoutStarted({
-        currency: useCookie('currency').value || 'USD',
-        value: Number(cart.value.cartTotalCurrency || cart.value.cartData.amount_currency),
+        currency: useCookie('elecbee_currency_wap').value || 'USD',
+        value: Number(cart.value?.cartTotalCurrency || cart.value?.cartTotalCurrency || 0),
         action_source: 'cart_checkout',
         items: productList
     })
@@ -316,7 +318,7 @@ const checkoutBtn = () => {
 const saveFavorite = async (item: any) => {
     console.log('item', item)
     try {
-        const res = await useCSRApi(item.addedToFavorites ? 'account_wish_remove' : 'account_wish_add', { product_id: item.cart_id }, true, false);
+        const res = await useCSRApi(item.addedToFavorites ? 'account_wish_remove' : 'account_wish_add', { product_id: item.cart_id, currency_code: useCookie('elecbee_currency_wap').value || 'USD' }, true, false);
 
         if (res.data?.code === 200) {
             item.addedToFavorites = !item.addedToFavorites
@@ -336,7 +338,7 @@ const saveFavorite = async (item: any) => {
                     quantity: minBuyNumber,
                 };
                 trackProductWishlist({
-                    currency: useCookie('currency').value || 'USD',
+                    currency: useCookie('elecbee_currency_wap').value || 'USD',
                     value: product_price,
                     items: [trackingItem]
                 })
@@ -380,7 +382,7 @@ const quantityChange = _.debounce(async (product: any) => {
     }
     const res: any = await useCSRApi(
         'pay_cart_update',
-        { cart_id: product.cart_id, quantity: product.quantity },
+        { cart_id: product.cart_id, quantity: product.quantity, currency_code: useCookie('elecbee_currency_wap').value || 'USD' },
         true, false
     )
     console.log(res);
@@ -420,7 +422,7 @@ const applyTotals = (totals: any) => {
     console.log('orderTotal',orderTotal);
     if(orderTotal){
         shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
-        cart.value.cartTotalCurrency = orderTotal.amount_currency;
+        cart.value.cartTotalCurrency = orderTotal?.amount_currency || 0;
     }
     console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
 }
@@ -432,7 +434,7 @@ const fetchCheckoutTotals = async () => {
         taxFee.value = {}
         return
     }
-    const checkout_data = await useCSRApi('pay_checkout', {})
+    const checkout_data = await useCSRApi('pay_checkout', {currency_code: useCookie('elecbee_currency_wap').value || 'USD'})
     const totals = checkout_data?.data?.data?.totals
     
     console.log('pay_checkout_total', totals)
@@ -442,7 +444,7 @@ const fetchCheckoutTotals = async () => {
 //购物车右侧价格获取函数
 const fetchOrderSummary = async () => {
     if (selectedCount.value === 0) return // 无选中商品时不请求
-    const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code })
+    const checkout_data = await useApi('pay_checkout_update', { shipping_method_code: shippingMethodActive.value.shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD' })
     console.log('pay_checkout_total', checkout_data);
     applyTotals(checkout_data?.data?.data?.totals)
 }
@@ -477,12 +479,13 @@ const onItemSelectChange = async (item: any) => {
             .map((p: any) => p.cart_id)
 
         const endpoint = item.selected ? 'pay_cart_select' : 'pay_cart_unselect'
-        const res: any = await useCSRApi(endpoint, { cart_ids: ids }, true, false)
+        const res: any = await useCSRApi(endpoint, { cart_ids: ids, currency_code: useCookie('elecbee_currency_wap').value || 'USD' }, true, false)
         if (res?.data?.code === 200) {
             // 覆盖最新购物车数据
             cart.value = (res.data.data as any)
             const res_12: any = await useCSRApi('country_ship', {
                 country_code: countryItem.value,
+                currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             }, true, false)
             console.log('关闭');
             if (res_12.data.data.length > 0) {
@@ -522,7 +525,7 @@ const onSelectAllChange = async (val: boolean) => {
         // 收集所有购物车项 id，批量更新选中/取消
         const ids = (cart.value?.carts || []).map((i: any) => i.cart_id)
         const endpoint = val ? 'pay_cart_select' : 'pay_cart_unselect'
-        const res: any = await useCSRApi(endpoint, { cart_ids: ids }, true, false)
+        const res: any = await useCSRApi(endpoint, { cart_ids: ids, currency_code: useCookie('elecbee_currency_wap').value || 'USD' }, true, false)
         if (res?.data?.code === 200) {
             // 覆盖本地购物车为最新状态
             cart.value = (res.data.data as any)
@@ -530,6 +533,7 @@ const onSelectAllChange = async (val: boolean) => {
             await fetchOrderSummary()
             const res_12: any = await useCSRApi('country_ship', {
                 country_code: countryItem.value,
+                currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             }, true, false)
             console.log('关闭');
             if (res_12.data.data.length > 0) {
@@ -552,7 +556,8 @@ const onSelectAllChange = async (val: boolean) => {
 
 const deleteSelected = async () => {
     const { data, error } = await useCSRApi('pay_cart_destroy', {
-        cart_id: cart.value.carts.filter((item: any) => item.selected).map((item: any) => item.cart_id)
+        cart_id: cart.value.carts.filter((item: any) => item.selected).map((item: any) => item.cart_id),
+        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
     }, true, false)
     if (data?.code == 200) {
         cart.value = (data.data as any)
@@ -579,6 +584,7 @@ watch(
 
             const res: any = await useCSRApi('country_ship', {
                 country_code: countryItem.value,
+                currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             }, true, false)
             console.log('关闭');
             if (res.data.data.length > 0) {
@@ -608,7 +614,7 @@ const handleClickOutside = (event: MouseEvent) => {
 
 const changeShipping = async (item: any) => {
     console.log('changeShipping', item);
-    const checkout_data = await useCSRApi('pay_checkout_update', { shipping_method_code: item.shipping_method_code },true,false)
+    const checkout_data = await useCSRApi('pay_checkout_update', { shipping_method_code: item.shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD' },true,false)
     console.log('pay_checkout_total', checkout_data);
     shippingMethodActive.value = item
     applyTotals(checkout_data?.data?.data?.totals)
@@ -650,7 +656,7 @@ onMounted(async() => {
     const cart_price = Number(cart.value?.cartTotalCurrency) || 0;
     // Track cart viewed
     trackCartViewed({
-      currency: useCookie('currency').value || 'USD',
+      currency: useCookie('elecbee_currency_wap').value || 'USD',
       value: cart_price,
       items: productList
     })
@@ -709,7 +715,7 @@ const loadPayPalScript = () => {
                 }))
                 const orderTotal = cart.value.cartTotalCurrency || 0
                 trackCheckoutStarted({
-                    currency: useCookie('currency').value || 'USD',
+                    currency: useCookie('elecbee_currency_wap').value || 'USD',
                     value: Number(orderTotal) || 0,
                     action_source: 'cart_paypal',
                     items: trackingItems
@@ -720,7 +726,8 @@ const loadPayPalScript = () => {
                     const response: any = await useApi('pay_payment_paypal_create', {
                         currency: currency,
                         amount: orderSummary.value,
-                        items: items
+                        items: items,
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                     }, false, true);
                     console.log('paypal_create', response)
                     if (response?.data?.code === 200) {
@@ -739,7 +746,7 @@ const loadPayPalScript = () => {
                         paypal_order_id: data.orderID,
                         localOrder: userStore.order.localOrder,
                         payment_method: 'paypal express checkout',
-                        currency_code: currency,
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                     }, false, true);
                     console.log('pay_payment_paypal_capture', response);
                     console.log('pay_payment_paypal_capture status', response.data.data.status);

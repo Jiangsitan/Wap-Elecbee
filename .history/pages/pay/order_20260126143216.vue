@@ -14,7 +14,7 @@ const orderNumber = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
 const config = useRuntimeConfig()
 const getOrderData = async () => {
-    const res: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+    const res: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
     console.log('调用1');
     return res
 }
@@ -212,7 +212,7 @@ const selectCountry = async (item: any, num: number) => {
         delivery_form.countryIds = item.id
         const res_data: any = await useApi("account_address_zone", { id: item.id }, false)
         source_list.value = res_data.data?.data?.zones
-        const res_item: any = await useApi('country_ship', { country_id: item.id,currency_code: useCookie('currency').value || 'USD',
+        const res_item: any = await useApi('country_ship', { country_id: item.id,currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value || 'en' }, false, false)
         shippingMethodList.value = res_item.data.data
         selectedShippingMethod.value = shippingMethodList.value[0].id
@@ -1053,7 +1053,7 @@ if (token.value) {
         })
         const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id }, false, false)
         const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id }, false, false)
-        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code,currency_code: useCookie('currency').value || 'USD',
+        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code,currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value }, false, false)
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data

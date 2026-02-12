@@ -57,7 +57,7 @@ if (process.server) {
 }
 
 const getCommonData = async () => {
-  const { data, error } = await useApi('get_site_data', { currency_code: useCookie('currency').value || 'USD'}, false, false)
+  const { data, error } = await useApi('get_site_data', { currency_code: useCookie('elecbee_currency_wap').value || 'USD'}, false, false)
   console.log('data',data);
   
   if (data?.data) {

@@ -981,6 +981,7 @@
         "order_total_colon": "Total do Pedido",
         "order_status_colon": "Status do Pedido",
         "paid_amount_colon": "Valor Pago",
+        "order_note": "Nota do Pedido",
         "proforma_invoice": "Fatura Proforma",
         "commercial_invoice": "Fatura Comercial",
         "billing_information": "Informações de Cobrança",

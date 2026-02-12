@@ -71,6 +71,10 @@ export async function useApi<T = any>(endpoint:any, payload: Record<string, any>
   console.log('[useApi] endpoint:', endpoint, 'token(from cookie):', accessTokenCookie.value, 'token(from store):', userStore.login.token);
   const Bksessionid = useCookie('Bksessionid');
 
+  // 统一追加币种参数，默认 USD
+  const currencyCookie = useCookie('elecbee_currency_wap');
+  const currencyCode = currencyCookie.value || 'USD';
+
   const options: any = {
     method: 'POST',
     headers: {}
@@ -81,12 +85,18 @@ export async function useApi<T = any>(endpoint:any, payload: Record<string, any>
     for (const key in payload) {
       formData.append(key, payload[key]);
     }
+    // 文件上传时，将币种一并追加到 FormData 中
+    formData.append('currency_code', currencyCode);
     options.body = formData;
     console.log('formData', options.body);
     
   } else {
     options.headers['Content-Type'] = 'application/json';
-    options.body = JSON.stringify(payload);
+    // 普通请求在 body 中统一追加 currency_code
+    options.body = JSON.stringify({
+      ...payload,
+      currency_code: currencyCode
+    });
     options.headers['Authorization'] = `Bearer ${token}`;
     options.headers['Bksessionid'] = Bksessionid.value ? Bksessionid.value : '';
   }

@@ -148,7 +148,7 @@ function trackCartViewed(products: any) {
 
 function trackCheckoutStarted(products: {
     currency: string;
-    value: string;
+    value: number | string;
     action_source: string;
     items: Array<{
       item_id: string; 

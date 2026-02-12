@@ -984,6 +984,7 @@
         "order_total_colon": "Gesamtsumme:",
         "order_status_colon": "Bestellstatus:",
         "paid_amount_colon": "Bezahlter Betrag:",
+        "order_note": "Bestellnotiz",
         "proforma_invoice": "Proforma-Rechnung",
         "commercial_invoice": "Handelsrechnung",
         "billing_information": "Rechnungsinformationen",

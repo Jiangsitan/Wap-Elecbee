@@ -2,7 +2,7 @@
     <div>
         <div class="header" :style="{ height: headerHeight + 'px' }">
 
-            <div class="header-box justify-between w-full" >
+            <div ref="headerBoxRef" class="header-box justify-between w-full">
                 <CommonNoticeBar @close="recalcHeight" />
                 <div class="header-title">
                     <div class="header-lf flex items-center ">
@@ -47,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, toRefs, onMounted, watch, onUnmounted } from 'vue'
+import { ref, reactive, toRefs, onMounted, watch, onUnmounted, nextTick } from 'vue'
 import _ from 'lodash'
 import store from '~/store'
 import { showToast } from 'vant';
@@ -65,18 +65,17 @@ const currencyList = ref<any[]>([])
 const headerBoxRef = ref<HTMLElement | null>(null) // 获取 header-box 的 DOM
 const headerHeight = ref(0) // 响应式高度
 
-// 计算高度的方法
-const updateHeaderHeight = () => {
-    headerHeight.value = 70
+// 根据实际 DOM 计算整体头部高度（包括通知条，多行时也自适应）
+const updateHeaderHeight = async () => {
+    await nextTick()
+    if (headerBoxRef.value) {
+        headerHeight.value = headerBoxRef.value.offsetHeight
+    }
 }
 
-updateHeaderHeight()
-
-// 当 NoticeBar 关闭时触发
+// 当 NoticeBar 关闭时触发，重新计算高度
 const recalcHeight = async () => {
-    // 必须等待 Vue 的 DOM 更新完成（即 v-if 将元素移除后）再计算
-    await nextTick()
-    headerHeight.value = 40
+    await updateHeaderHeight()
 }
 const selectCurrency = async (val: any) => {
     currencyShow.value = false
@@ -84,7 +83,7 @@ const selectCurrency = async (val: any) => {
     if (categoriesResponse?.code == 200) {
         commonStore.common.currencyData.code = val.code
         commonStore.common.currencyData.name = val.name
-        useCookie('currency').value = val.name
+        useCookie('elecbee_currency_wap').value = val.name
         window.location.reload()
     }
 }
@@ -133,6 +132,8 @@ onMounted(() => {
         commonStore.common.currencyData.code = '$'
         commonStore.common.currencyData.name = 'USD'
     }
+    // 初始化时根据真实 DOM 计算一次头部高度
+    updateHeaderHeight()
 })
 </script>
 

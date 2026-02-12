@@ -985,6 +985,7 @@
         "order_total_colon": "총 주문 금액",
         "order_status_colon": "주문 상태",
         "paid_amount_colon": "지불 금액",
+        "order_note": "주문 메모",
         "proforma_invoice": "견적 송장",
         "commercial_invoice": "상업 송장",
         "billing_information": "청구 정보",

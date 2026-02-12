@@ -31,7 +31,7 @@ import { ref } from 'vue'
 import store from '~/store'
 import { showToast } from '@/composables/showToast'
 import { useEcommerce } from '@/composables/useEcommerce'
-const { trackProductClick, trackCheckoutStarted } = useEcommerce()
+const { trackProductClick,trackCheckoutStarted } = useEcommerce()
 const props = defineProps<{
     productInfo: any;
     quantity: number;
@@ -72,7 +72,7 @@ const Checkout = async () => {
         const minBuyNumber = Number(props?.productInfo?.product?.min_buy_number || 1);
         const product_price = isNaN(priceCurrency) ? 0 : priceCurrency * minBuyNumber;
         trackCheckoutStarted({
-            currency: useCookie('currency').value || 'USD',
+            currency: useCookie('elecbee_currency_wap').value || 'USD',
             value: product_price ,
             action_source: 'pdp_buynow',
             items: [{

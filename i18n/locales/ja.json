@@ -985,6 +985,7 @@
         "order_total_colon": "注文合計",
         "order_status_colon": "注文ステータス",
         "paid_amount_colon": "支払金額",
+        "order_note": "注文メモ",
         "proforma_invoice": "形式発票",
         "commercial_invoice": "商業発票",
         "billing_information": "請求情報",

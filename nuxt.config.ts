@@ -137,7 +137,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     apiSecret: "123",
     public: {
-      baseURL: process.env.VITE_BASE_API,
+      baseURL: process.env.VITE_BASE_API || 'https://data.elecbee.com',
       baseApi: process.env.VITE_BASE_API || '/api',
       nodeEnv: process.env.VITE_NODE_ENV || 'development',
       wapUrl: process.env.VITE_WAP_URL || '',
@@ -252,15 +252,10 @@ $primary-color: #ffc320;`,
     },
   },
   i18n: {
+    baseUrl: process.env.VITE_BASE_URL || 'https://www.elecbee.com',
     defaultLocale: 'en',
     strategy: 'prefix', // 强制所有语言添加前缀（包括默认语言）
     langDir: 'locales/',
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'no prefix',
-      alwaysRedirect: false
-    },
     defaultDirection: 'ltr',
     locales: [
       // iso 建议使用 标准格式 (language-REGION)

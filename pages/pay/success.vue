@@ -58,7 +58,8 @@
                         <div class="product-desc flex justify-between mb-1">
                                 <span :class="productItem.detail.master_sku.is_special == '1' ? 'text-[#E23500CC] text-sm font-bold' : 'text-[#333] font-bold text-sm'">{{ productItem.total_format }}</span>
                                 <span v-if="productItem.detail.master_sku.is_special == '1'" class="origin-price text-[#999] line-through ml-1">
-                                    {{ productItem.detail.master_sku.origin_price_format ? productItem.detail.master_sku.origin_price_format : '0.00' }}
+                                    {{ productItem.detail.master_sku.price_symbols || '$' }} {{ productItem.detail.master_sku.origin_price_format ? (Number(productItem.detail.master_sku.origin_price) * productItem.quantity).toFixed(2) : '0.00' }}
+
                                 </span>
                         </div>
                     </template>
@@ -216,7 +217,7 @@ const checkOrderAndRedirect = () => {
               value: parseFloat(totalValue),
               tax: parseFloat(taxValue),
               shipping: parseFloat(shippingValue),
-              currency: useCookie('currency').value || 'USD',
+              currency: useCookie('elecbee_currency_wap').value || 'USD',
               items: items,
           }
       });
@@ -227,7 +228,7 @@ const checkOrderAndRedirect = () => {
               value: parseFloat(totalValue),
               tax: parseFloat(taxValue),
               shipping: parseFloat(shippingValue),
-              currency: useCookie('currency').value || 'USD',
+              currency: useCookie('elecbee_currency_wap').value || 'USD',
               items: items,
           });
 

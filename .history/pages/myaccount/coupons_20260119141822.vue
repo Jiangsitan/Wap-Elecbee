@@ -32,7 +32,7 @@ const expiringSoonCoupons = ref<any>([])
 const localePath = useLocalePath()
 const dataList = async function () {
     const res: any = await useApi('account_coupon_list', {
-        currency_code: useCookie('currency').value,
+        currency_code: useCookie('elecbee_currency_wap').value,
         locale_name: locale.value || 'en'
     }, false, false)
     request_list.value = res.data.data

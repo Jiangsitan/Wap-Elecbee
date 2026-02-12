@@ -75,7 +75,7 @@ const TotalData = ref()
 const pwdSubmit = async () => {
     try {
         const res = await useApi('products', {
-            id: route.params.id, name: route.params.category, currency_code: useCookie('currency').value || 'USD',
+            id: route.params.id, name: route.params.category, currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en',
         }, false)
 
@@ -434,7 +434,7 @@ onMounted(() => {
                 item_category4: categoryNames?.[4] || '',
             };
         trackProductViewed({
-            currency: useCookie('currency').value || 'USD',
+            currency: useCookie('elecbee_currency_wap').value || 'USD',
             value: product_price,
             items: [item]
         })

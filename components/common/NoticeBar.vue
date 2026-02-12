@@ -68,10 +68,10 @@ onMounted(() => {
 <style scoped lang="scss">
 
 .notice-bar-content {
-    height: 60px;
-    padding: 0 24px;
+    /* 高度不限制，随内容自适应，仅保留基础内边距 */
+    padding: 12px 24px;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     box-sizing: border-box;
     font-size: 24px;
@@ -80,9 +80,11 @@ onMounted(() => {
 .notice-text {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    /* 允许换行，不做省略裁切 */
+    overflow: visible;
+    text-overflow: unset;
+    white-space: normal;
+    word-break: break-word;
 }
 
 .notice-close {
@@ -98,4 +100,4 @@ onMounted(() => {
     cursor: pointer;
 }
 
-</style> 
+</style>

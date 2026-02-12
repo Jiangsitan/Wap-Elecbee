@@ -5,16 +5,17 @@ import { useRouter, useRoute } from 'vue-router'
 import store from '~/store';
 import { useI18n } from 'vue-i18n'
 import { useEcommerce } from '@/composables/useEcommerce'
-const { t,locale } = useI18n()
+const { t, locale } = useI18n()
 const orderStore = store()
 const orderSummary = ref<any>([])
 const { trackCheckoutStarted, addPaymentInfo } = useEcommerce()
 const productDetail = ref<any>([])
 const orderNumber = ref<string>('')
+const orderNote = ref<string>('')
 const payoneerPaymentView = ref<HTMLElement | null>(null)
 const config = useRuntimeConfig()
 const getOrderData = async () => {
-    const res: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+    const res: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
     console.log('调用1');
     return res
 }
@@ -116,11 +117,11 @@ const handleDiscountChange = async (data: any) => {
     const { data: res01 } = await useCSRApi('coupon_use_code', {
         code: selectedDiscount.code,
         email: contact_form.value.value,
-        currency_code: useCookie('currency').value || 'USD',
+        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
         locale_name: locale.value || 'en'
     }, false, false)
     if (res01.code == 200) {
-        const T_data: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const T_data: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         console.log('调用2');
         orderList_totals.value = T_data.data?.data?.totals
         Totaldata.value = T_data.data.data
@@ -191,11 +192,11 @@ if (res?.data?.data?.payment_fee.coupons.length > 0) {
             const { data: res01 } = await useCSRApi('coupon_use_code', {
                 code: selectedDiscount.code,
                 email: contact_form.value.value,
-                currency_code: useCookie('currency').value || 'USD',
+                currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                 locale_name: locale.value || 'en'
             }, false, false)
             if (res01.code == 200) {
-                const T_data: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+                const T_data: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
                 console.log('调用2');
                 orderList_totals.value = T_data.data?.data?.totals
                 Totaldata.value = T_data.data.data
@@ -215,13 +216,17 @@ const selectCountry = async (item: any, num: number) => {
         delivery_form.discount = item.name
         showDropdown.value = false
         delivery_form.countryIds = item.id
-        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false)
+        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false)
+        
         source_list.value = res_data.data?.data?.zones
-        const res_item: any = await useApi('country_ship', { country_id: item.id,currency_code: useCookie('currency').value || 'USD',
-        locale_name: locale.value || 'en' }, false, false)
+        const res_item: any = await useApi('country_ship', {
+            country_id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD',
+            locale_name: locale.value || 'en'
+        }, false, false)
         shippingMethodList.value = res_item.data.data
         selectedShippingMethod.value = shippingMethodList.value[0].id
-        const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res3: any = await useApi('pay_checkout_update', { 'shipping_method_code': res_item.data.data[0].shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+       
         apply_data.value = res3.data.data
         orderList_totals.value = res3.data?.data?.totals
         Totaldata.value = res3.data.data
@@ -250,7 +255,7 @@ const selectCountryBilling = async (item: any, num: number) => {
         bilingAddressForm.discount = item.name
         showDropdownBilling.value = false
         bilingAddressForm.countryIds = item.id
-        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false)
+        const res_data: any = await useApi("account_address_zone", { id: item.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false)
         billingSourceList.value = res_data.data?.data?.zones
     } else {
         showSelectBilling.value = false
@@ -372,7 +377,7 @@ const validateBillingEmail = async (val: string) => {
 }
 const onShippingMethodChange = async (e: any) => {
     const datas = shippingMethodList.value.find((item: any) => item.id === e)
-    const num_res: any = await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+    const num_res: any = await useApi('pay_checkout_update', { 'shipping_method_code': datas.shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
     orderList_totals.value = num_res.data?.data?.totals
     Totaldata.value = num_res.data.data
     total.value = num_res?.data?.data?.totals[num_res?.data?.data?.totals.length - 1].amount_format
@@ -468,11 +473,12 @@ const togglePayFormsDetails = async (val: number | string) => {
             const data1: any = await useApi(
                 'pay_checkout_confirm',
                 {
+                    notes: orderNote.value,
                     guest_payment_address: delivery_bol.value ? dataForm.value : billingDataForm,
                     guest_shipping_address: dataForm.value,
                     'method_code': 'payoneer',
                     'method_name': 'Payoneer',
-                    currency_code: useCookie('currency').value || 'USD',
+                    currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                     locale_name: locale.value || 'en'
                 }
             )
@@ -491,7 +497,7 @@ const togglePayFormsDetails = async (val: number | string) => {
             'pay_payment_payoneer_new',
             {
                 order_number: orderNumber.value,
-                currency_code: useCookie('currency').value || 'USD',
+                currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                 locale_name: locale.value || 'en'
             }
         )
@@ -536,12 +542,12 @@ const apply_btn = async () => {
         const res_data: any = await useCSRApi('coupon_use_code', {
             coupon: apply_text.value,
             email: contact_form.value.value,
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en'
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: t('pay.apply_successfully') })
-            const orderData: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+            const orderData: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
             console.log('调用3');
             orderList_totals.value = orderData.data?.data?.totals
             const youhuiArray: string[] = [];
@@ -561,12 +567,12 @@ const apply_btn = async () => {
         const res_data: any = await useCSRApi('coupon_use_code', {
             email: contact_form.value.value,
             code: apply_text.value,
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en'
         }, true, false)
         if (res_data.data.code == 200) {
             showNotify({ type: 'success', message: t('pay.apply_successfully') })
-            const orderData: any = await useApi('pay_checkout', { currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+            const orderData: any = await useApi('pay_checkout', { currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
             console.log('调用4');
             orderList_totals.value = orderData.data?.data?.totals
             total.value = orderData.data?.data?.totals[orderData.data?.data?.totals.length - 1].amount_format
@@ -656,9 +662,9 @@ const loadPayPalScript = () => {
                     price: Number(item.price_currency || 0),
                 }))
                 const orderTotalItem = orderSummary.value.find((item: any) => item.code === 'order_total')
-                const orderTotal = orderTotalItem ? orderTotalItem.amount_currency : 0
+                const orderTotal = orderTotalItem ? orderTotalItem?.amount_currency : 0
                 trackCheckoutStarted({
-                    currency: useCookie('currency').value || 'USD',
+                    currency: useCookie('elecbee_currency_wap').value || 'USD',
                     value: Number(orderTotal) || 0,
                     action_source: 'cart_paypal',
                     items: trackingItems
@@ -669,7 +675,7 @@ const loadPayPalScript = () => {
                         currency: currency,
                         amount: orderSummary.value,
                         items: items,
-                        currency_code: useCookie('currency').value || 'USD',
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                         locale_name: locale.value || 'en'
                     }, false, true);
                     console.log('paypal_create', response)
@@ -689,7 +695,7 @@ const loadPayPalScript = () => {
                         paypal_order_id: data.orderID,
                         localOrder: orderStore.order.localOrder,
                         payment_method: 'paypal express checkout',
-                        currency_code: useCookie('currency').value || 'USD',
+                        currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                         locale_name: locale.value || 'en'
                     }, false, true);
                     console.log('pay_payment_paypal_capture', response);
@@ -740,8 +746,9 @@ const handlePayPalStandard = async () => {
             guest_shipping_address: dataForm.value,
             'method_code': 'paypal standard',
             'method_name': 'Paypal Standard',
-            currency_code: useCookie('currency').value || 'USD',
-            locale_name: locale.value || 'en'
+            currency_code: useCookie('elecbee_elecbee_currency_wap_wap').value || 'USD',
+            locale_name: locale.value || 'en',
+            notes: orderNote.value,
         }
     )
     if (data1.data.code != 200) {
@@ -758,7 +765,7 @@ const handlePayPalStandard = async () => {
         'pay_payment_paypal_standard',
         {
             order_number: data1.data.data.number,
-            currency_code: useCookie('currency').value || 'USD',
+            currency_code: useCookie('elecbee_currency_wap').value || 'USD',
             locale_name: locale.value || 'en'
         }
     );
@@ -862,7 +869,7 @@ const edit_addresses = async (num: any) => {
         changeAddress_form.City = num.city
         changeAddress_form.State = num.zone
         changeAddress_form.ZIP_Code = num.zipcode
-        const res_zoome: any = await useCSRApi('account_address_zone', { "id": num.country_id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": num.country_id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         zones1.value = res_zoome?.data?.data?.zones
     } else {
         addressArray.value = res.data.data.countries
@@ -877,7 +884,7 @@ const edit_addresses = async (num: any) => {
         changeAddress_form.City = ""
         changeAddress_form.State = ""
         changeAddress_form.ZIP_Code = ""
-        const res_zoome: any = await useCSRApi('account_address_zone', { "id": 1, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": 1, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         zones1.value = res_zoome?.data?.data?.zones
     }
 }
@@ -887,7 +894,7 @@ const changeEdit_addresses = async (elev: any, num: string | number) => {
         addressArrayshow.value = false
         searchEventChangeAddress.value = ''
         addressArrayFiltered.value = [...addressArray.value]
-        const res_zoome: any = await useCSRApi('account_address_zone', { "id": elev.id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": elev.id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         zones1.value = res_zoome.data.data.zones
         changeAddress_form.State = ""
     } else {
@@ -943,9 +950,9 @@ const handin = async () => {
             const selectedAddress = changeAddress_data.value.find((v) => {
                 if (v.id == _check.value) return v
             })
-            const res_ship: any = await useApi('country_ship', { "country_id": selectedAddress.country_id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
-            const res_zoome: any = await useCSRApi('account_address_zone', { "id": selectedAddress.country_id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
-            const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+            const res_ship: any = await useApi('country_ship', { "country_id": selectedAddress.country_id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+            const res_zoome: any = await useCSRApi('account_address_zone', { "id": selectedAddress.country_id, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+            const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
             const addChangeAddress_data = {
                 id: "001",
                 name: "Use a new address"
@@ -1051,7 +1058,7 @@ const handin = async () => {
             zone_id: zoom_id.id,
             merchantTaxId: changeAddress_form.merchantTaxId
         }
-        const res04: any = await useCSRApi('account_address_edit', { ...address, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res04: any = await useCSRApi('account_address_edit', { ...address, currency_code: useCookie('elecbee_currency_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
         if (res04.data.code == 200) {
             showNotify({ type: 'success', message: res04.data.msg })
             // 移除 "Use a new address" 选项（如果存在），添加新地址，然后再添加回来
@@ -1096,10 +1103,12 @@ if (token.value) {
         const name_addresses = country_list.value.find((v) => {
             addresses[0]?.country === v.name
         })
-        const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
-        const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id, currency_code: useCookie('currency').value || 'USD', locale_name: locale.value || 'en' }, false, false)
-        const res_meCode: any = await useApi('pay_checkout_update', { "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code,currency_code: useCookie('currency').value || 'USD',
-        locale_name: locale.value || 'en' }, false, false)
+        const res_ship: any = await useApi('country_ship', { "country_id": addresses[0]?.country_id, currency_code: useCookie('elecbee_elecbee_currency_wap_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res_zoome: any = await useCSRApi('account_address_zone', { "id": addresses[0]?.country_id, currency_code: useCookie('elecbee_elecbee_currency_wap_wap').value || 'USD', locale_name: locale.value || 'en' }, false, false)
+        const res_meCode: any = await useApi('pay_checkout_update', {
+            "shipping_method_code": res_ship?.data?.data[0]?.shipping_method_code, currency_code: useCookie('elecbee_elecbee_currency_wap_wap').value || 'USD',
+            locale_name: locale.value || 'en'
+        }, false, false)
         source_list.value = res_zoome?.data?.data?.zones
         Totaldata.value = res_meCode?.data?.data
         shippingMethodList.value = res_ship?.data?.data
@@ -1132,7 +1141,7 @@ if (token.value) {
             const data_res01 = await useCSRApi('coupon_use_code', {
                 code: res?.data?.data?.payment_fee?.coupons[0].code,
                 email: contact_form.value.value,
-                currency_code: useCookie('currency').value || 'USD',
+                currency_code: useCookie('elecbee_currency_wap').value || 'USD',
                 locale_name: locale.value || 'en'
             }, true, false)
         }
@@ -1258,13 +1267,14 @@ onMounted(async () => {
                     {{ $t('pay.log_in') }}
                 </NuxtLink>
                 <button type="button" class="change_address" @click="changeAddress" v-else>{{ $t("order.change_address")
-                }}</button>
+                    }}</button>
             </div>
             <van-form @submit="onSubmit">
                 <van-cell-group inset class="flex_row">
                     <div class="submit_select" @click="showDropdowns(0)">
                         <span class="text-red-500 asterisk-label">*</span>
-                        <input type="text" v-model="delivery_form.discount" :placeholder="$t('pay.country_region')" readonly>
+                        <input type="text" v-model="delivery_form.discount" :placeholder="$t('pay.country_region')"
+                            readonly>
                         <ul v-show="showDropdown">
                             <li>
                                 <input type="text" @input="search_event" v-model="searchEvent"
@@ -1292,8 +1302,8 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_name" v-model="delivery_form.name" name="name" :placeholder="$t('pay.first_name')"
-                        @blur="validateEmail('First_Name')">
+                    <van-field class="item_name" v-model="delivery_form.name" name="name"
+                        :placeholder="$t('pay.first_name')" @blur="validateEmail('First_Name')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1304,8 +1314,8 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_address" v-model="delivery_form.address" name="address" :placeholder="$t('pay.address')"
-                        @blur="validateEmail('address')">
+                    <van-field class="item_address" v-model="delivery_form.address" name="address"
+                        :placeholder="$t('pay.address')" @blur="validateEmail('address')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1335,11 +1345,11 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_etc" 
-                        @blur="validateEmail('merchantTaxId')" v-model="delivery_form.merchantTaxId"
-                        name="merchantTaxId" :placeholder="$t('pay.tax_number')">
+                    <van-field class="item_etc" @blur="validateEmail('merchantTaxId')"
+                        v-model="delivery_form.merchantTaxId" name="merchantTaxId" :placeholder="$t('pay.tax_number')">
                         <template #left-icon>
-                            <span v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))" class="text-red-500">*</span>
+                            <span v-show="['138', '43', '30', '160', '206'].includes(String(delivery_form.countryIds))"
+                                class="text-red-500">*</span>
                         </template>
                     </van-field>
 
@@ -1359,7 +1369,8 @@ onMounted(async () => {
                 <van-cell-group inset class="flex_row">
                     <div class="submit_select" @click="showDropdownsBilling(0)">
                         <span class="text-red-500 asterisk-label">*</span>
-                        <input type="text" v-model="bilingAddressForm.discount" :placeholder="$t('pay.country_region')" readonly>
+                        <input type="text" v-model="bilingAddressForm.discount" :placeholder="$t('pay.country_region')"
+                            readonly>
                         <ul v-show="showDropdownBilling">
                             <li>
                                 <input type="text" @input="search_event_billing" v-model="searchEventBilling"
@@ -1387,8 +1398,8 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_name" v-model="bilingAddressForm.name" name="name" :placeholder="$t('pay.first_name')"
-                        @blur="validateBillingEmail('First_Name')">
+                    <van-field class="item_name" v-model="bilingAddressForm.name" name="name"
+                        :placeholder="$t('pay.first_name')" @blur="validateBillingEmail('First_Name')">
                         <template #left-icon>
                             <span class="text-red-500">*</span>
                         </template>
@@ -1431,11 +1442,13 @@ onMounted(async () => {
                             <span class="text-red-500">*</span>
                         </template>
                     </van-field>
-                    <van-field class="item_etc"
-                        @blur="validateBillingEmail('merchantTaxId')" v-model="bilingAddressForm.merchantTaxId"
-                        name="merchantTaxId" :placeholder="$t('pay.tax_number')">
+                    <van-field class="item_etc" @blur="validateBillingEmail('merchantTaxId')"
+                        v-model="bilingAddressForm.merchantTaxId" name="merchantTaxId"
+                        :placeholder="$t('pay.tax_number')">
                         <template #left-icon>
-                            <span v-show="['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))" class="text-red-500">*</span>
+                            <span
+                                v-show="['138', '43', '30', '160', '206'].includes(String(bilingAddressForm.countryIds))"
+                                class="text-red-500">*</span>
                         </template>
                     </van-field>
 
@@ -1471,7 +1484,7 @@ onMounted(async () => {
                             v-show="false">
                             <div>
                                 <div><van-radio :name="1" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/jsy_ic_card1.png" alt=""></img></li>
@@ -1505,18 +1518,17 @@ onMounted(async () => {
                             @click.stop="togglePayFormsDetails(2)">
                             <div>
                                 <div><van-radio :name="2" icon-size="12"></van-radio><span>{{ $t("pay.paypal")
-                                        }}</span></div>
+                                }}</span></div>
                                 <div><img src="../../assets/images/order/Paypal.png" alt=""></div>
                             </div>
                             <div v-show="checked_bol == 2">
                                 <p>{{ $t("pay.after_clicking_purchase_securely") }}</p>
                             </div>
                         </div>
-                        <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]"
-                            >
+                        <div :class="['pay_moneyOrder', { 'active': checked_bol == 3 }]">
                             <div @click.stop="togglePayFormsDetails(3)">
                                 <div><van-radio :name="3" icon-size="12"></van-radio><span>{{ $t("pay.credit_card")
-                                }}</span></div>
+                                        }}</span></div>
                                 <div>
                                     <ul>
                                         <li><img src="../../assets/images/order/VISA.png" alt="VISA"></img></li>
@@ -1602,7 +1614,7 @@ onMounted(async () => {
         <!--  -->
         <div class="order_total">
             <h2>{{ $t("pay.order_note") }}</h2>
-            <textarea name="text" class="total_text" :placeholder="$t('pay.add_special_instructions')"></textarea>
+            <van-field v-model="orderNote" rows="1" autosize type="textarea" class="total_text"  maxlength="1000" show-word-limit :placeholder="$t('pay.add_special_instructions')" />
             <div class="text">
                 <li v-for="item in orderList_totals" :key="item.id">
                     <span>{{ item.title }}</span>
@@ -1677,18 +1689,21 @@ onMounted(async () => {
                         <van-cell-group class="big_form" inset>
                             <li>
                                 <div @click="addressArrayshows(0)">
-                                    <van-field v-model="changeAddress_form.Company" :placeholder="$t('pay.country_region')"
-                                        name="Company" readonly><template #left-icon>
+                                    <van-field v-model="changeAddress_form.Company"
+                                        :placeholder="$t('pay.country_region')" name="Company" readonly><template
+                                            #left-icon>
                                             <span class="text-red-500">*</span>
                                         </template></van-field>
                                     <van-icon name="arrow-down" />
                                 </div>
                                 <ul class="changeItem" v-show="addressArrayshow">
                                     <li>
-                                        <input type="text" @input="search_event_change_address" v-model="searchEventChangeAddress"
-                                            :placeholder="$t('pay.search_country')" @click.stop>
-                                        <button class="btn" type="button" @click.stop="search_event_change_address"><svg data-v-8dad4617=""
-                                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+                                        <input type="text" @input="search_event_change_address"
+                                            v-model="searchEventChangeAddress" :placeholder="$t('pay.search_country')"
+                                            @click.stop>
+                                        <button class="btn" type="button" @click.stop="search_event_change_address"><svg
+                                                data-v-8dad4617="" xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 1024 1024">
                                                 <path fill="currentColor"
                                                     d="m795.904 750.72 124.992 124.928a32 32 0 0 1-45.248 45.248L750.656 795.904a416 416 0 1 1 45.248-45.248zM480 832a352 352 0 1 0 0-704 352 352 0 0 0 0 704">
                                                 </path>
@@ -1704,7 +1719,8 @@ onMounted(async () => {
                             <span v-show="showObj.show1" class="showColor">{{ $t('pay.select_country') }}</span>
                             <div class="form-row">
                                 <van-field @focus="addressArra1" v-model="changeAddress_form.CompanyName"
-                                    name="CompanyName" :placeholder="$t('pay.company_optional')" class="form-field-half" />
+                                    name="CompanyName" :placeholder="$t('pay.company_optional')"
+                                    class="form-field-half" />
                                 <van-field @focus="addressArra1" :placeholder="$t('pay.phone')"
                                     v-model="changeAddress_form.Telephone" name="Telephone"
                                     class="form-field-half"><template #left-icon>
@@ -1724,8 +1740,8 @@ onMounted(async () => {
                             </div>
                             <span v-show="showObj.show2" class="showColor">{{ $t('pay.enter_first_name') }}</span>
                             <span v-show="showObj.show8" class="showColor">{{ $t('pay.enter_last_name') }}</span>
-                            <van-field @focus="addressArra1" :placeholder="$t('pay.address')" v-model="changeAddress_form.Address"
-                                name="Address">
+                            <van-field @focus="addressArra1" :placeholder="$t('pay.address')"
+                                v-model="changeAddress_form.Address" name="Address">
                                 <template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template>
@@ -1733,16 +1749,16 @@ onMounted(async () => {
                             <span v-show="showObj.show4" class="showColor">{{ $t('pay.enter_address') }}</span>
                             <van-field @focus="addressArra1" :placeholder="$t('pay.apartment_optional')"
                                 v-model="changeAddress_form.Apartment_options" name="Apartment_options"></van-field>
-                            <van-field @focus="addressArra1" :placeholder="$t('pay.city')" v-model="changeAddress_form.City"
-                                name="City">
+                            <van-field @focus="addressArra1" :placeholder="$t('pay.city')"
+                                v-model="changeAddress_form.City" name="City">
                                 <template #left-icon>
                                     <span class="text-red-500">*</span>
                                 </template></van-field>
                             <span v-show="showObj.show5" class="showColor">{{ $t('pay.enter_city') }}</span>
                             <li class="top">
                                 <div @click="addressArrayshows(1)">
-                                    <van-field v-model="changeAddress_form.State" :placeholder="$t('pay.state')" name="State"
-                                        readonly><template #left-icon>
+                                    <van-field v-model="changeAddress_form.State" :placeholder="$t('pay.state')"
+                                        name="State" readonly><template #left-icon>
                                             <span class="text-red-500">*</span>
                                         </template></van-field>
                                     <van-icon name="arrow-down" />
@@ -2147,7 +2163,7 @@ onMounted(async () => {
                 border: 1px solid #B3B3B3;
                 border-radius: 10px;
                 padding: 17px 28px;
-                height:90px;
+                height: 90px;
 
                 img {
                     max-width: 136px;
