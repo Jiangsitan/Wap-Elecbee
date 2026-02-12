@@ -298,7 +298,7 @@ const checkoutBtn = () => {
         if(item.selected){
         productList.push({
             item_id: item.sku,
-            item_name: item.name,
+            item_name: item?.en_name || item.name,
             price: Number(item.price_currency || 0),
             quantity: Number(item.quantity || 1),
         })
