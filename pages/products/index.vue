@@ -25,7 +25,7 @@
 
               <div v-if="selectedCategory.children && selectedCategory.children.length > 0" class="subcategories">
                 <div class="subcategories-grid">
-                  <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item">
+                  <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item" v-show="child.product_count > 0">
 
                     <NuxtLink :to="`${child.nuxt_url}`" class="flex items-center">
                       <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />
