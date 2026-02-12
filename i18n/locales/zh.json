@@ -971,6 +971,7 @@
     "order_total_colon": "订单总额：",
     "order_status_colon": "订单状态：",
     "paid_amount_colon": "已付金额：",
+    "order_note": "订单备注",
     "proforma_invoice": "形式发票",
     "commercial_invoice": "商业发票",
     "billing_information": "账单信息",

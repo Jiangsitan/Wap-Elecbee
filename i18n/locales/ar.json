@@ -985,6 +985,7 @@
     "order_total_colon": "إجمالي الطلب",
     "order_status_colon": "حالة الطلب",
     "paid_amount_colon": "المبلغ المدفوع",
+    "order_note": "ملاحظة الطلب",
     "proforma_invoice": "فاتورة أولية",
     "commercial_invoice": "فاتورة تجارية",
     "billing_information": "معلومات الفواتير",

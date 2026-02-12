@@ -985,6 +985,7 @@
         "order_total_colon": "Итого по заказу:",
         "order_status_colon": "Статус заказа:",
         "paid_amount_colon": "Оплаченная сумма:",
+        "order_note": "Примечание к заказу",
         "proforma_invoice": "Проформа-инвойс",
         "commercial_invoice": "Коммерческий инвойс",
         "billing_information": "Платежная информация",

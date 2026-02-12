@@ -984,6 +984,7 @@
     "order_total_colon": "Totale ordine",
     "order_status_colon": "Stato ordine",
     "paid_amount_colon": "Importo pagato",
+    "order_note": "Nota Ordine",
     "proforma_invoice": "Fattura proforma",
     "commercial_invoice": "Fattura commerciale",
     "billing_information": "Informazioni di fatturazione",

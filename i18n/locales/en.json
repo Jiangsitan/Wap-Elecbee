@@ -991,6 +991,7 @@
     "order_total_colon": "Order Total",
     "order_status_colon": "Order Status",
     "paid_amount_colon": "Paid Amount",
+    "order_note": "Order Note",
     "proforma_invoice": "ProForma Invoice",
     "commercial_invoice": "Commercial Invoice",
     "billing_information": "Billing Information",

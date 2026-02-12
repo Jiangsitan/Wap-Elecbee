@@ -985,6 +985,7 @@
         "order_total_colon": "Toplam Sipariş Tutarı",
         "order_status_colon": "Sipariş Durumu",
         "paid_amount_colon": "Ödenen Miktar",
+        "order_note": "Sipariş Notu",
         "proforma_invoice": "Proforma Fatura",
         "commercial_invoice": "Ticari Fatura",
         "billing_information": "Fatura Bilgileri",
