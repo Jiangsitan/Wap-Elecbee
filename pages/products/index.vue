@@ -10,14 +10,14 @@
               <h1>{{ $t('faqs.categories') }}</h1>
             </div>
             <van-sidebar v-model="activeCategory" @change="onCategoryChange">
-              <van-sidebar-item v-for="category in categoryList" :key="category.id" :title="category.name" />
+              <van-sidebar-item v-for="category in categoryList" :key="category.id" :title="category.name" v-show="category.product_count > 0"/>
             </van-sidebar>
           </div>
         </van-col>
         <van-col span="16">
 
           <div class="content-area">
-            <div v-if="selectedCategory" class="category-content">
+            <div v-if="selectedCategory && selectedCategory.product_count > 0" class="category-content">
               <div class="category-header">
                 <h2 class="category-name">{{ selectedCategory.name }}</h2>
               </div>

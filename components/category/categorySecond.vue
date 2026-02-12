@@ -11,7 +11,7 @@
             </div>
             <van-sidebar :model-value="-1">
               <van-sidebar-item v-for="category in props.categoryList.children" :key="category.id"
-                :title="category.name" @click="router.push(localePath(category.nuxt_url))" />
+                :title="category.name" @click="router.push(localePath(category.nuxt_url))" v-show="category.product_count > 0"/>
             </van-sidebar>
           </div>
         </van-col>
@@ -26,7 +26,7 @@
 
               <div v-if="props.categoryList.children" class="subcategories">
                 <div class="subcategories-grid">
-                  <div v-for="child in props.categoryList.children" :key="child.id" class="subcategory-item">
+                  <div v-for="child in props.categoryList.children" :key="child.id" class="subcategory-item" v-show="child.product_count > 0">
                     <NuxtLink :to="child.nuxt_url" class="flex items-center">
                       <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />
                       <div class="subcategory-info">
