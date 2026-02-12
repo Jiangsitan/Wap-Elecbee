@@ -10,14 +10,14 @@
               <h1>{{ $t('faqs.categories') }}</h1>
             </div>
             <van-sidebar v-model="activeCategory" @change="onCategoryChange">
-              <van-sidebar-item v-for="category in categoryList" :key="category.id" :title="category.name" />
+              <van-sidebar-item v-for="category in categoryList" :key="category.id" :title="category.name" v-show="category.product_count > 0"/>
             </van-sidebar>
           </div>
         </van-col>
         <van-col span="16">
 
           <div class="content-area">
-            <div v-if="selectedCategory" class="category-content">
+            <div v-if="selectedCategory && selectedCategory.product_count > 0" class="category-content">
               <div class="category-header">
                 <h2 class="category-name">{{ selectedCategory.name }}</h2>
               </div>
@@ -25,7 +25,7 @@
 
               <div v-if="selectedCategory.children && selectedCategory.children.length > 0" class="subcategories">
                 <div class="subcategories-grid">
-                  <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item">
+                  <div v-for="child in selectedCategory.children" :key="child.id" class="subcategory-item" v-show="child.product_count > 0">
 
                     <NuxtLink :to="`${child.nuxt_url}`" class="flex items-center">
                       <img v-if="child.image" :src="child.image" :alt="child.name" class="subcategory-image" />

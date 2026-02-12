@@ -72,8 +72,8 @@ export const useCartStore = defineStore(
         if(res.data.code == 200){
           console.log('addCart_product',product);
           const priceCurrency = Number(
-            product?.skus?.[0]?.price_currency ?? 
             product?.master_sku?.price_currency ?? 
+            product?.skus?.[0]?.price_currency ?? 
             product?.price_currency ??
             0
           );
@@ -83,14 +83,12 @@ export const useCartStore = defineStore(
             currency: useCookie('elecbee_currency_wap').value || 'USD',
             value: product_price,
             action_source: action_source || '',
-            products: [{
-                item_id: product.sku || product.master_sku.sku,
-                name: product.en_name,
-                price: priceCurrency, 
-                quantity: quantity,
-                product_id: product.id || '',
-                item_list_name: list_name,
-            }]
+            item_id: product.sku || product.master_sku.sku,
+            item_name: product.en_name,
+            price: priceCurrency, 
+            quantity: quantity,
+            product_id: product.id || '',
+            item_list_name: list_name,
           })
         }
 
