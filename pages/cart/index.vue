@@ -424,6 +424,12 @@ const applyTotals = (totals: any) => {
         shippingMethodActive.value.cart_amount_format = orderTotal.amount_format;
         cart.value.cartTotalCurrency = orderTotal?.amount_currency || 0;
     }
+
+    const subTotal = list.find((item: any) => item.code === 'sub_total');
+    if(subTotal){
+        cart.value.cartSubTotalCurrency = subTotal?.amount_currency || 0;
+    }
+
     console.log('shippingMethodActive.value.cart_amount_format',shippingMethodActive.value.cart_amount_format)  
 }
 
@@ -653,7 +659,7 @@ onMounted(async() => {
             position: index + 1,
         })
     })
-    const cart_price = Number(cart.value?.cartTotalCurrency) || 0;
+    const cart_price = Number(cart.value?.cartSubTotalCurrency) || 0;
     // Track cart viewed
     trackCartViewed({
       currency: useCookie('elecbee_currency_wap').value || 'USD',
