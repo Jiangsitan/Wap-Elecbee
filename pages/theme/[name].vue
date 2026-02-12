@@ -69,7 +69,7 @@ const next = () => {
     }
 }
 const add_cart = async (item: any) => {
-    const res: any = await commonStore.cart.addCart(item, item.cont, false,'theme_' + allData.value.general?.summary_title,getListName())
+    const res: any = await commonStore.cart.addCart(item, item.cont, false,'theme_' + allData.value.general?.en_name,getListName())
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
         ebToast.success('Add to cart successfully')
