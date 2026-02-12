@@ -72,6 +72,7 @@ interface Product {
 interface Props {
   products?: Product[]
   title?:string;
+  en_name?:string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -108,7 +109,7 @@ const getProductSku = (product: Product): string => {
 
 // 获取产品名称
 const getProductName = (product: Product): string => {
-  return product.name || product.ajax_name || product.meta_description || ''
+  return product.en_name || product.name || product.ajax_name || product.meta_description || ''
 }
 
 // 截断文本
@@ -121,7 +122,7 @@ const truncateText = (text: string, maxLength: number): string => {
 // 添加到购物车
 const onAddToCart = async (product: Product, index: number) => {
   try {
-    const res: any = await commonStore.cart.addCart(product, 1, false,'blog_' + props.title,getListName())
+    const res: any = await commonStore.cart.addCart(product, 1, false,'blog_' + (props.en_name || props.title),getListName())
     if (res.data.code == 200) {
       commonStore.cart.getCartCount()
       showToast.success('Add to cart successfully')

@@ -57,14 +57,12 @@ function trackProductAdd(products: {
     currency: string;
     value: number;
     action_source: string;
-    products: Array<{
-        item_id: string;
-        product_id: string; 
-        item_list_name: string;
-        name: string;
-        price: number;
-        quantity: number;
-    }>
+    item_id: string;
+    product_id: string; 
+    item_list_name: string;
+    item_name: string;
+    price: number;
+    quantity: number;
 }) {
     console.log('add_to_cart',products);
     const zarazStore = store();

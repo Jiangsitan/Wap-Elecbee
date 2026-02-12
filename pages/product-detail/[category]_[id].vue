@@ -356,7 +356,7 @@ const showFromLink = () => {
     showFrom.value = true
 }
 const cartAdd = async (val) => {
-    const res = await productsStore.cart.addCart(val, 1, false,getListName(),'recommended')
+    const res = await productsStore.cart.addCart(val, 1, false,'recommended','recommended')
     if (res.data.code == 200) {
         productsStore.cart.getCartCount()
         return true
