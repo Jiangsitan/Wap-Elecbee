@@ -662,7 +662,7 @@ const loadPayPalScript = () => {
                     price: Number(item.price_currency || 0),
                 }))
                 const orderTotalItem = orderSummary.value.find((item: any) => item.code === 'order_total')
-                const orderTotal = orderTotalItem ? orderTotalItem.amount_currency : 0
+                const orderTotal = orderTotalItem ? orderTotalItem?.amount_currency : 0
                 trackCheckoutStarted({
                     currency: useCookie('elecbee_currency_wap').value || 'USD',
                     value: Number(orderTotal) || 0,
