@@ -108,7 +108,7 @@ const getProductSku = (product: Product): string => {
 
 // 获取产品名称
 const getProductName = (product: Product): string => {
-  return product.name || product.ajax_name || product.meta_description || ''
+  return product.en_name || product.name || product.ajax_name || product.meta_description || ''
 }
 
 // 截断文本

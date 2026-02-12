@@ -90,7 +90,7 @@ const square_link = (async (id: string) => {
     })
 })
 const pay_add = async (item: any, num: any) => {
-    const res: any = await commonStore.cart.addCart(item, num, false,getListName(),'deals')
+    const res: any = await commonStore.cart.addCart(item, num, false,'deals', 'plp')
     if (res.data.code == 200) {
         commonStore.cart.getCartCount()
         showToast.success('Add to cart successfully')
