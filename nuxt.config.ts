@@ -260,7 +260,7 @@ $primary-color: #ffc320;`,
     locales: [
       // iso 建议使用 标准格式 (language-REGION)
       { code: 'en', iso: 'en', name: 'English', file: 'en.json',language: 'en' },
-      { code: 'zh_cn', iso: 'zh-CN', name: 'chinese', file: 'zh.json',language: 'zh-CN' }, // 修改了 iso
+      { code: 'zh_cn', iso: 'zh-CN', name: 'Chinese', file: 'zh.json',language: 'zh-CN' }, // 修改了 iso
       { code: 'ar', iso: 'ar', name: 'Arabic', file: 'ar.json',language: 'ar' },
       { code: 'de', iso: 'de', name: 'German', file: 'de.json',language: 'de' },
       { code: 'es', iso: 'es', name: 'Spanish', file: 'es.json',language: 'es' },
