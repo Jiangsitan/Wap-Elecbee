@@ -192,6 +192,7 @@ const checkOrderAndRedirect = () => {
   orderInfo.value.order_products.forEach((item: any, index: any) => {
     items.push({
       item_id: item.product_sku,
+      product_id: item.product_id,
       item_name: item.detail?.en_name || item.detail?.name || item.name || '',
       index: index,
       price: Number(item.price_currency || item.detail?.master_sku?.price_currency || item.detail?.skus?.[0]?.price_currency || 0),
