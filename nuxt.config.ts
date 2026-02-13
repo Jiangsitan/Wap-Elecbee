@@ -205,7 +205,7 @@ $primary-color: #ffc320;`,
       minify: 'esbuild'
     },
     esbuild: {
-      drop: process.env.NODE_ENV === 'production' ? ['debugger'] : []
+      drop: process.env.NODE_ENV === 'production' ? ['console', 'debugger'] : []
     }
   },
 
