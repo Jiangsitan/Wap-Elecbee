@@ -159,24 +159,33 @@ useAppSeo({
               "name": "Elecbee"
             }
           },
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": productsStore.products.productsList.product.reviews_data?.average_rating,
-            "reviewCount": productsStore.products.productsList.product.reviews_data?.total_reviews
-          },
-          "review": productsStore.products.productsList.product.reviews.map((review) => ({
-            "@type": "Review",
-            "reviewRating": {
-              "@type": "Rating",
-              "ratingValue": review.star
-            },
-            "author": {
-              "@type": "Person",
-              "name": review.name
-            },
-            "datePublished": review.created_at,
-            "reviewBody": review.content
-          }))
+          ...(productsStore.products.productsList.product.reviews_data?.average_rating != null
+            && productsStore.products.productsList.product.reviews_data?.total_reviews > 0
+            ? {
+                "aggregateRating": {
+                  "@type": "AggregateRating",
+                  "ratingValue": productsStore.products.productsList.product.reviews_data.average_rating,
+                  "reviewCount": productsStore.products.productsList.product.reviews_data.total_reviews
+                }
+              }
+            : {}),
+          ...(productsStore.products.productsList.product.reviews?.length > 0
+            ? {
+                "review": productsStore.products.productsList.product.reviews.map((review) => ({
+                  "@type": "Review",
+                  "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": review.star
+                  },
+                  "author": {
+                    "@type": "Person",
+                    "name": review.name
+                  },
+                  "datePublished": review.created_at,
+                  "reviewBody": review.content
+                }))
+              }
+            : {}),
         }
 })
 const totals = ref(0)
