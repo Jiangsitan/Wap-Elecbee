@@ -240,29 +240,6 @@ onMounted(async () => {
 
   checkOrderAndRedirect()
 
-  // 只有在订单数据完整时才执行 zaraz 跟踪
-  if (orderInfo.value &&
-    orderInfo.value.number &&
-    orderInfo.value.order_totals &&
-    orderInfo.value.order_products) {
-    zarazOrderCompleted({
-      checkout_id: orderInfo.value.number,
-      order_id: '',
-      total: orderInfo.value.order_totals[orderInfo.value.order_totals.length - 1].value_format,
-      shipping: orderInfo.value.order_totals.find((total: any) => total.title.includes('Shipping') || total.title.includes('Shipping'))?.value_format || 0,
-      tax: orderInfo.value.order_totals.find((total: any) => total.title.includes('US Tax') || total.title.includes('US Tax'))?.value_format || 0,
-      discount: orderInfo.value.order_totals.find((total: any) => total.title.includes('Discount') || total.title.includes('Discount'))?.value_format || 0,
-      coupon: orderInfo.value.order_totals.find((total: any) => total.title.includes('Coupon') || total.title.includes('Coupon'))?.value_format || 0,
-      currency: orderInfo.value.currency_code || 'USD',
-      products: orderInfo.value.order_products.map((item: any) => ({
-        name: item.name,
-        price: item.price,
-        quantity: item.quantity,
-        sku: item.product_sku,
-      })),
-    })
-  }
-
   isLoading.value = false
 })
 
